@@ -38,7 +38,7 @@
   seccion: "Portada · línea de tiempo"
   ancla: "Expected Shortfall al 97,5 % en lugar del VaR del marco anterior"
   clave: "bcbs2016frtb"
-  loc: "resumen ejecutivo (3.ª viñeta); C.3 párr. 181(a)–(b); C.5 párr. 183(b); C.9 párr. 189; apéndice B, III(a)"
+  loc: "resumen ejecutivo (3.ª viñeta); C.3 párr. 181(a)–(b); C.5 párr. 183(b); C.9 párr. 189; apéndice B, III(a); leyenda de la portada"
   tema: "historia"
   leido:
     fecha: "2026-11-13"
@@ -60,10 +60,10 @@
   seccion: "Evaluación"
   ancla: "mida su riesgo de mercado con el MODELO ESTÁNDAR que la norma define"
   clave: "sfc2026cbf"
-  loc: "1.1.1.63, 1.1.2.87 a.–b., 1.1.2.91 y 1.1.2.93–1.1.2.98"
+  loc: "1.1.1.63 c.–d., 1.1.2.87 a.–c., 1.1.2.88–1.1.2.89, 1.1.2.91 a. y 1.1.2.93–1.1.2.98"
   tema: "norma"
   leido:
-    fecha: "2026-11-11"
+    fecha: "2026-11-14"
     medio: "acceso-abierto"
     por: "Claude (lector y verificador independiente, Opus)"
   extracto_sha256: "c898273e471b1aa1fa77af99b42c60a317bd0a41a44d53b865f09228691e0e0f"

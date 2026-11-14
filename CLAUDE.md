@@ -29,7 +29,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | Gestión documental (F0–F4) | ✅ 2026-11-11 · vault, 69 referencias en Zotero, circuito de citas (reglas 18–24, tope 420 KB), línea base del capítulo 1 · PC1–PC4 aprobados |
 | Mejora del capítulo 1 | 🟡 2026-11-12 · fases 0–8 hechas: **40 afirmaciones citadas y verificadas** por un lector independiente, rebalanceo diario y cinco convenciones declaradas, derivación de la brecha por Jensen, normas en la CBF, R6 con las definiciones vigentes; ninguna afirmación de la línea base queda por revisar · **espera el PC5** · `PLAN_TAREA_CAPITULO_01_CONTENIDO.md` |
 | Mejora del capítulo 3 | 🟡 2026-11-13 · fases 0–8: **15 citas verificadas** (comunicado del Nobel de 1990, información científica del Nobel de 2013, tasa de política del Banco de la República, reglamento del ICOLCAP, Decreto 2555), `ee8bfc3` traído, el error estándar de Newey-West, el rezago del ETF medido, la diversificación exacta, la anatomía de la regresión y la derivación del suelo; ninguna afirmación de la línea base queda por revisar · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_03_CONTENIDO.md` |
-| Mejora del capítulo 4 | 🟡 2026-11-13 · fases 0–8: **6 citas verificadas** (Basilea 1996, SIAR/CBF y los cuatro hitos de la línea de tiempo, tres de ellos reescritos porque la fuente no decía lo que se les atribuía; el informe del Grupo de los Treinta de 1993 entró a Zotero), la séptima convención medida en dinero, el cuantil de tipo 7 descompuesto en las dos ruedas que lo deciden, la derivación de Euler y la del (1 − k/h), la fragilidad de ν y el error estándar del Montecarlo nombrado como convención · **las 153 afirmaciones en estado final** (146 resueltas, 6 verificadas, 1 eliminada) y 125 cifras del diff auditadas · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_04_CONTENIDO.md` |
+| Mejora del capítulo 4 | 🟡 2026-11-13 · fases 0–8: **6 citas verificadas** (Basilea 1996, SIAR/CBF y los cuatro hitos de la línea de tiempo, tres de ellos reescritos porque la fuente no decía lo que se les atribuía; el informe del Grupo de los Treinta de 1993 entró a Zotero), la séptima convención medida en dinero, el cuantil de tipo 7 descompuesto en las dos ruedas que lo deciden, la derivación de Euler y la del (1 − k/h), la fragilidad de ν y el error estándar del Montecarlo nombrado como convención · **las 153 afirmaciones en estado final** (146 resueltas, 6 verificadas, 1 eliminada) y 125 cifras del diff auditadas · **cerrado contra la «Verificación» del plan el 2026-11-14**: las seis citas en «respalda» (la de la CBF tras dos rondas más, con el texto vigente copiado del visor), recorrido a 375 px y ninguna afirmación sin clase · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_04_CONTENIDO.md` |
 | Mejora del capítulo 2 | 🟡 2026-11-12 · fases 0–8 hechas: **26 afirmaciones citadas y verificadas** (Nobel 2003, Engle 2001, RiskMetrics, Cont, FRTB, Basilea 1996, NIST, `arch`, `rugarch`), el porqué de `arch` contra `rugarch` corregido aquí y en los capítulos 1 y 7, la persistencia por tramos, la anatomía del GARCH y la derivación del pronóstico; ninguna afirmación de la línea base queda por revisar · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_02_CONTENIDO.md` |
 
 ⚠️ **Lo que la mejora del capítulo 4 (2026-11-13) dejó dicho para los demás.**
@@ -57,8 +57,11 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
   negativos).
 - **Nada de lo que el capítulo calcula es el número regulatorio del fondo**, y el capítulo lo decía en su ficha
   del SIAR mientras cuatro frases suyas hablaban de «requerimiento» y de «capital». La Circular Básica Financiera
-  manda a las AFP el **modelo estándar** (1.1.2.91 a.) y los modelos internos con no objeción son de otras
-  entidades (1.1.2.87 a.–b.). Todo capítulo que convierta un VaR en pesos revisa cómo lo llama.
+  manda a las AFP el **modelo estándar** (1.1.2.91 a.), y presentar un modelo interno a la no objeción para reportar
+  con él en lugar del estándar es una vía de otras entidades (1.1.2.87 a.–c., 1.1.2.88–1.1.2.89). ⚠️ La no objeción
+  no es la llave para *usar* un modelo interno —1.1.2.87 a. lo permite sin condición, y 1.1.2.93 aplica los
+  criterios se someta o no—, sino para *reportar* con él: la ficha decía lo primero y la tercera ronda del
+  verificador (2026-11-14) lo tumbó. Todo capítulo que convierta un VaR en pesos revisa cómo lo llama.
 - **Tres de los cuatro hitos de la línea de tiempo no decían lo que sus fuentes dicen.** El Grupo de los Treinta
   habla de comparar «across derivatives», no entre mesas, y de que el denominador común «makes aggregation,
   comparison, and risk control **easier**» —facilita, no permite—. RiskMetrics nunca dice que el VaR se volviera
@@ -324,7 +327,7 @@ Circular Básica Financiera** (Circular Externa 004 de 2026) desde el **1 de jun
 SARL y el SARM ya habían pasado al SIAR el 1/6/2023 (Circular Externa 018 de 2021), que fue el
 capítulo XXXI de la circular vieja. Así que **«CBCF, capítulo XXI» apunta a un texto derogado desde
 2023 y «CBCF, capítulo XXXI» a un capítulo que ya no existe**. ✅ **Corregido**: el 1 y el 2 en sus
-mejoras, el 4 el 2026-11-13 —con el localizador verificado 1.1.1.63, 1.1.2.87 a.–b., 1.1.2.91 y
+mejoras, el 4 el 2026-11-13 —con el localizador verificado 1.1.1.63 c.–d., 1.1.2.87 a.–c., 1.1.2.88–1.1.2.89, 1.1.2.91 a. y
 1.1.2.93–1.1.2.98—, y el **6 y el 10 el 2026-11-13**, traídos de la rama `claude/keen-tu-3412fd` sin
 su capítulo 4, que era anterior a la mejora. El **3** no cita la circular sino el Decreto 2555, que
 sigue vigente. **Ningún capítulo la cita ya como vigente**, comprobado el 2026-11-13 sobre los doce

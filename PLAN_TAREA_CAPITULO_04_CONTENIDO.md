@@ -208,3 +208,37 @@ Lo que el cierre añadió y el plan no preveía:
 
 Lo que **no** se hizo aquí, a propósito: la ficha del SARM del capítulo 6 y las normas de los capítulos 9 y 10,
 que no son una línea y van en la tarea de normas vigentes; y el taller 4, que se revisa en una sesión aparte.
+
+## Cierre de las brechas contra la «Verificación» (2026-11-14)
+El docente preguntó si el capítulo se había auditado contra estos criterios. Se repasaron uno por uno con
+comandos y tres no se cumplían; quedaron así:
+
+- **Ninguna pareja sin «respalda».** Dos de las seis citas se habían cerrado sin la ronda final. El **FRTB**
+  pasó la tercera ronda en «respalda»; el verificador encontró que la revisión de enero de 2019 está en la
+  leyenda de la portada y no en un párrafo, y el `loc` la nombra ahora. La de la **Circular Básica
+  Financiera** no se había vuelto a verificar porque el visor no se deja descargar: se copió de forma mecánica
+  el `innerText` del visor (1.1.1.63 y 1.1.2.86–1.1.2.98) y la tercera ronda la dejó en **parcial** —la ficha
+  decía que otras entidades «pueden usar [modelos internos] con no objeción», y 1.1.2.87 a. les permite usarlos
+  sin condición: la no objeción (b.) es para **reportar** con ellos en lugar del estándar (c.)—. Corregida la
+  frase y el localizador (1.1.1.63 c.–d., 1.1.2.87 a.–c., 1.1.2.88–1.1.2.89, 1.1.2.91 a. y 1.1.2.93–1.1.2.98;
+  las letras de 1.1.2.87 son CSS y se leyeron del DOM), la cuarta ronda la dejó en «respalda». CLAUDE.md
+  repetía la lectura equivocada y se corrigió.
+- **En pantalla.** Los dos R3 dan «¡Diagnóstico correcto!» en Python y en R con la línea que de verdad falla;
+  el cuestionario da 10/10 con la respuesta, 2 de 10 marcando la más corta, 0 la más larga y de 1 a 4 marcando
+  siempre la misma letra; solo una pregunta tiene opciones con «:», así que esa pista no existe. A 375 px
+  ninguna fórmula queda escondida sin marca, pero **tres casillas de `Anatomia` se salían de la pantalla**:
+  sus valores tenían 52 a 57 caracteres y la casilla no parte línea. Se acortaron y el detalle pasó a la
+  explicación de cada pieza. Solo el capítulo 4 tenía valores así (ningún otro pasa de 40).
+- **Ninguna afirmación sin clase.** Las 17 `sin-clasificar` las clasificó un agente con contexto limpio contra
+  el HTML de hoy (7 criterio, 6 derivada, 4 ejecutada). De paso halló dos afirmaciones sobre el mundo sin fuente
+  —«más lejos de lo que se suele decir» y «las pérdidas de acciones no son simétricas»—, que salieron, y
+  cifras que solo vivían en la prosa: el bloque de la sección 2 imprime ahora la peor rueda a −11,29
+  desviaciones (una vez cada 5,1 × 10²⁶ años), las cinco ruedas de marzo de 2020 bajo −4 % y los conteos de
+  cola contra lo que la normal espera (36/21,42 · 11/0,27 · 8/0,0007), y el de la sección 3 que las siete
+  peores son las mismas en las ventanas de 250 y 500 y el VaR rodante de marzo de 2021 (10,43 → 7,04 → 4,36 %)
+  con las dos ruedas de 2020 que salen de la ventana. El pie de esa gráfica decía «con las 250 anteriores» y su
+  serie usa las 250 más recientes incluida la del día (reproduce las 834 cifras dibujadas): corregido.
+
+El capítulo pasa las 24 reglas con `--con-salidas` y queda en **395 KB**. Lo único que sigue sin hacerse del
+pendiente de la sección 2 son las trece barras y las diez bajo la normal del pie del histograma, que son
+lectura de la gráfica y no cifras de un bloque.

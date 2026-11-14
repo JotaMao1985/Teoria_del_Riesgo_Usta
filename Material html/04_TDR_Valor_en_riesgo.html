@@ -3181,7 +3181,23 @@ for alfa in (0.95, 0.99):
     v_hist = -np.quantile(rp, 1 - alfa)
     print(f"alfa {alfa*100:.0f} %  normal {v_norm*100:.3f} %   t {v_t*100:.3f} %   historico {v_hist*100:.3f} %")
 #> alfa 95 %  normal 2.562 %   t 2.372 %   historico 2.192 %
-#> alfa 99 %  normal 3.637 %   t 4.132 %   historico 4.077 %`,
+#> alfa 99 %  normal 3.637 %   t 4.132 %   historico 4.077 %
+
+# La rueda de la Motivacion y las colas del histograma: lo que hubo contra lo que la normal espera.
+fechas = precios.index[1:]
+k = rp.argmin()
+z_peor = (rp[k] - mu) / sd
+print(f"peor rueda {fechas[k].date()} : {rp[k]*100:.2f} %  =  {z_peor:.2f} desviaciones  ->  una vez cada {1/norm.cdf(z_peor)/252:.1e} anos")
+#> peor rueda 2020-03-16 : -17.76 %  =  -11.29 desviaciones  ->  una vez cada 5.1e+26 anos
+marzo = (fechas.year == 2020) & (fechas.month == 3)
+print(f"ruedas de marzo de 2020 con perdida de mas del 4 % : {(rp[marzo] < -0.04).sum()}")
+#> ruedas de marzo de 2020 con perdida de mas del 4 % : 5
+for c in (0.04, 0.06, 0.08):
+    esperadas = len(rp) * (norm.cdf(-c, mu, sd) + norm.sf(c, mu, sd))
+    print(f"mas alla de +-{c*100:.0f} %  observadas {(np.abs(rp) > c).sum():3d}   la normal espera {esperadas:.4f}")
+#> mas alla de +-4 %  observadas  36   la normal espera 21.4236
+#> mas alla de +-6 %  observadas  11   la normal espera 0.2712
+#> mas alla de +-8 %  observadas   8   la normal espera 0.0007`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w  <- c(0.30, 0.20, 0.25, 0.25)
@@ -3210,7 +3226,25 @@ for (alfa in c(0.95, 0.99)) {
               alfa * 100, v_norm * 100, v_t * 100, v_hist * 100))
 }
 #> alfa 95 %  normal 2.562 %   t 2.372 %   historico 2.192 %
-#> alfa 99 %  normal 3.637 %   t 4.132 %   historico 4.077 %`,
+#> alfa 99 %  normal 3.637 %   t 4.132 %   historico 4.077 %
+
+# La rueda de la Motivacion y las colas del histograma: lo que hubo contra lo que la normal espera.
+fechas <- precios$fecha[-1]
+k <- which.min(rp)
+z_peor <- (rp[k] - mu) / sd_
+cat(sprintf("peor rueda %s : %.2f %%  =  %.2f desviaciones  ->  una vez cada %.1e anos\\n",
+            fechas[k], rp[k] * 100, z_peor, 1 / pnorm(z_peor) / 252))
+#> peor rueda 2020-03-16 : -17.76 %  =  -11.29 desviaciones  ->  una vez cada 5.1e+26 anos
+marzo <- substr(fechas, 1, 7) == "2020-03"
+cat(sprintf("ruedas de marzo de 2020 con perdida de mas del 4 %% : %d\\n", sum(rp[marzo] < -0.04)))
+#> ruedas de marzo de 2020 con perdida de mas del 4 % : 5
+for (c in c(0.04, 0.06, 0.08)) {
+  esperadas <- length(rp) * (pnorm(-c, mu, sd_) + pnorm(c, mu, sd_, lower.tail = FALSE))
+  cat(sprintf("mas alla de +-%.0f %%  observadas %3d   la normal espera %.4f\\n", c * 100, sum(abs(rp) > c), esperadas))
+}
+#> mas alla de +-4 %  observadas  36   la normal espera 21.4236
+#> mas alla de +-6 %  observadas  11   la normal espera 0.2712
+#> mas alla de +-8 %  observadas   8   la normal espera 0.0007`,
         };
 
         const EJ_NU = {
@@ -3338,7 +3372,19 @@ for k in (j, j + 1):
 print(f"posicion (n-1)*p = {pos:.2f}  ->  j = {j}, g = {g:.2f}")
 #> posicion (n-1)*p = 19.15  ->  j = 20, g = 0.15
 print(f"corte = {1-g:.2f} x r({j}) + {g:.2f} x r({j+1}) = {-((1-g)*rp[orden[j-1]] + g*rp[orden[j]])*100:.4f} %")
-#> corte = 0.85 x r(20) + 0.15 x r(21) = 4.0771 %`,
+#> corte = 0.85 x r(20) + 0.15 x r(21) = 4.0771 %
+
+# Las siete peores de las dos ventanas cortas, y el VaR rodante de la grafica en marzo de 2021.
+peores = lambda m: set(fechas[-m:][np.argsort(rp[-m:])[:7]])
+print(f"las siete peores de las ventanas de 250 y de 500 son las mismas: {'si' if peores(250) == peores(500) else 'no'}")
+#> las siete peores de las ventanas de 250 y de 500 son las mismas: si
+for d in ("2021-03-19", "2021-03-23", "2021-03-26"):
+    k = fechas.get_loc(pd.Timestamp(d))
+    var_d = -np.quantile(rp[k-249:k+1], 0.01)
+    print(f"{d}  VaR 99 % con las 250 ruedas hasta ese dia = {var_d*100:5.2f} %   ·  acaba de salir {fechas[k-250].date()} ({rp[k-250]*100:+.2f} %)")
+#> 2021-03-19  VaR 99 % con las 250 ruedas hasta ese dia = 10.43 %   ·  acaba de salir 2020-03-06 (-2.99 %)
+#> 2021-03-23  VaR 99 % con las 250 ruedas hasta ese dia =  7.04 %   ·  acaba de salir 2020-03-09 (-12.77 %)
+#> 2021-03-26  VaR 99 % con las 250 ruedas hasta ese dia =  4.36 %   ·  acaba de salir 2020-03-12 (-9.59 %)`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w   <- c(0.30, 0.20, 0.25, 0.25)
@@ -3370,7 +3416,22 @@ cat(sprintf("posicion (n-1)*p = %.2f  ->  j = %d, g = %.2f\\n", pos, j, g))
 #> posicion (n-1)*p = 19.15  ->  j = 20, g = 0.15
 cat(sprintf("corte = %.2f x r(%d) + %.2f x r(%d) = %.4f %%\\n", 1 - g, j, g, j + 1,
             -((1 - g) * rp[orden[j]] + g * rp[orden[j + 1]]) * 100))
-#> corte = 0.85 x r(20) + 0.15 x r(21) = 4.0771 %`,
+#> corte = 0.85 x r(20) + 0.15 x r(21) = 4.0771 %
+
+# Las siete peores de las dos ventanas cortas, y el VaR rodante de la grafica en marzo de 2021.
+peores <- function(m) sort(fechas[n_tot - m + order(rp[(n_tot - m + 1):n_tot])[1:7]])
+cat(sprintf("las siete peores de las ventanas de 250 y de 500 son las mismas: %s\\n",
+            ifelse(identical(peores(250), peores(500)), "si", "no")))
+#> las siete peores de las ventanas de 250 y de 500 son las mismas: si
+for (d in c("2021-03-19", "2021-03-23", "2021-03-26")) {
+  k <- match(d, fechas)
+  var_d <- -quantile(rp[(k - 249):k], 0.01, names = FALSE)
+  cat(sprintf("%s  VaR 99 %% con las 250 ruedas hasta ese dia = %5.2f %%   ·  acaba de salir %s (%+.2f %%)\\n",
+              d, var_d * 100, fechas[k - 250], rp[k - 250] * 100))
+}
+#> 2021-03-19  VaR 99 % con las 250 ruedas hasta ese dia = 10.43 %   ·  acaba de salir 2020-03-06 (-2.99 %)
+#> 2021-03-23  VaR 99 % con las 250 ruedas hasta ese dia =  7.04 %   ·  acaba de salir 2020-03-09 (-12.77 %)
+#> 2021-03-26  VaR 99 % con las 250 ruedas hasta ese dia =  4.36 %   ·  acaba de salir 2020-03-12 (-9.59 %)`,
         };
 
         const EJ_HIGIENE = {
@@ -3833,8 +3894,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                 <Box type="info" label="El portafolio del que habla todo el curso">
                     Un fondo de pensiones colombiano con 800 000 millones de pesos repartidos entre
                     cuatro emisores de la Bolsa de Valores de Colombia: Ecopetrol 30 %, Banco de Bogotá
-                    20 %, Grupo Sura 25 % e ISA 25 %. Cuatro sectores distintos —petróleo, banca,
-                    holding e infraestructura regulada— porque en el capítulo 3 esa separación es la que
+                    20 %, Grupo Sura 25 % e ISA 25 %. Cuatro negocios distintos —petróleo, banca, un holding financiero e infraestructura regulada— porque en el capítulo 3 esa separación es la que
                     hace visible la descomposición del riesgo. Los precios diarios de 2018 a 2025 están
                     congelados en <span className="inline-code">datos/bvc_diario.csv</span>: los bloques
                     de este capítulo los leen de allí, y por eso las cifras de la pantalla no envejecen.
@@ -3844,7 +3904,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                     { year: '1993', text: <>En julio, el Grupo de los Treinta recomienda que los operadores de derivados midan <strong>a diario</strong> el riesgo de mercado de sus posiciones con una medida consistente —el «value at risk»—, calculada con un intervalo de confianza y un horizonte comunes: reducir los riesgos a un denominador común facilita agregarlos, compararlos y controlarlos <Cita k="g30-1993-derivados" loc="portada y pp. 10–11, Recomendación 5" />.</> },
                     { year: '1994', text: <>J. P. Morgan lanza RiskMetrics en octubre y pone la metodología y las series diarias de volatilidades y correlaciones en internet, sin costo, con el propósito declarado de «fijar una referencia» para medir el riesgo de mercado. Dos años después el propio documento escribe que medir riesgo de mercado se ha vuelto sinónimo de «Value-at-Risk» <Cita k="jpmorgan1996" loc="portada, pp. iii–iv y p. 5 de la 4.ª ed." />.</> },
                     { year: '1996', text: <>La enmienda de riesgos de mercado de Basilea permite calcular el capital con los modelos internos del banco, <strong>con la aprobación explícita del supervisor</strong>: VaR al 99 %, un período de tenencia mínimo de diez días hábiles y un multiplicador de al menos 3 <Cita k="bcbs1996mercado" loc="pp. 3 y 38, párr. 9–10 y B.1.1; pp. 44–45, B.4 (b), (c), (i) y (j)" />.</> },
-                    { year: '2016', text: <>El FRTB cambia la medida con que se calcula el capital por modelos internos: Expected Shortfall al 97,5 % en lugar del VaR del marco anterior, que el hito de 1996 fija en el 99 % <Cita k="bcbs2016frtb" loc="resumen ejecutivo (3.ª viñeta); C.3 párr. 181(a)–(b); C.5 párr. 183(b); C.9 párr. 189; apéndice B, III(a)" />. El VaR no desaparece —sigue siendo la medida de la prueba retrospectiva y del «plus» del multiplicador, párrafos 183 y 189—, y en enero de 2019 salió una versión revisada del estándar. El capítulo 5 explica por qué el cambio; este, qué se estaba usando hasta entonces.</> },
+                    { year: '2016', text: <>El FRTB cambia la medida con que se calcula el capital por modelos internos: Expected Shortfall al 97,5 % en lugar del VaR del marco anterior, que el hito de 1996 fija en el 99 % <Cita k="bcbs2016frtb" loc="resumen ejecutivo (3.ª viñeta); C.3 párr. 181(a)–(b); C.5 párr. 183(b); C.9 párr. 189; apéndice B, III(a); leyenda de la portada" />. El VaR no desaparece —sigue siendo la medida de la prueba retrospectiva y del «plus» del multiplicador, párrafos 183 y 189—, y en enero de 2019 salió una versión revisada del estándar. El capítulo 5 explica por qué el cambio; este, qué se estaba usando hasta entonces.</> },
                 ]} />
             </>
         );
@@ -3894,7 +3954,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                         { simbolo: '\\(1-\\alpha\\)', que: 'Lo que queda por encima. Es la frecuencia con que el umbral debería romperse si el modelo acierta, y es justo lo que el capítulo 6 sale a contar.', vale: '0,01 · una rueda de cada cien' },
                         { simbolo: '\\(h\\)', que: 'El horizonte en el que se acumula la pérdida. No aparece en la fórmula porque va escondido dentro de L, y por eso es el parámetro que más se omite al reportar.', vale: 'una rueda · la sección 6 lo lleva a diez' },
                         { simbolo: '\\(W\\)', que: 'El valor del portafolio sobre el que se aplica el porcentaje. Convierte un cuantil en dinero, y arrastra la advertencia del recuadro de arriba.', vale: '800 000 millones' },
-                        { simbolo: '\\(\\inf\\{\\cdot\\}\\)', que: 'El menor umbral que cumple la condición. Con una muestra finita ese ínfimo se alcanza en un dato y no en un punto cualquiera, y de ahí que el VaR histórico sea un estadístico de orden.', vale: 'la sección 3 lo calcula entre las ruedas 20 y 21 de 1 916' },
+                        { simbolo: '\\(\\inf\\{\\cdot\\}\\)', que: 'El menor umbral que cumple la condición. Con una muestra finita ese ínfimo se alcanza en un dato y no en un punto cualquiera, y de ahí que el VaR histórico sea un estadístico de orden. La sección 3 lo calcula interpolando entre dos ruedas del orden.', vale: 'entre las ruedas 20 y 21 de 1 916' },
                     ]}
                     nota="Las seis piezas son el contrato de la cifra. Un VaR al que le falte declarado el nivel, el horizonte o la moneda no se puede comparar con otro, ni auditar, ni poner a prueba en el capítulo 6."
                 />
@@ -3959,7 +4019,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                     <strong>se suman en el tiempo</strong>: el rendimiento de diez días es la suma de
                     los diez diarios. Esa propiedad es la que hace posible la sección 6, donde el VaR
                     de un día se lleva al horizonte de diez. Con rendimientos aritméticos habría que
-                    multiplicar factores, y ninguna de las fórmulas de escalamiento sería válida.
+                    multiplicar factores, y ninguna de las fórmulas de escalamiento sería exacta.
                 </Box>
 
                 <Ejercicio tipo="R7">
@@ -4057,7 +4117,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                             { simbolo: '\\(\\mu\\)', que: 'La media muestral del rendimiento diario. Pesa poco en un día y mucho en un año, y la sección 5 la fija en cero y lo declara.', vale: '0,0305 % diario' },
                             { simbolo: '\\(\\sigma\\)', que: 'La desviación muestral de la misma serie. Es el único ingrediente que las dos fórmulas comparten.', vale: '1,5764 % diario' },
                             { simbolo: '\\(z_{1-\\alpha} = \\Phi^{-1}(1-\\alpha)\\)', que: 'El cuantil de la normal ESTÁNDAR: el inverso de su función de distribución. No se estima de los datos —sale de una tabla, igual para todo el mundo—, y por eso toda la normalidad del método vive en él.', vale: '−2,3263 al 99 % · −1,6449 al 95 %' },
-                            { simbolo: '\\(t_{1-\\alpha,\\nu}\\)', que: 'El mismo cuantil para una t con ν grados de libertad, SIN estandarizar: su desviación no es uno sino √(ν/(ν−2)).', vale: '−3,6356, con el ν sin redondear que calcula el bloque' },
+                            { simbolo: '\\(t_{1-\\alpha,\\nu}\\)', que: 'El mismo cuantil para una t con ν grados de libertad, SIN estandarizar: su desviación no es uno sino √(ν/(ν−2)). El bloque lo evalúa con el ν sin redondear.', vale: '−3,6356' },
                             { simbolo: '\\(\\sqrt{(\\nu-2)/\\nu}\\)', que: 'El factor que la estandariza, para que σ siga significando la desviación de los datos. Sin él la cifra sale un 38 % más alta y parece prudencia.', vale: '0,7263 · deja el cuantil en −2,6405' },
                             { simbolo: '\\(W\\)', que: 'El valor del portafolio, que convierte el cuantil del rendimiento en pesos.', vale: '800 000 millones' },
                         ]}
@@ -4089,7 +4149,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                     </CalloutPro>
 
                     <ChartFrame id="cap4-densidades" height="chart-h-400" fuente={{ propia: true, children: 'con los cierres ajustados del panel congelado del curso (datos/bvc_diario.csv), y las dos densidades ajustadas sobre esa misma serie' }}
-                        caption="Densidad de los rendimientos diarios en escala logarítmica. Las barras son los datos; la línea roja, la normal ajustada; la punteada, la t. En el centro las tres coinciden, y el desplome de la normal empieza más lejos de lo que se suele decir: más allá de ±4 % el mercado tiene 36 ruedas donde ella esperaba 21 —menos del doble, y de las trece barras de ese tramo la línea roja queda por debajo de diez: la brecha ya está, pero es pequeña—, pero más allá de ±6 % son 11 contra 0,27, cuarenta veces, y más allá de ±8 %, ocho contra siete diezmilésimas. Esas ocho se salen del rango dibujado y no aparecen: amontonarlas en la barra del extremo fabricaría un pico que no existe, justo donde el capítulo afirma que la normal se queda corta." />
+                        caption="Densidad de los rendimientos diarios en escala logarítmica. Las barras son los datos; la línea roja, la normal ajustada; la punteada, la t. En el centro las tres coinciden, y la normal se va quedando corta hacia las colas: más allá de ±4 % el mercado tiene 36 ruedas donde ella esperaba 21 —menos del doble, y de las trece barras de ese tramo la línea roja queda por debajo de diez: la brecha ya está, pero es pequeña—, pero más allá de ±6 % son 11 contra 0,27, cuarenta veces, y más allá de ±8 %, ocho contra siete diezmilésimas. Los conteos y lo que la normal espera los imprime el bloque de esta sección. Esas ocho se salen del rango dibujado y no aparecen: amontonarlas en la barra del extremo fabricaría un pico que no existe, justo donde el capítulo afirma que la normal se queda corta." />
 
                     <h3>Qué tan firme es ese 4,23</h3>
                     <p>
@@ -4153,8 +4213,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                     <Box type="tip" label="Por qué la t y no otra cosa">
                         La t de Student no es la única distribución de colas pesadas ni necesariamente la
                         mejor. Se usa aquí por tres razones prácticas: tiene un solo parámetro de forma,
-                        ese parámetro se lee directamente de la curtosis, y está en las dos librerías que el capítulo usa —<span className="inline-code">scipy.stats.t</span> y el <span className="inline-code">qt</span> de R—. Su límite es que es simétrica, y las pérdidas de
-                        acciones no lo son. El capítulo 15 vuelve sobre esto sin suponer forma alguna
+                        ese parámetro se lee directamente de la curtosis, y está en las dos librerías que el capítulo usa —<span className="inline-code">scipy.stats.t</span> y el <span className="inline-code">qt</span> de R—. Su límite es que es simétrica: le impone a la cola de las pérdidas la misma forma que a la de las ganancias, y nada en los datos obliga a que sean espejo una de otra. El capítulo 15 vuelve sobre esto sin suponer forma alguna
                         para el centro de la distribución.
                     </Box>
                 </>
@@ -4236,12 +4295,11 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                         en las de 250 y de 500—, sino que <strong>el cuantil cambia de sitio</strong>:
                         con 250 observaciones el corte al 99 % se interpola entre la tercera y la cuarta
                         peor rueda; con 500, entre la quinta y la sexta. Mismo mercado, mismo método,
-                        distinta posición en el orden. Ampliar la ventana no añade prudencia: mueve el
-                        corte hacia adentro de la cola.
+                        distinta posición en el orden. Ampliar la ventana no añade prudencia: cambia en qué puesto del orden cae el corte.
                     </p>
 
                     <ChartFrame id="cap4-rodante" height="chart-h-400" fuente={{ propia: true, children: 'con los cierres ajustados del panel congelado del curso (datos/bvc_diario.csv), recalculando el cuantil rueda a rueda' }}
-                        caption="VaR histórico al 99 % recalculado cada rueda con las 250 anteriores. El 23 de marzo de 2021 cae de 10,43 % a 7,04 %, y tres ruedas después a 4,36 %. Ese día no pasó nada en el mercado: marzo de 2020 acababa de cumplir 250 ruedas y salió de la ventana." />
+                        caption="VaR histórico al 99 % recalculado cada rueda con las 250 más recientes, incluida la del día, y dibujado una rueda de cada dos. El 23 de marzo de 2021 cae de 10,43 % a 7,04 %, y tres ruedas después a 4,36 %. Ese día no pasó nada en el mercado: el 9 de marzo de 2020, con −12,77 %, acababa de cumplir 250 ruedas y salió de la ventana, y tres ruedas después salió el 12, con −9,59 %. El bloque de la sección imprime las tres cifras y las dos ruedas que salen." />
 
                     <Box type="warn" label="El efecto fantasma">
                         Un salto hacia abajo en esa línea significa que una pérdida grande cumplió 250
@@ -4262,7 +4320,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                     </p>
 
                     <CodeTabs titulo="Dos diagnósticos sobre el panel congelado" bloques={EJ_HIGIENE}
-                        nota="El contraste con el ETF ICOLCAP es el diagnóstico decisivo: si los cuatro emisores caen a la vez entre 9 % y 18 % y el índice que los replica sube 1,5 %, no fue el mercado." />
+                        nota="El contraste con el ETF ICOLCAP es el diagnóstico decisivo: si los cuatro emisores caen a la vez entre 9,3 % y 18,4 % y el índice que los replica sube 1,5 %, no fue el mercado." />
 
                     <CalloutPro tema="danger" titulo="El 19 y el 20 de febrero de 2025 no son días de mercado"
                         subtitulo="Son una cotización defectuosa y su corrección al día siguiente">
@@ -4278,7 +4336,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                             muestra completa mueve el VaR histórico de 4,077 % a 4,037 % —cuatro
                             centésimas, nada— pero mueve la volatilidad de 1,5764 % a 1,4963 %, un 5 %,
                             y con ella todo el VaR paramétrico. Y sobre la ventana de 250 ruedas, donde cada
-                            dato pesa siete veces y media más —y la cola al 99 % se queda con 2,5
+                            dato pesa unas 7,7 veces más —y la cola al 99 % se queda con 2,5
                             observaciones en vez de 19—, el VaR histórico se desploma de 4,294 % a
                             3,858 %: un 10 %.{' '}
                             <strong>El mismo dato malo mueve el VaR desde casi nada hasta un tercio según el estimador y la ventana</strong>: el histórico de la muestra completa un 1 %, la volatilidad —y con ella el paramétrico— un 5 %, y sobre 250 ruedas el histórico un 10 % y el paramétrico un 34 %.
@@ -4705,7 +4763,7 @@ var <- -(mu + qnorm(0.01) * sd_)`,
                             { simbolo: 'VaR aislado', que: 'El VaR de una cartera que solo tuviera esta posición. No es un reparto: es otra cartera. Las cuatro no suman el total.', vale: '7 773 millones' },
                             { simbolo: '\\(\\partial\\mathrm{VaR}/\\partial w_i\\)', que: 'El VaR marginal: lo que cambia el total por cada unidad de peso que se añade. Va en pesos POR UNIDAD DE PESO de cartera, así que no se puede sumar con los demás ni comparar con ellos.', vale: '19 682 millones por unidad de peso' },
                             { simbolo: '\\(c_i = w_i\\,\\partial\\mathrm{VaR}/\\partial w_i\\)', que: 'El VaR componente: la parte del total que le corresponde a la posición entera. Es la única de las cuatro que suma el VaR del portafolio, por el teorema de Euler.', vale: '3 936 millones' },
-                            { simbolo: 'VaR incremental', que: 'Cuánto baja el VaR si la posición se liquida completa. Siempre es MENOR que el componente, y no por poco: al liquidar cambia Σw y con él σₚ, y como σₚ es convexa la derivada en la cartera entera exagera lo que se ahorra al quitar la posición completa.', vale: 'menos que el componente: 7 808 contra 9 918 en Ecopetrol' },
+                            { simbolo: 'VaR incremental', que: 'Cuánto baja el VaR si la posición se liquida completa. Siempre es MENOR que el componente, y no por poco: al liquidar cambia Σw y con él σₚ, y como σₚ es convexa la derivada en la cartera entera exagera lo que se ahorra al quitar la posición completa.', vale: '7 808 contra 9 918 en Ecopetrol' },
                         ]}
                         nota="La confusión cara es tomar el marginal por el componente: en Banco de Bogotá se diferencian en un factor de cinco, que es exactamente 1/wᵢ. Y ojo con el incremental, que es la cifra que de verdad contesta «¿cuánto me ahorro si vendo esto?»: el bloque lo calcula y sale por debajo del componente en las cuatro posiciones —7 808 · 3 067 · 6 552 · 5 578 contra 9 918 · 3 936 · 8 474 · 7 009—, así que repartir el VaR y estimar lo que se ahorra liquidando no son la misma cuenta."
                     />
@@ -4948,8 +5006,8 @@ componente <- w * marginal`,
                         emisor="Superintendencia Financiera de Colombia"
                         referencia="Circular Básica Financiera (Circular Externa 004 de 2026), parte 1, capítulo 1"
                         k="sfc2026cbf"
-                        loc="1.1.1.63, 1.1.2.87 a.–b., 1.1.2.91 y 1.1.2.93–1.1.2.98"
-                        exige="Que una administradora de fondos de pensiones mida su riesgo de mercado con el MODELO ESTÁNDAR que la norma define, y que documente los modelos y las metodologías que usa. Las pruebas de desempeño —comparar el riesgo estimado contra las pérdidas realmente ocurridas— son una exigencia de los modelos internos, que otras entidades sí pueden usar con no objeción del supervisor."
+                        loc="1.1.1.63 c.–d., 1.1.2.87 a.–c., 1.1.2.88–1.1.2.89, 1.1.2.91 a. y 1.1.2.93–1.1.2.98"
+                        exige="Que una administradora de fondos de pensiones mida su riesgo de mercado con el MODELO ESTÁNDAR que la norma define, y que documente los modelos y las metodologías que usa. Las pruebas de desempeño —comparar el valor en riesgo estimado contra las ganancias o pérdidas efectivamente realizadas— son una exigencia de los modelos internos, que otras entidades pueden presentar a la no objeción del supervisor para reportar con ellos en lugar del modelo estándar."
                         enElCapitulo="Conviene no confundir dos cosas que el capítulo hace a la vez. Nada de lo que se calcula aquí es el número regulatorio del fondo, que sale del modelo estándar: es la medición interna, la que el comité usa para decidir, y la que los ejercicios R5 y R8 le piden documentar. La prueba retrospectiva del capítulo 6 vale igual para una y para otra, pero la norma solo la exige para la segunda."
                         enlace="https://www.superfinanciera.gov.co/publicaciones/10116084/circular-basica-financiera-circular-externa-004-de-2026/"
                     />
