@@ -3383,7 +3383,16 @@ vp, ep = var_es(cartera, alfa)
 print(f"{'portafolio':<14}{W:>10,.0f}{vp/100*W:>13,.0f}{ep/100*W:>12,.0f}")
 #> portafolio       800,000       23,662      37,820
 print(f"diversificacion: VaR {suma_var - vp/100*W:,.0f}   ES {suma_es - ep/100*W:,.0f} millones")
-#> diversificacion: VaR 14,211   ES 21,886 millones`,
+#> diversificacion: VaR 14,211   ES 21,886 millones
+
+# La particion del R3: petroleo y banca contra holding e infraestructura.
+wa, wb = np.array([0.30, 0.20, 0, 0]), np.array([0, 0, 0.25, 0.25])
+la, lb = -(r @ wa) * 100, -(r @ wb) * 100
+for nombre, i in (("VaR", 0), ("ES ", 1)):
+    a, b, ab = var_es(la, alfa)[i], var_es(lb, alfa)[i], var_es(cartera, alfa)[i]
+    print(f"{nombre} 97,5 %   A {a:.4f} + B {b:.4f} = {a + b:.4f} %   A+B {ab:.4f} %")
+#> VaR 97,5 %   A 1.7060 + B 1.9354 = 3.6414 %   A+B 2.9577 %
+#> ES  97,5 %   A 2.7673 + B 3.0385 = 5.8058 %   A+B 4.7275 %`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w <- c(0.30, 0.20, 0.25, 0.25)
@@ -3423,7 +3432,17 @@ cat(sprintf("%-14s%10s%13s%12s\\n", "portafolio", mil(W),
 #> portafolio       800,000       23,662      37,820
 cat(sprintf("diversificacion: VaR %s   ES %s millones\\n",
             mil(suma_var - pc["var"] / 100 * W), mil(suma_es - pc["es"] / 100 * W)))
-#> diversificacion: VaR 14,211   ES 21,886 millones`,
+#> diversificacion: VaR 14,211   ES 21,886 millones
+
+# La particion del R3: petroleo y banca contra holding e infraestructura.
+wa <- c(0.30, 0.20, 0, 0); wb <- c(0, 0, 0.25, 0.25)
+la <- -as.vector(r %*% wa) * 100; lb <- -as.vector(r %*% wb) * 100
+for (i in 1:2) {
+  a <- var_es(la, alfa)[i]; b <- var_es(lb, alfa)[i]; ab <- var_es(cartera, alfa)[i]
+  cat(sprintf("%s 97,5 %%   A %.4f + B %.4f = %.4f %%   A+B %.4f %%\\n", c("VaR", "ES ")[i], a, b, a + b, ab))
+}
+#> VaR 97,5 %   A 1.7060 + B 1.9354 = 3.6414 %   A+B 2.9577 %
+#> ES  97,5 %   A 2.7673 + B 3.0385 = 5.8058 %   A+B 4.7275 %`,
         };
 
         const EJ_ES = {
@@ -3999,6 +4018,7 @@ def frtb(LH, pesos, diez):
     e = np.array(e)
     return np.sqrt(e[0] ** 2 + ((e[1:] * peso) ** 2).sum()), e
 
+# Sin calibrar a un periodo de tension, como pide la norma: la muestra es 2018-2025 entera.
 total, es_j = frtb(LH, w, True)
 for j, c in enumerate(cortes):
     print(f"  ES_{j+1}  (se mueve lo de horizonte >= {c:3d} dias)  {es_j[j]:7.4f} %")
@@ -4085,6 +4105,7 @@ frtb <- function(LH, pesos, diez) {
   list(total = sqrt(e[1]^2 + sum((e[-1] * peso)^2)), e = e)
 }
 
+# Sin calibrar a un periodo de tension, como pide la norma: la muestra es 2018-2025 entera.
 f <- frtb(LH, w, TRUE); total <- f$total; es_j <- f$e
 for (j in seq_along(cortes)) {
   cat(sprintf("  ES_%d  (se mueve lo de horizonte >= %3d dias)  %7.4f %%\\n", j, cortes[j], es_j[j]))
@@ -4157,7 +4178,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                 'w = np.array([0.30, 0.20, 0.25, 0.25])',
                 'perdida = -(np.log(precios[acciones]).diff().dropna().values @ w) * 100',
                 '',
-                'var99 = np.quantile(perdida, 0.99)     # VaR al 99 %, el de Basilea II',
+                'var99 = np.quantile(perdida, 0.99)     # VaR al 99 %, el de la enmienda de 1996',
                 'es975 = np.quantile(perdida, 0.975)    # Expected Shortfall al 97,5 %, el del FRTB',
                 '',
                 'print(f"VaR 99 %   : {var99:.3f} %")',
@@ -4170,7 +4191,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                 'w <- c(0.30, 0.20, 0.25, 0.25)',
                 'perdida <- -as.vector(diff(log(as.matrix(precios[, acciones]))) %*% w) * 100',
                 '',
-                'var99 <- quantile(perdida, 0.99,  names = FALSE)   # VaR al 99 %, el de Basilea II',
+                'var99 <- quantile(perdida, 0.99,  names = FALSE)   # VaR al 99 %, el de la enmienda de 1996',
                 'es975 <- quantile(perdida, 0.975, names = FALSE)   # Expected Shortfall al 97,5 %, el del FRTB',
                 '',
                 'cat(sprintf("VaR 99 %%   : %.3f %%\\n", var99))',
@@ -4231,10 +4252,10 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
         const PortadaSection = () => (
             <>
                 <Motivacion icon="fa-scale-unbalanced"
-                    gancho="Dos portafolios con el mismo VaR: uno pierde el máximo un día de cada cien; el otro pierde diez veces eso. La medida no distingue.">
+                    gancho="Dos portafolios con el mismo VaR: los días en que se rompe, uno pierde en promedio 30 000 millones y el otro, diez veces eso. La medida no distingue.">
                     El comité aprueba dos mandatos porque los dos declaran el mismo número: VaR 99 % de
                     25 000 millones. El primero, el día malo, pierde 30 000. El segundo pierde 300 000 y
-                    se lleva por delante tres años de rendimiento del fondo. El informe no mintió: dijo
+                    se lleva el 37,5 % del fondo. El informe no mintió: dijo
                     dónde empieza la cola. Nadie preguntó qué había dentro, porque la medida que
                     firmaron no lo dice.
                 </Motivacion>
@@ -4247,7 +4268,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                     <p>
                         Al terminar sabrá qué le exige a una medida de riesgo llamarse coherente, dónde
                         falla exactamente el VaR y con qué ejemplo se demuestra, cómo se estima el{' '}
-                        <Termino def="Expected Shortfall, también llamado CVaR o déficit esperado: la pérdida media condicionada a que se haya superado el VaR.">Expected Shortfall</Termino>{' '}
+                        <Termino def="Expected Shortfall, también llamado CVaR o déficit esperado: la pérdida media en la peor fracción (1−α) de los escenarios. Si la distribución es continua, coincide con la pérdida media dado que se superó el VaR.">Expected Shortfall</Termino>{' '}
                         (déficit esperado) por los tres caminos del capítulo 4, y por qué Basilea
                         sustituyó el VaR al 99 % por el ES al 97,5 % — una decisión que sobre este
                         portafolio no es neutra, y que el capítulo cifra como lo que le costaría a un
@@ -4328,7 +4349,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
             return (
                 <>
                     <Motivacion icon="fa-scale-balanced"
-                        gancho="Si juntar dos mesas puede aumentar el riesgo total medido, el número deja de servir para lo único que el banco necesita: repartir límites.">
+                        gancho="Si juntar dos mesas puede aumentar el riesgo total medido, el número deja de servir para algo que el banco necesita todos los días: repartir límites.">
                         El área de riesgo parte la tesorería en dos mesas para controlarlas mejor y le
                         asigna a cada una su límite de VaR. Al consolidar, el VaR del conjunto sale mayor
                         que la suma de los dos límites. El jefe de riesgos pregunta si hay un error de
@@ -4340,7 +4361,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                     <p>
                         Una <Termino def="Una función que a cada distribución de pérdidas le asigna un número: el capital que hay que tener para soportarla.">medida de riesgo</Termino> ρ
                         toma la pérdida aleatoria L de una posición y devuelve un número en pesos. La
-                        pregunta de 1997 fue: ¿qué propiedades debería cumplir <em>cualquier</em> medida
+                        pregunta que contestan los axiomas es: ¿qué propiedades debería cumplir <em>cualquier</em> medida
                         para que las decisiones que se toman con ella tengan sentido? La respuesta fueron
                         cuatro axiomas, y una medida que los cumple los cuatro se llama{' '}
                         <strong>coherente</strong>. Aquí se escriben sobre la pérdida L, que es como habla
@@ -4355,15 +4376,15 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                         },
                         {
                             titulo: '2 · Invarianza por traslación — el efectivo resta peso a peso',
-                            contenido: 'ρ(L + c) = ρ(L) + c. Añadir una pérdida cierta de c aumenta el requerimiento en exactamente c; guardar c en caja lo reduce en exactamente c. Es lo que convierte a ρ en una medida de CAPITAL y no en un índice: dice cuánto efectivo hace falta para que la posición pase a ser aceptable. El VaR y el ES la cumplen.',
+                            contenido: 'ρ(L + c) = ρ(L) + c. Añadir una pérdida cierta de c aumenta el requerimiento en exactamente c; guardar c en caja lo reduce en exactamente c. Es lo que convierte a ρ en una medida de CAPITAL y no en un índice: con c = −ρ(L), ρ(L − ρ(L)) = 0, así que ρ(L) es justo el efectivo que deja la posición en cero. El VaR y el ES la cumplen.',
                         },
                         {
                             titulo: '3 · Homogeneidad positiva — doblar la posición dobla el riesgo',
-                            contenido: 'ρ(λL) = λ ρ(L) para λ ≥ 0. Es la propiedad que permite hablar de riesgo por peso invertido y la que hace que el reparto por componentes del capítulo 4 sume el total: por el teorema de Euler, una medida homogénea de grado uno y derivable es la suma de sus derivadas parciales multiplicadas por los pesos. Su límite conocido es la liquidez: una posición diez veces mayor puede ser más de diez veces más difícil de deshacer, y de eso se ocupa la sección 5. El VaR y el ES la cumplen.',
+                            contenido: 'ρ(λL) = λ ρ(L) para λ ≥ 0. Es la propiedad que permite hablar de riesgo por peso invertido y la que hace que el reparto por componentes del capítulo 4 sume el total: por el teorema de Euler, una medida homogénea de grado uno y derivable es la suma de sus derivadas parciales multiplicadas por los pesos. Pide que el riesgo crezca en proporción a la posición, y con posiciones grandes eso puede no ser cierto: deshacer una posición diez veces mayor puede costar más de diez veces. La sección 5 toca una parte de eso, el tiempo que se tarda en salir. El VaR y el ES la cumplen.',
                         },
                         {
                             titulo: '4 · Subaditividad — juntar no puede empeorar: ρ(L₁ + L₂) ≤ ρ(L₁) + ρ(L₂)',
-                            contenido: 'Diversificar no puede aumentar el riesgo medido. Es el axioma que sostiene todo lo demás: sin él, los límites por mesa no agregan, el reparto de capital no cierra, y partir una cartera en trozos puede reducir artificialmente el requerimiento. Es el que el VaR incumple, y la sección 2 lo demuestra con un ejemplo de dos líneas.',
+                            contenido: 'Diversificar no puede aumentar el riesgo medido. Es el que más pesa en los límites y en el capital: sin él, los límites por mesa no agregan, el reparto de capital no cierra, y partir una cartera en trozos puede reducir artificialmente el requerimiento. Es el que el VaR incumple, y la sección 2 lo demuestra con un ejemplo de dos líneas.',
                         },
                     ]} />
 
@@ -4394,7 +4415,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                         nota="Las dos pestañas dan exactamente lo mismo porque los escenarios van literales. La función `var_es` es la misma en los dos lenguajes y se reutiliza en la sección 2 con los dos bonos." />
 
                     <ChartFrame id="cap5-supervivencia" height="chart-h-420" fuente={{ ilustrativo: true, children: 'Las dos carteras son estilizadas y van escritas en el bloque de esta sección.' }}
-                        caption="Probabilidad de perder más de cada cifra, en escala logarítmica. Las dos curvas cruzan la línea del 1 % en el mismo punto —25 000 millones— y por eso las dos declaran el mismo VaR al 99 %. Lo que ocurre a la derecha de ese cruce es lo que el VaR no mira: la cartera A se acaba en 38 000 y la B llega a 300 000." />
+                        caption="Probabilidad de perder más de cada cifra, en escala logarítmica. El último punto de cada curva es la peor pérdida de la cartera y la probabilidad de llegar a ella: más allá ya no hay nada. Las dos curvas cruzan la línea del 1 % en el mismo punto —25 000 millones— y por eso las dos declaran el mismo VaR al 99 %. Lo que ocurre a la derecha de ese cruce es lo que el VaR no mira: la cartera A se acaba en 38 000 y la B llega a 300 000." />
 
                     <Emparejamiento
                         titulo="R6 · Cada axioma con lo que se rompe cuando falla"
@@ -4416,7 +4437,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                             pregunta="Las carteras A y B declaran el mismo VaR 99 % de 25 000 millones, y B tiene además mayor ganancia esperada. Un gestor concluye que B domina a A. ¿Qué está pasando por alto?"
                             opciones={[
                                 { texto: 'Que la ganancia esperada de B se calcula sobre una distribución con un escenario extremo, y las esperanzas no son comparables cuando las colas difieren.', correcta: false },
-                                { texto: 'Que el VaR marca dónde empieza la cola y no lo que hay dentro: el ES de B es 300 000 millones contra 30 000 de A, diez veces más.', correcta: true, justificacion: 'Los números del contraejemplo: mismo VaR 99 % de 25 000 millones, ES de 30 000 en A y de 300 000 en B. La cartera B es la de quien vende opciones — cobra la prima todos los meses y devuelve el acumulado entero el mes en que el mercado se mueve—. El VaR está construido para no ver eso: señala dónde empieza la cola y se detiene justo antes de entrar.' },
+                                { texto: 'Que el VaR marca dónde empieza la cola y no lo que hay dentro: el ES de B es 300 000 millones contra 30 000 de A, diez veces más.', correcta: true, justificacion: 'Los números del contraejemplo: mismo VaR 99 % de 25 000 millones, ES de 30 000 en A y de 300 000 en B. La cartera B es la de quien vende opciones — cobra la prima en los días buenos y devuelve mucho más el día en que el mercado se mueve—. El VaR no está hecho para ver eso: señala dónde empieza la cola y se detiene justo antes de entrar.' },
                                 { texto: 'Que B tiene mayor varianza, y la varianza es la medida de riesgo correcta para comparar dos carteras con el mismo VaR.', correcta: false },
                                 { texto: 'Nada: con el mismo VaR y más ganancia esperada, B efectivamente domina a A bajo cualquier medida coherente.', correcta: false },
                             ]}
@@ -4463,7 +4484,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                         },
                         {
                             eq: <Eq>{'$$\\mathrm{VaR}_{0{,}95}(L_1) + \\mathrm{VaR}_{0{,}95}(L_2) = -4\\,000$$'}</Eq>,
-                            porque: 'Si la subaditividad se cumpliera, este número acotaría por arriba el riesgo de tener los dos. La suma de los límites de dos mesas acotaría el límite de la tesorería. Es exactamente lo que un área de riesgo da por supuesto al repartir cupos.',
+                            porque: 'Si la subaditividad se cumpliera, este número acotaría por arriba el riesgo de tener los dos. La suma de los límites de dos mesas acotaría el límite de la tesorería. Es lo que el área de la escena dio por supuesto al repartir cupos.',
                         },
                         {
                             eq: <Eq>{'$$L_1 + L_2 = \\begin{cases} -4\\,000 & 0{,}9216 \\\\ 98\\,000 & 0{,}0768 \\\\ 200\\,000 & 0{,}0016 \\end{cases}$$'}</Eq>,
@@ -4626,8 +4647,8 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                     lineaCorrecta={{ python: 20, r: 18 }}
                     tipos={TIPOS_ERROR_RIESGO}
                     tipoCorrecto={IDX_ERROR.interpretacion}
-                    explicacion="La conclusión afirma dos cosas y las dos fallan. La primera es que una comprobación sobre una muestra y una partición demuestre un axioma: la subaditividad del ES es un teorema sobre distribuciones, no una regularidad empírica, y comprobarla en un caso no la prueba —igual que verla fallar en un caso no la refutaría, porque una muestra finita no es la distribución—. La segunda es peor, porque es falsa y verificable: repitiendo exactamente el mismo cálculo con el cuantil en lugar de la media de la cola, el VaR de esta partición da 1,7060 % más 1,9354 % contra 2,9577 % del conjunto. El VaR también pasa la prueba. El código que el modelo escribió no distingue una medida que no puede fallar de una que en este panel no falló. Y hay una tercera, más fina: lo que la función calcula es la media de lo que excede el VaR, la convención del curso, y la garantía es del ES exacto. La convención sí puede fallar: las dos mesas del final del bloque de la sección 3 lo muestran."
-                    impacto="El daño no está en la cifra, que es correcta, sino en la certificación que se construye con ella. Un papel de trabajo que diga «se verificó empíricamente que la medida es subaditiva» invita a la conclusión simétrica: que el VaR, habiendo pasado el mismo control, también sirve para consolidar límites. Sobre el contraejemplo de esta sección esa creencia cuesta 102 000 millones en una cartera de 200 000, y no la habría detectado ninguna prueba sobre rendimientos diarios de acciones: el fallo del VaR aparece sobre todo con saltos —incumplimiento, opciones vendidas, seguros—, que son justamente lo que un panel de renta variable no contiene y lo que la unidad 3 sí trae."
+                    explicacion="La conclusión afirma dos cosas y las dos fallan. La primera es que una comprobación sobre una muestra y una partición demuestre un axioma: la subaditividad del ES es un teorema sobre distribuciones, no una regularidad empírica, y comprobarla en un caso no la prueba: el teorema vale para cualquier distribución, y una partición del panel es un caso. La segunda es peor, porque es falsa y verificable: repitiendo exactamente el mismo cálculo con el cuantil en lugar de la media de la cola, el VaR de esta partición da 1,7060 % más 1,9354 % contra 2,9577 % del conjunto. El VaR también pasa la prueba. El código que el modelo escribió no distingue una medida que no puede fallar de una que en este panel no falló. Y hay una tercera, más fina: lo que la función calcula es la media de lo que excede el VaR, la convención del curso, y la garantía es del ES exacto. La convención sí puede fallar: las dos mesas del final del bloque de la sección 3 lo muestran."
+                    impacto="El daño no está en la cifra, que es correcta, sino en la certificación que se construye con ella. Un papel de trabajo que diga «se verificó empíricamente que la medida es subaditiva» invita a la conclusión simétrica: que el VaR, habiendo pasado el mismo control, también sirve para consolidar límites. Sobre el contraejemplo de esta sección esa creencia cuesta 102 000 millones en una cartera de 200 000, y no la habría detectado ninguna prueba sobre rendimientos diarios de acciones: el contraejemplo de esta sección vive en una distribución con saltos —el incumplimiento de un bono—, y una partición del panel en dos bloques de acciones no tiene esa forma, aunque el panel tenga días extremos. Los pagos de una opción o una cartera de crédito sí la tienen, y la unidad 3 los trae."
                 />
             </>
         );
@@ -4693,9 +4714,9 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                         integral <Cita k="acerbi2002" loc="prop. 3.1 y prop. 3.2 (ec. 3.3)" />;
                         la media de lo que llega al VaR o lo pasa, no <Cita k="acerbi2002" loc="ej. 5.4" />,
                         y la de lo que lo excede —la de arriba— tampoco lo tiene garantizado: al final del
-                        bloque de esta sección se rompe en una muestra pequeña. La integral deja
-                        ver por qué: es un promedio de cuantiles, y ese promedio es subaditivo aunque cada
-                        cuantil suelto no lo sea.
+                        bloque de esta sección se rompe en una muestra pequeña. La integral no es la que
+                        prueba la coherencia, pero deja ver lo que distingue al ES del VaR: no lee un
+                        cuantil, los promedia todos desde α.
                     </p>
 
                     <Derivacion
@@ -4711,7 +4732,7 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                             },
                             {
                                 eq: <Eq>{'$$\\begin{aligned} \\mathbb{E}[Z \\mid Z > z] &= \\frac{\\int_z^\\infty u\\,\\varphi(u)\\,du}{1-\\Phi(z)} \\\\[4pt] &= \\frac{\\varphi(z)}{1-\\Phi(z)} \\end{aligned}$$'}</Eq>,
-                                porque: 'La integral de arriba se resuelve sola: la derivada de φ(u) es −u φ(u), así que la primitiva de u φ(u) es −φ(u) y la integral vale φ(z). φ y Φ son la densidad y la distribución de la normal estándar. El cociente resultante se llama razón inversa de Mills, y es la única pieza de análisis del capítulo.',
+                                porque: 'La integral de arriba se resuelve sola: la derivada de φ(u) es −u φ(u), así que la primitiva de u φ(u) es −φ(u) y la integral vale φ(z). φ y Φ son la densidad y la distribución de la normal estándar. Al cociente se le llama razón inversa de Mills, y es la única integral que el capítulo resuelve a la vista.',
                             },
                             {
                                 eq: <Eq>{'$$\\boxed{\\;\\mathrm{ES}_\\alpha = \\mu + \\sigma\\,\\frac{\\varphi(z_\\alpha)}{1-\\alpha}\\;}$$'}</Eq>,
@@ -4726,7 +4747,7 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                         nota="La segunda mitad del bloque no es un adorno: cuenta cuántas ruedas se están promediando de verdad y las contrasta con las que el nivel pediría. Esa brecha es una convención del curso y está declarada en el recuadro de abajo." />
 
                     <ChartFrame id="cap5-cola" height="chart-h-420" fuente={{ propia: true, children: 'con los cierres ajustados del panel congelado del curso (datos/bvc_diario.csv)' }}
-                        caption="Las 1 916 ruedas del portafolio, medidas como pérdida: a la derecha se pierde. En rojo, las barras a la derecha del VaR al 97,5 %: ahí caen 47 de las 48 ruedas de la cola, y la otra, la peor del panel, queda fuera del rango dibujado. La línea rosada marca dónde empieza la cola y la roja punteada, dónde está su centro de gravedad. Cuatro ruedas quedan fuera del rango dibujado y no se amontonan en el borde: se descartan, para no fabricar un pico donde el capítulo afirma que la cola pesa." />
+                        caption="Las 1 916 ruedas del portafolio, medidas como pérdida: a la derecha se pierde. La línea rosada es el VaR al 97,5 %: las 48 ruedas que lo superan están a su derecha, una de ellas —la peor del panel— fuera del rango dibujado. Las barras se colorean por su centro, así que la que contiene el VaR sale morada. La línea rosada marca dónde empieza la cola y la roja punteada, dónde está su centro de gravedad. Cuatro ruedas quedan fuera del rango dibujado y no se amontonan en el borde: se descartan, para no fabricar un pico donde el capítulo afirma que la cola pesa." />
 
                     <Box type="warn" label="Una convención del curso, declarada y cifrada">
                         La cola que hay que promediar mide n(1−α) observaciones, y ese número casi nunca
@@ -4743,8 +4764,9 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                         <br /><br />
                         La brecha <strong>no crece con el nivel</strong>: al 97 % son 120 millones, al 98 %
                         266 y al 98,5 % 161 —263 y 159 con el corte en una rueda del orden, la línea que el
-                        bloque imprime después—. Depende de cuánto le falte a la cola pedida para ser un número
-                        entero de ruedas, y al 97,5 % sale barata porque 47,9 casi lo es. Y la convención
+                        bloque imprime después—. Depende de cuántas ruedas de más promedia la convención frente
+                        a la cola pedida y de la forma de la cola, y al 97,5 % sale barata porque 47,9 casi es
+                        un entero. Y la convención
                         no hereda la garantía de coherencia: al final del bloque, dos mesas con veinte
                         pérdidas enteras miden 5,00 y 4,50 por separado y 10,00 juntas con la convención;
                         con el ES exacto, juntas miden 8,50.
@@ -4835,7 +4857,7 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                             que estimar el VaR al mismo nivel</strong>. «El doble» es de esta semilla: con
                             veinte lotes el error del error es grande, y en las cuatro semillas del final
                             del bloque la razón va de 1,6 a 2,9 según la pestaña. Contra el VaR al 99 %,
-                            que es la comparación de la norma, va de 1,0 a 1,4: en este Montecarlo —una t
+                            que es la comparación del documento de 2013, va de 1,0 a 1,4: en este Montecarlo —una t
                             sin agrupamiento de volatilidad— el ES al 97,5 % no sale más estable, sale
                             parejo o algo peor. Cada lote de 50 000 escenarios deja 1 250 en la cola del
                             97,5 %, y el ES se calcula sobre esos 1 250 mientras el VaR se apoya en la
@@ -4846,7 +4868,7 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
 
                     <TablaTraza
                         titulo="R1 · El ES sobre veinte pérdidas, a mano"
-                        enunciado={<>Estas son las pérdidas del portafolio en las <strong>veinte últimas ruedas</strong> de la muestra, en porcentaje y ya ordenadas de menor a mayor —las mismas del R1 del capítulo 4, que sobre ellas calculó un VaR al 95 % de 2,4435 %—. Aquí el nivel es el <strong>90 %</strong>, que sobre veinte datos deja una cola de tamaño entero y evita la interpolación. Complete el cálculo del ES y compárelo con el VaR al mismo nivel.</>}
+                        enunciado={<>Estas son las pérdidas del portafolio en las <strong>veinte últimas ruedas</strong> de la muestra, en porcentaje y ya ordenadas de menor a mayor —las mismas del R1 del capítulo 4, que sobre ellas calculó un VaR al 95 % de 2,4435 %—. Aquí el nivel es el <strong>90 %</strong>, que sobre veinte datos deja una cola de tamaño entero: el ES no necesita interpolar, aunque el VaR que se calcula al lado para comparar sí. Complete el cálculo del ES y compárelo con el VaR al mismo nivel.</>}
                         codigo={{
                             python: `perdidas = np.array([-4.05, -1.91, -1.02, -0.78, -0.52, -0.50, -0.47, -0.33,
                      -0.28, -0.21, -0.21, -0.17,  0.13,  0.39,  0.45,  0.47,
@@ -4938,7 +4960,7 @@ es <- mean(perdida[perdida > v])`,
                             { texto: 'A da un número mayor porque su nivel de confianza es más alto, y un nivel más alto siempre produce una medida de riesgo más grande, sea cual sea la medida.', correcta: false },
                             { texto: 'Los dos miden lo mismo con distinta parametrización: existe siempre un nivel al que el VaR coincide con el ES, así que la elección entre A y B es una convención sin consecuencias.', correcta: false },
                             { texto: 'B es preferible en todos los casos porque usa más observaciones, y más observaciones implican siempre un estimador con menor error estándar.', correcta: false },
-                            { texto: 'B da un número mayor pese a usar un nivel de confianza más bajo, porque promedia toda la cola en vez de leer su borde, y se apoya en 48 observaciones donde A usa dos.', correcta: true, justificacion: 'Las dos cifras sobre este portafolio: VaR 99 % de 4,077 % contra ES 97,5 % de 4,727 %, y el segundo promedia 48 ruedas donde el primero se apoya en la 20.ª y la 21.ª peores —lo que lo hace a la vez más informativo sobre la cola y más sensible a la ventana—. Bajo la normal el ES al 97,5 % ya queda medio punto porcentual por encima del VaR al 99 % (3,655 contra 3,637); sobre este panel queda un 16 % por encima, porque la cola pesa más que la de una normal.' },
+                            { texto: 'B da un número mayor pese a usar un nivel de confianza más bajo, porque promedia toda la cola en vez de leer su borde, y se apoya en 48 observaciones donde A usa dos.', correcta: true, justificacion: 'Las dos cifras sobre este portafolio: VaR 99 % de 4,077 % contra ES 97,5 % de 4,727 %, y el segundo promedia 48 ruedas donde el primero se apoya en la 20.ª y la 21.ª peores —lo que lo hace a la vez más informativo sobre la cola y más sensible a la ventana—. Bajo la normal el ES al 97,5 % ya queda un 0,5 % por encima del VaR al 99 % (3,655 contra 3,637); sobre este panel queda un 16 % por encima, porque la cola pesa más que la de una normal.' },
                         ]}
                     />
 
@@ -4948,7 +4970,7 @@ es <- mean(perdida[perdida > v])`,
                             opciones={[
                                 { texto: 'Porque el ES se calcula a partir del VaR, de modo que hereda su error y le suma el propio: el error del ES es siempre la suma de los dos.', correcta: false },
                                 { texto: 'Porque el nivel del ES es 97,5 % y el del VaR 99 %, y a menor nivel de confianza el error estándar de cualquier estimador aumenta.', correcta: false },
-                                { texto: 'El ES es una media sobre los escenarios más extremos, que son pocos y muy dispersos; el VaR solo necesita localizar la frontera.', correcta: true, justificacion: 'El bloque lo mide sobre el mismo lote: EE de 0,0080 pp para el VaR y 0,0162 para el ES. El doble es de esa semilla —con otras va de 1,6 a 2,9—, pero el ES siempre sale con más error: promedia el 2,5 % de escenarios que caen en la cola, donde la dispersión es enorme, mientras el VaR solo necesita ubicar la frontera. Es el precio de mirar dentro de la cola en vez de señalarla, y el capítulo 6 lo vuelve a pagar al validarlo.' },
+                                { texto: 'El ES es una media sobre los escenarios más extremos, que son pocos y muy dispersos; el VaR solo necesita localizar la frontera.', correcta: true, justificacion: 'El bloque lo mide con los mismos escenarios, en veinte lotes: en la pestaña de Python, EE de 0,0080 pp para el VaR y 0,0162 para el ES. El doble es de esa semilla —con otras va de 1,6 a 2,9—, pero el ES siempre sale con más error: promedia el 2,5 % de escenarios que caen en la cola, donde la dispersión es enorme, mientras el VaR solo necesita ubicar la frontera. Es el precio de mirar dentro de la cola en vez de señalarla, y el capítulo 6 lo vuelve a pagar al validarlo.' },
                                 { texto: 'Porque las innovaciones t tienen varianza infinita para ν = 4,23 y eso infla el error de cualquier media calculada sobre ellas.', correcta: false },
                             ]}
                         />
@@ -5049,7 +5071,7 @@ es <- mean(perdida[perdida > v])`,
                     ],
                     annotations: [
                         { x: 97.5, y: 9.0, text: 'ES del FRTB', showarrow: false, font: { size: 10, color: '#6B7280' }, xanchor: 'right' }, // fuente-ok: el FRTB y Basilea se citan en las secciones 4 y 5 (bcbs2013frtb, bcbs2016frtb, MAR33)
-                        { x: 99, y: 9.0, text: 'VaR de Basilea II', showarrow: false, font: { size: 10, color: '#6B7280' }, xanchor: 'right' }, // fuente-ok: el FRTB y Basilea se citan en las secciones 4 y 5 (bcbs2013frtb, bcbs2016frtb, MAR33)
+                        { x: 99, y: 9.0, text: 'VaR de 1996', showarrow: false, font: { size: 10, color: '#6B7280' }, xanchor: 'right' }, // fuente-ok: el FRTB y Basilea se citan en las secciones 4 y 5 (bcbs2013frtb, bcbs2016frtb, MAR33)
                     ],
                 }), []);
 
@@ -5093,8 +5115,8 @@ es <- mean(perdida[perdida > v])`,
                     <p>
                         Y ese 16 % es una cifra frágil, que el final del bloque pone a prueba. Sacando un
                         año a la vez queda entre <strong>+8,0 % y +28,4 %</strong>, y año por año, en
-                        cuatro de los ocho, el ES al 97,5 % queda <strong>por debajo</strong> del VaR al
-                        99 % —en 2020, un 12,9 %—. Con 1 916 ruedas el +16 % es la cifra de este panel,
+                        tres de los ocho el ES al 97,5 % queda <strong>por debajo</strong> del VaR al 99 %
+                        —en 2020, un 12,9 %— y en 2022 empatan. Con 1 916 ruedas el +16 % es la cifra de este panel,
                         no una propiedad de estas acciones.
                     </p>
 
@@ -5108,7 +5130,7 @@ es <- mean(perdida[perdida > v])`,
                         k="bcbs2020mar33"
                         loc="MAR33.3–33.5 y 33.12"
                         exige="Que el capital por riesgo de mercado de los bancos que usan modelo interno se calcule con el Expected Shortfall al 97,5 % de confianza. La medida se calibra a un periodo de tensión, y los horizontes de liquidez se reflejan escalando un ES de diez días que se calcula sin escalar desde un horizonte más corto."
-                        enElCapitulo={<>El bloque de esta sección hace la sustitución sobre el portafolio del fondo bajo los tres supuestos del capítulo 4 y la cifra: +0,5 % bajo la normal, +6,1 % con una t de 4,23 grados de libertad y +16,0 % con la distribución empírica, 5 203 millones con la séptima convención. El fondo no se rige por esta norma: una administradora de fondos de pensiones mide su riesgo de mercado con el modelo estándar de la Superintendencia Financiera <Cita k="sfc2026cbf" loc="1.1.2.91 a." />. La sección 5 añade la segunda mitad del requisito, los horizontes de liquidez.</>}
+                        enElCapitulo={<>El bloque de esta sección hace la sustitución sobre el portafolio del fondo bajo los tres supuestos del capítulo 4 y la cifra: +0,5 % bajo la normal, +6,1 % con una t de 4,23 grados de libertad y +16,0 % con la distribución empírica, 5 203 millones con la séptima convención. El fondo no se rige por esta norma: una administradora de fondos de pensiones mide su riesgo de mercado con el modelo estándar de la Superintendencia Financiera <Cita k="sfc2026cbf" loc="1.1.2.91 a." />. La sección 5 añade los horizontes de liquidez. La calibración a un periodo de tensión el capítulo no la hace: sus cifras salen de 2018–2025 entero.</>}
                     />
 
                     <Box type="tip" label="El nivel equivalente: hasta dónde habría que subir el VaR">
@@ -5261,7 +5283,7 @@ es <- mean(perdida[perdida > v])`,
                         opciones={[
                             { texto: 'Que Ecopetrol es más volátil que Banco de Bogotá, de modo que el ES de horizonte base sube y compensa cualquier ahorro por liquidez.', correcta: false },
                             { texto: 'Que al cambiar los pesos cambia la matriz de covarianzas del portafolio, y el efecto sobre el requerimiento está dominado por la correlación entre los dos emisores.', correcta: false },
-                            { texto: 'Que Banco de Bogotá es el único factor que llega al tramo de 60 días y por eso entra en los cuatro sumandos de la fórmula, mientras que Ecopetrol solo entra en el primero.', correcta: true, justificacion: 'La fórmula agrega los tramos en cuadratura, y un factor entra en tantos sumandos como tramos supere. Banco de Bogotá es el único que llega a 60 días —16,23 % de ruedas sin variación, el más ilíquido de los cuatro— y por eso pesa en los cuatro. Pasar la mitad a Ecopetrol baja el ES del FRTB un 3,3 % —la última línea del bloque—: pesa más sacar riesgo del tramo de 60 días que lo que Ecopetrol añade al primero. Es la lectura que el FRTB quiere premiar, y también la que se puede jugar.' }, // fuente-ok: el FRTB y Basilea se citan en las secciones 4 y 5 (bcbs2013frtb, bcbs2016frtb, MAR33)
+                            { texto: 'Que Banco de Bogotá es el único factor que llega al tramo de 60 días y por eso entra en los cuatro sumandos de la fórmula, mientras que Ecopetrol solo entra en el primero.', correcta: true, justificacion: 'La fórmula agrega los tramos en cuadratura, y un factor entra en tantos sumandos como tramos supere. Banco de Bogotá es el único que llega a 60 días —16,23 % de ruedas sin variación, el más ilíquido de los cuatro— y por eso pesa en los cuatro. Pasar la mitad a Ecopetrol baja el ES del FRTB un 3,3 % —la última línea del bloque—: lo que se saca de los tramos de 20 a 60 días pesa más que lo que Ecopetrol añade al primero. Es lo que la fórmula premia, y también lo que se puede jugar.' }, // fuente-ok: el FRTB y Basilea se citan en las secciones 4 y 5 (bcbs2013frtb, bcbs2016frtb, MAR33)
                             { texto: 'Nada relevante: la fórmula de agregación es una raíz de suma de cuadrados, y las raíces de suma de cuadrados son insensibles a la composición mientras el valor total no cambie.', correcta: false },
                         ]}
                     />
@@ -5285,8 +5307,8 @@ es <- mean(perdida[perdida > v])`,
                                 99 % ignora 20 175 millones que están en los mismos datos —18 629 en el
                                 fondo rebalanceado—, y para que un cuantil alcance siquiera el ES al
                                 97,5 % habría que subirlo hasta dejar ocho ruedas por encima. Tercera, la evidencia: al 97,5 % el estimador promedia 48
-                                ruedas y la brecha contra el ES exacto es de 30 millones; al 99 %
-                                promedia 20 y la brecha sube a 884. Cuarta, la práctica: el ES al 97,5 %
+                                ruedas y al 99 %, 20; con menos de la mitad de los datos, cada rueda de la
+                                cola pesa más del doble. Cuarta, la práctica: el ES al 97,5 %
                                 es lo que el FRTB exige para el capital de los bancos con modelo interno{' '}
                                 <Cita k="bcbs2020mar33" loc="MAR33.3–33.5 y 33.12" />. Al fondo no se le exige —mide
                                 con el modelo estándar—, así que aquí es un argumento de práctica del
@@ -5294,7 +5316,7 @@ es <- mean(perdida[perdida > v])`,
                             </p>
                             <p>
                                 La condición previa es la del capítulo 6, y sin ella lo anterior no se
-                                sostiene: el ES es <strong>más difícil de validar</strong>. El VaR se
+                                sostiene: validar el ES <strong>pide más que contar excepciones</strong>. El VaR se
                                 contrasta contando excepciones, que es una prueba que cualquiera
                                 reproduce; el ES no se deja contrastar así, porque no basta con saber si
                                 se superó el umbral —hay que comparar la magnitud de lo que ocurrió con
@@ -5304,9 +5326,10 @@ es <- mean(perdida[perdida > v])`,
                             </p>
                             <p>
                                 Y una precisión honesta sobre el argumento de la coherencia: sobre este
-                                panel el VaR <em>no</em> falla —la sección 2 lo midió—. El fallo aparece
-                                sobre todo con saltos: los pagos de una opción, que la unidad 3 valora, o
-                                los incumplimientos de una cartera de crédito. Un argumento que presente el contraejemplo de los dos
+                                panel el VaR <em>no</em> falla —la sección 2 lo midió—. Los fallos de la
+                                sección 2 vienen de un salto —el incumplimiento de un bono—, y los pagos de
+                                una opción o los de una cartera de crédito tienen esa forma: es lo que trae
+                                la unidad 3. Un argumento que presente el contraejemplo de los dos
                                 bonos como si describiera el portafolio actual del fondo es tan
                                 indefendible como no conocerlo.
                             </p>
@@ -5389,7 +5412,7 @@ es <- mean(perdida[perdida > v])`,
                         ],
                     },
                     {
-                        pregunta: '¿Por qué el Comité de Basilea eligió el 97,5 % como nivel del Expected Shortfall?', justificacion: <>El documento de consulta de 2013 da dos razones: un nivel con «a broadly similar level of risk capture» que el VaR al 99 % y una salida del modelo «generally more stable» <Cita k="bcbs2013frtb" loc="p. 18" />. La normal es la cuenta que vuelve exacta la primera: ES 97,5 % de 3,655 % contra VaR 99 % de 3,637 %, un +0,5 %. Con el histórico de este panel la misma migración cuesta un +16,0 %, que son 5 203 millones con la séptima convención. Ese contraste es el capítulo entero.</>,
+                        pregunta: '¿Por qué el Comité de Basilea eligió el 97,5 % como nivel del Expected Shortfall?', justificacion: <>El documento de consulta de 2013 da dos razones: un nivel con «a broadly similar level of risk capture» que el VaR al 99 % y una salida del modelo «generally more stable» <Cita k="bcbs2013frtb" loc="p. 18" />. La normal es el caso en que la primera se cumple casi al pie de la letra: ES 97,5 % de 3,655 % contra VaR 99 % de 3,637 %, un +0,5 %. Con el histórico de este panel la misma migración cuesta un +16,0 %, que son 5 203 millones con la séptima convención. Ese contraste es el capítulo entero.</>,
                         opciones: [
                             { texto: 'Porque es el nivel al que el ES y el VaR coinciden para cualquier distribución, lo que hace la migración neutra en todos los casos.', correcta: false },
                             { texto: 'Porque con 250 observaciones de backtesting es el nivel que deja un número entero de excepciones esperadas.', correcta: false },
@@ -5401,13 +5424,13 @@ es <- mean(perdida[perdida > v])`,
                         pregunta: 'Sobre este portafolio el paso de VaR 99 % a ES 97,5 % cuesta 5 203 millones, un 16 %. Bajo la normal costaría un 0,5 %. ¿Qué mide esa diferencia?', justificacion: 'Funciona como un detector de colas pesadas incorporado a la norma: la cartera que se parece a una normal no nota el cambio y la que no, paga. Sobre este fondo el sobrecosto es del 16,0 % con el histórico y del 6,1 % con innovaciones t. Y es una cifra frágil: sacando un año a la vez va de +8,0 % a +28,4 %.',
                         opciones: [
                             { texto: 'El sesgo de la convención del curso, que promedia 48 ruedas donde la cola pide 47,9 y por eso infla el ES.', correcta: false },
-                            { texto: 'La parte de la cola que la normal no ve, y que en este panel pesa un 16 %.', correcta: true },
+                            { texto: 'La parte de la cola que la normal no ve: de los 16 puntos, todo lo que pasa del 0,5 que la normal ya pone.', correcta: true },
                             { texto: 'El efecto de la diversificación entre los cuatro emisores, que el VaR no captura y el ES sí.', correcta: false },
                             { texto: 'El recargo por horizonte de liquidez que el FRTB añade al pasar de una medida a otra.', correcta: false },
                         ],
                     },
                     {
-                        pregunta: 'Con los mismos escenarios simulados, el error estándar del ES resulta ser el doble del error estándar del VaR. ¿Por qué?', justificacion: 'El bloque lo mide sobre el mismo lote: 0,0080 pp para el VaR y 0,0162 para el ES, el doble en esa semilla y entre 1,6 y 2,9 veces en las otras. Con una razón de 2, la misma precisión sobre el ES costaría cuatro veces más escenarios, por la ley de la raíz del capítulo 4.',
+                        pregunta: 'Con los mismos escenarios simulados, el error estándar del ES resulta ser el doble del error estándar del VaR. ¿Por qué?', justificacion: 'El bloque lo mide con los mismos escenarios, en veinte lotes y en la pestaña de Python: 0,0080 pp para el VaR y 0,0162 para el ES, el doble en esa semilla y entre 1,6 y 2,9 veces en las otras. Con una razón de 2, la misma precisión sobre el ES costaría cuatro veces más escenarios, por la ley de la raíz del capítulo 4.',
                         opciones: [
                             { texto: 'Porque el ES se obtiene a partir del VaR y por tanto acumula el error de las dos etapas del cálculo.', correcta: false },
                             { texto: 'Porque el ES se calculó al 97,5 % y el VaR al 99 %, y el error estándar crece al bajar el nivel de confianza.', correcta: false },
@@ -5446,7 +5469,7 @@ es <- mean(perdida[perdida > v])`,
 
                 <Box type="warn" label="El capítulo 6 no es un apéndice de este">
                     Adoptar el ES tiene un precio que esta unidad todavía no ha pagado:{' '}
-                    <strong>validarlo es más difícil que validar el VaR</strong>. El VaR se contrasta
+                    <strong>validarlo pide más que validar el VaR</strong>. El VaR se contrasta
                     contando excepciones —se superó o no se superó el umbral—, y esa prueba la reproduce
                     cualquiera. El ES no se deja contrastar así: hay que comparar la magnitud de lo que
                     ocurrió con la que la medida predijo, y el capítulo 6 lo hace con las pruebas de
@@ -5493,7 +5516,7 @@ es <- mean(perdida[perdida > v])`,
                             <ul>
                                 <li><strong>Histórico.</strong> 4,727 % al 97,5 %, promediando 48 ruedas. Hereda entera la sensibilidad a la ventana del capítulo 4, y agravada.</li>
                                 <li><strong>Paramétrico.</strong> ES = μ + σ·φ(z)/(1−α) bajo la normal; con la t, un factor más. La normal se queda un 23 % corta.</li>
-                                <li><strong>Montecarlo.</strong> Converge al paramétrico que se le pida simular. Su error estándar es mayor que el del VaR al mismo nivel —el doble en una semilla, entre 1,6 y 2,9 veces en otras— y parejo con el del VaR al 99 %.</li>
+                                <li><strong>Montecarlo.</strong> Converge al paramétrico que se le pida simular. Su error estándar es mayor que el del VaR al mismo nivel —el doble en una semilla, entre 1,6 y 2,9 veces en otras— y parejo o algo peor que el del VaR al 99 %.</li>
                             </ul>
                         ),
                     },
