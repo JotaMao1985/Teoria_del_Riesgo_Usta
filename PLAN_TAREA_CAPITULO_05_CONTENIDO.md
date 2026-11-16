@@ -267,3 +267,47 @@ un trabajo parecido, así que el presupuesto es de **45 KB**, medido al cerrar c
   - el cuestionario con la respuesta (10/10) y con las estrategias de la opción más corta, el «:», el conector causal y
     la negación (3–4 de 10);
   - 375 px.
+
+## Registro de ejecución (2026-11-16)
+Aprobado tal cual el 2026-11-14. Las ocho fases están hechas en la rama `claude/course-content-improvement-4a310a`:
+`7fd5096` (fases 0–7) y `276e35e` (cierre).
+
+**Lo que salió distinto del plan, y por qué:**
+- **C5-E.** Artzner y coautores (1999) no se pudo leer: la descarga se denegó y no se buscó otra vía. Los axiomas y
+  la línea de tiempo se citan con Acerbi y Tasche (2002), que los enuncian. La tanda quedó como la **05** (no la 06,
+  que el plan suponía) con `bcbs2013frtb` y `acerbi2002`; MAR33 se leyó en bis.org, en Chrome, el 2026-11-16.
+- **C5-C.** MAR33.12 dice que la tabla de horizontes es un **piso** que se puede alargar mesa por mesa con la razón
+  documentada y la aprobación del supervisor: la asignación del capítulo cabe ahí, y se mantuvo con esa base en vez
+  de presentarla como ajena a la norma. Lo que sí estaba mal era escalar el ES de un día por √10.
+- **C5-F.** En lugar del bootstrap del +16 %, que habría sido un tercer bloque que simula con cifras distintas en cada
+  pestaña, el bloque deja fuera un año a la vez (determinista): de +8,0 % a +28,4 %. Y el Montecarlo pone a prueba la
+  segunda razón del documento de 2013: el ES al 97,5 % no sale más estable que el VaR al 99 % (1,0 a 1,4 veces su
+  error estándar).
+- **La «brecha exacta» del bloque es una cota.** La primera ronda del verificador mostró que la expresión del
+  corolario 4.3 con el VaR interpolado no es el ES exacto sino una cota superior (263 y 159 donde el bloque dice 266
+  y 161 al 98 y 98,5 %). No se cambió la fórmula, porque es la del capítulo 8; se dice y se imprime la otra.
+- **La media condicionada son dos.** La segunda ronda encontró que la de la literatura incluye los casos justo en el
+  VaR y sí se rompe en los dos bonos (2 080, 4 160, 100 082); la convención del curso es la estricta. El bloque de la
+  sección 2 imprime las dos.
+
+**Verificación, punto por punto:**
+- 24 reglas con `--con-salidas` en los doce capítulos; 395 KB.
+- 16 pares (clave, loc) citados, sus 23 apariciones en «respalda» tras cinco rondas de un verificador independiente
+  con contexto limpio.
+- Toda cifra nueva sale de un bloque: las que vivían en la prosa (la partición del R3, la ventana de 250 ruedas, las
+  dos medias, el fondo rebalanceado, la brecha a cinco niveles, el año por año) se imprimen ahora.
+- Las 337 afirmaciones de la línea base en estado final (326 resueltas, 11 eliminadas, ninguna en `revisar` ni sin
+  clase), decididas por dos auditores con contexto limpio; 34 que quedaron por reescribir o revisar se corrigieron en
+  `276e35e`.
+- Auditoría de cifras sobre el diff de `7fd5096`: 180 entradas, 151 coinciden, 3 discrepaban y 2 no tenían bloque,
+  todas corregidas. Auditoría de cierre sobre el diff de `276e35e`: 53 entradas, ninguna cifra mal; corregidos el
+  comentario ambiguo sobre la calibración a tensión, la opción correcta del cuestionario que era la única con «:»
+  de su pregunta, la «enmienda de 1996» que el capítulo no citaba (ahora con la cita del capítulo 4, verificada otra
+  vez en una quinta ronda) y tres frases sobre el mundo sin fuente.
+- El registro `05.yaml` tiene 43 filas: las 16 notas de cita y 27 notas de la línea base cubiertas por ellas.
+- En pantalla: los dos R3 de la sección 2 en Python y en R, el R5 en orden, el cuestionario 10/10 con la respuesta y
+  3/10 marcando la más corta, y a 375 px ninguna fórmula ni casilla fuera de la pantalla. Las cuatro fórmulas con
+  `\;` de una sola contrabarra se cazaron ahí.
+- Capítulos 6 y 7: el Z₁ y la frase del reparto corregidos. Queda para la mejora del 6: sus 0,385 % y 0,325 % sin
+  bloque. El taller 5 (`TDR-05.qmd:81` pide una tabla de cuatro métodos y tres niveles que el capítulo no tiene)
+  queda para una sesión aparte.

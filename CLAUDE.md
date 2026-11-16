@@ -31,7 +31,46 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | Mejora del capítulo 3 | 🟡 2026-11-13 · fases 0–8: **15 citas verificadas** (comunicado del Nobel de 1990, información científica del Nobel de 2013, tasa de política del Banco de la República, reglamento del ICOLCAP, Decreto 2555), `ee8bfc3` traído, el error estándar de Newey-West, el rezago del ETF medido, la diversificación exacta, la anatomía de la regresión y la derivación del suelo; ninguna afirmación de la línea base queda por revisar · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_03_CONTENIDO.md` |
 | Mejora del capítulo 4 | 🟡 2026-11-13 · fases 0–8: **6 citas verificadas** (Basilea 1996, SIAR/CBF y los cuatro hitos de la línea de tiempo, tres de ellos reescritos porque la fuente no decía lo que se les atribuía; el informe del Grupo de los Treinta de 1993 entró a Zotero), la séptima convención medida en dinero, el cuantil de tipo 7 descompuesto en las dos ruedas que lo deciden, la derivación de Euler y la del (1 − k/h), la fragilidad de ν y el error estándar del Montecarlo nombrado como convención · **las 153 afirmaciones en estado final** (146 resueltas, 6 verificadas, 1 eliminada) y 125 cifras del diff auditadas · **cerrado contra la «Verificación» del plan el 2026-11-14**: las seis citas en «respalda» (la de la CBF tras dos rondas más, con el texto vigente copiado del visor), recorrido a 375 px y ninguna afirmación sin clase · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_04_CONTENIDO.md` |
 | Mejora del capítulo 2 | 🟡 2026-11-12 · fases 0–8 hechas: **26 afirmaciones citadas y verificadas** (Nobel 2003, Engle 2001, RiskMetrics, Cont, FRTB, Basilea 1996, NIST, `arch`, `rugarch`), el porqué de `arch` contra `rugarch` corregido aquí y en los capítulos 1 y 7, la persistencia por tramos, la anatomía del GARCH y la derivación del pronóstico; ninguna afirmación de la línea base queda por revisar · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_02_CONTENIDO.md` |
+| Mejora del capítulo 5 | 🟡 2026-11-16 · fases 0–8: **16 citas verificadas en cinco rondas** (Acerbi y Tasche 2002, documento de consulta del FRTB de 2013, FRTB 2016, MAR33 vigente leído el 16/11/2026, enmienda de 1996, CBF), la garantía de coherencia atribuida al ES exacto y no a la convención, el ES a diez días medido como pide MAR33.4, la séptima convención declarada con el fondo rebalanceado al lado, el +16 % puesto a prueba año por año; **las 337 afirmaciones de la línea base en estado final** (326 resueltas, 11 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_05_CONTENIDO.md` |
 
+
+⚠️ **Lo que la mejora del capítulo 5 (2026-11-16) dejó dicho para los demás.**
+
+- **La convención del ES del curso no es coherente, y el capítulo decía que sí.** El promedio de las ruedas que
+  exceden el VaR es la media condicionada **estricta** (L > VaR); la garantía de Acerbi y Tasche (2002, prop. 3.1)
+  es del ES exacto, la pérdida media en la peor fracción (1 − α). En los dos bonos del capítulo la convención da
+  **200 000 contra 200 000**, sin holgura; la media que incluye los casos justo en el VaR —la TCE de la literatura—
+  se rompe (**2 080** por bono, **4 160** la suma, **100 082** la cartera), y dos mesas con veinte pérdidas enteras
+  rompen la convención (5,00 + 4,50 = 9,50 contra 10,00 juntas; el exacto da 8,50). Sobre el panel no falla. **Todo
+  capítulo que invoque la coherencia del ES —el 8, el 15— la atribuye al ES exacto, no a la cifra del curso.**
+- **La brecha de la convención no crece con el nivel**: −120, −30, −266, −161 y −884 millones al 97, 97,5, 98, 98,5 y
+  99 %. Al 97,5 % sale barata porque la cola pedida, 47,9 ruedas, casi es entera. Y la expresión «ES exacto» del
+  bloque, evaluada en el VaR interpolado, es una **cota superior** del ES (el corolario 4.3 pide que el corte sea un
+  cuantil de la muestra): con el corte en una rueda del orden la brecha al 98 % es 263 y al 98,5 % 159. **No se
+  cambió**, porque es la misma con que el capítulo 8 evalúa su función y cambiarla rompe la coincidencia de 30 y 884.
+- **El FRTB pide el ES a diez días medido, no escalado**: MAR33.4, «without scaling from a shorter horizon». El
+  bloque lo escalaba por √10; medido sobre rendimientos de diez ruedas solapados el recargo por iliquidez es
+  **+41,6 %** y no +54,6 %. La tabla de horizontes de MAR33.12 es un **piso** que la norma deja alargar mesa por mesa
+  con la razón documentada, y pone el precio de una acción a 10 días (gran capitalización) o 20: con los cuatro a 10
+  el recargo es cero, y las 24 maneras de repartir 10, 20, 40 y 60 van de +36,6 % a +80,0 %. **El recargo es del
+  supuesto, no del mercado.** Y el capítulo no calibra a un periodo de tensión, y lo dice.
+- **La razón del 97,5 % está en el documento de consulta de 2013 (p. 18), no en el FRTB**: una captura del riesgo
+  «broadly similar» a la del VaR al 99 % y una salida «generally more stable». No dice «bajo la normal», como decía
+  el capítulo. El Montecarlo del 5 no encuentra esa estabilidad: el error estándar del ES al 97,5 % es 1,0 a 1,4
+  veces el del VaR al 99 % en ocho corridas, y el «doble» contra el VaR al 97,5 % era de una semilla (1,6 a 2,9).
+- **El +16 % de pasar de VaR 99 a ES 97,5 es frágil**: sacando un año a la vez va de +8,0 % a +28,4 %, y año por año
+  el ES al 97,5 % queda por debajo del VaR al 99 % en tres de los ocho años (y en 2022 empatan). Es determinista y
+  sustituye al bootstrap que pedía el plan, que habría sido un tercer bloque con cifras distintas en cada pestaña.
+- **`int(20 * (1 - 0.9))` vale 1**, porque el producto es 1,9999999999999996: el R1 de la sección 3 promediaba una
+  rueda en Python y dos en R. Para contar ruedas de una cola se usa `round()`.
+- **Las contrabarras se pierden al escribir archivos de cambios desde el agente**: cuatro fórmulas nuevas salieron
+  con `\;` de una sola contrabarra, y MathJax pintó un punto y coma visible. Se escriben con `chr(92)` en el guion
+  que genera el cambio, y el barrido de la contrabarra sola se corre después de cada lote, no al cerrar.
+- **Artzner y coautores (1999) no se pudo leer**: la descarga se denegó. Los axiomas y la línea de tiempo se citan
+  con Acerbi y Tasche, que los enuncian y cuyo ejemplo 5.4 son dos bonos con incumplimientos excluyentes.
+- **Lo que el 5 corrigió fuera**: el capítulo 6 aplicaba el Z₁ = +0,2487 al «ES al 97,5 %, 37 820 millones», y es del
+  ES al 99 % reestimado con 250 ruedas (tres frases); el 7 decía que el ES no admite el reparto. **Queda en el 6**:
+  las tasas 0,385 % y 0,325 % de su cuestionario no las imprime ningún bloque.
 ⚠️ **Lo que la mejora del capítulo 4 (2026-11-13) dejó dicho para los demás.**
 
 - **La auditoría que faltaba no es de cifras: es de afirmaciones.** Al cerrar, un agente con contexto limpio

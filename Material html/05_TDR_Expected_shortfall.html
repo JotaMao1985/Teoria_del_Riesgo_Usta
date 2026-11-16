@@ -3768,7 +3768,7 @@ print(f"escenarios que entran en la cola de cada lote: {int(escen*(1-alfa)):,}")
 #> escenarios que entran en la cola de cada lote: 1,250
 
 # Ese 2.0 es de esta semilla: con veinte lotes, el error del error es grande.
-# Y la norma no compara con el VaR al 97,5 % sino con el VaR al 99 %.
+# Y el documento de 2013 no compara con el VaR al 97,5 % sino con el VaR al 99 %.
 for semilla in (2026, 2027, 2028, 2029):
     g = np.random.default_rng(semilla)
     v975, v99, e975 = np.empty(lotes), np.empty(lotes), np.empty(lotes)
@@ -3825,7 +3825,7 @@ cat(sprintf("escenarios que entran en la cola de cada lote: %s\\n",
 #> escenarios que entran en la cola de cada lote: 1,250
 
 # Ese 2.0 es de esta semilla: con veinte lotes, el error del error es grande.
-# Y la norma no compara con el VaR al 97,5 % sino con el VaR al 99 %.
+# Y el documento de 2013 no compara con el VaR al 97,5 % sino con el VaR al 99 %.
 for (semilla in 2026:2029) {
   set.seed(semilla)
   v975 <- numeric(lotes); v99 <- numeric(lotes); e975 <- numeric(lotes)
@@ -4018,7 +4018,7 @@ def frtb(LH, pesos, diez):
     e = np.array(e)
     return np.sqrt(e[0] ** 2 + ((e[1:] * peso) ** 2).sum()), e
 
-# Sin calibrar a un periodo de tension, como pide la norma: la muestra es 2018-2025 entera.
+# No se calibra a un periodo de tension, que es lo que la norma pide: la muestra es 2018-2025 entera.
 total, es_j = frtb(LH, w, True)
 for j, c in enumerate(cortes):
     print(f"  ES_{j+1}  (se mueve lo de horizonte >= {c:3d} dias)  {es_j[j]:7.4f} %")
@@ -4105,7 +4105,7 @@ frtb <- function(LH, pesos, diez) {
   list(total = sqrt(e[1]^2 + sum((e[-1] * peso)^2)), e = e)
 }
 
-# Sin calibrar a un periodo de tension, como pide la norma: la muestra es 2018-2025 entera.
+# No se calibra a un periodo de tension, que es lo que la norma pide: la muestra es 2018-2025 entera.
 f <- frtb(LH, w, TRUE); total <- f$total; es_j <- f$e
 for (j in seq_along(cortes)) {
   cat(sprintf("  ES_%d  (se mueve lo de horizonte >= %3d dias)  %7.4f %%\\n", j, cortes[j], es_j[j]))
@@ -4296,7 +4296,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                     { year: '1999', text: <>«Coherent Measures of Risk» define también la media condicionada de la cola —la pérdida media en los casos que llegan al VaR o lo pasan—, que en general no es subaditiva <Cita k="acerbi2002" loc="def. 2.3 y ej. 5.4" />. Es la escritura que este capítulo enseña a no confundir con el ES.</> },
                     { year: '2002', text: <>Acerbi y Tasche muestran, con la definición de Acerbi, Nordio y Sirtori (2001), que el Expected Shortfall —la pérdida media en la peor fracción de los casos— es coherente con cualquier distribución de pérdida esperada finita, y que coincide con la media condicionada cuando la distribución es continua <Cita k="acerbi2002" loc="prop. 3.1 y cor. 5.3" />. Y el CVaR, que sirve de base a procedimientos de optimización muy eficientes, resulta ser el mismo objeto <Cita k="acerbi2002" loc="def. 2.5 y cor. 4.3" />: es el capítulo 8, con la formulación de Rockafellar y Uryasev.</> },
                     { year: '2013', text: <>El documento de consulta del FRTB propone el ES al 97,5 % porque capta mejor la cola, y dice que ese nivel daría una captura del riesgo «broadly similar» a la del VaR al 99 %, además de una salida del modelo más estable <Cita k="bcbs2013frtb" loc="p. 18" />. La sección 4 mide qué tan parecida sobre este portafolio.</> },
-                    { year: '2016', text: <>El FRTB lo vuelve norma para los bancos con modelo interno: ES al 97,5 % y horizontes de liquidez de 10 a 120 días por factor de riesgo <Cita k="bcbs2016frtb" loc="C.3 párr. 181(b)–(c)" />. La sección 5 hace esa cuenta sobre las acciones del fondo, que mide su riesgo con otra norma.</> },
+                    { year: '2016', text: <>El FRTB lo vuelve norma para los bancos con modelo interno: ES al 97,5 % en lugar del VaR al 99 % que la enmienda de 1996 había fijado <Cita k="bcbs1996mercado" loc="pp. 3 y 38, párr. 9–10 y B.1.1; pp. 44–45, B.4 (b), (c), (i) y (j)" />, y horizontes de liquidez de 10 a 120 días por factor de riesgo <Cita k="bcbs2016frtb" loc="C.3 párr. 181(b)–(c)" />. La sección 5 hace esa cuenta sobre las acciones del fondo, que mide su riesgo con otra norma.</> },
                 ]} />
             </>
         );
@@ -4349,7 +4349,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
             return (
                 <>
                     <Motivacion icon="fa-scale-balanced"
-                        gancho="Si juntar dos mesas puede aumentar el riesgo total medido, el número deja de servir para algo que el banco necesita todos los días: repartir límites.">
+                        gancho="Si juntar dos mesas puede aumentar el riesgo total medido, el número deja de servir para repartir límites, que es justo lo que el área quería hacer con él.">
                         El área de riesgo parte la tesorería en dos mesas para controlarlas mejor y le
                         asigna a cada una su límite de VaR. Al consolidar, el VaR del conjunto sale mayor
                         que la suma de los dos límites. El jefe de riesgos pregunta si hay un error de
@@ -4648,7 +4648,7 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                     tipos={TIPOS_ERROR_RIESGO}
                     tipoCorrecto={IDX_ERROR.interpretacion}
                     explicacion="La conclusión afirma dos cosas y las dos fallan. La primera es que una comprobación sobre una muestra y una partición demuestre un axioma: la subaditividad del ES es un teorema sobre distribuciones, no una regularidad empírica, y comprobarla en un caso no la prueba: el teorema vale para cualquier distribución, y una partición del panel es un caso. La segunda es peor, porque es falsa y verificable: repitiendo exactamente el mismo cálculo con el cuantil en lugar de la media de la cola, el VaR de esta partición da 1,7060 % más 1,9354 % contra 2,9577 % del conjunto. El VaR también pasa la prueba. El código que el modelo escribió no distingue una medida que no puede fallar de una que en este panel no falló. Y hay una tercera, más fina: lo que la función calcula es la media de lo que excede el VaR, la convención del curso, y la garantía es del ES exacto. La convención sí puede fallar: las dos mesas del final del bloque de la sección 3 lo muestran."
-                    impacto="El daño no está en la cifra, que es correcta, sino en la certificación que se construye con ella. Un papel de trabajo que diga «se verificó empíricamente que la medida es subaditiva» invita a la conclusión simétrica: que el VaR, habiendo pasado el mismo control, también sirve para consolidar límites. Sobre el contraejemplo de esta sección esa creencia cuesta 102 000 millones en una cartera de 200 000, y no la habría detectado ninguna prueba sobre rendimientos diarios de acciones: el contraejemplo de esta sección vive en una distribución con saltos —el incumplimiento de un bono—, y una partición del panel en dos bloques de acciones no tiene esa forma, aunque el panel tenga días extremos. Los pagos de una opción o una cartera de crédito sí la tienen, y la unidad 3 los trae."
+                    impacto="El daño no está en la cifra, que es correcta, sino en la certificación que se construye con ella. Un papel de trabajo que diga «se verificó empíricamente que la medida es subaditiva» invita a la conclusión simétrica: que el VaR, habiendo pasado el mismo control, también sirve para consolidar límites. Sobre el contraejemplo de esta sección esa creencia cuesta 102 000 millones en una cartera de 200 000, y no la habría detectado ninguna prueba sobre rendimientos diarios de acciones: el contraejemplo de esta sección vive en una distribución con saltos —el incumplimiento de un bono—, y una partición del panel en dos bloques de acciones no tiene esa forma, aunque el panel tenga días extremos. Una opción vendida muy fuera de dinero o una cartera de crédito sí la tienen, y la unidad 3 las trae."
                 />
             </>
         );
@@ -5272,7 +5272,7 @@ es <- mean(perdida[perdida > v])`,
                         'Calcular los ES parciales de esos tramos, congelando en cada uno los factores de horizonte más corto',
                         'Agregar los tramos con la fórmula del marco y comparar el resultado con el ES de horizonte plano',
                         'Estimar el error del ES agregado por remuestreo o por lotes y reportarlo junto al número, no en un anexo',
-                        'Someter la medida, ya con su error, a las pruebas retrospectivas que pide el marco y documentar qué se hará si fallan',
+                        'Someter la medida, ya con su error, a pruebas retrospectivas y documentar qué se hará si fallan',
                     ]}
                     pista="Hay pasos cuyo orden parece indiferente y no lo es. Pregúntese qué resultado cambiaría si un paso se hiciera después de haber visto otro: la brecha entre el ES simple y el exacto llega a 884 millones al 99 %, y el ES se apoya en las observaciones extremas, que son justo las que un dato malo contamina."
                 />
@@ -5327,8 +5327,8 @@ es <- mean(perdida[perdida > v])`,
                             <p>
                                 Y una precisión honesta sobre el argumento de la coherencia: sobre este
                                 panel el VaR <em>no</em> falla —la sección 2 lo midió—. Los fallos de la
-                                sección 2 vienen de un salto —el incumplimiento de un bono—, y los pagos de
-                                una opción o los de una cartera de crédito tienen esa forma: es lo que trae
+                                sección 2 vienen de un salto —el incumplimiento de un bono—, y una opción vendida
+                                muy fuera de dinero o una cartera de crédito tienen esa forma: es lo que trae
                                 la unidad 3. Un argumento que presente el contraejemplo de los dos
                                 bonos como si describiera el portafolio actual del fondo es tan
                                 indefendible como no conocerlo.
@@ -5424,7 +5424,7 @@ es <- mean(perdida[perdida > v])`,
                         pregunta: 'Sobre este portafolio el paso de VaR 99 % a ES 97,5 % cuesta 5 203 millones, un 16 %. Bajo la normal costaría un 0,5 %. ¿Qué mide esa diferencia?', justificacion: 'Funciona como un detector de colas pesadas incorporado a la norma: la cartera que se parece a una normal no nota el cambio y la que no, paga. Sobre este fondo el sobrecosto es del 16,0 % con el histórico y del 6,1 % con innovaciones t. Y es una cifra frágil: sacando un año a la vez va de +8,0 % a +28,4 %.',
                         opciones: [
                             { texto: 'El sesgo de la convención del curso, que promedia 48 ruedas donde la cola pide 47,9 y por eso infla el ES.', correcta: false },
-                            { texto: 'La parte de la cola que la normal no ve: de los 16 puntos, todo lo que pasa del 0,5 que la normal ya pone.', correcta: true },
+                            { texto: 'La parte de la cola que la normal no ve, que es todo lo que pasa del 0,5 % que la normal ya pone.', correcta: true },
                             { texto: 'El efecto de la diversificación entre los cuatro emisores, que el VaR no captura y el ES sí.', correcta: false },
                             { texto: 'El recargo por horizonte de liquidez que el FRTB añade al pasar de una medida a otra.', correcta: false },
                         ],
@@ -5755,10 +5755,11 @@ es <- mean(perdida[perdida > v])`,
     <script type="application/json" id="tr-referencias">
 {
   "v": 2,
-  "huella": "fe6810654b7c2debc8327bce4d948c0660ed3bdfb4ab6852117f31bafe00eeaa",
-  "sello": "3282760c6d0e8dea5a1b77ab33a95e7131e0a39cebe5867bb9b4adb77eeb039b",
+  "huella": "660e52221cdf99a8b8d87410e2bac6fe1ea8368d19aff4a6ced4b64b33ae1e45",
+  "sello": "9bf71d94b97f95378b7a5d05c4b1bb54312ed9c4aaf6362bb3621695e2bc00d1",
   "orden": [
     "acerbi2002",
+    "bcbs1996mercado",
     "bcbs2013frtb",
     "bcbs2016frtb",
     "bcbs2020mar33",
@@ -5770,6 +5771,12 @@ es <- mean(perdida[perdida > v])`,
       "anio": "2002",
       "html": "Acerbi, C., y Tasche, D. (2002). On the coherence of expected shortfall. \u003cem>Journal of Banking &amp; Finance\u003c/em>, \u003cem>26\u003c/em>(7), 1487-1503. \u003ca href=\"https://doi.org/10.1016/S0378-4266(02)00283-2\">https://doi.org/10.1016/S0378-4266(02)00283-2\u003c/a>",
       "plano": "Acerbi, C., y Tasche, D. (2002). On the coherence of expected shortfall. Journal of Banking & Finance, 26(7), 1487-1503. https://doi.org/10.1016/S0378-4266(02)00283-2"
+    },
+    "bcbs1996mercado": {
+      "autor": "Basel Committee on Banking Supervision",
+      "anio": "1996",
+      "html": "Basel Committee on Banking Supervision. (1996). \u003cem>Amendment to the capital accord to incorporate market risks\u003c/em> (BCBS 24). \u003ca href=\"https://www.bis.org/publ/bcbs24.htm\">https://www.bis.org/publ/bcbs24.htm\u003c/a>",
+      "plano": "Basel Committee on Banking Supervision. (1996). Amendment to the capital accord to incorporate market risks (BCBS 24). https://www.bis.org/publ/bcbs24.htm"
     },
     "bcbs2013frtb": {
       "autor": "Basel Committee on Banking Supervision",
