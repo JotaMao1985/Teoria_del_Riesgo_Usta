@@ -4808,7 +4808,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         tipos={TIPOS_ERROR_RIESGO}
                         tipoCorrecto={IDX_ERROR.medida}
                         explicacion="La tasa 1 − α es la probabilidad de superar el VaR, no el ES. El ES está por construcción por encima del VaR, así que la probabilidad de excederlo es MENOR que 1 − α, y cuánto menor depende de la forma de la cola: bajo una normal, el ES al 99 % está a 2,6652 desviaciones de la media y la probabilidad de superarlo es 0,385 %; bajo una t de 4,23 grados de libertad estandarizada el ES está a 3,6254 desviaciones y la probabilidad baja a 0,325 %, porque la cola más pesada empuja el ES más lejos de lo que engorda la cola. Ninguna de las dos es el 1 %, y las dos quedan por debajo del 0,60 % que el código observa. No hay un valor universal contra el que contrastar, y ese es justamente el motivo por el que el backtesting del ES necesitó una prueba propia. Lo que el código construye es un contraste contra una hipótesis nula que ningún modelo afirma, de modo que su valor p no significa nada — ni cuando pasa ni cuando falla."
-                        impacto="El resultado es peor que inútil: es tranquilizador. La tasa observada, 0,60 %, queda por DEBAJO del 1 % contra el que se la compara, así que la prueba mal planteada sugiere que el ES es conservador. Las dos pruebas que sí corresponden dicen lo contrario y con holgura: Z₁ = +0,2487 y Z₂ = +0,9487, contra críticos de +0,0515 y +0,4217. El área firmaría que el ES del capítulo 5 está validado cuando en realidad se queda corto un 24,9 % de media en los días en que se rompe, sobre un requerimiento de 37 820 millones."
+                        impacto="El resultado es peor que inútil: es tranquilizador. La tasa observada, 0,60 %, queda por DEBAJO del 1 % contra el que se la compara, así que la prueba mal planteada sugiere que el ES es conservador. Las dos pruebas que sí corresponden dicen lo contrario y con holgura: Z₁ = +0,2487 y Z₂ = +0,9487, contra críticos de +0,0515 y +0,4217. El área firmaría que el ES al 99 % está validado cuando, reestimado rueda a rueda con 250 ruedas, se queda corto un 24,9 % de media en los días en que se rompe."
                     />
 
                     <Ejercicio tipo="R2">
@@ -5303,7 +5303,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         ],
                     },
                     {
-                        pregunta: 'Una analista cuenta las ruedas cuya pérdida superó el Expected Shortfall y las contrasta con Kupiec usando p = 1 %. ¿Qué está mal?', justificacion: 'Las dos cifras son el argumento: 0,385 % bajo una normal y 0,325 % bajo una t de 4,23 grados de libertad, para la misma medida y el mismo nivel. La tasa de excedencia del ES depende de la forma de la cola, así que contrastarla contra el 1 % es contrastar contra un número que nadie prometió. Sobre el requerimiento de 37 820 millones del capítulo 5, firmar esa validación es dar por bueno un ES que se queda corto un 24,9 % los días en que se rompe. El capítulo 15 vuelve sobre la cola y sobre cuántos datos hay detrás de ella.',
+                        pregunta: 'Una analista cuenta las ruedas cuya pérdida superó el Expected Shortfall y las contrasta con Kupiec usando p = 1 %. ¿Qué está mal?', justificacion: 'Las dos cifras son el argumento: 0,385 % bajo una normal y 0,325 % bajo una t de 4,23 grados de libertad, para la misma medida y el mismo nivel. La tasa de excedencia del ES depende de la forma de la cola, así que contrastarla contra el 1 % es contrastar contra un número que nadie prometió. Sobre el ES al 99 % que este capítulo reestima rueda a rueda, firmar esa validación es dar por bueno un ES que se queda corto un 24,9 % los días en que se rompe. El capítulo 15 vuelve sobre la cola y sobre cuántos datos hay detrás de ella.',
                         opciones: [
                             { texto: 'Nada: el ES al 99 % promete una tasa de excedencia del 1 %, igual que el VaR al mismo nivel, así que la prueba es aplicable.', correcta: false },
                             { texto: 'Que Kupiec se aplica al VaR histórico y no al paramétrico, porque es la medida que no supone una distribución.', correcta: false },
@@ -5350,9 +5350,9 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                 ]} />
 
                 <Box type="warn" label="La unidad 1 termina con una medida que no pasa su propia prueba">
-                    Seis capítulos para llegar a un número —el ES al 97,5 %, 37 820 millones— y a la
-                    constatación de que ninguno de los cinco modelos que lo producen supera las cuatro
-                    pruebas sobre este panel. No es un mal final: es el que distingue a un área de
+                    Seis capítulos para llegar a un número —el ES, 37 820 millones al 97,5 % sobre el
+                    panel entero— y a la constatación de que, reestimados rueda a rueda al 99 %, ninguno
+                    de los cinco modelos que lo producen supera las cuatro pruebas sobre este panel. No es un mal final: es el que distingue a un área de
                     riesgo de una calculadora. Las tres cosas que se llevan a la unidad 2 son que{' '}
                     <strong>una medida sin validación no es una medida</strong>, que el marco
                     regulatorio premia el conteo y no la magnitud —y que esa brecha se puede medir en

@@ -5307,7 +5307,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                 <Quiz titulo="Cuestionario integrador del capítulo 7" preguntas={[
                     {
                         pregunta: 'El analista suma las volatilidades ponderadas de los cuatro emisores y obtiene 38,02 %. La cartera movió 25,02 %. ¿De dónde sale esa diferencia?',
-                        justificacion: 'La suma ponderada solo sería correcta si las seis correlaciones valieran 1. Valen entre 0,182 y 0,300, y ese término cruzado es el que se lleva los 12,99 pp — unos 103 920 millones de desviación típica anual sobre los 800 000 del fondo. El capítulo 5 vuelve sobre lo mismo desde la otra orilla: la varianza es la única medida de riesgo del curso que se puede repartir así, y el ES no admite esta aritmética.',
+                        justificacion: 'La suma ponderada solo sería correcta si las seis correlaciones valieran 1. Valen entre 0,182 y 0,300, y ese término cruzado es el que se lleva los 12,99 pp — unos 103 920 millones de desviación típica anual sobre los 800 000 del fondo. El capítulo 5 vuelve sobre lo mismo desde la otra orilla: que la cartera mida menos que la suma de sus partes es la subaditividad, el axioma que la desviación típica cumple y el VaR no siempre.',
                         opciones: [
                             { texto: 'Del término cruzado de la varianza, porque con las seis correlaciones del panel entre 0,182 y 0,300 la raíz de la suma queda por debajo de la suma ponderada.', correcta: true },
                             { texto: 'De que la suma ponderada usa volatilidades anualizadas por 252 mientras la cartera se mide sobre retornos diarios, y las dos escalas no son comparables entre sí.', correcta: false },

@@ -1,5 +1,36 @@
 [
   {
+    "id": "acerbi2002",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Acerbi",
+        "given": "Carlo"
+      },
+      {
+        "family": "Tasche",
+        "given": "Dirk"
+      }
+    ],
+    "title": "On the coherence of expected shortfall",
+    "container-title": "Journal of Banking & Finance",
+    "issued": {
+      "date-parts": [
+        [
+          "2002",
+          7
+        ]
+      ]
+    },
+    "volume": "26",
+    "issue": "7",
+    "page": "1487-1503",
+    "DOI": "10.1016/S0378-4266(02)00283-2",
+    "ISSN": "0378-4266",
+    "URL": "https://doi.org/10.1016/S0378-4266(02)00283-2",
+    "language": "en"
+  },
+  {
     "id": "acerbi2014",
     "type": "article-journal",
     "author": [
@@ -422,6 +453,38 @@
     },
     "number": "BCBS 239",
     "URL": "https://www.bis.org/publ/bcbs239.htm",
+    "language": "en"
+  },
+  {
+    "id": "bcbs2013frtb",
+    "type": "report",
+    "author": [
+      {
+        "literal": "Basel Committee on Banking Supervision"
+      }
+    ],
+    "title": "Fundamental review of the trading book: A revised market risk framework",
+    "collection-title": "Consultative Document",
+    "publisher": "Bank for International Settlements",
+    "issued": {
+      "date-parts": [
+        [
+          "2013",
+          10
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          16
+        ]
+      ]
+    },
+    "number": "92-9197-971-6",
+    "URL": "https://www.bis.org/publications/201310-consultation-fundamental-review-trading-book.pdf",
     "language": "en"
   },
   {
