@@ -56,8 +56,10 @@ generador de propuestas que hay que ir podando a mano, y podar a mano es elegir
 el resultado.
 
 **Declarar la ventana después de ver los pesos.** Con este panel hay al menos
-ochenta ventanas defendibles y el peso del Banco de Bogotá va del 21,61 % al
-76,59 % entre ellas. Fije la ventana, la periodicidad de reestimación y el umbral
+ochenta ventanas defendibles —las del laboratorio de la sección 6— y el peso del
+Banco de Bogotá va del 21,61 % al 76,59 % entre ellas. El techo lo pone una ventana
+que contiene la cotización defectuosa del 19 y 20 de febrero de 2025: sin esas dos
+ruedas, la misma ventana le da el 58,89 %. Fije la ventana, la periodicidad de reestimación y el umbral
 de rebalanceo **por escrito, en la parte 1**, antes de correr nada. Se califica
 que estén fijados antes.
 :::
@@ -67,23 +69,26 @@ que estén fijados antes.
 
 Todo este taller trabaja en logarítmicos, y el andamio calcula el retorno de una
 cartera como `sum(w * mu)`. Esa es la convención del capítulo 7 y se usa tal cual,
-**pero los logarítmicos no agregan entre activos**: el sesgo vale exactamente el
-beneficio de diversificación, así que castiga a las carteras repartidas y deja casi
+**pero los logarítmicos no agregan entre activos**: el sesgo vale, a segundo orden,
+la mitad del beneficio de diversificación medido en varianza, así que castiga a las carteras repartidas y deja casi
 intactas a las concentradas. Son 0,00 pp para un activo solo, 0,52 pp para la
 tangente y **4,14 pp** para la declarada.
 
-Para **Σ** da igual —la volatilidad se separa un 0,16 %—, y por eso la frontera, las
-brechas de riesgo y toda la parte 4 no se resienten. Sobre el **retorno**, en cambio,
-da la vuelta a varias conclusiones. El andamio le deja las dos columnas calculadas;
-la regla del taller es que **cada vez que un retorno se compare contra la tasa libre
-de riesgo o se convierta a pesos, aparezcan las dos**.
+Para **Σ** da igual —la volatilidad se separa un 0,16 %—, y por eso la mínima
+varianza y toda la parte 4, que no usan μ, no se resienten. Sobre el **retorno**, en
+cambio, da la vuelta a varias conclusiones, y alcanza también a lo que parece una
+cifra de riesgo: toda comparación hecha «al mismo retorno» hereda la convención, y
+la brecha de riesgo de la declarada pasa de 0,62 pp a al menos 0,47 (parte 1). El
+andamio le deja las dos columnas calculadas; la regla del taller es que **cada vez
+que un retorno se compare contra la tasa libre de riesgo, se convierta a pesos o
+sirva para situar un punto de la frontera, aparezcan las dos**.
 
 | cartera | `w′μ` | retorno real |
 |---|---:|---:|
 | declarada 30/20/25/25 | 7,69 % | 11,83 % |
 | mínima varianza | 6,32 % | 10,22 % |
 | tangente 5,52/0/0/94,48 | 12,67 % | 13,18 % |
-| tope 30 % por emisor | 8,64 % | 12,70 % |
+| tangente con tope del 30 % (30/10/30/30) | 8,64 % | 12,70 % |
 :::
 
 ---
@@ -130,25 +135,33 @@ round(rbind(declarada = c(w0 * 100, conv = ret_conv(w0) * 100,
                           ret_real(wg) * 100, vol(wg) * 100)), 2)
 ```
 
-**1.1** Compruebe que obtiene las cifras del capítulo: la cartera declarada rinde
-**7,69 %** con una volatilidad del **25,02 %**, y la de mínima varianza mueve
+**1.1** Compruebe que obtiene las cifras del capítulo: la cartera declarada tiene
+un `w′μ` de **7,69 %** —11,83 % de verdad— con una volatilidad del **25,02 %**, y la de mínima varianza mueve
 **23,93 %** con pesos **20,76 · 38,13 · 15,97 · 25,14**. Reporte además las seis
 correlaciones de pares y su promedio, que debe ser **0,227**.
 
 **1.2** Calcule el punto de la frontera **al mismo retorno** de la declarada
 —debe dar **24,40 %** de volatilidad, es decir **0,62 pp** menos— y el punto **al
-mismo riesgo** —**8,43 %** de retorno, **0,74 pp** más—. Exprese las dos brechas
-en millones sobre los 800 000 del fondo y diga, en una línea, por qué las dos
-cifras no son la misma cosa medida dos veces.
+mismo riesgo** —un `w′μ` de **8,43 %**, **0,74 pp** más—. Diga, en una línea, por
+qué las dos cifras no son la misma cosa medida dos veces.
 
-**Ojo, que a pesos no se pasan igual.** La de **riesgo** es dispersión y se
-multiplica: 0,62 pp sobre 800 000 son **4 960 millones** de desviación típica anual,
-y esa cuenta es exacta. La de **retorno** se pasa **componiendo** —`800000 * (exp(r1)
-- exp(r2))`— y no multiplicando: multiplicar puntos logarítmicos por el fondo se
-queda entre un 8 % y un 12 % corto. Y antes de convertirla hay que medirla sin la
-convención, porque los 0,74 pp son cifra de `w′μ`: con los dos retornos de verdad son
-**0,47 pp**, que compuestos dan **4 232 millones** al año. Reporte las tres cifras
-—4 960, 0,47 pp y 4 232— y diga cuál de ellas es la que puede ir a un acta de comité.
+**Las dos son de la convención, y las dos se encogen.** La de retorno, de forma
+directa: con los retornos de verdad de las dos carteras son **0,47 pp**, no 0,74. La
+de riesgo engaña más, porque mide volatilidad y Σ casi no depende de la convención;
+pero «al mismo retorno» sí depende. La cartera de la frontera con el mismo `w′μ` de
+la declarada rinde de verdad **11,63 %**, menos que el **11,83 %** de la declarada,
+así que no tiene su mismo retorno. Recorra la frontera hasta el primer punto que
+rinda de verdad lo mismo que la declarada: mueve **24,55 %**, y a la declarada le
+sobran **al menos 0,47 pp**, no 0,62.
+
+**Y a pesos no se pasan igual.** La de **riesgo** es dispersión y se multiplica: 0,47
+pp sobre 800 000 son unos **3 770 millones** de desviación típica anual, y esa cuenta
+es exacta. La de **retorno** se pasa **componiendo** —`800000 * (exp(r1) -
+exp(r2))`— y no multiplicando: multiplicar puntos logarítmicos por el fondo se queda
+entre un 8 % y un 12 % corto, y los 0,47 pp compuestos dan **4 232 millones** al año.
+Reporte las cuatro brechas —0,62 y 0,74 pp con la convención, al menos 0,47 y 0,47
+pp de verdad— con sus millones donde corresponda, y diga cuáles pueden ir a un acta
+de comité.
 
 **1.3** Trace la frontera con al menos veinte puntos y superponga los cuatro
 emisores, la cartera declarada y la de mínima varianza. Responda con la gráfica y
@@ -182,10 +195,25 @@ tope    <- c(0.25, 0.30, 0.35, 0.40)[(d2 %% 4) + 1]  # máximo por emisor
 c(ventana = ventana, tope = tope)
 ```
 
+El tope que le toca es un criterio del curso, como el 30 % que D-A escribió como su
+**segundo** criterio al fijar 30/20/25/25, y no una cifra de la norma. El régimen
+real de los fondos obligatorios (Decreto 2555 de 2010, art. 2.6.12.1.12) pone el
+límite por emisor en el **10 %**, sumando su matriz, sus filiales y sus subsidiarias,
+y con cuatro emisores ninguna cartera lo cumple: ni la declarada, ni ninguno de los
+cuatro topes de la lista.
+
 **2.1** Estime μ y Σ **solo con su ventana** —las `ventana` ruedas más recientes—
 y resuelva la mínima varianza con su tope. Reporte los pesos, la volatilidad y el
-retorno, y póngalos al lado de los del panel completo. Diga cuál es la diferencia
-mayor, en puntos porcentuales y en millones.
+retorno —las dos columnas—, y póngalos al lado de los del panel completo. Diga cuál
+es la diferencia mayor, en puntos porcentuales y en millones.
+
+Su ventana contiene el par defectuoso del **19 y 20 de febrero de 2025**: las cuatro
+de la lista lo contienen, porque está 210 ruedas antes del final del panel. Repita la
+estimación sin esas dos ruedas y diga qué parte de la diferencia contra el panel
+completo es de la ventana y qué parte del par. Con 250 ruedas el par explica a Ecopetrol
+en 0 % —sin él pesa **11,90 %**—, pero no al Banco de Bogotá, que sin el par sigue en
+52,20 % contra el 38,13 % del panel completo: la longitud de la ventana lo mueve más
+que el par. Con 1 000 ruedas el par todavía le quita 3,79 pp a Ecopetrol.
 
 **2.2** ¿Su tope **ata**? Resuelva el mismo problema sin tope y compare. Si no
 ata, dígalo con las dos soluciones puestas: una restricción inactiva no cuesta
@@ -194,8 +222,11 @@ nada, y demostrarlo es parte de la respuesta.
 **2.3** Con su ventana, mida el **costo de su tope** en las dos monedas: cuánta
 volatilidad añade a la cartera de mínima varianza y cuánto le mueve la razón de
 Sharpe. En el panel completo, el tope del 30 % añade 0,19 pp de volatilidad y
-**sube** el Sharpe de −0,0188 a 0,0136. Explique en dos líneas cómo puede ser que
-una restricción mejore una medida y empeore la otra.
+**sube** la razón de Sharpe de −0,0188 a 0,0136. Esas dos son de la convención, y el
+signo negativo es suyo: medidas con el retorno real de cada cartera valen **0,1445**
+y **0,1809**, y el tope la sigue subiendo. Reporte las dos columnas con su ventana y
+explique en dos líneas cómo puede ser que una restricción mejore una medida y
+empeore la otra.
 
 **2.4** Trace su frontera y la del panel completo en el mismo par de ejes.
 Responda: si el comité hubiera aprobado su ventana en vez de las 1 916 ruedas,
@@ -213,9 +244,16 @@ pero se declara cuál se usa y no se mezclan.
 
 **3.1** Calcule la cartera tangente sin cortos con el cambio de variable del
 capítulo: minimizar `y'Sy` sujeto a `(mu-rf)'y = 1` e `y >= 0`, y normalizar.
-Debe obtener **5,52 · 0 · 0 · 94,48** con retorno **12,67 %**, volatilidad
-**35,28 %** y razón de Sharpe **0,1673**. Reporte también las razones de Sharpe de
-los cuatro emisores por separado.
+Debe obtener **5,52 · 0 · 0 · 94,48** con un `w′μ` de **12,67 %**, volatilidad
+**35,28 %** y razón de Sharpe **0,1673**. El retorno y la razón son de la convención:
+medida de verdad esa cartera rinde 13,18 % y su razón es 0,1819. Reporte también las razones de
+Sharpe de los cuatro emisores por separado, que no tienen convención: son activos
+solos.
+
+El cambio de variable solo sabe maximizar la razón de la convención. La cartera que
+maximiza la razón medida de verdad es otra —el capítulo la busca en una malla de
+pesos y pone el **51,2 % en ISA**, con razón 0,2563—: la concentración baja de 94,48 %
+a 51,2 %, pero no se va.
 
 **3.2** Dos cifras del capítulo que conviene volver a producir con su propio
 código, porque son las que más incomodan: la razón de Sharpe de la cartera de
@@ -245,7 +283,8 @@ otros tres y ordene las cuatro exclusiones.
 **3.3** Sobre la CML, calcule qué retorno se consigue con la volatilidad de la
 cartera declarada (**25,02 %**) — debe dar **10,95 %**, esto es **3,26 pp** más—.
 Diga cuánto del fondo iría a la tangente y cuánto al TES, y por qué esa mezcla
-**no** es ejecutable para un fondo de pensiones.
+**no** es ejecutable para un fondo de pensiones: mire cuánto pone en un solo emisor
+y compárelo con el tope del curso y con el del régimen.
 
 Y mida esos 3,26 pp otra vez sin la convención, que es donde la promesa se encoge:
 con los dos retornos de verdad la recta ofrece **12,60 %** contra **11,83 %**, o sea
@@ -254,7 +293,10 @@ cuatro veces menos de lo que la convención sugiere. Diga cuál de las dos cifra
 llevaría al comité y por qué la otra no.
 
 **3.4** Repita 3.1 con **su** tope de la parte 2. Reporte el Sharpe alcanzable y
-compárelo con el 0,1673 sin tope y con el **0,0714** del tope del 30 %. Ordene los
+compárelo con el 0,1673 sin tope y con el **0,0714** del tope del 30 %, los tres con
+la convención. Medida de verdad la caída es mucho menor: con tope del 30 % el máximo
+es 30/10/30/30 con razón **0,2261**, contra 0,2563 sin tope —un 11,8 % menos, no un
+57 %—; diga qué le hace eso a la idea de que el tope «cuesta caro». Ordene los
 cuatro topes posibles del taller —0,25, 0,30, 0,35 y 0,40— por el Sharpe que
 permiten y diga si el orden es monótono; si lo es, explique por qué tenía que
 serlo.
@@ -267,16 +309,29 @@ El capítulo mide que la frontera se mueve. Esta parte mide qué pasa si uno int
 seguirla, que es la pregunta que ningún libro de texto responde y todo comité
 pregunta.
 
-**4.1** Con ventana de 250 ruedas, reestime la cartera de mínima varianza **cada
-21 ruedas** sobre las últimas 1 000 y guarde la serie de pesos. Grafíquela como
-área apilada.
+**4.1** Reestime la cartera de mínima varianza **cada 21 ruedas** a lo largo de las
+**últimas 1 000 ruedas del panel**: el primer rebalanceo cae en la rueda del 29 de
+octubre de 2021 —la primera de la ventana de 1 000 que imprime el bloque de la
+sección 6 del capítulo— y son 48. En cada uno estime Σ con las **250 ruedas
+anteriores** a la fecha, sin incluirla, que es la tercera convención del curso
+(capítulo 6). Esto no es lo que hace el laboratorio de la sección 6, donde cada celda
+es una ventana suelta —de 125 a 1 000 ruedas, que termina entre 0 y 900 ruedas antes
+del final— y nadie rebalancea: aquí la ventana tiene una sola longitud y avanza con
+el calendario. Guarde la serie de pesos y grafíquela como área apilada.
 
 **4.2** Calcule el ***turnover*** (rotación) de cada rebalanceo —la mitad de la
-suma de los cambios absolutos de peso— y anualícelo. El orden de magnitud que sale
-con esa ventana y esa periodicidad es un turnover anual de entre el 55 % y el
-60 %, con algún rebalanceo que solo por sí mismo mueve más del 30 % de la cartera;
-su cifra exacta depende del calendario de rebalanceo que usted declaró en la parte
-1, así que repórtela con ese calendario a la vista.
+suma de los cambios absolutos de peso— y anualícelo: la suma de las 47 rotaciones
+dividida por los años que separan el primer rebalanceo del último, a 252 ruedas por
+año. Con ese calendario sale un turnover anual del **57,1 %**, y corriendo el primer
+rebalanceo entre 0 y 20 ruedas va del 54,1 % al 58,8 %; el mayor de los rebalanceos
+mueve por sí solo el **31,8 %** de la cartera. Su cifra depende del calendario que
+declaró en la parte 1, así que repórtela con ese calendario a la vista.
+
+Y mire el segundo más grande: el **26,2 %** del 4 de marzo de 2025 es el primer
+rebalanceo cuya ventana contiene el par del 19 y 20 de febrero: Ecopetrol cae ahí del
+23,71 % al 2,89 %, y desde mayo queda en cero en los ocho rebalanceos que faltan. Sin esas dos ruedas el turnover anual baja a
+**53,6 %** y Ecopetrol no queda en cero ninguna vez. Diga qué parte de la rotación es
+de la ventana y qué parte de una cotización defectuosa.
 
 **4.3** A un costo de transacción de **20 puntos básicos** sobre lo que se mueve,
 convierta ese turnover en millones al año sobre los 800 000 del fondo. Compárelo con
@@ -288,16 +343,24 @@ Y añada una línea sobre de qué lado está el sesgo de esa comparación: los 0
 están medidos sobre la misma muestra con la que se estimó la frontera, y el costo de
 rebalanceo no.
 
-**4.4** Repita 4.1 y 4.2 con ventana de 1 000 ruedas y reestimación semestral.
-Reporte el turnover y diga qué se pierde al alargar la ventana: dé el número, no
+**4.4** Repita 4.1 y 4.2 con ventana de 1 000 ruedas y reestimación semestral
+(cada 126 ruedas). Sobre las últimas 1 000 no cabe: el primer rebalanceo necesita
+1 000 ruedas detrás y el panel tiene 1 916, así que el primero posible es la rueda
+del 3 de marzo de 2022, y desde ahí quedan 916 ruedas y ocho rebalanceos. Para
+comparar sobre el mismo tramo, repita también la de 250 ruedas y 21 desde esa fecha.
+Reporte los dos turnover y diga qué se pierde al alargar la ventana: dé el número, no
 la intuición.
 
 **4.5** Los dos defectos declarados del panel dejan huella distinta sobre esto.
 Quite el par del **19 y 20 de febrero de 2025** y repita 1.1 —los pesos se mueven
-unos 2 pp y la volatilidad 1,27 pp—; después mida el retorno **cada quinta rueda**
+unos 2 pp y la volatilidad de la cartera declarada 1,27 pp, del 25,02 % al
+23,75 %—; después mida el retorno **cada quinta rueda**
 en vez de cada rueda y repita 1.1 otra vez —la correlación media sube de 0,227 a
 **0,339** y Ecopetrol baja del 20,76 % al **12,79 %**—. Diga cuál de los dos
-defectos le preocuparía más si tuviera que firmar la recomendación, y por qué.
+defectos le preocuparía más si tuviera que firmar la recomendación, y por qué —y
+tenga a la vista que la respuesta depende de la ventana: sobre 1 916 ruedas el par
+mueve los pesos unos 2 pp, y sobre 250, como acaba de ver en 2.1 y en 4.2, saca a
+Ecopetrol de la cartera—.
 
 **El 0,339 es de una fase, y hay cinco.** Medir «cada quinta rueda» obliga a decidir
 en qué rueda se empieza, y el capítulo empieza en la primera. Repita la medición con
@@ -335,7 +398,8 @@ Pegue aquí el prompt exacto y la respuesta completa, sin editarlas.
 Mire con especial atención siete cosas, que son los dos R3 del capítulo más lo que
 las partes 3 y 4 acaban de mostrar: si optimizó con la matriz de **covarianzas** o
 con la de correlación; si impuso `w >= 0` o usó la **fórmula cerrada** de la
-tangente —cuyo denominador, en este panel, es negativo—; si declaró la **ventana**
+tangente —cuyo denominador, en este panel y con la convención `w′μ`, es negativo
+(−0,0784), y con retornos simples positivo (+1,0984)—; si declaró la **ventana**
 antes de estimar; si convirtió bien el 7 % efectivo a la convención de sus
 retornos; si comparó un retorno `w′μ` contra esa tasa, o lo convirtió a pesos, **sin
 decir que es una convención**; si reportó un **punto** sin rango; y si mencionó
@@ -364,11 +428,24 @@ Sharpe sin restricciones —debe salir **−147,15 · 927,45 · 28,04 · −708,
 Sharpe **−0,2891**—, solo sin cortos y con tope del 30 %. Explique en dos líneas
 por qué la primera fila es un monstruo y no un error de cálculo.
 
+Después rehaga la fórmula cerrada con retornos simples y la tasa en base diaria
+efectiva (6,7668 %). El denominador que la normaliza tiene el signo de lo que la
+mínima varianza rinde sobre la tasa libre: con `w′μ` vale **−0,0784**, porque esa
+cartera tiene un `w′μ` de 6,32 %, por debajo del 6,7659 %; con retornos simples
+rinde 12,98 %, el denominador vale **+1,0984** y la fórmula devuelve **36,73 · −41,22
+· 28,64 · 75,85**, con cortos pero sin monstruo. Diga qué parte del defecto es de la
+convención y qué parte de la fórmula, que sigue sin respetar `w >= 0`.
+
 **7.2** Escoja **un punto** de la frontera para recomendárselo al fondo y
 justifíquelo con tres cosas: el criterio (mínima varianza, retorno objetivo,
-máximo Sharpe con tope, u otro), la restricción que lo hace ejecutable, y la
-banda de incertidumbre que le pone la parte 2 o la parte 4. Una recomendación sin
-las tres no se califica.
+máximo Sharpe con tope, u otro), las restricciones del curso que lo hacen admisible
+—`w >= 0` y el tope por emisor de D-A—, y la banda de incertidumbre que le pone la
+parte 2 o la parte 4. Una recomendación sin las tres no se califica.
+
+Admisible en el curso no quiere decir ejecutable: con el 10 % por emisor del régimen
+real ninguna cartera de cuatro emisores lo es, tampoco la declarada (parte 2). Y la
+tangente sin cortos, con el 94,48 % en ISA, no cumple ni el tope del curso. No llame
+«ejecutable» a lo que solo cumple los criterios del curso.
 
 **7.3** El comité de riesgos le pidió una nota de **una página**, sin fórmulas y
 sin código, que responda a *«¿cambiamos los pesos del fondo?»*. Debe contener la
@@ -377,6 +454,14 @@ estadística pueda seguir, el costo de ejecutarla, qué se pierde con cada
 alternativa, y —esto es lo que separa una nota defendible de una ingenua— qué
 compromiso con fecha adquiere el área.
 
+Si la nota recomienda mover peso, compruebe la dirección contra la frontera antes de
+escribirla. Al mismo riesgo de la declarada la frontera pone **24,10 · 20,44 · 15,73
+· 39,73** contra 30/20/25/25: lo que baja es Grupo Sura y Ecopetrol, hacia ISA, y el
+Banco de Bogotá casi no se mueve. La que baja al Banco de Bogotá es la tangente con
+tope, que depende de μ, el supuesto más débil del capítulo; recomendar «sacar peso
+del Banco de Bogotá» sin decir de cuál de las dos sale es recomendar contra la
+frontera.
+
 Si la nota necesita la palabra «semidefinida» para entenderse, todavía no está
 terminada.
 
@@ -384,8 +469,17 @@ terminada.
 Banco de Bogotá con el **76,59 %** de la cartera. Cuidado al reproducirlo: no son
 las 125 ruedas **más recientes**, que dan un 50,49 % —también alto y también
 inestable—, sino 125 ruedas que terminan **100 ruedas antes del final** del panel.
-Que la misma longitud de ventana devuelva 50,49 % o 76,59 % según dónde se la corte
-es parte de la objeción, y conviene que aparezca en ella.
+Son las ruedas del 30 de enero al 1 de agosto de 2025, la celda de 125 ruedas y 100
+de desplazamiento del laboratorio de la sección 6. Que la misma longitud de ventana
+devuelva 50,49 % o 76,59 % según dónde se la corte es parte de la objeción, y
+conviene que aparezca en ella.
+
+Pero no la explica entera: esa ventana contiene el par defectuoso del 19 y 20 de
+febrero de 2025, y las 125 más recientes no. Sin esas dos ruedas la misma ventana le
+da al Banco de Bogotá el **58,89 %**, que es además el máximo de las ochenta celdas
+del laboratorio sin el par. La objeción tiene que separar las dos cosas: cuánto es de
+cortar una ventana corta y cuánto de una cotización que el curso declara
+defectuosa.
 
 Escriba el **párrafo de la objeción**, con las cifras que la sostienen. Debe caber
 en seis líneas y no puede usar la palabra «sobreajuste» — tiene que explicarla.
@@ -396,8 +490,8 @@ en seis líneas y no puede usar la palabra «sobreajuste» — tiene que explica
 
 | Criterio | Peso |
 |---|---:|
-| Parte 1: ventana, convención, restricciones y periodicidad declaradas **antes**; las cifras del capítulo reproducidas y las dos brechas convertidas a millones **por la vía que le corresponde a cada una** | 15 % |
-| Parte 2: frontera con ventana y tope propios, con la comparación contra el panel completo y la prueba de si el tope ata | 15 % |
+| Parte 1: ventana, convención, restricciones y periodicidad declaradas **antes**; las cifras del capítulo reproducidas y las dos brechas medidas con la convención y de verdad, y convertidas a millones **por la vía que le corresponde a cada una** | 15 % |
+| Parte 2: frontera con ventana y tope propios, con la comparación contra el panel completo, la ventana con y sin el par de febrero de 2025 y la prueba de si el tope ata | 15 % |
 | Parte 3: tangente reproducida, las dos razones de Sharpe incómodas explicadas con la columna exacta al lado, y el punto de la CML calculado en las dos monedas | 15 % |
 | Parte 4: serie de pesos, turnover anualizado, su costo en millones y la comparación honesta contra la ganancia de 1.2 | 25 % |
 | Parte 5: auditoría con los cuatro elementos (dónde, qué tipo, cuánto, cómo se arregla) | 15 % |
@@ -409,7 +503,9 @@ decir que el régimen los prohíbe; usar la fórmula cerrada de la tangente sin 
 el signo del denominador; presentar un punto de la frontera sin la banda que
 producen otras ventanas; recomendar un rebalanceo sin su costo; convertir una brecha
 de retorno a pesos multiplicando puntos logarítmicos por el fondo, o llevar una
-cifra de `w′μ` a un acta sin su columna exacta; reportar una correlación
-submuestreada sin declarar la fase; y elegir la ventana después de haber visto los
+cifra de `w′μ` a un acta sin su columna exacta; atribuirle a la longitud de una
+ventana lo que hace el par defectuoso de febrero de 2025 que esa ventana contiene;
+llamar «ejecutable» a una cartera que solo cumple los criterios del curso; reportar
+una correlación submuestreada sin declarar la fase; y elegir la ventana después de haber visto los
 pesos —lo cual, si la parte 1 está bien hecha, queda registrado en el propio
 documento—.
