@@ -5,7 +5,7 @@ agenda: si
 etiqueta: Sesión 2 de 2 · 90 min
 asignatura: Teoría del Riesgo
 subtitulo: ¿Vale la pena? — cuánto gana optimizar la cola sobre este fondo, por qué casi no cambia nada y sobre cuántos datos se apoya
-objetivo: Al salir, usted sabrá cuánto gana de verdad la cartera de mínima CVaR, por qué sobre cuatro acciones casi coincide con la de mínima varianza, cuándo dejaría de coincidir y cuántos escenarios deciden de verdad el número que se lleva al comité.
+objetivo: Al salir, usted sabrá cuánto gana de verdad la cartera de mínima CVaR y cuánto de eso es retorno, por qué sobre cuatro acciones casi coincide con la de mínima varianza, cuándo dejaría de coincidir y cuántos escenarios deciden de verdad el número que se lleva al comité.
 ---
 
 <!--
@@ -67,21 +67,23 @@ Es el R6 de la sección 3, con las descripciones recortadas a su núcleo: el mat
 CVaR al 97,5 %, en millones sobre los 800 000. Los logarítmicos no agregan entre activos: la columna exacta sale de los retornos simples.
 
 ???
-Es la séptima convención del curso, declarada en el capítulo 7. El bloque de la sección 3 imprime las dos columnas al lado. El capítulo conserva la convención porque es lo que el programa lineal minimiza, y añade la columna exacta, como hicieron el capítulo 1 y el 7.
+Es la séptima convención del curso, declarada en el capítulo 7. El bloque de la sección 3 imprime las dos columnas al lado. El capítulo conserva la convención, como el resto del curso, y añade la columna exacta, como hicieron el capítulo 1 y el 7. Y la pérdida exacta también es lineal en w, así que el mismo programa la puede minimizar: dos diapositivas más adelante.
 
-## Lo que gana optimizar la cola son 201 millones en la convención y 147 de verdad
+## Optimizar la cola gana 201 millones, y casi todo es retorno: a igual w′μ son 7
 
 ::: tarjetas
 ### En la convención
 **201 millones** de cola menos que la mínima varianza
 ### Sobre lo que el fondo cobra
 **147 millones**: un 27 % menos
-### Lo que pagó
-**0,07 pp** de volatilidad: 24,00 % contra 23,93 %
+### Con el mismo w′μ
+**7 millones**: lo demás lo pone una cartera que rinde más
 :::
 
+> La mínima CVaR tiene un w′μ de 6,78 % contra 6,32 %, y una pérdida media de la cola baja también cuando la media sube.
+
 ???
-Las dos primeras salen del mismo bloque de la sección 3, que imprime «201 millones en la convención, 147 exactos». Pedir que anoten las dos: el R7 y el R8 del final hablan de «201 millones», y se refieren a la convención.
+Las tres cifras salen del bloque de la sección 3: «201 millones en la convención, 147 exactos» y, en la línea siguiente, el mismo programa con la restricción de que rinda lo mismo que la mínima varianza, que gana 7. El programa de la sesión 1 no fija el retorno, así que podía bajar la cola subiendo la media, y es lo que hizo. Lo que pagó: 0,07 pp de volatilidad, 24,00 % contra 23,93 %. Y frente a la cartera vigente rinde menos, 6,78 % contra 7,69 %: el R7 del final lo usa. Pedir que anoten las tres: el R7 y el R8 hablan de «201 millones», y se refieren a la convención.
 
 ## Decidir con la convención cuesta 49 millones; reportar con ella se equivoca en 1 783 {.idea}
 
@@ -148,32 +150,32 @@ En el último retorno objetivo, el 12,88 %, coinciden exactamente porque al ped
 ![Lo que gana optimizar la cola en vez de la varianza, para cada retorno objetivo, en millones de la convención w′μ.](recursos/cap08/cap8-brecha.json){alto=420}
 
 ???
-El máximo, 219 millones, cae en el retorno objetivo del 10,85 %: el 0,03 % del fondo. Para calibrar, con la misma vara: quitar el par defectuoso del 19 y el 20 de febrero de 2025, dos ruedas de 1 916, mueve esta cola 1 692 millones al 97,5 %. Un defecto declarado del panel pesa casi ocho veces más que todo lo que gana cambiar de criterio. Aquí conviene abrir el laboratorio del nivel α (R9 de la sección 4): lo que gana optimizar la cola va de 1 millón en el 90,5 % a 3 976 en el 99,5 %, y la mínima varianza deja de proteger mejor que la declarada entre el 98,5 % y el 99 %.
+El máximo, 219 millones, cae en el retorno objetivo del 10,85 %: el 0,03 % del fondo. Aquí sí se compara a igual retorno, y por eso las cifras son pequeñas: en el primer punto, el retorno de la mínima CVaR, son 23. Para calibrar, con la misma vara: quitar el par defectuoso del 19 y el 20 de febrero de 2025, dos ruedas de 1 916, mueve esta cola 1 692 millones al 97,5 %. Un defecto declarado del panel pesa casi ocho veces más que todo lo que gana cambiar de criterio. Aquí conviene abrir el laboratorio del nivel α (R9 de la sección 4): lo que gana optimizar la cola va de 1 millón en el 90,5 % a 3 976 en el 99,5 %, y la mínima varianza deja de proteger mejor que la declarada entre el 98,5 % y el 99 %.
 
 ## ¿Qué haría que dejaran de parecerse? {.pregunta etiqueta="R2 · Predice el efecto"}
 
 Sobre este panel, las dos fronteras dan carteras que difieren, como mucho, en 219 millones de cola. ¿Qué cambio en el problema las separaría?
 
 ::: respuesta
-Meter en la cartera un activo de **pago asimétrico** —una opción vendida, un bono con riesgo de incumplimiento—. Rompe la simetría sobre la que descansa la coincidencia. Subir el nivel o alargar la ventana cambia las cifras, pero no la naturaleza del problema.
+Meter en la cartera un activo de **pago asimétrico**, como una opción vendida. Rompe la simetría sobre la que descansa la coincidencia, y ahí la varianza deja de describir el riesgo.
 :::
 
 ???
-Los distractores del material: subir α al 99,9 %, alargar la ventana a veinte años o añadir el tope del 30 % por emisor. Dejar que defiendan el del nivel antes de revelar, que es el más tentador: la brecha sí crece con α —hasta 3 976 millones al 99,5 % en el laboratorio—, pero subir el nivel cambia las cifras, no la naturaleza del problema.
+Los distractores del material: bajar α al 90 %, alargar la ventana a veinte años o añadir el tope del 30 % por emisor. Si alguien propone subir el nivel, concederle la mitad: también las separa —en el laboratorio la brecha llega a 3 976 millones al 99,5 %—, pero por otra razón: con menos ruedas en la cola, la cartera la deciden unos pocos días y se vuelve frágil, no más informativa.
 
 ## Con retornos elípticos, las dos fronteras serían la misma
 
-- Bajo una normal o una t multivariada, toda medida que dependa solo de la distribución de w′r **se ordena igual que la varianza**
-- Este panel no es elíptico: su curtosis de exceso es de **25,77**
-- Pero se aparta en la **magnitud** de los extremos, no tanto en **qué activos** caen juntos
-- Y los pesos dependen de lo segundo
+- Bajo una normal o una t multivariada, el CVaR vale −w′μ más un múltiplo fijo de la volatilidad
+- **A igual retorno**, el CVaR y la varianza dan los mismos pesos
+- Que este panel sea elíptico **no está demostrado ni descartado**
+- Al 97,5 %, para elegir pesos, se comporta como si lo fuera
 
 ::: warn Cuándo dejarían de parecerse
-Con pagos asimétricos la varianza no describe nada: en los dos bonos del capítulo 5, el VaR de la cartera excede la suma de los VaR en 102 000 millones.
+Con pagos asimétricos la varianza describe mal el riesgo: en los dos bonos del capítulo 5, el VaR de la cartera excede la suma de los VaR en 102 000 millones.
 :::
 
 ???
-Es la caja «Por qué se parecen tanto, y cuándo dejarían de parecerse», de la sección 4. Los capítulos 12 y 13 traen esos activos asimétricos. Con cuatro acciones, la respuesta honesta es la que dice la gráfica.
+Es la caja «Por qué se parecen tanto, y cuándo dejarían de parecerse», de la sección 4. Ni la curtosis de 25,77 ni la asimetría de −0,512 del capítulo 1 lo descartan: una t multivariada también puede tener esa curtosis, y con colas tan pesadas esa asimetría muestral no se distingue de cero. El capítulo 12 trae uno de esos activos asimétricos: una call vendida, con su cobertura. Con cuatro acciones, la respuesta honesta es la que dice la gráfica.
 
 ## Con el mismo retorno, los dos dan casi la misma cartera
 
@@ -204,11 +206,11 @@ Es el `Comparador` del R4 de la sección 4, con el retorno objetivo de la carter
 Las dos carteras difieren en **2,14 pp** en Ecopetrol, y su CVaR, en **0,0029 pp**: unos 23 millones.
 
 ::: respuesta
-Que sobre este panel las dos formulaciones dan prácticamente la misma cartera, y que eso es un resultado **del panel**, no de las medidas. «No hace falta aquí» no es lo mismo que «no hace falta».
+Que sobre este panel y al 97,5 % las dos formulaciones dan casi la misma cartera, y que eso es un resultado **de estos datos**, no de las medidas. «No hace falta aquí» no es lo mismo que «no hace falta».
 :::
 
 ???
-Los distractores del material: «miden lo mismo y la diferencia es ruido numérico», «Rockafellar-Uryasev no aporta nada en la práctica» y «23 millones es despreciable, la elección es estética». Saberlo tiene valor: en este fondo, el programa de 1 921 variables se puede sustituir por el de cuatro sin perder casi nada. Lo que no se sostiene es generalizarlo.
+Los distractores del material: «miden lo mismo y la diferencia es ruido numérico», «Rockafellar-Uryasev no aporta nada en la práctica» y «23 millones es despreciable, la elección es estética». Saberlo tiene valor: en este fondo y a este nivel, el programa de 1 921 variables se puede sustituir por el de cuatro perdiendo poco, entre 23 y 219 millones de cola. A niveles más altos la cola la deciden menos ruedas y las dos se separan. Lo que no se sostiene es generalizarlo.
 
 # Cuántos escenarios mandan {seccion=sec5}
 
@@ -219,7 +221,7 @@ Esa es la asimetría que el capítulo declara antes de recomendar nada.
 
 ## Con 250 ruedas al 99 %, dos ruedas y media deciden la cartera del fondo {.idea}
 
-Un fondo de 800 000 millones. Y un promedio de dos ruedas y media no es un estadístico: es una anécdota con decimales.
+Un fondo de 800 000 millones. Un promedio de dos ruedas y media es un estimador, pero uno que depende de muy pocas ruedas, y una sola puede moverlo mucho.
 
 ???
 Es lo que produce un optimizador CVaR alimentado con la ventana regulatoria de 250 ruedas del capítulo 6. Dejar la frase en el aire unos segundos.
@@ -254,7 +256,7 @@ Es la primera tabla del bloque de la sección 5. Con la ventana de 250 ruedas al
 ![Barras: distancia máxima entre la cartera de mínima CVaR y la de mínima varianza, por año. Línea: ruedas que caen en la cola de ese año, unas seis.](recursos/cap08/cap8-anos.json){alto=430}
 
 ???
-Van de 5,14 pp en 2021 a 23,26 pp en 2025. Con seis observaciones en la cola, esa separación no informa sobre la cola: es lo que hacen seis observaciones. La mínima varianza también se mueve entre años, pero su insumo son unas 240 ruedas enteras y no seis.
+Van de 5,14 pp en 2021 a 23,26 pp en 2025; la de 2025 contiene el par de febrero, y sin esas dos ruedas son 19,20. Con seis observaciones en la cola, esa separación dice más de esas seis ruedas que de la cola. Y la mínima varianza también se mueve, y no poco: su peso en el Banco de Bogotá va del 24,11 % de 2022 al 66,27 % de 2025. La separación de cada año mezcla dos estimadores frágiles, no uno.
 
 ## Dos ruedas de 1 916 mueven el CVaR al 99 % en 3 777 millones
 
@@ -264,22 +266,36 @@ Van de 5,14 pp en 2021 a 23,26 pp en 2025. Con seis observaciones en la cola, 
 | 97,5 % | 4,7311 % | 4,5196 % | 1 692 |
 | 99 % | 6,7095 % | 6,2373 % | **3 777** |
 
-El mismo par movió la volatilidad 1,27 pp sobre 25,02 (capítulo 7). El 19 de febrero de 2025 es la **segunda peor rueda** del panel.
+El 19 de febrero de 2025 es la **segunda peor rueda** del panel; el 20, la mejor. Solo una de las dos entra en la cola.
 
 ???
-Es el par de cotizaciones defectuosas del 19 y el 20 de febrero de 2025, declarado en el manifiesto y no corregido. Cartera declarada; millones de la convención w′μ. En una cola de 19,2 ruedas, cada una pesa una veinteava parte; en una varianza sobre las 1 916, una dosmilésima: cien veces menos.
+Es el par de cotizaciones defectuosas del 19 y el 20 de febrero de 2025, declarado en el manifiesto y no corregido. Cartera declarada; millones de la convención w′μ. En términos relativos el par mueve más la varianza, un 11,0 % —pesa cuadrados, y esas dos ruedas están entre las más grandes del panel—, que la cola al 99 %, un 7,6 %; el capítulo 7 midió 1,27 pp de volatilidad sobre 25,02. Lo grave es la escala de lo que está en juego: 3 777 millones de cola al 99 % contra los 1 724 que gana optimizarla a ese nivel.
 
-## Un optimizador de cola hereda los defectos del panel, concentrados
+## Fuera de la muestra, la mínima CVaR no gana en ninguna de las ocho particiones
+
+| Se estima en → se mide en | Gana al 97,5 % | Gana al 99 % |
+|---|---|---|
+| 1.ª mitad → 2.ª | declarada | declarada |
+| 2.ª mitad → 1.ª | mínima varianza | mínima varianza |
+| años pares → impares | mínima varianza | mínima varianza |
+| años impares → pares | declarada | declarada |
+
+Lo que la cola le enseña al optimizador dentro de la muestra no sobrevive a cambiar de muestra.
+
+???
+Es la cuarta parte del bloque de la sección 5: estima las tres carteras en una parte del panel y mide su CVaR en la otra, con cuatro particiones y a los dos niveles. La declarada gana cuatro y la de mínima varianza las otras cuatro. Preguntar antes de mostrar la tabla cuántas creen que gana la de mínima CVaR. Transición: si no gana fuera de muestra, ¿qué es lo que aprende dentro?
+
+## Un optimizador de cola hereda concentrados los defectos del panel que son ruedas extremas
 
 ::: danger La consecuencia para quien tenga que firmar
-Las ruedas anómalas son, casi por definición, ruedas extremas, y en una cola solo hay ruedas extremas.
+En una cola solo hay ruedas extremas. La sesión 1 tiene el ejemplo: el resultado del 99 % lo decide la escisión del Banco de Bogotá, que el panel no ajusta.
 :::
 
 - La regla del capítulo 4 —diagnosticar el panel y declarar qué se hace con cada anomalía— deja de ser higiene y pasa a ser **parte del cálculo**
 - La del capítulo 7 —declarar la ventana antes de estimar— se endurece: aquí se declaran la ventana **y el nivel**
 
 ???
-Los dos juntos deciden cuántos datos hay de verdad detrás del número. Es la caja de la sección 5.
+Los dos juntos deciden cuántos datos hay de verdad detrás del número. Es la caja de la sección 5, que nombra los dos defectos de ese tipo: el par de febrero y las escisiones que el cierre ajustado no recoge.
 
 ## ¿Qué dos pasos, hechos tarde, arruinan una optimización de cola? {.pregunta etiqueta="R5 · Procedimiento"}
 
@@ -306,18 +322,18 @@ print("Optimizacion CVaR historica al 97,5 %:", (w * 100).round(2))
 ```
 
 ::: respuesta
-La de `R`: los escenarios salen de una normal, y nadie comprobó ese supuesto contra una curtosis de 25,77. **Supuesto no verificado.** Peor: bajo una normal, minimizar el CVaR **es** minimizar la varianza. Reporta 3,5142 % donde la historia da **4,6012 %**.
+La de `R`: los escenarios salen de una normal, y nadie comprobó ese supuesto contra una curtosis de 25,77. **Supuesto no verificado.** Peor: bajo una normal, **a igual retorno**, minimizar el CVaR es minimizar la varianza. Reporta 3,5142 % donde la historia da **4,6012 %**.
 :::
 
 ???
-Se quitaron los `import` y las líneas que leen el panel y fijan `alfa`; en el material la línea defectuosa es la 10. Devuelve 21,08 · 37,57 · 15,98 · 25,36, a 0,56 pp de la mínima varianza, y esa distancia es error de simulación. Son 8 696 millones de cola sin reportar: el informe diría 28 114 donde los datos dicen 36 810. Y en R ni siquiera arranca: el andamio de `lpSolve` es denso, y con cien mil escenarios la matriz pide del orden de 80 GB. Los R3 son de nivel 1, sin IA.
+Se quitaron los `import` y las líneas que leen el panel y fijan `alfa`; en el material la línea defectuosa es la 10. Devuelve 21,08 · 37,57 · 15,98 · 25,36, a 0,56 pp de la mínima varianza. De esa distancia, 0,45 pp son el término de la media —el bloque de la sección 5 resuelve sin simular el mínimo de la normal: 20,85 · 37,68 · 15,96 · 25,51— y el resto es error de simulación. Son 8 696 millones de cola sin reportar: el informe diría 28 114 donde los datos dicen 36 810. Y en R ni siquiera arranca: el andamio de `lpSolve` es denso, y con cien mil escenarios la matriz pide del orden de 80 GB. Los R3 son de nivel 1, sin IA.
 
 ## ¿Debe el fondo adoptar la optimización CVaR? {.pregunta etiqueta="R7 · Interpretación"}
 
 El comité pregunta si conviene fijar los pesos con este criterio. Con todo lo medido, ¿qué respuesta se sostiene?
 
 ::: respuesta
-Sobre estos cuatro activos gana **201 millones** en la convención —el 0,03 % del fondo, y 147 sobre lo que cobra— y añade fragilidad: 47,9 ruedas contra 1 916. La decisión no se toma con esa cifra, sino con lo que el fondo vaya a comprar mañana: si entran pagos asimétricos, cambia.
+Gana poco —**201 millones** en la convención, 7 a igual w′μ— sobre 47,9 ruedas, y fuera de la muestra no gana ninguna partición. La decisión no se toma con esa cifra, sino con lo que el fondo vaya a comprar mañana: si entran pagos asimétricos, cambia.
 :::
 
 ???
@@ -329,35 +345,35 @@ El área de inversiones propone adoptar la optimización CVaR como criterio perm
 
 ::: tarjetas {.paso}
 ### ¿Medir la cola?
-Sí, sin discusión: el capítulo 5 lo justifica por coherencia y Basilea III lo exige. Cuesta lo que cuesta ordenar una serie.
+Sí: el ES exacto es coherente y medirlo cuesta ordenar una serie. Basilea lo exige a los bancos con modelos internos, no al fondo.
 ### ¿Optimizarla con estas cuatro acciones?
-No compensa: 201 millones al 97,5 % en la convención, 0,07 pp más de volatilidad y un estimador de 47,9 ruedas.
+No compensa: 201 millones en la convención, casi todos retorno, sobre 47,9 ruedas y sin ganar fuera de la muestra.
 ### ¿Tener el programa escrito?
 Sí, y es la que importa: el día que entre una opción vendida, la varianza no describirá esos pagos.
 :::
 
 ???
-Las tarjetas salen de una en una: pedir la respuesta a cada pregunta antes de revelarla. Lo que no es defendible: presentar los 201 millones sin decir sobre cuántas ruedas se calcularon, o descartar el método por su resultado en un panel de cuatro acciones. La solución del material cita además 1 724 millones al 99 %, también de la convención. El R8 admite IA con bitácora.
+Las tarjetas salen de una en una: pedir la respuesta a cada pregunta antes de revelarla. Lo que no es defendible: presentar los 201 millones sin decir sobre cuántas ruedas se calcularon, o descartar el método por su resultado en un panel de cuatro acciones. El fondo mide con el modelo estándar de la Superintendencia, y por eso el ES de Basilea no le obliga. Al 99 % la cifra crece, pero la deciden 19,2 ruedas. El R8 admite IA con bitácora.
 
 ## El criterio no se adopta por lo que gana hoy, sino por lo que hace posible mañana {.idea}
 
-Montar el programa una vez cuesta un par de horas. No tenerlo, el día que la cartera traiga pagos asimétricos, deja al fondo sin forma de optimizar nada.
+Montar el programa lineal es trabajo de una vez. No tenerlo, el día que la cartera traiga pagos asimétricos, deja al fondo sin forma de optimizar su cola, porque la varianza no describe esos pagos.
 
 ???
-Es el cierre de la solución del R8. Los capítulos 12 y 13 traen exactamente esos activos.
+Es el cierre de la solución del R8. El capítulo 12 trae uno de esos activos: una call vendida.
 
 # Cierre y taller {seccion=eval}
 
 ## Lo que se llevan hoy {.cierre}
 
+- Lo que gana optimizar la cola es casi todo retorno: 201 millones en la convención, **7** a igual w′μ, y ninguna partición ganada fuera de la muestra
 - Una cifra de los escenarios no es dinero: decidir con la convención cuesta 49 millones, y reportar con ella se equivoca en 1 783
-- Sobre cuatro acciones las dos fronteras casi coinciden: «no hace falta aquí» no es «no hace falta»
-- Dejan de coincidir con pagos asimétricos: opciones vendidas, bonos con riesgo de incumplimiento
+- Sobre cuatro acciones las dos fronteras casi coinciden: «no hace falta aquí» no es «no hace falta», y con pagos asimétricos dejan de coincidir
 - Toda cifra de cola va con su conteo: 47,9 ruedas, o 2,5 con 250 ruedas al 99 %
-- Un optimizador de cola hereda los defectos del panel, concentrados
+- Un optimizador de cola hereda concentrados los defectos del panel que son ruedas extremas
 
 ???
-El cuestionario integrador de diez preguntas y el R7 «La nota que acompaña a la cartera» están en la sección de evaluación del material: dejarlos para antes del taller.
+Volver a la pregunta del principio, ¿vale la pena?: sobre este fondo, optimizar la cola no; medirla sí, y tener el programa escrito también. El cuestionario integrador de diez preguntas y el R7 «La nota que acompaña a la cartera» están en la sección de evaluación del material: dejarlos para antes del taller.
 
 ## El taller 8 pide reproducir, auditar y recomendar {columnas=3:2}
 
