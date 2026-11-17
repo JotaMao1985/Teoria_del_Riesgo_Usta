@@ -1010,7 +1010,7 @@ declara ANTES de estimar, y con ella se reporta al menos una alternativa.** No e
 con 250 ruedas la mínima varianza deja a Ecopetrol en 0 % y sube el Banco de Bogotá al
 65,70 %; con 1 000 reparte 24,59 · 30,68 · 17,40 · 27,33. Todo capítulo que estime una matriz
 de covarianzas —el 8, sobre todo— hereda la regla y la nombra. Y el tope del **30 % por
-emisor** es un criterio **declarado del curso** (el tercero de D-A), no una cifra de la norma:
+emisor** es un criterio **declarado del curso** (el segundo de D-A), no una cifra de la norma:
 el régimen real está en el Decreto 2555 de 2010 y es más estricto.
 
 El **capítulo 6** cierra la unidad 1 y fija la tercera convención: **el backtest reestima el

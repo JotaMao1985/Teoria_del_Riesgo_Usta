@@ -9,21 +9,22 @@ control— está en [`PLAN_MATERIAL_TEORIA_DEL_RIESGO.md`](PLAN_MATERIAL_TEORIA_
 
 ## Estado
 
-**Unidad 1 completa** — seis de los quince capítulos, con el punto de control C aprobado el
-2026-08-10. Las unidades 2 y 3 están planificadas capítulo a capítulo y todavía no escritas.
+**Unidades 1 y 2 completas** — diez de los quince capítulos, más el 11 y el 12 de la unidad 3.
+El punto de control C se aprobó el 2026-08-10; el D espera la revisión del docente. El estado
+al día, tarea por tarea, está en `CLAUDE.md` y en el plan.
 
 | Unidad | Capítulos | Estado |
 |---|---|---|
 | 1 · Riesgo de mercado | 1 Riesgo y rendimiento · 2 Volatilidad · 3 CAPM · 4 VaR · 5 Expected Shortfall · 6 Backtesting | ✅ |
-| 2 · Portafolio y renta fija | 7 a 10 | pendiente |
-| 3 · Derivados, crédito y extremos | 11 a 15 | pendiente |
+| 2 · Portafolio y renta fija | 7 Portafolio · 8 Optimización CVaR · 9 Bonos y curvas · 10 Duración y QuantLib | ✅ |
+| 3 · Derivados, crédito y extremos | 11 y 12 escritos; 13 a 15 pendientes | 🟡 |
 
 ## Estructura
 
 ```
 Material html/          los capítulos, y en _plantilla/ la librería y sus guiones
 datos/                  instantáneas congeladas en CSV + manifiesto con SHA-256
-talleres/               TDR-01…06, uno por capítulo, y TDR-U1, el taller de unidad
+talleres/               TDR-01…12, uno por capítulo, y TDR-U1, práctica de la unidad 1
 entorno/                environment.yml (conda) e instalar.R
 ```
 

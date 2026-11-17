@@ -2415,6 +2415,43 @@
     "language": "es"
   },
   {
+    "id": "sharpe1994",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Sharpe",
+        "given": "William F."
+      }
+    ],
+    "title": "The Sharpe ratio",
+    "container-title": "The Journal of Portfolio Management",
+    "issued": {
+      "date-parts": [
+        [
+          "1994",
+          10,
+          31
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          17
+        ]
+      ]
+    },
+    "volume": "21",
+    "issue": "1",
+    "page": "49-58",
+    "DOI": "10.3905/jpm.1994.409501",
+    "ISSN": "0095-4918",
+    "URL": "https://web.stanford.edu/~wfsharpe/art/sr/sr.htm",
+    "language": "en"
+  },
+  {
     "id": "sheppard-arch",
     "type": "software",
     "author": [
@@ -2435,6 +2472,32 @@
     "genre": "Computer software",
     "DOI": "10.5281/zenodo.17404619",
     "URL": "https://github.com/bashtage/arch"
+  },
+  {
+    "id": "turlach-quadprog",
+    "type": "software",
+    "author": [
+      {
+        "family": "Turlach",
+        "given": "Berwin A."
+      },
+      {
+        "family": "Weingessel",
+        "given": "Andreas"
+      }
+    ],
+    "title": "quadprog: Functions to solve quadratic programming problems",
+    "publisher": "CRAN",
+    "issued": {
+      "date-parts": [
+        [
+          "2019"
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "DOI": "10.32614/CRAN.package.quadprog",
+    "URL": "https://CRAN.R-project.org/package=quadprog"
   },
   {
     "id": "yahoo-finance",
