@@ -53,8 +53,17 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          16
+        ]
+      ]
+    },
     "page": "76-81",
-    "URL": "https://www.risk.net/risk-management/2381658/back-testing-expected-shortfall",
+    "URL": "https://www.msci.com/documents/1296102/1636401/risk1214msci.pdf",
     "language": "en"
   },
   {
@@ -611,6 +620,36 @@
     },
     "number": "BCBS d457",
     "URL": "https://www.bis.org/bcbs/publ/d457.htm",
+    "language": "en"
+  },
+  {
+    "id": "bcbs2020mar32",
+    "type": "report",
+    "author": [
+      {
+        "literal": "Basel Committee on Banking Supervision"
+      }
+    ],
+    "title": "MAR32: Internal models approach: backtesting and P&L attribution test requirements",
+    "issued": {
+      "date-parts": [
+        [
+          "2020",
+          3,
+          27
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          16
+        ]
+      ]
+    },
+    "URL": "https://www.bis.org/basel_framework/chapter/MAR/32.htm",
     "language": "en"
   },
   {

@@ -2957,7 +2957,7 @@
             horas: 3,
             ra: 'RA2 · RA3',
             contenidoSyllabus: 'U1 · contenidos 6 y 8 — Backtesting (Kupiec, Christoffersen, Acerbi-Székely) y marco regulatorio',
-            temas: ['Validación', 'Kupiec', 'Christoffersen', 'Acerbi-Székely', 'Zona semáforo', 'SIAR'],
+            temas: ['Validación', 'Kupiec', 'Christoffersen', 'Acerbi-Székely', 'Zona semáforo', 'SIAR'], /* fuente-ok: la norma se cita en la ficha de la sección 6 (sfc2026cbf) y la de Basilea en la sección 5 (bcbs1996backtesting, bcbs2020mar32) */
             nivelIA: 1,
             storageKey: 'tdr_cap06_backtesting',
             docente: 'Javier Mauricio Sierra',
@@ -2990,7 +2990,7 @@
         const PESOS = [0.30, 0.20, 0.25, 0.25];
         const VALOR = 800000;                 // millones de pesos
         const VENTANA = 250;                  // ruedas de estimación
-        const NIVEL = 0.99;                   // el de Basilea II
+        const NIVEL = 0.99;                   // el de la enmienda de Basilea de 1996
 
         const RP = [0.9075,0,2.4716,1.4596,-1.0334,-1.8235,0,-1.4885,2.2325,0,0,1.2998,1.4365,1.1967,1.2518,-0.6068,0.0366,0.665,-1.297,-1.6128,1.6944,-0.6906,-3.1183,-0.7179,-1.873,0.3439,-0.5561,-0.5307,1.3995,0.1278,0.3434,-0.2497,-0.5368,0.7555,1.0935,0.8463,0.399,-0.2315,-2.5095,0.2199,-1.0816,0.1835,0.0945,-0.0594,-0.736,0.0053,0,1.7584,1.1565,-1.1625,0.1662,1.0515,-1.7534,0,1.9379,1.4726,-0.0071,0.6535,0,0.676,0.7576,1.4691,-0.359,0.458,-2.223,1.9085,1.2013,1.4333,0,1.1491,-1.2012,0.5852,-0.7329,0,0.7746,-0.4995,-1.0385,0,-1.0882,0.0853,1.409,-0.2307,0,2.6054,-1.6214,-1.3179,0,-0.5348,0.3377,-0.425,0.2371,0,-2.1861,1.6268,0.8513,0.1278,0,0.4564,-0.6686,0.7819,0,-0.6432,-0.1733,-0.6642,0,-0.3182,-2.2342,-0.1695,-0.5444,0,-0.0447,1.8296,0.7448,0.4407,0,-0.8149,1.04,-0.1391,0.4729,-0.2342,0.4765,-0.9669,-0.3802,0,0.6894,0.4881,0.0571,0,-0.2548,-0.321,-0.6507,1.0489,0,1.7333,-1.5665,0.2356,-0.321,0,0.0387,1.0814,-1.1321,0,-0.6015,0.6188,-0.8446,0.2283,0,0.8777,1.0233,0.4631,0,0.5452,0.2914,-0.4746,0.377,0,-0.7962,0.0764,-2.0359,-0.791,0,0.8593,1.5976,2.9663,0.1986,0,-0.1762,1.0157,-0.7504,-2.7096,0,2.0745,0.026,0.2203,1.0229,0,1.3019,0,0.0965,0.6262,-0.5058,-2.5288,0,-1.3423,2.0114,0,-0.2085,-1.2091,-1.5965,0,-0.176,-1.9974,-1.1394,-0.7829,0,0.4503,-0.6885,-1.959,1.4462,0,1.4817,-0.2753,-3.4114,0,1.9748,0.7246,-1.3282,-3.8213,1.4325,-0.4624,-0.9724,1.3545,-0.5171,0.6672,-0.2066,0.1018,2.0265,-0.2209,0.6071,-1.0802,0.4226,-0.9841,-0.416,0.8072,-1.7408,0.3819,-1.7679,-0.2542,-0.2396,-2.8448,0.2739,0.3878,1.7757,-0.4721,-0.8451,-0.3049,2.792,0.3251,1.4555,0.1905,0.0912,-0.0841,0.1096,0.0777,-0.7821,-0.4733,0.8533,0.1495,-0.3932,0.2826,0.5649,-0.1524,0.4171,0.4726,0.5247,0.3671,1.2997,1.0918,0.1113,-1.6062,-0.36,-0.0094,0.8543,0.2862,0.006,1.1784,0.1088,-0.2219,0.1365,1.6063,0.1373,0.1908,-1.5258,0.8626,0.0565,0.1575,1.5137,-0.6502,-1.0018,2.3114,2.4038,4.802,-0.3447,-2.3442,-0.4558,0.9268,0.4417,-0.6486,0.2285,-0.7183,-0.2093,1.0251,0.2473,0.5383,-1.3664,0,-2.6056,0,2.5284,-0.2212,0,0.3112,0.7819,-0.1142,-0.4753,0,-1.6748,0,-0.2412,0,-0.5045,-0.3138,0.5321,-1.2721,0,-0.2107,-0.1729,0.8864,-0.6589,0,0.7727,-0.4517,-1.5414,0.517,0.0964,-2.1462,1.0903,-0.2769,0.8015,0,-0.5653,0.4598,2.0023,0.4605,0.7189,0.3342,0.073,1.1876,0.9809,0.4586,1.1979,-0.1188,-1.0567,-1.624,-0.1634,-0.077,0,2.0002,0.1069,1.2269,0,1.0364,1.7669,-0.399,-0.2474,0,0.9151,-0.2461,-1.4358,0.6812,0,0.0087,-0.2274,0.5056,-1.2438,0,-1.6981,-0.5804,-1.4062,-3.6927,0,0,2.0827,0,-1.2304,0,1.5709,-3.4537,0.5836,0,2.1571,0,0.2268,-0.8926,-2.0079,0.0915,1.0224,0.4032,0.6073,1.9604,0,0.656,0.7106,1.0172,1.0539,0,-0.0972,0.4027,0.3742,2.5419,0,-0.1983,-0.9155,-0.0843,-0.1456,0,0.1211,-0.6074,0.6322,-1.243,0,0.154,-0.6263,1.168,0.986,0,-0.4895,0.1339,-0.2571,-0.5013,0,0.1708,-0.317,0.5669,0,1.7856,0.1883,0.5012,1.436,0,0.9366,-0.7204,0,3.1651,-0.6562,0.0964,-1.4584,-0.6328,-0.1569,-1.773,1.3584,0.0278,-1.1788,-1.3824,-0.3899,1.5532,-1.0385,0.7381,-0.6147,1.7272,0,-0.5141,-1.0057,1.7678,0.9484,-0.1177,-0.2951,-0.0498,-0.4974,0.5197,1.4782,-0.43,-0.1685,0.2951,0.8645,-0.3327,1.7848,0.09,0.3748,-0.5194,0.0036,0,2.4391,-1.856,-0.7265,0.6428,0.8118,-0.0104,-0.2219,-0.3464,-0.2322,0,-0.4511,0.0241,-0.1456,-0.8329,0.4352,-1.5408,0.0061,0.6293,0.148,-1.6224,0.2711,0.7808,0.3386,-0.168,0.2458,-0.8086,0.7358,1.1776,0.1893,0.097,0.289,0.2831,1.0869,-0.2578,-1.3538,-0.8934,-0.7565,-1.3599,-2.6409,-0.0281,-1.4252,-0.8732,2.1409,0.9567,-2.9852,-12.7704,0.1111,-4.0692,-9.5864,-17.7598,-0.8962,-11.2371,1.8672,3.8529,0.6719,12.498,0,10.2611,-1.331,-3.007,-4.3468,7.5592,3.2966,3.4768,1.2843,2.1659,0.7045,0.2387,-1.3216,-0.2077,-0.2441,-1.721,-4.3121,1.9959,1.7787,-2.708,-1.2619,3.5185,0.5296,-0.8379,-4.1906,0.975,-1.5955,2.3714,-0.5436,-0.1623,-1.4426,-2.2851,0.3659,-0.7661,3.5106,-1.5359,0.9901,-0.835,-0.7121,0.6556,0.3707,-0.6587,-0.1683,1.3322,-0.1616,0,4.4572,4.06,2.4303,-1.4656,-2.7415,-4.3815,1.5311,1.8231,-1.4302,-0.5902,1.1249,-0.7874,-1.1665,-0.789,-0.9141,-0.3374,-0.4041,1.5207,1.0744,0.6314,0.589,1.8139,-1.1899,0.5046,-0.0552,1.6137,-0.6465,1.818,0.6547,0.3909,0.0284,0.5834,-0.8125,-0.4349,-0.1956,0.3158,-1.5534,-3.5903,0.6484,0.1683,1.2653,0.8539,0.1404,-0.8586,1.0304,0.8441,1.4027,2.0091,-1.4961,0.4496,1.9314,0,1.8617,-0.4855,0.2152,-0.4391,-1.6382,3.7864,0.3051,-1.898,-0.696,0.516,-1.3444,0.9981,-2.187,0.1068,-1.3762,-0.2394,0.202,0.2134,1.0091,-1.0998,-1.3135,-0.3517,-0.3091,-1.2103,0.4757,-1.0675,0.2824,-0.4464,-0.214,1.6193,-0.3964,1.413,0,0.2186,-1.0896,-0.3386,0.3759,0.1914,-0.0786,1.6227,-1.15,0.5434,-0.4441,-0.3252,-0.5127,-3.8218,0.3124,0.5945,0.7171,0.7093,0.7676,0,4.7964,0.8092,0.6394,-0.8754,0.0081,2.9573,-0.1248,-0.6809,0.8366,-0.2196,1.3181,-0.419,-0.059,-0.3918,-1.8237,2.1504,-0.284,0.566,0,6.4743,0.5593,-0.5957,0.6766,0.5104,0.837,1.3495,1.3403,-2.9493,-3.4577,1.347,2.0133,-0.0538,0.8084,1.2256,-1.0001,-1.0971,1.3848,0.889,1.5528,1.4992,1.4819,-0.1992,0.5792,-0.4918,-0.5474,1.1527,0.3699,-1.1096,-3.1662,-1.7905,0.8397,-3.1956,-2.2381,-2.294,0,1.528,-0.8901,1.0255,0.7133,0.7626,0.583,-0.871,-0.9619,0.3884,1.1017,-0.1931,-0.1463,-1.0436,-0.6217,0.9175,0.9276,1.3777,-2.8333,2.1798,-0.8709,-0.0567,-0.1066,-0.3659,1.5538,-0.4792,0.0963,0.3331,-0.3293,0.6727,1.2087,-0.3277,-0.2605,-1.388,-0.5246,-1.4818,0.5461,-1.4065,0.7916,0.6366,0.4703,-0.9691,0.2561,-0.3586,1.014,-1.5735,-1.4278,0.4479,0.0403,0,0.6471,-1.0283,-0.2217,0.1153,-0.0141,-0.5027,-0.9405,0.3165,0.5483,-0.5489,-0.6009,-2.0099,-2.6001,-0.0235,2.4086,1.3053,0.8144,2.5076,-0.9421,-0.3364,-3.2568,2.3296,-1.4816,-0.0817,-0.2687,-1.1574,-1.7477,-1.4893,-1.7107,1.8663,2.2216,-1.3887,2.4964,3.4609,0.0131,-0.2725,1.506,-0.5957,0.4874,-0.8639,0.06,-0.1844,-0.1785,0.9779,-0.3549,-0.255,-0.6193,3.7962,0.5925,-1.0945,-0.9801,-0.6962,1.5008,2.052,-1.8353,1.6733,-0.4811,0.4864,0.7102,-0.3592,-1.1299,-1.0495,-0.2324,-3.5151,0.9763,0.6899,-0.0685,0.0453,-1.4345,0.3548,0.8216,-1.9059,0.3513,1.0024,-0.9366,-0.6188,-0.1749,-0.499,0.1908,0.2295,0.8385,0.6353,2.5659,1.7643,-0.3964,-0.0914,1.0567,-0.433,0.5518,-0.5296,0.2557,-0.684,-0.6579,0.2126,1.6682,-0.85,0.0106,-0.3324,-0.1529,-0.0375,0.0513,-0.6069,-0.062,1.6105,0.7252,-0.4825,-1.5041,0.1278,0.8731,-0.4832,-0.473,2.6321,1.0398,0.8186,-0.3146,1.0271,0.8763,-0.0656,0.4007,0.3535,0.3443,0.4766,-1.4092,0.0556,1.0302,1.2503,-0.7283,0.195,-0.4899,-0.5242,0.412,0.5177,-0.5669,0.4889,-0.8265,-0.2238,1.1578,-0.8145,-0.0522,-0.1494,-0.0246,-0.9671,-0.0032,-0.6701,-0.9088,-0.3662,0.4364,-2.0545,-0.5754,0.2055,0.5824,0.7558,-2.0692,2.5074,2.1596,-0.2764,0.933,-0.1343,0.4846,0.7823,-0.6728,-0.277,-1.937,-0.2542,0.7576,1.6378,3.4251,-1.6914,0.2298,1.7948,0.374,0.2997,0.6891,0.444,-0.0028,-0.1934,0.3529,0.6791,-1.7968,-0.9188,0.3326,3.53,0.5049,-0.221,-2.98,0,0,0,4.5307,-1.1905,-0.2303,0.5225,-0.4197,0.0912,-0.2506,0.5504,6.476,-1.172,-1.4721,2.5265,0.5947,-0.203,-1.0283,-1.5309,2.6952,-1.6895,0.6695,1.3558,0.563,-0.7944,0.2331,-0.4823,1.157,0.3766,0.0042,-1.2565,-0.636,-0.7759,0.5267,0.5678,-0.0076,0.1625,0.0877,0.1716,0,-2.0764,0.1539,-0.3787,1.1017,-0.6572,1.1881,1.3715,0.0514,1.0787,-0.7616,0.1164,0,-3.4772,1.2347,0,0.5792,0.1557,-0.0867,-0.1903,0.6973,0.8157,-0.7096,-0.1248,0.3761,0.7991,-1.0833,-0.3508,-3.813,1.5997,0.5479,1.4533,0,-0.2059,0.3633,4.2271,-2.0517,-1.8058,-4.6758,-0.1239,0.0228,-1.1241,-0.3054,0.7,1.1042,-1.6571,-1.0349,2.7508,1.6157,-1.8293,0.8416,2.3522,-0.2502,5.6409,0.3925,1.6953,3.0911,2.5361,-4.9399,-4.0785,-4.0983,1.1746,-1.6906,1.0693,-4.2658,0.7028,-2.842,-1.5598,-3.356,-2.5586,4.5764,0,0,-1.457,2.9487,-2.5045,0,2.8327,-0.1219,-0.1672,0.5496,-1.8402,-2.4464,-0.7255,0.2454,1.5947,-2.5998,-2.9574,2.5179,0.3123,1.3897,0.6725,-0.4727,-0.3702,0.9021,-0.2772,-1.3711,1.0365,1.6295,0.6924,-1.8229,0.8269,-0.0038,0,-0.0246,0.0445,-0.9964,-0.4306,0.2934,0.0038,0.4955,-0.8071,0.8925,-1.3932,-4.0998,-3.0739,1.7798,0.6869,-1.1912,-2.1834,-1.2787,2.6189,1.2884,-1.6834,0.2845,-1.0412,-1.7526,0.3532,-1.1896,-0.1381,0.2043,-4.4627,-3.6247,0.7252,2.1315,-0.0108,-1.023,1.8531,2.7859,1.6547,0.2024,-0.3277,0.7472,-0.8575,-1.343,0.2104,0.3284,1.5032,2.3082,0,0.3101,-2.5757,0.1027,0.3038,0.3902,0.3858,0.5234,1.7691,-1.5557,-1.5026,2.2819,1.0093,-0.506,3.1672,-2.7441,1.7657,-0.1463,0.7364,-1.2357,-3.2723,0,2.8537,0,1.7055,-0.7823,-0.0381,-2.2167,0.3341,0.0305,-0.3797,1.1952,0.7148,-0.865,0.042,-0.5072,-0.3292,-1.618,-0.8691,1.465,3.5763,2.377,0.1403,0.8248,-0.1459,2.5933,1.9723,-1.0545,1.1784,-0.5408,-0.0426,3.4484,1.1871,-0.4942,-0.2427,0.3367,-0.6511,-0.4319,1.352,0.9885,-0.9783,-0.3187,0.0072,-2.8908,-0.642,-0.3967,-1.713,-1.2198,1.0274,-1.2275,-0.7913,-0.1518,0.4544,0.5789,-1.8647,-0.8799,0.3797,-1.3225,1.1622,0.423,-0.4413,-2.2862,0.4972,-1.0004,-0.8414,-1.3225,-0.0163,0.3433,-3.5701,-0.0356,-1.5798,2.5076,0.8256,-2.465,1.7682,-1.5758,-1.3876,-0.7855,2.1188,-2.7743,-0.3234,-2.3171,3.2102,0.2415,-3.3471,1.6707,2.5278,-0.3981,0.7435,3.0218,-0.4162,1.2381,-0.0149,2.3972,-0.7731,2.5697,-0.5938,1.5806,0.8034,2.3729,-1.0827,-1.7154,1.1193,-1.9781,1.4677,-2.4369,-1.0212,0.9719,2.9835,-1.5407,0.3487,-0.1575,0.9433,-0.7508,0.1718,0.3031,-0.8428,1.2261,-1.9218,-0.2497,-1.0821,1.7096,-1.8019,-0.5113,-1.6036,-0.761,0.5388,1.1805,-0.2862,0.7109,-0.3658,1.5899,-0.3322,2.5218,-0.7062,-0.937,0.6439,-0.821,-0.0234,-2.7336,-0.6788,0.1567,0.2827,-3.2762,2.4462,-0.3775,-1.9852,1.0272,0.7559,-0.5052,-2.6058,0.8347,1.9514,-1.4756,0.9985,1.8361,0.9085,-0.7871,-0.6814,0.6113,1.2518,0.1002,-0.054,0.6363,-1.2371,0.3599,-1.9786,0,1.6793,-0.5163,0.0863,0,0.1241,-1.0081,0.5501,0.3511,-0.5486,-0.3943,0.5696,-2.2606,0.2294,-1.5272,-0.7427,-1.0258,0.0377,1.7178,0.4035,-0.0332,-5.8926,1.4421,0.6154,-2.9601,-0.6638,0.4207,0.8625,-0.1815,1.3432,-2.4434,1.5152,0.7621,0.2876,-0.6351,1.1625,-0.2059,-1.1478,2.7191,-0.2615,0.7881,-2.3745,0.1056,-0.5221,0.2633,1.6572,1.5586,-0.3092,-0.1275,0.5693,0.9443,1.4565,0.9092,-0.5028,-0.3208,-1.8078,0.6258,0.381,-2.7996,1.5411,-0.9966,-0.0378,1.0422,0.3506,-0.4802,-0.8951,-0.0004,0.2357,0.0031,0.5859,-0.348,-0.3706,2.2,-1.0959,-0.4986,-0.1114,1.3536,-1.3145,-0.4138,0.2779,-0.1896,1.1807,-0.7201,-0.2987,-1.1225,1.3423,0.0683,-0.2695,1.5388,-0.1026,-0.6159,1.0978,0.4068,0.4322,0.2826,1.3382,-0.4927,3.2588,0.6825,0.8244,1.9548,-0.982,-0.3133,0.3773,0.8648,-0.1507,0.422,-1.4846,0.5705,-0.0133,0,0.3801,0,0,0.173,2.2194,0.0727,-0.8342,-1.5938,-0.0608,1.0852,-1.2279,-0.1717,-0.8473,0.8427,-0.2923,0.2109,-1.9299,2.3767,2.6873,-0.2259,-1.1265,-0.4748,-0.0523,-1.4114,-0.8752,-0.2449,-1.3275,0.4822,0.6901,0.566,-0.041,-0.6272,0.875,-0.8244,-0.2418,-0.6848,0.3642,-0.3743,0.8642,1.7385,0.6939,2.7012,0.886,1.768,-1.5116,0.7676,1.93,0.8344,0.389,-1.5794,-0.7058,0.5443,-0.879,-2.2795,1.9908,0.4115,0.8138,0.6141,0.1224,0.7197,1.8966,-0.5826,0.1397,0.1318,-0.1341,-0.1082,1.6682,-0.3723,-0.4703,0.1152,-0.36,-1.2612,0.5074,-1.6717,-0.0329,-1.5459,1.3005,-1.1077,1.1417,0.0615,1.0036,-0.9332,-0.1559,0.0258,-0.4552,-0.7409,0.7678,0.423,-1.5023,0.7842,-1.8663,1.6685,-0.7637,0.3944,0.6219,0.1733,-0.3192,-0.8135,-0.2536,-0.035,-0.3308,-0.7865,-0.8464,0.9049,-0.3912,0.6478,-1.0521,-0.3802,0.3076,0.2783,-0.1967,-1.0221,0.3985,-0.0973,-0.2731,-0.3866,-1.5666,1.4445,-1.2663,-1.6725,-2.3028,0.74,0.5166,1.1016,0.1833,0.1987,0.2857,1.2695,0.6335,-0.8262,3.5565,-0.2082,-1.7467,0.1034,-0.7085,-0.1903,2.511,-0.305,-2.0586,-2.2967,-0.3005,0.2839,-1.3968,-0.4862,-0.2035,1.331,-0.4963,-1.5101,-0.6788,-1.3123,-0.4545,1.6421,0.8322,0.7567,-2.2423,2.0505,-0.5922,-0.2637,-0.3065,-0.5679,1.2369,0.3976,0.124,-1.8635,-0.2314,-0.1974,1.401,0.1624,1.1939,1.0098,0.6961,-0.2504,0.2225,-1.016,0.7748,-0.2717,1.4561,-1.1697,0.1117,0.1527,-0.5813,-0.4588,1.6022,-1.2469,-1.4797,2.4705,-0.4959,-0.4208,-0.4146,-0.1103,-0.42,0.7912,0.5504,0.7434,-0.6029,0.8616,0.177,-0.3186,0.2926,-0.3053,-0.7002,-1.0934,1.2596,-0.8148,0.812,0.4189,-0.2318,0.5569,-0.4887,-0.8894,0.0617,-2.1778,1.1934,-0.473,1.2769,-0.5803,0.3003,-0.1417,0.9494,2.4817,-0.7743,1.9,-0.8864,-0.4697,0.6464,-0.1645,-0.5909,0.0551,0.9317,-0.3663,-0.3821,0,-1.3915,0.5298,0.142,0.7284,1.8378,2.8679,2.6876,-1.2532,-0.4683,2.222,-1.8316,0.4891,-0.2915,0.7659,0.0979,-0.9226,1.0181,1.113,3.0362,2.0665,-13.1669,17.3928,-0.9261,0.5773,-0.1351,-1.5016,-0.0612,-1.1099,-2.6187,-2.2532,0.9683,1.458,0.3499,-1.2851,-0.7155,1.1627,-1.3158,2.3066,0.4063,-0.7498,-0.1441,-0.1165,0,2.1872,-0.1187,0.353,0.549,0.1247,1.3079,1.5495,-0.5366,-3.1729,0.0906,-4.3668,3.2274,-3.4527,2.1379,0.7466,-0.1599,0.9909,-0.235,0.6464,0.958,-0.1299,-0.1355,-0.8496,0.2863,1.4399,0.0726,-0.6193,0.5467,0.8804,0.4063,-0.16,0.8147,2.3591,0.055,-1.7618,-0.2609,0.2877,0.3396,0.1577,-0.2707,0.0141,-0.5385,-0.3922,0.5132,-0.9818,-1.0734,1.1203,0.43,-0.0502,0.9804,-0.7256,0.6487,1.2011,-0.6869,1.0813,-0.5811,0.5875,0.4275,0.3931,0.6784,-0.9234,-0.3524,0.2742,-1.0481,0.3557,1.6644,-0.7093,0.4904,-0.4862,0.7039,0.1345,0.7935,0.7336,-2.7402,0.1133,0.6075,1.4388,0.6232,-5.1297,-0.5184,-0.1005,-1.0891,0.1734,3.2222,-1.3221,1.0285,-0.2838,-2.2079,0,1.1213,0.6659,1.3034,0.7737,0.545,1.0177,0.4194,1.0491,0.427,0.2609,0.5578,0.9841,-1.0332,0.205,-0.8863,-0.6024,0.39,-0.4808,0,-1.618,1.0515,-1.0071,0.1066,0.3794,0.2132,-0.7726,-0.2978,-0.3295,-0.0096,-0.1766,-0.0865,-1.4015,1.118,1.3567,1.135,-0.5376,-0.2779,0.3241,0.9155,-1.5896,-1.0359,0.7527,-0.0771,-0.8777,0.6961,-0.0389,-0.7263,0.357,0.1338,0.3846,0.9631,-1.3222,0.0342,1.3195,1.0697,1.2258,1.7128,0.9249,1.0109,0.2176,-0.8198,2.2808,2.0804,-0.5089,1.5636,-0.104,1.2296,-0.8501,-0.3159,1.0167,0.6895,-0.7039,-2.4212,-0.4083,-1.3577,2.435,0.1103,0.622,0.8402,0.2082,0.1708,-4.2177,4.0467,0.5049,1.0158,0.3322,-0.3941,0.5171,-0.4676,-2.3533,-0.4506,-0.1286,-0.708,0.4704,0.7788,0.2144,0.2814,1.9144,-1.7454];
 
@@ -3171,8 +3171,8 @@ def kupiec(exc, T, p):
 
 print(f"Prueba sobre {T} ruedas, de {fechas[VENT].date()} a {fechas[-1].date()}   "
       f"excepciones esperadas al {ALFA*100:.0f} %: {T*(1-ALFA):.1f}")
-print(f"{'modelo':<11}{'N':>4}{'tasa':>10}{'LR_uc':>9}{'p':>9}   veredicto al 5 %")
 #> Prueba sobre 1666 ruedas, de 2019-01-25 a 2025-12-30   excepciones esperadas al 99 %: 16.7
+print(f"{'modelo':<11}{'N':>4}{'tasa':>10}{'LR_uc':>9}{'p':>9}   veredicto al 5 %")
 #> modelo        N      tasa    LR_uc        p   veredicto al 5 %
 for nombre, v in var.items():
     N, pi, lr, p = kupiec(Lt > v, T, 1 - ALFA)
@@ -3188,9 +3188,37 @@ for nombre, v in var.items():
 a, b = Lt > var["historico"], Lt > var["normal"]
 print(f"historico y normal fallan {int((a & b).sum())} ruedas en comun, "
       f"{int((a & ~b).sum())} solo el primero y {int((b & ~a).sum())} solo el segundo")
-print(f"chi2(1) al 5 % = {chi2.ppf(0.95, 1):.4f}")
 #> historico y normal fallan 23 ruedas en comun, 3 solo el primero y 3 solo el segundo
-#> chi2(1) al 5 % = 3.8415`,
+print(f"chi2(1) al 5 % = {chi2.ppf(0.95, 1):.4f}")
+#> chi2(1) al 5 % = 3.8415
+# Dos supuestos de este bloque, medidos.
+# (1) NU = 4.23 sale de la curtosis de las 1 916 ruedas (cap. 4): es la unica
+#     pieza que mira datos posteriores a la rueda que predice. Con la misma
+#     receta, nu = 6 / curtosis de exceso + 4, reestimada en cada ventana; donde
+#     la curtosis de exceso sale negativa la receta no da una t y va la normal.
+var_nu, sin_t = np.empty(T), 0
+for k in range(T):
+    v = L[k:k + VENT]
+    c = v - v.mean()
+    exceso = (c ** 4).mean() / (c ** 2).mean() ** 2 - 3
+    if exceso > 0:
+        nu = 6 / exceso + 4
+        q = t.ppf(ALFA, nu) * np.sqrt((nu - 2) / nu)
+    else:
+        sin_t, q = sin_t + 1, z
+    var_nu[k] = v.mean() + v.std(ddof=1) * q
+N, pi, lr, p = kupiec(Lt > var_nu, T, 1 - ALFA)
+print(f"t con nu reestimado en cada ventana: N = {N}, LR_uc = {lr:.4f}, p = {p:.4f}"
+      f"   ({sin_t} ventanas sin t)")
+#> t con nu reestimado en cada ventana: N = 23, LR_uc = 2.1786, p = 0.1399   (12 ventanas sin t)
+
+# (2) L es la convencion w'r: no es la perdida de ninguna cartera. El fondo que
+#     rebalancea cada rueda pierde -(w' (e^r - 1)), y sobre esa perdida:
+Lx = -(np.expm1(ret.values) @ w) * 100
+vx = np.array([np.quantile(Lx[k:k + VENT], ALFA) for k in range(T)])
+N, pi, lr, p = kupiec(Lx[VENT:] > vx, T, 1 - ALFA)
+print(f"historico sobre el fondo rebalanceado: N = {N}, LR_uc = {lr:.4f}, p = {p:.4f}")
+#> historico sobre el fondo rebalanceado: N = 25, LR_uc = 3.6555, p = 0.0559`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w <- c(0.30, 0.20, 0.25, 0.25)
@@ -3231,8 +3259,8 @@ kupiec <- function(exc, T, p) {
 
 cat(sprintf("Prueba sobre %d ruedas, de %s a %s   excepciones esperadas al %.0f %%: %.1f\\n",
             T, fechas[VENT + 1], fechas[length(fechas)], ALFA * 100, T * (1 - ALFA)))
-cat(sprintf("%-11s%4s%10s%9s%9s   veredicto al 5 %%\\n", "modelo", "N", "tasa", "LR_uc", "p"))
 #> Prueba sobre 1666 ruedas, de 2019-01-25 a 2025-12-30   excepciones esperadas al 99 %: 16.7
+cat(sprintf("%-11s%4s%10s%9s%9s   veredicto al 5 %%\\n", "modelo", "N", "tasa", "LR_uc", "p"))
 #> modelo        N      tasa    LR_uc        p   veredicto al 5 %
 for (nombre in nombres) {
   k <- kupiec(Lt > var[, nombre], T, 1 - ALFA)
@@ -3249,9 +3277,40 @@ for (nombre in nombres) {
 a <- Lt > var[, "historico"]; b <- Lt > var[, "normal"]
 cat(sprintf("historico y normal fallan %d ruedas en comun, %d solo el primero y %d solo el segundo\\n",
             sum(a & b), sum(a & !b), sum(b & !a)))
-cat(sprintf("chi2(1) al 5 %% = %.4f\\n", qchisq(0.95, 1)))
 #> historico y normal fallan 23 ruedas en comun, 3 solo el primero y 3 solo el segundo
-#> chi2(1) al 5 % = 3.8415`,
+cat(sprintf("chi2(1) al 5 %% = %.4f\\n", qchisq(0.95, 1)))
+#> chi2(1) al 5 % = 3.8415
+# Dos supuestos de este bloque, medidos.
+# (1) NU = 4.23 sale de la curtosis de las 1 916 ruedas (cap. 4): es la unica
+#     pieza que mira datos posteriores a la rueda que predice. Con la misma
+#     receta, nu = 6 / curtosis de exceso + 4, reestimada en cada ventana; donde
+#     la curtosis de exceso sale negativa la receta no da una t y va la normal.
+var_nu <- numeric(T); sin_t <- 0
+for (k in 1:T) {
+  v <- L[k:(k + VENT - 1)]
+  c_ <- v - mean(v)
+  exceso <- mean(c_^4) / mean(c_^2)^2 - 3
+  if (exceso > 0) {
+    nu <- 6 / exceso + 4
+    q <- qt(ALFA, nu) * sqrt((nu - 2) / nu)
+  } else {
+    sin_t <- sin_t + 1; q <- z
+  }
+  var_nu[k] <- mean(v) + sd(v) * q
+}
+k <- kupiec(Lt > var_nu, T, 1 - ALFA)
+cat(sprintf("t con nu reestimado en cada ventana: N = %d, LR_uc = %.4f, p = %.4f   (%d ventanas sin t)\\n",
+            k["N"], k["lr"], k["p"], sin_t))
+#> t con nu reestimado en cada ventana: N = 23, LR_uc = 2.1786, p = 0.1399   (12 ventanas sin t)
+
+# (2) L es la convencion w'r: no es la perdida de ninguna cartera. El fondo que
+#     rebalancea cada rueda pierde -(w' (e^r - 1)), y sobre esa perdida:
+Lx <- -as.vector(expm1(diff(log(as.matrix(precios[, acciones])))) %*% w) * 100
+vx <- sapply(1:T, function(k) quantile(Lx[k:(k + VENT - 1)], ALFA, names = FALSE))
+k <- kupiec(Lx[(VENT + 1):length(Lx)] > vx, T, 1 - ALFA)
+cat(sprintf("historico sobre el fondo rebalanceado: N = %d, LR_uc = %.4f, p = %.4f\\n",
+            k["N"], k["lr"], k["p"]))
+#> historico sobre el fondo rebalanceado: N = 25, LR_uc = 3.6555, p = 0.0559`,
         };
 
         const EJ_CHRISTOFFERSEN = {
@@ -3452,10 +3511,12 @@ def z1_z2(Lt, v, e, T, alfa):
     n = int(exc.sum())
     return (Lt[exc] / e[exc]).sum() / n - 1, (Lt * exc / e).sum() / (T * (1 - alfa)) - 1
 
-# Valores criticos: se obtienen por simulacion bajo la distribucion predictiva y
-# van LITERALES, calculados fuera del bloque con 200 000 replicas normales de
-# T = 1666 ruedas. Simular aqui haria que las dos pestanas del capitulo dieran
-# cifras distintas, que es justo lo que la convencion del curso evita.
+# Valores criticos al 5 %: se obtienen por simulacion bajo la distribucion
+# predictiva y van LITERALES, porque simular aqui haria que las dos pestanas
+# dieran cifras distintas. Estos son los de la NORMAL: 200 000 replicas de
+# T = 1666 ruedas con default_rng(2026), (2027) y (2028), que dan Z1 entre
+# 0.0515 y 0.0516 y Z2 entre 0.4216 y 0.4230. Se usan para los cuatro modelos,
+# y para el historico y la t eso es una aproximacion (abajo, lo que cambia).
 C1_95, C2_95 = 0.0515, 0.4217
 
 print(f"{'modelo':<11}{'N':>4}{'Z1':>10}{'critico':>10}{'Z2':>10}{'critico':>10}   veredicto")
@@ -3476,7 +3537,36 @@ z1h, _ = z1_z2(Lt, var["historico"], es["historico"], T, ALFA)
 z1n, _ = z1_z2(Lt, var["normal"], es["normal"], T, ALFA)
 print(f"historico Z1 = {z1h:+.4f} contra normal Z1 = {z1n:+.4f}: "
       f"el segundo se queda {z1n/z1h:.1f} veces mas corto en la cola")
-#> historico Z1 = +0.2487 contra normal Z1 = +0.6107: el segundo se queda 2.5 veces mas corto en la cola`,
+#> historico Z1 = +0.2487 contra normal Z1 = +0.6107: el segundo se queda 2.5 veces mas corto en la cola
+# Bajo la t de 4.23, que es la predictiva del tercer modelo, los criticos son
+# otros (las mismas replicas: Z1 de 0.1640 a 0.1645, Z2 de 0.4467 a 0.4488).
+# Z1 cambia mucho mas que Z2, y el veredicto del t no cambia:
+C1_T, C2_T = 0.164, 0.448
+z1t, z2t = z1_z2(Lt, var["t 4.23"], es["t 4.23"], T, ALFA)
+print(f"t 4.23 con los criticos de la t: Z1 = {z1t:+.4f} contra {C1_T:+.3f}, "
+      f"Z2 = {z2t:+.4f} contra {C2_T:+.3f}")
+#> t 4.23 con los criticos de la t: Z1 = +0.2977 contra +0.164, Z2 = +0.6358 contra +0.448
+
+# El ES de cada ventana del historico es la convencion del cap. 5: el promedio
+# de las ruedas que pasan el VaR. Con 250 ruedas al 99 % la cola pedida es de
+# 2.5 ruedas y se promedian tres. Con el ES exacto del cap. 5, que completa la
+# cola con el VaR:
+m = VENT * (1 - ALFA)
+es_x, n_cola = np.empty(T), set()
+for k in range(T):
+    v, q = L[k:k + VENT], var["historico"][k]
+    n_cola.add(int((v > q).sum()))
+    es_x[k] = (v[v > q].sum() + (m - (v > q).sum()) * q) / m
+z1x, z2x = z1_z2(Lt, var["historico"], es_x, T, ALFA)
+print(f"ruedas sobre el VaR en cada ventana: {sorted(n_cola)};  historico con el ES exacto: "
+      f"Z1 = {z1x:+.4f}, Z2 = {z2x:+.4f}")
+#> ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.1981, Z2 = +0.8699
+
+# Y el ES no es un umbral que se pase con probabilidad 1 - ALFA. Si el modelo
+# fuera cierto, la perdida pasaria su ES con probabilidad
+print(f"P(L > ES): normal {(1 - norm.cdf(norm.pdf(z) / (1 - ALFA))) * 100:.3f} %, "
+      f"t 4.23 {(1 - t.cdf(fac_t / esc, NU)) * 100:.3f} %, contra el 1 % del VaR")
+#> P(L > ES): normal 0.385 %, t 4.23 0.325 %, contra el 1 % del VaR`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w <- c(0.30, 0.20, 0.25, 0.25)
@@ -3521,10 +3611,12 @@ z1_z2 <- function(Lt, v, e, T, alfa) {
     z2 = sum(Lt * exc / e) / (T * (1 - alfa)) - 1)
 }
 
-# Valores criticos: se obtienen por simulacion bajo la distribucion predictiva y
-# van LITERALES, calculados fuera del bloque con 200 000 replicas normales de
-# T = 1666 ruedas. Simular aqui haria que las dos pestanas del capitulo dieran
-# cifras distintas, que es justo lo que la convencion del curso evita.
+# Valores criticos al 5 %: se obtienen por simulacion bajo la distribucion
+# predictiva y van LITERALES, porque simular aqui haria que las dos pestanas
+# dieran cifras distintas. Estos son los de la NORMAL: 200 000 replicas de
+# T = 1666 ruedas con default_rng(2026), (2027) y (2028), que dan Z1 entre
+# 0.0515 y 0.0516 y Z2 entre 0.4216 y 0.4230. Se usan para los cuatro modelos,
+# y para el historico y la t eso es una aproximacion (abajo, lo que cambia).
 C1_95 <- 0.0515; C2_95 <- 0.4217
 
 cat(sprintf("%-11s%4s%10s%10s%10s%10s   veredicto\\n", "modelo", "N", "Z1", "critico", "Z2", "critico"))
@@ -3535,11 +3627,11 @@ for (nombre in mod) {
   mal <- if (zz["z1"] > C1_95 || zz["z2"] > C2_95) "RECHAZA" else "no rechaza"
   cat(sprintf("%-11s%4d%+10.4f%+10.4f%+10.4f%+10.4f   %s\\n", nombre, sum(exc),
               zz["z1"], C1_95, zz["z2"], C2_95, mal))
+}
 #> historico    26   +0.2487   +0.0515   +0.9487   +0.4217   RECHAZA
 #> normal       26   +0.6107   +0.0515   +1.5137   +0.4217   RECHAZA
 #> t 4.23       21   +0.2977   +0.0515   +0.6358   +0.4217   RECHAZA
 #> EWMA 0.94    32   +0.3377   +0.0515   +1.5694   +0.4217   RECHAZA
-}
 
 # Z1 separa lo que Kupiec no puede separar: el historico y el normal fallan el
 # mismo numero de veces y con la misma agrupacion.
@@ -3547,7 +3639,37 @@ z1h <- z1_z2(Lt, var[, "historico"], es[, "historico"], T, ALFA)["z1"]
 z1n <- z1_z2(Lt, var[, "normal"], es[, "normal"], T, ALFA)["z1"]
 cat(sprintf("historico Z1 = %+.4f contra normal Z1 = %+.4f: el segundo se queda %.1f veces mas corto en la cola\\n",
             z1h, z1n, z1n / z1h))
-#> historico Z1 = +0.2487 contra normal Z1 = +0.6107: el segundo se queda 2.5 veces mas corto en la cola`,
+#> historico Z1 = +0.2487 contra normal Z1 = +0.6107: el segundo se queda 2.5 veces mas corto en la cola
+# Bajo la t de 4.23, que es la predictiva del tercer modelo, los criticos son
+# otros (las mismas replicas: Z1 de 0.1640 a 0.1645, Z2 de 0.4467 a 0.4488).
+# Z1 cambia mucho mas que Z2, y el veredicto del t no cambia:
+C1_T <- 0.164; C2_T <- 0.448
+zt <- z1_z2(Lt, var[, "t 4.23"], es[, "t 4.23"], T, ALFA)
+cat(sprintf("t 4.23 con los criticos de la t: Z1 = %+.4f contra %+.3f, Z2 = %+.4f contra %+.3f\\n",
+            zt["z1"], C1_T, zt["z2"], C2_T))
+#> t 4.23 con los criticos de la t: Z1 = +0.2977 contra +0.164, Z2 = +0.6358 contra +0.448
+
+# El ES de cada ventana del historico es la convencion del cap. 5: el promedio
+# de las ruedas que pasan el VaR. Con 250 ruedas al 99 % la cola pedida es de
+# 2.5 ruedas y se promedian tres. Con el ES exacto del cap. 5, que completa la
+# cola con el VaR:
+m <- VENT * (1 - ALFA)
+es_x <- numeric(T); n_cola <- integer(T)
+for (k in 1:T) {
+  v <- L[k:(k + VENT - 1)]; q <- var[k, "historico"]
+  n_cola[k] <- sum(v > q)
+  es_x[k] <- (sum(v[v > q]) + (m - sum(v > q)) * q) / m
+}
+zx <- z1_z2(Lt, var[, "historico"], es_x, T, ALFA)
+cat(sprintf("ruedas sobre el VaR en cada ventana: [%s];  historico con el ES exacto: Z1 = %+.4f, Z2 = %+.4f\\n",
+            paste(sort(unique(n_cola)), collapse = ", "), zx["z1"], zx["z2"]))
+#> ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.1981, Z2 = +0.8699
+
+# Y el ES no es un umbral que se pase con probabilidad 1 - ALFA. Si el modelo
+# fuera cierto, la perdida pasaria su ES con probabilidad
+cat(sprintf("P(L > ES): normal %.3f %%, t 4.23 %.3f %%, contra el 1 %% del VaR\\n",
+            (1 - pnorm(dnorm(z) / (1 - ALFA))) * 100, (1 - pt(fac_t / esc, NU)) * 100))
+#> P(L > ES): normal 0.385 %, t 4.23 0.325 %, contra el 1 % del VaR`,
         };
 
         const EJ_SEMAFORO = {
@@ -3582,8 +3704,9 @@ for k in range(T):
     var["EWMA 0.94"][k] = np.sqrt(s2) * z
 Lt = L[VENT:]
 
-# La tabla del Comite: recargo sobre el multiplicador base de 3, por numero de
-# excepciones en las ULTIMAS 250 ruedas. Cinco tramos en la zona amarilla.
+# La tabla del marco de 1996: recargo sobre el multiplicador minimo de 3, por
+# numero de excepciones en las ULTIMAS 250 ruedas. Cinco tramos en la amarilla.
+# Es la de un BANCO con modelo interno: el fondo mide con el modelo estandar.
 RECARGO = {5: 0.40, 6: 0.50, 7: 0.65, 8: 0.75, 9: 0.85}
 
 def semaforo(N):
@@ -3603,8 +3726,9 @@ for nombre in mod:
     zona, rec = semaforo(N)
     m = 3.00 + rec
     v60 = var[nombre][-60:].mean()                # media movil de 60 ruedas
-    cap = m * v60 * np.sqrt(10) / 100 * W         # a 10 dias, por la raiz del tiempo
-    base = 3.00 * v60 * np.sqrt(10) / 100 * W
+    ayer = var[nombre][-1]                        # el VaR de la ultima rueda
+    cap = max(ayer, m * v60) * np.sqrt(10) / 100 * W    # a 10 dias, por la raiz
+    base = max(ayer, 3.00 * v60) * np.sqrt(10) / 100 * W
     print(f"{nombre:<11}{N:>3}{zona:>11}{m:>7.2f}{v60:>9.4f} %{cap:>12,.0f}{cap-base:>12,.0f}")
 #> historico    7   amarilla   3.65   4.0251 %     371,675      66,189
 #> normal       4      verde   3.00   4.0827 %     309,852           0
@@ -3629,7 +3753,51 @@ for N in (0, 4, 5, 6, 7, 10):
 #>    N =  5   zona amarilla  LR_uc =  1.957   p = 0.1619   Kupiec no rechaza
 #>    N =  6   zona amarilla  LR_uc =  3.555   p = 0.0594   Kupiec no rechaza
 #>    N =  7   zona amarilla  LR_uc =  5.497   p = 0.0190   Kupiec RECHAZA
-#>    N = 10   zona roja      LR_uc = 12.955   p = 0.0003   Kupiec RECHAZA`,
+#>    N = 10   zona roja      LR_uc = 12.955   p = 0.0003   Kupiec RECHAZA
+# El marco vigente (MAR32.9 y MAR33.42) conserva las tres zonas y cambia el
+# multiplicador, que ademas se aplica al ES a diez dias y no al VaR. Con los
+# mismos conteos:
+VIGENTE = {5: 1.70, 6: 1.76, 7: 1.83, 8: 1.88, 9: 1.92}
+for nombre in mod:
+    N = int((Lt[-250:] > var[nombre][-250:]).sum())
+    mv = 1.50 if N <= 4 else VIGENTE.get(N, 2.00)
+    print(f"   {nombre:<11}N = {N}   1996: m = {3 + semaforo(N)[1]:.2f}   vigente: m = {mv:.2f}")
+#>    historico  N = 7   1996: m = 3.65   vigente: m = 1.83
+#>    normal     N = 4   1996: m = 3.00   vigente: m = 1.50
+#>    t 4.23     N = 2   1996: m = 3.00   vigente: m = 1.50
+#>    EWMA 0.94  N = 5   1996: m = 3.40   vigente: m = 1.70
+
+# La paradoja la decide una sola cotizacion. Sin el par defectuoso del 19 y 20
+# de febrero de 2025 (las dos ruedas fuera de la serie), la misma ventana:
+def zona_y_sobrecosto(L):
+    T = len(L) - VENT
+    vh, vn = np.empty(T), np.empty(T)
+    for k in range(T):
+        v = L[k:k + VENT]
+        vh[k] = np.quantile(v, ALFA)
+        vn[k] = v.mean() + v.std(ddof=1) * z
+    for nombre, v in (("historico", vh), ("normal", vn)):
+        N = int((L[VENT:][-250:] > v[-250:]).sum())
+        zona, rec = semaforo(N)
+        sob = rec * v[-60:].mean() * np.sqrt(10) / 100 * W
+        print(f"   {nombre:<11}N = {N}   {zona:<9} m = {3 + rec:.2f}   sobrecosto {sob:>8,.0f}")
+fuera = fechas.isin(pd.to_datetime(["2025-02-19", "2025-02-20"]))
+print("sin el par de febrero:")
+#> sin el par de febrero:
+zona_y_sobrecosto(L[~fuera])
+#>    historico  N = 6   amarilla  m = 3.50   sobrecosto   43,829
+#>    normal     N = 7   amarilla  m = 3.65   sobrecosto   43,062
+
+# Y en pesos todo es la convencion w'r. Sobre la perdida del fondo que
+# rebalancea cada rueda, -(w' (e^r - 1)), el VaR historico da:
+Lx = -(np.expm1(ret.values) @ w) * 100
+vx = np.array([np.quantile(Lx[k:k + VENT], ALFA) for k in range(T)])
+N = int((Lx[VENT:][-250:] > vx[-250:]).sum())
+zona, rec = semaforo(N)
+v60 = vx[-60:].mean() * np.sqrt(10) / 100 * W
+print(f"historico, fondo rebalanceado: N = {N}, m = {3 + rec:.2f}, "
+      f"capital {(3 + rec) * v60:,.0f}, sobrecosto {rec * v60:,.0f}")
+#> historico, fondo rebalanceado: N = 7, m = 3.65, capital 360,089, sobrecosto 64,126`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w <- c(0.30, 0.20, 0.25, 0.25)
@@ -3656,8 +3824,9 @@ for (k in 1:T) {
 }
 Lt <- L[(VENT + 1):length(L)]
 
-# La tabla del Comite: recargo sobre el multiplicador base de 3, por numero de
-# excepciones en las ULTIMAS 250 ruedas. Cinco tramos en la zona amarilla.
+# La tabla del marco de 1996: recargo sobre el multiplicador minimo de 3, por
+# numero de excepciones en las ULTIMAS 250 ruedas. Cinco tramos en la amarilla.
+# Es la de un BANCO con modelo interno: el fondo mide con el modelo estandar.
 RECARGO <- c(\`5\` = 0.40, \`6\` = 0.50, \`7\` = 0.65, \`8\` = 0.75, \`9\` = 0.85)
 
 semaforo <- function(N) {
@@ -3679,15 +3848,16 @@ for (nombre in mod) {
   s <- semaforo(N)
   m <- 3.00 + s$rec
   v60 <- mean(var[(T - 59):T, nombre])            # media movil de 60 ruedas
-  cap <- m * v60 * sqrt(10) / 100 * W             # a 10 dias, por la raiz del tiempo
-  base <- 3.00 * v60 * sqrt(10) / 100 * W
+  ayer <- var[T, nombre]                          # el VaR de la ultima rueda
+  cap <- max(ayer, m * v60) * sqrt(10) / 100 * W  # a 10 dias, por la raiz
+  base <- max(ayer, 3.00 * v60) * sqrt(10) / 100 * W
   cat(sprintf("%-11s%3d%11s%7.2f%9.4f %%%12s%12s\\n", nombre, N, s$zona, m, v60,
               mil(cap), mil(cap - base)))
+}
 #> historico    7   amarilla   3.65   4.0251 %     371,675      66,189
 #> normal       4      verde   3.00   4.0827 %     309,852           0
 #> t 4.23       2      verde   3.00   4.6519 %     353,058           0
 #> EWMA 0.94    5   amarilla   3.40   2.6584 %     228,657      26,901
-}
 
 # El semaforo no es la prueba de Kupiec, y donde discrepan importa.
 cat("con T = 250, la zona de Basilea contra el veredicto de Kupiec al 5 %:\\n")
@@ -3699,13 +3869,67 @@ for (N in c(0, 4, 5, 6, 7, 10)) {
   p <- 1 - pchisq(lr, 1)
   cat(sprintf("   N = %2d   zona %-9s LR_uc = %6.3f   p = %.4f   Kupiec %s\\n",
               N, semaforo(N)$zona, lr, p, if (p < 0.05) "RECHAZA" else "no rechaza"))
+}
 #>    N =  0   zona verde     LR_uc =  5.025   p = 0.0250   Kupiec RECHAZA
 #>    N =  4   zona verde     LR_uc =  0.769   p = 0.3805   Kupiec no rechaza
 #>    N =  5   zona amarilla  LR_uc =  1.957   p = 0.1619   Kupiec no rechaza
 #>    N =  6   zona amarilla  LR_uc =  3.555   p = 0.0594   Kupiec no rechaza
 #>    N =  7   zona amarilla  LR_uc =  5.497   p = 0.0190   Kupiec RECHAZA
 #>    N = 10   zona roja      LR_uc = 12.955   p = 0.0003   Kupiec RECHAZA
-}`,
+# El marco vigente (MAR32.9 y MAR33.42) conserva las tres zonas y cambia el
+# multiplicador, que ademas se aplica al ES a diez dias y no al VaR. Con los
+# mismos conteos:
+VIGENTE <- c(\`5\` = 1.70, \`6\` = 1.76, \`7\` = 1.83, \`8\` = 1.88, \`9\` = 1.92)
+for (nombre in mod) {
+  ult <- (T - 249):T
+  N <- sum(Lt[ult] > var[ult, nombre])
+  mv <- if (N <= 4) 1.50 else if (N <= 9) unname(VIGENTE[as.character(N)]) else 2.00
+  cat(sprintf("   %-11sN = %d   1996: m = %.2f   vigente: m = %.2f\\n",
+              nombre, N, 3 + semaforo(N)$rec, mv))
+}
+#>    historico  N = 7   1996: m = 3.65   vigente: m = 1.83
+#>    normal     N = 4   1996: m = 3.00   vigente: m = 1.50
+#>    t 4.23     N = 2   1996: m = 3.00   vigente: m = 1.50
+#>    EWMA 0.94  N = 5   1996: m = 3.40   vigente: m = 1.70
+
+# La paradoja la decide una sola cotizacion. Sin el par defectuoso del 19 y 20
+# de febrero de 2025 (las dos ruedas fuera de la serie), la misma ventana:
+zona_y_sobrecosto <- function(L) {
+  T <- length(L) - VENT
+  vh <- numeric(T); vn <- numeric(T)
+  for (k in 1:T) {
+    v <- L[k:(k + VENT - 1)]
+    vh[k] <- quantile(v, ALFA, names = FALSE)
+    vn[k] <- mean(v) + sd(v) * z
+  }
+  Lt <- L[(VENT + 1):length(L)]; ult <- (T - 249):T
+  for (nombre in c("historico", "normal")) {
+    v <- if (nombre == "historico") vh else vn
+    N <- sum(Lt[ult] > v[ult])
+    s <- semaforo(N)
+    sob <- s$rec * mean(v[(T - 59):T]) * sqrt(10) / 100 * W
+    cat(sprintf("   %-11sN = %d   %-9s m = %.2f   sobrecosto %8s\\n",
+                nombre, N, s$zona, 3 + s$rec, mil(sob)))
+  }
+}
+fuera <- fechas %in% c("2025-02-19", "2025-02-20")
+cat("sin el par de febrero:\\n")
+#> sin el par de febrero:
+zona_y_sobrecosto(L[!fuera])
+#>    historico  N = 6   amarilla  m = 3.50   sobrecosto   43,829
+#>    normal     N = 7   amarilla  m = 3.65   sobrecosto   43,062
+
+# Y en pesos todo es la convencion w'r. Sobre la perdida del fondo que
+# rebalancea cada rueda, -(w' (e^r - 1)), el VaR historico da:
+Lx <- -as.vector(expm1(diff(log(as.matrix(precios[, acciones])))) %*% w) * 100
+vx <- sapply(1:T, function(k) quantile(Lx[k:(k + VENT - 1)], ALFA, names = FALSE))
+ult <- (T - 249):T
+N <- sum(Lx[(VENT + 1):length(Lx)][ult] > vx[ult])
+s <- semaforo(N)
+v60 <- mean(vx[(T - 59):T]) * sqrt(10) / 100 * W
+cat(sprintf("historico, fondo rebalanceado: N = %d, m = %.2f, capital %s, sobrecosto %s\\n",
+            N, 3 + s$rec, mil((3 + s$rec) * v60), mil(s$rec * v60)))
+#> historico, fondo rebalanceado: N = 7, m = 3.65, capital 360,089, sobrecosto 64,126`,
         };
 
         const EJ_INFORME = {
@@ -3922,8 +4146,8 @@ for nombre in mod:
 #> EWMA 0.94      32    0.0008    0.0237      0.0003  +0.3377  +0.0515   0 de 4
 #> EWMA-t 4.23    23    0.1399    0.0392      0.0401  +0.0974  +0.0515   1 de 4
 
-# Ninguno pasa las cuatro. Que la mejor combinacion siga sin pasar la
-# independencia es el resultado del capitulo, y no un fallo de la busqueda.
+# Ninguno pasa las cuatro, y la combinacion de las dos ideas sigue sin pasar la
+# independencia con el lambda = 0.94 que se fijo antes de mirar.
 _, _, puc, _, pind, _, pcc, z1 = las_tres(Lt > var["EWMA-t 4.23"], es["EWMA-t 4.23"], T, 1-ALFA, ALFA)
 *_, z1e = las_tres(Lt > var["EWMA 0.94"], es["EWMA 0.94"], T, 1-ALFA, ALFA)
 print(f"el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = {puc:.4f}. "
@@ -3931,7 +4155,32 @@ print(f"el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = {puc:.4f}. "
 #> el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.1399. Independencia p = 0.0392, conjunta p = 0.0401 y Z1 = +0.0974 siguen rechazando
 print(f"su Z1 es {z1e/z1:.1f} veces menor que el del EWMA normal, "
       f"y sigue {z1/0.0515:.1f} veces por encima del critico")
-#> su Z1 es 3.5 veces menor que el del EWMA normal, y sigue 1.9 veces por encima del critico`,
+#> su Z1 es 3.5 veces menor que el del EWMA normal, y sigue 1.9 veces por encima del critico
+# Con el critico de Z1 de la t de 4.23 (seccion 4), y no el de la normal, el Z1
+# del EWMA-t pasa:
+print(f"EWMA-t: Z1 = {z1:+.4f} contra el critico de la t, +0.164: "
+      f"{'pasa' if z1 <= 0.164 else 'no pasa'}")
+#> EWMA-t: Z1 = +0.0974 contra el critico de la t, +0.164: pasa
+
+# Y 0.94 no es el unico lambda posible. Buscar otro DESPUES de ver el backtest
+# es elegir el resultado, que es lo que la seccion 1 prohibe; esto es lo que esa
+# busqueda encontraria con el EWMA-t:
+for lam in (0.90, 0.92, 0.94, 0.96):
+    s2 = np.mean(L[:VENT] ** 2)
+    for j in range(VENT):
+        s2 = lam * s2 + (1 - lam) * L[j] ** 2
+    vv, ee = np.empty(T), np.empty(T)
+    for k in range(T):
+        if k:
+            s2 = lam * s2 + (1 - lam) * L[VENT + k - 1] ** 2
+        vv[k], ee[k] = np.sqrt(s2) * esc * tq, np.sqrt(s2) * fac_t
+    N, uc, puc, ind, pind, cc, pcc, z1l = las_tres(Lt > vv, ee, T, 1-ALFA, ALFA)
+    print(f"   lambda = {lam:.2f}: N = {N}, p Kupiec {puc:.4f}, p indep. {pind:.4f}, "
+          f"p conjunta {pcc:.4f}, Z1 {z1l:+.4f}")
+#>    lambda = 0.90: N = 25, p Kupiec 0.0559, p indep. 0.3888, p conjunta 0.1109, Z1 +0.0953
+#>    lambda = 0.92: N = 24, p Kupiec 0.0900, p indep. 0.3561, p conjunta 0.1552, Z1 +0.0966
+#>    lambda = 0.94: N = 23, p Kupiec 0.1399, p indep. 0.0392, p conjunta 0.0401, Z1 +0.0974
+#>    lambda = 0.96: N = 21, p Kupiec 0.3044, p indep. 0.0266, p conjunta 0.0505, Z1 +0.1207`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w <- c(0.30, 0.20, 0.25, 0.25)
@@ -3992,14 +4241,14 @@ for (nombre in mod) {
   pasa <- sum(r["puc"] >= 0.05, r["pind"] >= 0.05, r["pcc"] >= 0.05, r["z1"] <= 0.0515)
   cat(sprintf("%-13s%4d%10.4f%10.4f%12.4f%+9.4f%+9.4f   %d de 4\\n", nombre, r["N"],
               r["puc"], r["pind"], r["pcc"], r["z1"], 0.0515, pasa))
+}
 #> historico      26    0.0336    0.0000      0.0000  +0.2487  +0.0515   0 de 4
 #> t 4.23         21    0.3044    0.0000      0.0000  +0.2977  +0.0515   1 de 4
 #> EWMA 0.94      32    0.0008    0.0237      0.0003  +0.3377  +0.0515   0 de 4
 #> EWMA-t 4.23    23    0.1399    0.0392      0.0401  +0.0974  +0.0515   1 de 4
-}
 
-# Ninguno pasa las cuatro. Que la mejor combinacion siga sin pasar la
-# independencia es el resultado del capitulo, y no un fallo de la busqueda.
+# Ninguno pasa las cuatro, y la combinacion de las dos ideas sigue sin pasar la
+# independencia con el lambda = 0.94 que se fijo antes de mirar.
 r  <- las_tres(Lt > var[, "EWMA-t 4.23"], es[, "EWMA-t 4.23"], T, 1-ALFA, ALFA)
 re <- las_tres(Lt > var[, "EWMA 0.94"], es[, "EWMA 0.94"], T, 1-ALFA, ALFA)
 cat(sprintf("el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = %.4f. Independencia p = %.4f, conjunta p = %.4f y Z1 = %+.4f siguen rechazando\\n",
@@ -4007,7 +4256,32 @@ cat(sprintf("el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = %.4f. Indepen
 #> el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.1399. Independencia p = 0.0392, conjunta p = 0.0401 y Z1 = +0.0974 siguen rechazando
 cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f veces por encima del critico\\n",
             re["z1"] / r["z1"], r["z1"] / 0.0515))
-#> su Z1 es 3.5 veces menor que el del EWMA normal, y sigue 1.9 veces por encima del critico`,
+#> su Z1 es 3.5 veces menor que el del EWMA normal, y sigue 1.9 veces por encima del critico
+# Con el critico de Z1 de la t de 4.23 (seccion 4), y no el de la normal, el Z1
+# del EWMA-t pasa:
+cat(sprintf("EWMA-t: Z1 = %+.4f contra el critico de la t, +0.164: %s\\n",
+            r["z1"], if (r["z1"] <= 0.164) "pasa" else "no pasa"))
+#> EWMA-t: Z1 = +0.0974 contra el critico de la t, +0.164: pasa
+
+# Y 0.94 no es el unico lambda posible. Buscar otro DESPUES de ver el backtest
+# es elegir el resultado, que es lo que la seccion 1 prohibe; esto es lo que esa
+# busqueda encontraria con el EWMA-t:
+for (lam in c(0.90, 0.92, 0.94, 0.96)) {
+  s2 <- mean(L[1:VENT]^2)
+  for (j in 1:VENT) s2 <- lam * s2 + (1 - lam) * L[j]^2
+  vv <- numeric(T); ee <- numeric(T)
+  for (k in 1:T) {
+    if (k > 1) s2 <- lam * s2 + (1 - lam) * L[VENT + k - 1]^2
+    vv[k] <- sqrt(s2) * esc * tq; ee[k] <- sqrt(s2) * fac_t
+  }
+  rl <- las_tres(Lt > vv, ee, T, 1-ALFA, ALFA)
+  cat(sprintf("   lambda = %.2f: N = %d, p Kupiec %.4f, p indep. %.4f, p conjunta %.4f, Z1 %+.4f\\n",
+              lam, rl["N"], rl["puc"], rl["pind"], rl["pcc"], rl["z1"]))
+}
+#>    lambda = 0.90: N = 25, p Kupiec 0.0559, p indep. 0.3888, p conjunta 0.1109, Z1 +0.0953
+#>    lambda = 0.92: N = 24, p Kupiec 0.0900, p indep. 0.3561, p conjunta 0.1552, Z1 +0.0966
+#>    lambda = 0.94: N = 23, p Kupiec 0.1399, p indep. 0.0392, p conjunta 0.0401, Z1 +0.0974
+#>    lambda = 0.96: N = 21, p Kupiec 0.3044, p indep. 0.0266, p conjunta 0.0505, Z1 +0.1207`,
         };
 
 
@@ -4019,6 +4293,52 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
            relativa, pero `lineaCorrecta` va por lenguaje igual: la
            numeración cambia con el preámbulo.
         ============================================================ */
+        const EJ_FUGA = {
+            python: `import numpy as np
+import pandas as pd
+from arch import arch_model
+from scipy.stats import chi2, t
+
+precios  = pd.read_csv("datos/bvc_diario.csv", parse_dates=["fecha"], index_col="fecha")
+acciones = ["ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL"]
+w  = np.array([0.30, 0.20, 0.25, 0.25])
+rp = (np.log(precios[acciones]).diff().dropna().values @ w) * 100
+L  = -rp                                          # perdidas, en %
+
+# El GARCH(1,1) con innovaciones t del capitulo 2, ajustado con las 1 916 ruedas
+# y "validado" sobre esas mismas 1 916: cada VaR conoce el futuro.
+aj = arch_model(rp, mean="Constant", vol="GARCH", p=1, q=1, dist="t").fit(disp="off")
+mu, nu = aj.params["mu"], aj.params["nu"]
+var = -mu + aj.conditional_volatility * np.sqrt((nu - 2) / nu) * t.ppf(0.99, nu)
+
+N, T = int((L > var).sum()), len(L)
+pi = N / T
+lr = -2 * ((T - N) * np.log(0.99) + N * np.log(0.01) - (T - N) * np.log(1 - pi) - N * np.log(pi))
+print(f"en muestra: {N} excepciones de {T}, esperadas {T * 0.01:.2f}; Kupiec p = {1 - chi2.cdf(lr, 1):.4f}")
+#> en muestra: 18 excepciones de 1916, esperadas 19.16; Kupiec p = 0.7879`,
+            r: `suppressPackageStartupMessages(library(rugarch))
+precios  <- read.csv("datos/bvc_diario.csv")
+acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
+w  <- c(0.30, 0.20, 0.25, 0.25)
+rp <- as.vector(diff(log(as.matrix(precios[, acciones]))) %*% w) * 100
+L  <- -rp                                         # perdidas, en %
+
+# El GARCH(1,1) con innovaciones t del capitulo 2, ajustado con las 1 916 ruedas
+# y "validado" sobre esas mismas 1 916: cada VaR conoce el futuro.
+esp <- ugarchspec(variance.model = list(model = "sGARCH", garchOrder = c(1, 1)),
+                  mean.model     = list(armaOrder = c(0, 0), include.mean = TRUE),
+                  distribution.model = "std")
+aj <- ugarchfit(esp, rp, solver = "hybrid")
+mu <- coef(aj)["mu"]; nu <- coef(aj)["shape"]
+var <- -mu + as.vector(sigma(aj)) * sqrt((nu - 2) / nu) * qt(0.99, nu)
+
+N <- sum(L > var); T <- length(L)
+pi <- N / T
+lr <- -2 * ((T - N) * log(0.99) + N * log(0.01) - (T - N) * log(1 - pi) - N * log(pi))
+cat(sprintf("en muestra: %d excepciones de %d, esperadas %.2f; Kupiec p = %.4f\\n", N, T, T * 0.01, 1 - pchisq(lr, 1)))
+#> en muestra: 18 excepciones de 1916, esperadas 19.16; Kupiec p = 0.7879`,
+        };
+
         const IA_CONTEO_CUADRA = {
             python: [
                 'import numpy as np',
@@ -4143,11 +4463,12 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
         const PortadaSection = () => (
             <>
                 <Motivacion icon="fa-gavel"
-                    gancho="El modelo falló nueve veces en un año cuando debía fallar dos y media. ¿Es un mal modelo o fue un mal año? Hay una prueba para eso, y del resultado depende cuánto capital exige el regulador.">
+                    gancho="El modelo falló nueve veces en un año cuando debía fallar dos y media. ¿Es un mal modelo o fue un mal año? Hay una prueba para eso, y en un banco del resultado dependería cuánto capital le cobra el supervisor.">
                     El capítulo 4 entregó un número y el 5 entregó otro mejor. Ninguno de los dos vino
                     con una garantía. Este capítulo la pide: pone a prueba, rueda a rueda, el VaR que
                     el fondo habría reportado durante los últimos siete años, y decide si sus fallos
-                    son compatibles con lo que prometía. La respuesta cuesta 66 189 millones de pesos.
+                    son compatibles con lo que prometía. La respuesta tiene precio: a un banco con este
+                    portafolio, el historial del último año le costaría 66 189 millones de capital.
                 </Motivacion>
 
                 <NivelIA nivel={CONFIG.nivelIA}
@@ -4177,11 +4498,23 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
                     haberse roto unas <strong>16,7 veces</strong>. Se rompió <strong>26</strong>.
                 </Box>
 
+                <Box type="warn" label="Tres convenciones heredadas y una excepción declarada">
+                    Las pérdidas son la <strong>convención w′r</strong> de los capítulos 1, 4 y 5: el
+                    promedio ponderado de los rendimientos logarítmicos, que no es la pérdida de
+                    ninguna cartera, y las cifras en pesos la multiplican por 800 000. Medida sobre el
+                    fondo que rebalancea cada rueda, la conclusión que más se repite aquí cambia: Kupiec
+                    deja de rechazar el VaR histórico (sección 2). El ES de cada ventana es la
+                    convención del capítulo 5, el promedio de las ruedas que pasan el VaR. Y la
+                    convención que nace aquí —el VaR de cada rueda se reestima con las 250 anteriores,
+                    nunca con la muestra completa— tiene una excepción: los grados de libertad del
+                    modelo t, que son los 4,23 del panel entero.
+                </Box>
+
                 <Timeline eventos={[
-                    { year: '1995', text: 'Kupiec publica la prueba de proporción de fallos. Es una razón de verosimilitud de una línea y sigue siendo el primer control que corre cualquier área de riesgo.' },
-                    { year: '1996', text: 'La enmienda de riesgo de mercado de Basilea autoriza modelos internos y, con ellos, inventa la zona semáforo: el supervisor no audita el modelo, audita su historial de fallos.' },
-                    { year: '1998', text: 'Christoffersen añade la pregunta que a Kupiec le falta: no basta con fallar el número correcto de veces, hay que fallar en desorden. Su prueba de independencia es la sección 3.' },
-                    { year: '2014', text: 'Acerbi y Székely resuelven el backtesting del ES con dos estadísticos que no necesitan elicitabilidad. Sin ellos, el cambio de medida del capítulo 5 se quedaba sin control.' },
+                    { year: '1995', text: <>Kupiec propone contrastar la proporción de fallos del VaR con una razón de verosimilitud contra la chi-cuadrado de un grado de libertad <Cita k="kupiec1995" loc="doc. de trabajo FEDS 95-24, pp. 19 y 23" />. Es la sección 2.</> },
+                    { year: '1996', text: <>La enmienda de riesgo de mercado de Basilea autoriza los modelos internos, con aprobación del supervisor <Cita k="bcbs1996mercado" loc="p. 3, párr. 10, y p. 38, B.1" />, y el documento de backtesting publicado a la vez clasifica en tres zonas por colores el resultado del backtesting, el número de excepciones <Cita k="bcbs1996backtesting" loc="sec. I, p. 1, y sec. III(a), p. 5" />.</> },
+                    { year: '1998', text: 'Christoffersen publica las pruebas de independencia y de cobertura condicional: la pregunta que el conteo no hace es si los fallos llegan sin avisar. Son la sección 3.' },
+                    { year: '2014', text: <>Acerbi y Székely proponen tres pruebas para el ES que no pasan por la elicitabilidad <Cita k="acerbi2014" loc="p. 76" />. Dos de ellas, Z₁ y Z₂, son la sección 4.</> },
                 ]} />
             </>
         );
@@ -4221,16 +4554,20 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
                     caro del oficio: ajustar el modelo sobre la muestra completa y después contar
                     excepciones sobre esa misma muestra produce un backtest que casi siempre pasa,
                     porque el modelo ya vio los días malos. Todos los bloques de este capítulo
-                    reestiman el VaR <strong>1 666 veces</strong>, una por rueda, con las 250
-                    anteriores. Es el mismo error que en la unidad 3 volverá a aparecer, con el mismo nombre,
-                    cuando aparezca en un modelo de crédito.
+                    reestiman el VaR <strong>1 666 veces</strong>, una por rueda: la media, la
+                    desviación y la varianza del EWMA salen de las 250 anteriores. Hay una sola pieza
+                    que no: los grados de libertad del modelo t, que son los 4,23 que el capítulo 4
+                    midió sobre las 1 916 ruedas. Es una excepción declarada, y la sección 2 mide lo
+                    que cuesta. El mismo error volverá a aparecer en la unidad 3, en un modelo de
+                    crédito.
                 </Box>
 
                 <h3>Por qué 250 ruedas y por qué el 99 %</h3>
                 <p>
-                    Las dos cifras son convención regulatoria, no resultado estadístico. El marco de
-                    Basilea fija <strong>un año de observaciones</strong> —250 ruedas hábiles— como
-                    ventana de prueba y el <strong>99 %</strong> como nivel del VaR que se contrasta.
+                    Las dos cifras son decisiones del Comité de Basilea, no resultados estadísticos:
+                    el <strong>99 %</strong> es el nivel que la enmienda de 1996 le pide al VaR, y las{' '}
+                    <strong>250 ruedas</strong> son los últimos doce meses, una ventana que equilibra
+                    tener muchas observaciones con probar a menudo <Cita k="bcbs1996backtesting" loc="sec. II, pp. 2, 4 y 5" />.
                     La consecuencia es incómoda y conviene verla desde el principio: con 250 ruedas al
                     99 % lo esperado son <strong>dos excepciones y media</strong>, y una muestra de
                     dos y media no distingue casi nada. La sección 5 lo cuantifica; por ahora basta con
@@ -4240,15 +4577,18 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
 
                 <Ejercicio tipo="R2">
                     <MCQ
-                        pregunta="Un área de riesgo estima el GARCH del capítulo 2 sobre las 1 916 ruedas del panel, calcula con él la volatilidad de cada día y cuenta cuántas veces la pérdida superó el VaR resultante. Obtiene 19 excepciones de 1 916, casi exactamente el 1 %. ¿Qué está mal?"
+                        pregunta="Un área de riesgo estima el GARCH del capítulo 2 sobre las 1 916 ruedas del panel, calcula con él la volatilidad de cada día y cuenta cuántas veces la pérdida superó el VaR resultante. Obtiene 18 excepciones de 1 916, con 19,16 esperadas, y Kupiec no la rechaza. ¿Qué está mal?"
                         opciones={[
-                            { texto: 'Que el GARCH se ajustó con la muestra completa, así que el VaR de cada rueda usa información posterior a esa rueda.', correcta: true, justificacion: 'Esta pregunta es la razón de ser de la tercera convención declarada del curso: el backtest reestima el modelo rueda a rueda con las 250 anteriores, nunca sobre la muestra completa. El modelo ya vio marzo de 2020 cuando predijo marzo de 2020. Con esa fuga cualquier modelo parece calibrado, y este da 0,99 % clavado. Reestimando de verdad, el VaR histórico da 26 excepciones sobre 1 666 ruedas —1,56 %— y Kupiec lo rechaza con LR_uc = 4,5175. La convención se hereda entera en el capítulo 14, donde el mismo error aparece al validar el modelo de crédito y cuesta lo mismo: un modelo que se valida solo.' },
-                            { texto: 'Nada: 19 de 1 916 es 0,99 %, que es lo prometido, y el GARCH está bien especificado según el capítulo 2.', correcta: false },
+                            { texto: 'Que el GARCH se ajustó con la muestra completa, así que el VaR de cada rueda usa información posterior a esa rueda.', correcta: true, justificacion: 'Esta pregunta es la razón de ser de la tercera convención declarada del curso: el backtest reestima el modelo rueda a rueda con las 250 anteriores, nunca sobre la muestra completa. El modelo ya vio marzo de 2020 cuando predijo marzo de 2020. Con esa fuga el modelo parece calibrado: 0,94 % y p = 0,79, como imprime el bloque de abajo con arch y con rugarch. Reestimando de verdad, el VaR histórico da 26 excepciones sobre 1 666 ruedas —1,56 %— y Kupiec lo rechaza con LR_uc = 4,5175. La misma regla valdrá para el modelo de crédito de la unidad 3, porque el error es el mismo: un modelo que se valida solo.' },
+                            { texto: 'Nada: 18 de 1 916 es 0,94 %, casi lo prometido, y el GARCH está bien especificado según el capítulo 2.', correcta: false },
                             { texto: 'Que 1 916 ruedas son demasiadas: el marco de Basilea exige exactamente 250 y una ventana más larga infla artificialmente el número de excepciones.', correcta: false },
                             { texto: 'Que la volatilidad condicional del GARCH no sirve para calcular un VaR: solo el VaR histórico admite backtesting porque no supone ninguna distribución.', correcta: false },
                         ]}
                     />
                 </Ejercicio>
+
+                <CodeTabs titulo="El GARCH del capítulo 2, validado sobre su propia muestra" bloques={EJ_FUGA}
+                    nota="Es el caso de la pregunta: el modelo se ajusta con las 1 916 ruedas y el VaR de cada día se calcula con esa misma volatilidad condicional. Las dos librerías dan 18 excepciones. Que Kupiec no rechace no dice nada del modelo: dice que el modelo ya había visto los días malos." />
 
                 <OrdenaPasos
                     titulo="R5 · El orden de un backtesting"
@@ -4256,8 +4596,8 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
                     pasos={[
                         'Fijar por política el modelo, el nivel, la ventana de estimación y el horizonte, y dejarlos por escrito antes de calcular ningún VaR',
                         'Declarar de antemano, sobre ese modelo y ese nivel ya fijados, qué pruebas se aplicarán y con qué nivel de significancia se rechazará, para no elegirlas después de ver los resultados',
-                        'Diagnosticar el panel de precios con el que se va a estimar esa ventana —ruedas sin variación, cotizaciones defectuosas, huecos— y documentar qué se hace con cada anomalía',
-                        'Reestimar el VaR rueda a rueda usando únicamente información anterior a cada rueda, y guardar la serie completa de predicciones',
+                        'Con las pruebas ya declaradas, diagnosticar el panel de precios con el que se va a estimar esa ventana —ruedas sin variación, cotizaciones defectuosas, huecos— y documentar qué se hace con cada anomalía',
+                        'Sobre el panel ya diagnosticado, reestimar el VaR rueda a rueda usando únicamente información anterior a cada rueda, y guardar la serie completa de predicciones',
                         'Marcar las excepciones comparando la pérdida realizada de cada rueda con el VaR que se había predicho para ella',
                         'Contrastar la frecuencia de excepciones con la prueba de cobertura incondicional',
                         'Contrastar su independencia y, con las dos, la prueba conjunta de cobertura condicional',
@@ -4265,7 +4605,7 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
                         'Documentar, para el expediente que acompaña esos tres veredictos, cada excepción con su fecha, su magnitud y su causa, separando el fallo del modelo del dato defectuoso',
                         'Decidir y dejar escrita la acción: recalibrar, cambiar de modelo, o sostenerlo con argumentos',
                     ]}
-                    pista="Dos trampas. La primera es el paso de las pruebas y el nivel de significancia: elegirlas después de ver los resultados es elegir el veredicto, y con cuatro pruebas disponibles la tentación es reportar la que pase: aquí el paramétrico t pasa una —y es el que peor agrupa—, mientras que el histórico y el EWMA no pasan ninguna. La segunda es el diagnóstico del panel, que va antes de cualquier cálculo y no cuando un número salga raro: sobre este fondo, una sola cotización defectuosa —el par del 19 y 20 de febrero de 2025— mueve la p de Kupiec de 0,0336 a 0,0552, es decir, cruza el 5 % en la dirección que le conviene a quien reporta."
+                    pista="Dos trampas. Hay una decisión que, tomada después de ver los resultados, elige el veredicto: con cuatro pruebas disponibles, la tentación es reportar la que pase. Y hay una revisión que, hecha cuando un número sale raro, llega tarde: sobre este fondo, una sola cotización defectuosa —el par del 19 y 20 de febrero de 2025— mueve la p de Kupiec de 0,0336 a 0,0552, es decir, cruza el 5 % en la dirección que le conviene a quien reporta."
                 />
             </>
         );
@@ -4321,14 +4661,15 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
                         los que dicen que sí y los que dicen que el año fue raro. Ninguno de los dos
                         bandos trae un criterio. El modelo sí lo dio: dijo que cada rueda tenía
                         exactamente un 1 % de romperse, y de ahí se deduce con qué probabilidad se ven
-                        26 fallos si eso es cierto. Kupiec lo puso en una línea de código en 1995.
+                        26 fallos si eso es cierto. Kupiec lo convirtió en una prueba en
+                        1995 <Cita k="kupiec1995" loc="doc. de trabajo FEDS 95-24, p. 23" />.
                     </Motivacion>
 
                     <h3>La razón de verosimilitud, en cuatro pasos</h3>
                     <p>
                         Si las excepciones son independientes y cada una ocurre con probabilidad{' '}
                         <em>p</em> = 1 − α, el número de excepciones en <em>T</em> ruedas es una
-                        binomial. La prueba compara la verosimilitud de lo observado bajo la tasa{' '}
+                        binomial <Cita k="kupiec1995" loc="doc. de trabajo FEDS 95-24, pp. 6–7 y 23" />. La prueba compara la verosimilitud de lo observado bajo la tasa{' '}
                         <strong>prometida</strong> con la verosimilitud bajo la tasa{' '}
                         <strong>observada</strong>, que es la que mejor explica los datos.
                     </p>
@@ -4350,16 +4691,16 @@ cat(sprintf("su Z1 es %.1f veces menor que el del EWMA normal, y sigue %.1f vece
                             },
                             {
                                 eq: <Eq>{'$$\\begin{gathered} LR_{uc} \\;\\xrightarrow{d}\\; \\chi^2_1 \\\\[2pt] \\text{rechazo al 5 \\% si } LR_{uc} > 3{,}8415 \\end{gathered}$$'}</Eq>,
-                                porque: 'Es el teorema de Wilks: menos dos veces el logaritmo de un cociente de verosimilitudes con una restricción converge a una chi-cuadrado con un grado de libertad. «Converge» es la palabra que importa: con T = 250 la aproximación es mala en la cola, y esa es una de las razones por las que el marco de Basilea no usa la prueba directamente sino una tabla de conteos, que es la sección 5.',
+                                porque: 'Es el teorema de Wilks: menos dos veces el logaritmo de un cociente de verosimilitudes con una restricción converge a una chi-cuadrado con un grado de libertad. Converge si las excepciones son independientes, que es la hipótesis del primer paso: si se agrupan, el estadístico deja de ser una χ²₁ y el 5 % deja de ser el 5 %. Y con T = 250 el estadístico es discreto y la aproximación, mala en la cola. El marco de Basilea no usa esta prueba sino una tabla de conteos hecha con la binomial exacta: es la sección 5.',
                             },
                         ]}
                         cierre="El estadístico es simétrico y eso a veces sorprende: un modelo que en 250 ruedas no falla NUNCA da LR_uc = 5,025 y se rechaza al 5 %, igual que uno que falla siete veces. Un VaR que nunca se rompe está inmovilizando capital de más, y la prueba lo detecta. El semáforo de Basilea, en cambio, lo pinta de verde."
                     />
 
                     <CodeTabs titulo="Kupiec sobre los cuatro modelos del curso" bloques={EJ_KUPIEC}
-                        nota="Los cuatro VaR salen de los capítulos anteriores: el histórico y los dos paramétricos del capítulo 4 y el EWMA con λ = 0,94 del capítulo 2. Ninguno se ajusta con datos posteriores a la rueda que predice." />
+                        nota="Los cuatro VaR salen de los capítulos anteriores: el histórico y los dos paramétricos del capítulo 4 y el EWMA con λ = 0,94 del capítulo 2. Todos se reestiman con las 250 ruedas anteriores a la que predicen, salvo los grados de libertad del t (sección 1). Las dos últimas líneas miden dos supuestos. Con ν reestimado en cada ventana el t falla 23 veces y no 21, y Kupiec sigue sin rechazarlo (p = 0,1399). Y sobre la pérdida del fondo rebalanceado, que no es la convención w′r, el histórico falla 25 veces y Kupiec deja de rechazarlo (p = 0,0559): el rechazo del histórico es por poco, y depende de la convención." />
 
-                    <ChartFrame id="cap6-excepciones" height="chart-h-420"
+                    <ChartFrame id="cap6-excepciones" height="chart-h-420" fuente={{ propia: true, children: 'con los cierres ajustados del panel congelado del curso (datos/bvc_diario.csv)' }}
                         caption="Las 1 666 ruedas de prueba con el VaR histórico al 99 % que el fondo habría reportado cada día y las 26 ruedas en que se rompió. Dos cosas se ven aquí y no en la tabla: que el VaR sube DESPUÉS de las pérdidas grandes y no antes —la línea escala en marzo de 2020 cuando el daño ya está hecho— y que las cruces rojas no están repartidas, sino apiladas en tres racimos. La segunda es la sección 3." />
 
                     <Box type="warn" label="Dos modelos, el mismo veredicto, distintos días">
@@ -4414,7 +4755,7 @@ pi <- N / T
                             opciones={[
                                 { texto: 'Que el modelo es excelente: cero excepciones es el mejor resultado posible y LR_uc vale cero cuando no hay fallos.', correcta: false },
                                 { texto: 'Que la prueba no se puede aplicar, porque con N = 0 el logaritmo de la tasa observada no está definido y el estadístico es infinito.', correcta: false },
-                                { texto: 'Que LR_uc = 5,025 y el modelo se rechaza al 5 %: la prueba es simétrica y cero fallos son tan incompatibles con el 1 % como siete.', correcta: true, justificacion: 'La simetría es lo que casi nadie espera: LR_uc = 5,025 contra un crítico de 3,84, así que cero excepciones se rechaza igual que siete. Lo que el rechazo dice es que el VaR está sobreestimado y que el fondo inmoviliza capital que no necesita. Y el capítulo añade la ironía cara — el semáforo de Basilea absuelve ese cero y le cobra el multiplicador mínimo, mientras empieza a cobrar recargo en la quinta excepción, donde Kupiec da p = 0,1619 y no rechaza nada—. Las dos herramientas discrepan en los dos extremos. Conviene saber que el rechazo es del estadístico asintótico: la binomial exacta da p = 0,19 y no rechazaría, y esa discrepancia con solo 250 ruedas es una de las razones por las que Basilea no usa la prueba sino una tabla de conteos.' },
+                                { texto: 'Que LR_uc = 5,025 y el modelo se rechaza al 5 %: la prueba es simétrica y cero fallos son tan incompatibles con el 1 % como siete.', correcta: true, justificacion: 'La simetría es lo que casi nadie espera: LR_uc = 5,025 contra un crítico de 3,84, así que cero excepciones se rechaza igual que siete. Lo que el rechazo dice es que el VaR está sobreestimado y que el fondo inmoviliza capital que no necesita. Y el capítulo añade la ironía cara — el semáforo de Basilea absuelve ese cero y le cobra el multiplicador mínimo, mientras empieza a cobrar recargo en la quinta excepción, donde Kupiec da p = 0,1619 y no rechaza nada—. Las dos herramientas discrepan en los dos extremos. Conviene saber que el rechazo es del estadístico asintótico: la binomial exacta no rechazaría, porque cero fallos en 250 ruedas tienen probabilidad 0,99²⁵⁰ = 0,081, y la tabla de conteos de Basilea, que es la sección 5, se construye con esa misma binomial exacta.' },
                                 { texto: 'Que el resultado es compatible con el 1 % prometido, porque lo esperado son 2,5 excepciones y cero está a menos de una desviación de esa cifra.', correcta: false },
                             ]}
                         />
@@ -4476,7 +4817,7 @@ pi <- N / T
 
                     <h3>Independencia: la excepción de ayer no puede predecir la de hoy</h3>
                     <p>
-                        La hipótesis se formula sobre una cadena de Markov de dos estados. Sea{' '}
+                        La alternativa se formula sobre una cadena de Markov de dos estados. Sea{' '}
                         <em>π</em><sub>01</sub> la probabilidad de que hoy haya excepción dado que ayer
                         no la hubo, y <em>π</em><sub>11</sub> la de que la haya dado que ayer sí. Si
                         las excepciones son independientes, las dos son la misma:
@@ -4495,21 +4836,48 @@ pi <- N / T
 
                     <Eq>{'$$\\begin{aligned} LR_{ind} &= -2\\ln\\frac{(1-\\pi)^{n_{00}+n_{10}}\\,\\pi^{\\,n_{01}+n_{11}}}{(1-\\pi_{01})^{n_{00}}\\pi_{01}^{\\,n_{01}}(1-\\pi_{11})^{n_{10}}\\pi_{11}^{\\,n_{11}}} \\\\[4pt] &\\xrightarrow{d}\\; \\chi^2_1 \\end{aligned}$$'}</Eq>
 
+
+                    <Derivacion
+                        titulo="De la matriz de transición a LR_ind"
+                        pasos={[
+                            {
+                                eq: <Eq>{'$$L_1 = (1-\\pi_{01})^{n_{00}}\\,\\pi_{01}^{\\,n_{01}}\\,(1-\\pi_{11})^{n_{10}}\\,\\pi_{11}^{\\,n_{11}}$$'}</Eq>,
+                                porque: 'La verosimilitud libre. Cada una de las T − 1 transiciones se cuenta según el día del que arranca: es el producto de dos binomiales, una para los días que siguen a una rueda tranquila y otra para los que siguen a una excepción.',
+                            },
+                            {
+                                eq: <Eq>{'$$\\hat{\\pi}_{01} = \\frac{n_{01}}{n_{00}+n_{01}} \\qquad \\hat{\\pi}_{11} = \\frac{n_{11}}{n_{10}+n_{11}}$$'}</Eq>,
+                                porque: 'Cada probabilidad se estima con su propia fila de la matriz, igual que la tasa de Kupiec. Sobre el histórico, 21/1 639 = 1,28 % y 5/26 = 19,23 %.',
+                            },
+                            {
+                                eq: <Eq>{'$$\\begin{gathered} L_0 = (1-\\hat{\\pi})^{n_{00}+n_{10}}\\,\\hat{\\pi}^{\\,n_{01}+n_{11}} \\\\[4pt] \\hat{\\pi} = \\frac{n_{01}+n_{11}}{T-1} \\end{gathered}$$'}</Eq>,
+                                porque: 'Bajo la hipótesis nula las dos filas comparten una sola probabilidad, y se estima juntándolas. Sobre el histórico, 26/1 665 = 1,56 %. Es la tasa de Kupiec, pero contada sobre las transiciones y no sobre las ruedas.',
+                            },
+                            {
+                                eq: <Eq>{'$$LR_{ind} = -2\\ln\\frac{L_0}{L_1} \\;\\xrightarrow{d}\\; \\chi^2_1$$'}</Eq>,
+                                porque: 'Una sola restricción, π₀₁ = π₁₁, y por eso un grado de libertad. Sobre el histórico vale 17,6911, contra un crítico de 3,8415.',
+                            },
+                        ]}
+                        cierre="La tasa común se estima sobre las T − 1 transiciones. Por eso la suma con LR_uc solo es exactamente la razón conjunta si LR_uc se calcula también sobre ellas, que es lo que dice el recuadro de abajo."
+                    />
+
                     <Box type="info" label="La prueba conjunta es una suma, y eso no es casualidad">
-                        Christoffersen observó que las dos hipótesis —la tasa correcta y la
-                        independencia— son restricciones separadas sobre el mismo modelo, así que sus
-                        estadísticos se suman y los grados de libertad también:{' '}
+                        Las dos hipótesis —la tasa correcta y la independencia— son restricciones
+                        separadas sobre la misma cadena, así que sus estadísticos se suman y los grados
+                        de libertad también:{' '}
                         <strong>LR_cc = LR_uc + LR_ind</strong>, con
                         distribución χ² de <strong>dos</strong> grados de libertad y valor crítico
                         5,9915 al 5 %. La suma es lo que hace que la prueba conjunta sea más que la
                         yuxtaposición de las otras dos: un modelo puede pasar las dos por separado con
-                        holgura corta y fallar la conjunta.
+                        holgura corta y fallar la conjunta. La suma es exacta si las dos razones se
+                        calculan sobre las mismas T − 1 transiciones; los bloques de este capítulo
+                        calculan LR_uc sobre las T ruedas, así que su LR_cc es la suma de los dos
+                        estadísticos y una aproximación de la razón conjunta.
                     </Box>
 
                     <CodeTabs titulo="Christoffersen sobre los mismos cuatro modelos" bloques={EJ_CHRISTOFFERSEN}
                         nota="La columna π₁₁ es la que hay que mirar. Bajo independencia debería parecerse a π₀₁, y en los cuatro modelos es entre cinco y veinticinco veces mayor: haber fallado ayer es, con mucho, el mejor predictor de fallar hoy." />
 
-                    <ChartFrame id="cap6-agrupamiento" height="chart-h-360"
+                    <ChartFrame id="cap6-agrupamiento" height="chart-h-360" fuente={{ propia: true, children: 'con los cierres ajustados del panel congelado del curso (datos/bvc_diario.csv)' }}
                         caption="Los 25 huecos entre las 26 excepciones del VaR histórico, contra los que cabría esperar si fueran independientes —en cuyo caso el hueco sería geométrico con la tasa observada—. Cinco pares de excepciones consecutivas donde se esperaban 0,4, y solo cuatro huecos en la franja de 21 a 100 ruedas donde se esperaban 13. El modelo no falla poco ni mucho: falla a rachas." />
 
                     <TablaResultados
@@ -4517,9 +4885,9 @@ pi <- N / T
                         subtitulo="1 666 ruedas de prueba · VaR al 99 % · ventana de estimación de 250"
                         columnas={['Modelo', 'N', 'p de Kupiec', 'p de independencia', 'p conjunta']}
                         filas={[
-                            { celdas: ['Histórico 250', '26', { v: '0,0336', lee: 'Rechaza por poco. Diez excepciones de más en siete años bastan para descartar la tasa del 1 %, pero la p está lo bastante cerca del umbral como para que una sola rueda la cruce: quitando el par defectuoso de febrero de 2025 sube a 0,0552 y deja de rechazar.' }, { v: '0,0000', lee: 'Rechaza sin ambigüedad. LR_ind = 17,6911 contra un valor crítico de 3,8415. Tras una excepción, la probabilidad de otra al día siguiente pasa del 1,28 % al 19,23 %.' }, '0,0000'] },
-                            { celdas: ['Paramétrico normal', '26', { v: '0,0336', lee: 'Exactamente el mismo valor que el histórico, y no por casualidad: los dos modelos fallan 26 veces y generan la misma matriz de transición (1618, 21, 21, 5). Son dos modelos distintos que Kupiec y Christoffersen no pueden distinguir.' }, '0,0000', '0,0000'] },
-                            { celdas: ['Paramétrico t (4,23 gl)', '21', { v: '0,3044', lee: 'Pasa con holgura. Es el único de los cuatro que Kupiec no rechaza, y es también el que peor agrupa: quien se detenga en esta columna adopta el modelo con las excepciones más apiladas de los cuatro. Es el R3 de esta sección.' }, { v: '0,0000', lee: 'El peor de los cuatro: LR_ind = 22,2724, π₁₁ = 23,81 % contra π₀₁ = 0,97 %. Tras una excepción, la siguiente es 24,5 veces más probable.' }, '0,0000'] },
+                            { celdas: ['Histórico 250', '26', { v: '0,0336', lee: 'Rechaza por poco. Diez excepciones de más en siete años bastan para descartar la tasa del 1 %, pero la p está lo bastante cerca del umbral como para que una sola rueda la cruce: quitando el par defectuoso de febrero de 2025 sube a 0,0552 y deja de rechazar, y medida sobre el fondo rebalanceado en vez de la convención w′r, a 0,0559.' }, { v: '0,0000', lee: 'Rechaza sin ambigüedad. LR_ind = 17,6911 contra un valor crítico de 3,8415. Tras una excepción, la probabilidad de otra al día siguiente pasa del 1,28 % al 19,23 %.' }, '0,0000'] },
+                            { celdas: ['Paramétrico normal', '26', { v: '0,0336', lee: 'Exactamente el mismo valor que el histórico, porque los dos fallan 26 veces. Y la misma matriz de transición (1618, 21, 21, 5), porque los tres días que cada uno tiene de propio son excepciones aisladas: es una coincidencia de este panel. Son dos modelos distintos que Kupiec y Christoffersen no pueden distinguir.' }, '0,0000', '0,0000'] },
+                            { celdas: ['Paramétrico t (4,23 gl)', '21', { v: '0,3044', lee: 'Pasa con holgura. Es el único de los cuatro que Kupiec no rechaza, y es también el que peor agrupa: quien se detenga en esta columna adopta el modelo con las excepciones más apiladas de los cuatro. Con ν reestimado en cada ventana sigue pasando (p = 0,1399). Es el R3 de esta sección.' }, { v: '0,0000', lee: 'El peor de los cuatro: LR_ind = 22,2724, π₁₁ = 23,81 % contra π₀₁ = 0,97 %. Tras una excepción, la siguiente es 24,5 veces más probable.' }, '0,0000'] },
                             { celdas: ['EWMA (λ = 0,94)', '32', { v: '0,0008', lee: 'El que peor cuenta: 32 excepciones donde se esperaban 16,7. La volatilidad EWMA reacciona rápido y por eso baja el VaR en cuanto amaina, lo que produce fallos en los repuntes cortos.' }, { v: '0,0237', lee: 'Y a la vez el que mejor reparte: LR_ind = 5,1139, 3,5 veces menor que el del histórico. Es la contrapartida de reaccionar rápido, y es la pista de la sección 7.' }, '0,0003'] },
                         ]}
                         nota="Ningún modelo pasa la prueba conjunta. El único que pasa Kupiec es el que peor pasa la independencia, y el único que se acerca en independencia es el que peor pasa Kupiec."
@@ -4563,19 +4931,19 @@ pi <- N / T
 
                     <DetectaError
                         titulo="R3 · Audita a la IA · el conteo cuadra"
-                        enunciado="Se le pidió a un modelo de lenguaje que validara por backtesting el VaR paramétrico t del capítulo 4 y que recomendara si adoptarlo. Escribió el backtest sin fuga de información, aplicó Kupiec correctamente y cerró con una recomendación. El código corre y sus dos cifras —21 excepciones de 1 666, p = 0,3044— son exactas. Señale la línea que no se sostiene y clasifique el error."
+                        enunciado="Se le pidió a un modelo de lenguaje que validara por backtesting el VaR paramétrico t del capítulo 4 y que recomendara si adoptarlo. Escribió el backtest reestimando la media y la desviación con las 250 ruedas anteriores, aplicó Kupiec correctamente y cerró con una recomendación. El código corre y sus dos cifras —21 excepciones de 1 666, p = 0,3044— son exactas. Señale la línea que no se sostiene y clasifique el error."
                         lineas={IA_CONTEO_CUADRA}
                         lineaCorrecta={{ python: 29, r: 26 }}
                         tipos={TIPOS_ERROR_RIESGO}
                         tipoCorrecto={IDX_ERROR.interpretacion}
-                        explicacion="La conclusión salta de «pasa la prueba de cobertura incondicional» a «queda validado», y son cosas distintas. El modelo t es, de los cuatro del capítulo, el que PEOR agrupa sus excepciones: LR_ind = 22,2724 contra un valor crítico de 3,8415, con π₁₁ = 23,81 % frente a π₀₁ = 0,97 %. Tras una excepción, la siguiente es 24,5 veces más probable. La razón es la misma que le hace pasar Kupiec: la t levanta el VaR con un factor fijo sobre una desviación estándar que se mueve muy despacio —la ventana de 250 tarda meses en reaccionar—, de modo que el modelo compra su buen conteo global a cambio de estar sistemáticamente corto justo en los días en que el mercado se rompe. La prueba conjunta, que es la que el supervisor mira, da p = 0,0000."
-                        impacto="La recomendación es la parte cara. Adoptar el t en lugar del histórico baja el conteo de excepciones de la ventana regulatoria de 7 a 2 y con él el multiplicador de capital de 3,65 a 3,00, lo que libera 18 617 millones de pesos. El fondo cambiaría a un modelo peor y cobraría por ello: el capital baja precisamente porque el modelo falla menos veces, y falla menos veces porque concentra sus fallos en los días en que fallar cuesta más. Un papel de trabajo que diga «validado por backtesting» sin nombrar cuál de las tres pruebas se corrió es, en la práctica, indistinguible de este."
+                        explicacion="La conclusión salta de «pasa la prueba de cobertura incondicional» a «queda validado», y son cosas distintas. El modelo t es, de los cuatro del capítulo, el que PEOR agrupa sus excepciones: LR_ind = 22,2724 contra un valor crítico de 3,8415, con π₁₁ = 23,81 % frente a π₀₁ = 0,97 %. Tras una excepción, la siguiente es 24,5 veces más probable. La razón es la misma que le hace pasar Kupiec: la t levanta el VaR con un factor fijo sobre una desviación estándar que se mueve muy despacio —la ventana de 250 tarda meses en reaccionar—, de modo que el modelo compra su buen conteo global a cambio de estar sistemáticamente corto justo en los días en que el mercado se rompe. La prueba conjunta da p = 0,0000. Y hay un supuesto que el código no declara: NU = 4.23 sale de las 1 916 ruedas, o sea que mira el futuro de cada rueda. Reestimado en cada ventana, el conteo sube a 23 y la conclusión no cambia, pero un papel de trabajo tiene que decirlo."
+                        impacto="La recomendación es la parte cara. Adoptar el t en lugar del histórico baja el conteo de excepciones de la ventana regulatoria de 7 a 2 y con él el multiplicador de 3,65 a 3,00; aunque el VaR medio del t es más alto, el capital que el marco de Basilea de 1996 le pediría a un banco con este portafolio baja 18 617 millones de pesos en neto. Ese banco cambiaría a un modelo peor y cobraría por ello: el capital baja precisamente porque el modelo falla menos veces, y falla menos veces porque concentra sus fallos en los días en que fallar cuesta más. Un papel de trabajo que diga «validado por backtesting» sin nombrar cuál de las tres pruebas se corrió es, en la práctica, indistinguible de este."
                     />
 
                     <Laboratorio
                         titulo="R9 · El backtest del fondo, con la ventana y el nivel en sus manos"
                         id="cap6-lab-backtest"
-                        enunciado="El backtest entero se rehace en el navegador cada vez que mueve un deslizador: 1 666 cuantiles, uno por rueda, con las ruedas anteriores que usted elija. Los puntos grises son las pérdidas diarias, la línea morada el VaR que el fondo habría reportado y las cruces rojas las ruedas en que se rompió. La lectura de abajo trae las tres pruebas."
+                        enunciado="El backtest entero se rehace en el navegador cada vez que mueve un deslizador: un cuantil por rueda de prueba —1 666 en la posición de arranque, entre 1 416 y 1 816 según la ventana—, con las ruedas anteriores que usted elija. Los puntos grises son las pérdidas diarias, la línea morada el VaR que el fondo habría reportado y las cruces rojas las ruedas en que se rompió. La lectura de abajo trae las tres pruebas."
                         controles={[
                             { id: 'vent', etiqueta: 'Ventana de estimación (ruedas)', min: 100, max: 500, paso: 25, valor: 250, formato: v => `${v}` },
                             { id: 'alfa', etiqueta: 'Nivel de confianza α', min: 0.950, max: 0.995, paso: 0.005, valor: 0.990, formato: v => `${dec(v * 100, 1)} %` },
@@ -4651,7 +5019,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         }}
                         pregunta="Las dos pruebas parten del mismo vector de excepciones. ¿Cuál es la afirmación correcta?"
                         opciones={[
-                            { texto: 'Que miden cosas distintas y ninguna implica a la otra: Kupiec resume la serie en el par (N, T) y Christoffersen en las cuatro transiciones.', correcta: true, justificacion: 'Kupiec es ciego al ORDEN —resume la serie en el par (N, T)— y Christoffersen es ciego al NIVEL de la tasa, porque resume en las cuatro transiciones; la prueba conjunta existe porque hacen falta las dos, y aquí da p = 0,0000. La independencia de los dos veredictos es el argumento del capítulo, y va con cifras: sobre las 1 666 ruedas de prueba, LR_uc = 4,5175 y LR_ind = 17,6911, casi cuatro veces mayor. Y el capítulo trae el caso opuesto para que no parezca casualidad — la t con 4,23 grados de libertad es la única que Kupiec no rechaza, con p = 0,3044, y la que peor pasa la independencia, con LR_ind = 22,2724—. Y el agrupamiento se paga: las siete excepciones de la ventana regulatoria suman 133 410 millones de exceso sobre el VaR reportado, casi todas apiladas en unas pocas semanas.' },
+                            { texto: 'Que miden cosas distintas y ninguna implica a la otra: Kupiec resume la serie en el par (N, T) y Christoffersen en las cuatro transiciones.', correcta: true, justificacion: 'Kupiec es ciego al ORDEN —resume la serie en el par (N, T)— y Christoffersen es ciego al NIVEL de la tasa, porque resume en las cuatro transiciones; la prueba conjunta existe porque hacen falta las dos, y aquí da p = 0,0000. Sobre este vector, el de la t con 4,23 grados de libertad, LR_uc = 1,0549 y LR_ind = 22,2724: es el único modelo que Kupiec no rechaza y el que peor pasa la independencia. Y no es una rareza del t: en el histórico, LR_uc = 4,5175 y LR_ind = 17,6911, casi cuatro veces mayor. El agrupamiento se paga: las siete excepciones del histórico en la ventana regulatoria suman 133 410 millones de exceso sobre el VaR reportado, y casi dos tercios son una sola rueda, la cotización defectuosa del 19 de febrero de 2025.' },
                             { texto: 'Que Christoffersen sustituye a Kupiec: al usar más información sobre la misma serie, su veredicto absorbe al del otro y basta con reportar el suyo.', correcta: false },
                             { texto: 'Que hay un error en B: con 21 excepciones las transiciones deberían sumar 21 y no 1 665, así que la matriz está mal construida y por eso el veredicto sale distinto.', correcta: false },
                             { texto: 'Que A es la prueba regulatoria y B es un refinamiento académico, de modo que ante veredictos opuestos prevalece A, que es la que respalda la zona semáforo de Basilea.', correcta: false },
@@ -4722,21 +5090,24 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         Adoptar el Expected Shortfall resolvió la coherencia y creó un problema nuevo. El
                         VaR se contrasta contando —se superó o no se superó—, y esa cuenta la reproduce
                         cualquiera. El ES no dice cuántas veces se rompe nada: dice cuánto se pierde en
-                        promedio cuando se rompe. Durante los quince años que siguieron a su propuesta, la industria no supo contrastar esa
-                        afirmación, y en 2014 dos autores la contrastaron con dos líneas.
+                        promedio cuando se rompe. Le faltaba una prueba retrospectiva que convenciera como la
+                        del VaR, y eso se citaba como el último obstáculo para que Basilea lo
+                        adoptara <Cita k="acerbi2014" loc="p. 76" />. En 2014 llegaron tres.
                     </Motivacion>
 
                     <h3>Por qué el ES es más difícil de validar</h3>
                     <p>
-                        Una medida es <Termino def="Elicitabilidad: propiedad de un estadístico que puede escribirse como el minimizador de la esperanza de una función de pérdida. Permite comparar y clasificar modelos con una puntuación, que es lo que el backtesting clásico hace.">elicitable</Termino>{' '}
+                        Una medida es <Termino def="Elicitabilidad: propiedad de un estadístico que puede escribirse como el minimizador de la esperanza de una función de pérdida. Permite comparar y clasificar con una puntuación modelos que pronostican lo mismo: es selección de modelos, no validación.">elicitable</Termino>{' '}
                         si existe una función de puntuación cuyo minimizador es esa medida. La media lo es,
-                        y el cuantil también: por eso el VaR se puede contrastar con una función de
-                        pérdida que solo mira si se superó el umbral. El <strong>ES no es elicitable por
-                        sí solo</strong>, y ese resultado —de 2011— se leyó durante un tiempo como que el
-                        ES no era contrastable. No era eso lo que decía. Acerbi y Székely mostraron en
-                        2014 que se puede contrastar perfectamente si se acepta lo que un supervisor
-                        acepta de todos modos: que el modelo entrega, además del ES, la distribución
-                        predictiva con la que lo calculó.
+                        y el cuantil también <Cita k="acerbi2014" loc="p. 76" />. Pero el VaR no se
+                        contrasta con esa puntuación sino contando excepciones, porque un cuantil define
+                        una variable de Bernoulli <Cita k="acerbi2014" loc="p. 80" />. El <strong>ES no
+                        es elicitable</strong>, y ese resultado, de 2011, llevó a muchos a concluir que no
+                        se podía contrastar <Cita k="acerbi2014" loc="p. 76" />. Acerbi y Székely
+                        mostraron en 2014 que la elicitabilidad no decide eso <Cita k="acerbi2014" loc="p. 76" />:
+                        las dos de esta sección, Z₁ y Z₂, piden guardar, además del VaR y el ES de cada
+                        día, la cola de la distribución predictiva con que se calcularon, para simular
+                        los valores críticos, aunque Z₂ puede ahorrárselo con umbrales fijos <Cita k="acerbi2014" loc="pp. 78–79 y 81" />.
                     </p>
 
                     <h3>Los dos estadísticos</h3>
@@ -4754,9 +5125,11 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                     <p>
                         <strong>Z₁ mide severidad, no frecuencia.</strong> Divide entre el
                         número de excepciones observadas, así que un modelo que falla el doble de veces
-                        pero con excesos del tamaño correcto le sale bien. Bajo la hipótesis nula vale
-                        cero en esperanza; positivo significa que la cola pesa más de lo que el modelo
-                        creía.
+                        pero con excesos del tamaño correcto le sale bien. Acerbi y Székely escriben la
+                        ganancia o pérdida, y aquí <em>L</em> es la pérdida, así que el estadístico va con
+                        el signo cambiado: bajo la hipótesis nula vale cero en esperanza —si hubo al menos
+                        una excepción— y positivo significa que la cola pesa más de lo que el modelo
+                        creía <Cita k="acerbi2014" loc="p. 77" />.
                     </p>
 
                     <Eq>{'$$Z_2 = \\frac{1}{T(1-\\alpha)}\\sum_{t=1}^{T} \\frac{L_t\\,\\mathbb{1}\\{L_t > \\mathrm{VaR}_t\\}}{\\mathrm{ES}_t} \\;-\\; 1$$'}</Eq>
@@ -4765,26 +5138,51 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         <strong>Z₂ mide las dos cosas a la vez.</strong> El denominador es el
                         número de excepciones <em>esperadas</em> y no el observado, de modo que fallar de
                         más lo penaliza dos veces: una por cada exceso y otra por haber más excesos de la
-                        cuenta. Es la prueba que un supervisor querría, y también la más difícil de pasar.
+                        cuenta. Por eso un modelo que falla de más no la pasa aunque sus excesos sean del
+                        tamaño correcto.
                     </p>
 
+                    <Derivacion
+                        titulo="Por qué los dos valen cero si el modelo acierta"
+                        pasos={[
+                            {
+                                eq: <Eq>{'$$\\mathbb{E}\\left[L_t \\mid L_t > \\mathrm{VaR}_t\\right] = \\mathrm{ES}_t$$'}</Eq>,
+                                porque: 'Es lo que el modelo promete cada día si su distribución predictiva es la verdadera y continua: la pérdida media en los días que pasan el VaR es su ES.',
+                            },
+                            {
+                                eq: <Eq>{'$$\\mathbb{E}\\left[\\frac{L_t}{\\mathrm{ES}_t} \\,\\middle|\\, L_t > \\mathrm{VaR}_t\\right] = 1$$'}</Eq>,
+                                porque: 'El ES de cada día es conocido la víspera, así que sale de la esperanza. Z₁ promedia esta razón sobre las excepciones y le resta 1: vale cero en esperanza, si hubo al menos una.',
+                            },
+                            {
+                                eq: <Eq>{'$$\\mathbb{E}\\left[\\frac{L_t\\,\\mathbb{1}\\{L_t > \\mathrm{VaR}_t\\}}{\\mathrm{ES}_t}\\right] = (1-\\alpha)\\cdot 1$$'}</Eq>,
+                                porque: 'Sin condicionar, la razón solo cuenta en los días de excepción, que ocurren con probabilidad 1 − α. Sumada sobre las T ruedas y dividida entre T(1 − α), da 1: Z₂ también vale cero.',
+                            },
+                        ]}
+                        cierre="La esperanza es cero sea cual sea la distribución predictiva; la dispersión alrededor de cero, no, porque depende de la cola. Por eso los valores críticos se simulan con la predictiva del modelo, y bajo la t son otros."
+                    />
+
                     <Box type="tip" label="De dónde salen los valores críticos, y por qué van literales">
-                        Ni Z₁ ni Z₂ tienen distribución conocida en forma cerrada:
-                        sus distribuciones se obtienen por simulación bajo la distribución predictiva del propio modelo. Los
-                        del bloque —<strong>+0,0515</strong> y <strong>+0,4217</strong> al 5 %— se
-                        calcularon <strong>fuera</strong> del capítulo con 200 000 réplicas normales de
-                        1 666 ruedas y entran como constantes. Simular dentro del bloque haría que las dos
+                        Acerbi y Székely no dan la distribución de Z₁ ni la de Z₂ en forma cerrada: el
+                        valor p sale de simular bajo la hipótesis nula, día por día, con la distribución
+                        predictiva del modelo <Cita k="acerbi2014" loc="p. 78" />. Los críticos del
+                        bloque —<strong>+0,0515</strong> y <strong>+0,4217</strong> al 5 %— son los de
+                        la normal: 200 000 réplicas de 1 666 ruedas con tres semillas, que dan entre
+                        0,0515 y 0,0516 para Z₁ y entre 0,4216 y 0,4230 para Z₂. Se
+                        calcularon <strong>fuera</strong> del capítulo y entran como constantes. Simular dentro del bloque haría que las dos
                         pestañas dieran cifras distintas —<span className="inline-code">np.random.default_rng(2026)</span>{' '}
                         y <span className="inline-code">set.seed(2026)</span> no dan la misma muestra—, y
                         esa es exactamente la convención que el curso solo rompe donde el tema es la
-                        simulación, como en la sección 4 del capítulo 4. Se comprobó la estabilidad con
-                        tres semillas: los dos críticos coinciden hasta la tercera cifra.
+                        simulación, como en la sección 4 del capítulo 4. Y usarlos para los cuatro modelos
+                        es una aproximación: bajo la t de 4,23, que es la predictiva del tercero, son
+                        <strong>0,164</strong> y <strong>0,448</strong>. Los de Z₂ casi no se mueven,
+                        como encontraron Acerbi y Székely con 250 ruedas <Cita k="acerbi2014" loc="p. 79" />;
+                        los de Z₁ se triplican.
                     </Box>
 
                     <CodeTabs titulo="Z₁ y Z₂ sobre los cuatro modelos" bloques={EJ_ACERBI}
-                        nota="Los cuatro rechazan, y por mucho. El menos malo, el histórico, tiene un Z₁ casi cinco veces por encima del crítico; el peor, el paramétrico normal, doce veces. Todos los signos son positivos: las colas de este panel son más gruesas de lo que cualquiera de los cuatro modelos supone." />
+                        nota="Los cuatro rechazan, y por mucho. El menos malo, el histórico, tiene un Z₁ casi cinco veces por encima del crítico; el peor, el paramétrico normal, doce veces. Todos los signos son positivos: las colas de este panel son más gruesas de lo que cualquiera de los cuatro modelos supone. Las tres últimas líneas miden tres cosas. Con los críticos de la t, el t sigue rechazando. El ES histórico de cada ventana es la convención del capítulo 5, que promedia tres ruedas donde la cola pedida es de 2,5: con el ES exacto del 5, Z₁ baja a +0,1981 y sigue rechazando. Y un ES no se supera con probabilidad del 1 %: bajo la normal, con el 0,385 %." />
 
-                    <ChartFrame id="cap6-les" height="chart-h-360"
+                    <ChartFrame id="cap6-les" height="chart-h-360" fuente={{ propia: true, children: 'con los cierres ajustados del panel congelado del curso (datos/bvc_diario.csv)' }}
                         caption="Las 26 excepciones del VaR histórico y las 26 del paramétrico normal, cada una como la razón entre la pérdida realizada y el ES que el modelo había predicho para esa rueda. La media de cada nube es exactamente Z₁ + 1 —1,2487 la del histórico y 1,6107 la del normal—, de modo que el estadístico de Acerbi-Székely no es otra cosa que la altura promedio de estos puntos. Del histórico solo 10 de las 26 quedan por encima de la línea; del normal, 20 de 26: los dos fallan el mismo número de veces y el segundo se queda corto mucho más a menudo, que es lo que Kupiec y Christoffersen no pueden ver. El punto más alto, 5,74, es el 19 de febrero de 2025." />
 
                     <TablaResultados
@@ -4797,7 +5195,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                             { celdas: ['Paramétrico t (4,23 gl)', { v: 'no rechaza', lee: 'La única casilla verde de la tabla, y es la del modelo que peor agrupa. Un informe que reporte solo esta columna recomienda el modelo equivocado: es el R3 de la sección 3.' }, 'rechaza', '+0,2977', '+0,6358'] },
                             { celdas: ['EWMA (λ = 0,94)', 'rechaza', 'rechaza', '+0,3377', { v: '+1,5694', lee: 'El peor Z₂ de los cuatro pese a no tener el peor Z₁: el estadístico divide entre las excepciones ESPERADAS, así que las 32 observadas frente a 16,7 lo penalizan por partida doble. Es la diferencia de diseño entre Z₁ y Z₂, medida.' }] },
                         ]}
-                        nota="Valores críticos al 5 %: +0,0515 para Z₁ y +0,4217 para Z₂. Ninguna combinación de las cuatro columnas da un modelo aprobado."
+                        nota="Valores críticos al 5 %, los de la normal: +0,0515 para Z₁ y +0,4217 para Z₂. Ninguna combinación de las cuatro columnas da un modelo aprobado."
                     />
 
                     <DetectaError
@@ -4807,7 +5205,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         lineaCorrecta={{ python: 20, r: 17 }}
                         tipos={TIPOS_ERROR_RIESGO}
                         tipoCorrecto={IDX_ERROR.medida}
-                        explicacion="La tasa 1 − α es la probabilidad de superar el VaR, no el ES. El ES está por construcción por encima del VaR, así que la probabilidad de excederlo es MENOR que 1 − α, y cuánto menor depende de la forma de la cola: bajo una normal, el ES al 99 % está a 2,6652 desviaciones de la media y la probabilidad de superarlo es 0,385 %; bajo una t de 4,23 grados de libertad estandarizada el ES está a 3,6254 desviaciones y la probabilidad baja a 0,325 %, porque la cola más pesada empuja el ES más lejos de lo que engorda la cola. Ninguna de las dos es el 1 %, y las dos quedan por debajo del 0,60 % que el código observa. No hay un valor universal contra el que contrastar, y ese es justamente el motivo por el que el backtesting del ES necesitó una prueba propia. Lo que el código construye es un contraste contra una hipótesis nula que ningún modelo afirma, de modo que su valor p no significa nada — ni cuando pasa ni cuando falla."
+                        explicacion="La tasa 1 − α es la probabilidad de superar el VaR, no el ES. El ES está por construcción por encima del VaR, así que la probabilidad de excederlo es MENOR que 1 − α, y cuánto menor depende de la forma de la cola: bajo una normal, el ES al 99 % está a 2,6652 desviaciones de la media y la probabilidad de superarlo es 0,385 %; bajo una t de 4,23 grados de libertad estandarizada el ES está a 3,6254 desviaciones y la probabilidad baja a 0,325 % —las dos las imprime el bloque de arriba—, porque la cola más pesada empuja el ES más lejos de lo que engorda la cola. Ninguna de las dos es el 1 %, y las dos quedan por debajo del 0,60 % que el código observa. No hay un valor universal contra el que contrastar, y ese es justamente el motivo por el que el backtesting del ES necesitó una prueba propia. Lo que el código construye es un contraste contra una hipótesis nula que ningún modelo afirma, de modo que su valor p no significa nada — ni cuando pasa ni cuando falla."
                         impacto="El resultado es peor que inútil: es tranquilizador. La tasa observada, 0,60 %, queda por DEBAJO del 1 % contra el que se la compara, así que la prueba mal planteada sugiere que el ES es conservador. Las dos pruebas que sí corresponden dicen lo contrario y con holgura: Z₁ = +0,2487 y Z₂ = +0,9487, contra críticos de +0,0515 y +0,4217. El área firmaría que el ES al 99 % está validado cuando, reestimado rueda a rueda con 250 ruedas, se queda corto un 24,9 % de media en los días en que se rompe."
                     />
 
@@ -4818,7 +5216,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                                 { texto: 'Que los dos están igual de bien calibrados, porque Z₁ es el estadístico que resume el backtesting del ES y el valor es el mismo.', correcta: false },
                                 { texto: 'Que el segundo es mejor, porque con el doble de excepciones y el mismo Z₁ su ES resulta más estable al estar estimado sobre más observaciones de la cola.', correcta: false },
                                 { texto: 'Que los dos aciertan la magnitud, porque cuando fallan la pérdida está donde el ES la pone, y que Z₁ no dice nada sobre la frecuencia.', correcta: true, justificacion: 'Es la división lo que engaña: Z₁ promedia sobre las excepciones observadas, de modo que mide magnitud condicionada a fallar y es ciego a la frecuencia. Con 40 en vez de 20 el segundo falla el doble de lo prometido, y eso lo detectan Kupiec y Z₂, no Z₁. Por eso el capítulo usa las dos familias y no una — Kupiec y Christoffersen cuentan, Acerbi-Székely mide—. El caso real de esta sección es el espejo de este: dos modelos con el mismo conteo, la misma matriz de transición y Z₁ de +0,2487 contra +0,6107.' },
-                                { texto: 'Que el primero es mejor porque tiene menos excepciones, y Z₁ solo se interpreta cuando el conteo ya pasó la prueba de Kupiec.', correcta: false },
+                                { texto: 'Que el primero mide mejor la cola, porque con la mitad de excepciones el mismo Z₁ supone un exceso promedio menor.', correcta: false },
                             ]}
                         />
                     </Ejercicio>
@@ -4869,27 +5267,59 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
             return (
                 <>
                     <Motivacion icon="fa-traffic-light"
-                        gancho="El supervisor no audita el modelo. Audita su historial de fallos, y cobra por cada uno.">
-                        En 1996 el Comité de Basilea tuvo que decidir cómo supervisar modelos internos
-                        que no podía revisar uno por uno. La solución fue elegante y perversa a la vez:
-                        no mirar el modelo, mirar cuántas veces falló, y subir el multiplicador de
-                        capital por tramos. Sobre este fondo, la diferencia entre la zona verde y la
-                        amarilla son <strong>66 189 millones de pesos</strong> de capital
-                        inmovilizado, y dependen de tres ruedas de 250.
+                        gancho="Aprobado el modelo, el supervisor mira su historial de fallos, y cobra por cada uno.">
+                        En 1996 el Comité de Basilea dejó que los bancos calcularan su riesgo de
+                        mercado con modelos propios, y buscó en el backtesting los incentivos para que
+                        los hicieran bien <Cita k="bcbs1996backtesting" loc="sec. I, p. 1, y sec. IV, p. 11" />.
+                        La respuesta del supervisor se apoya en cuántas veces falló el modelo, y el
+                        multiplicador de capital sube por tramos. A un banco con este portafolio, la
+                        diferencia entre la zona verde y la amarilla le costaría{' '}
+                        <strong>66 189 millones de pesos</strong> de capital, y depende de tres ruedas
+                        de 250.
                     </Motivacion>
 
                     <FichaNorma
                         norma="Zona semáforo y factor multiplicativo del backtesting"
                         emisor="Comité de Supervisión Bancaria de Basilea"
-                        referencia="Enmienda de riesgo de mercado (1996), marco de backtesting · recogida en el marco MAR de Basilea III"
-                        exige="Que la entidad autorizada a usar modelos internos contraste cada día su VaR al 99 % a un día contra la pérdida efectiva, sobre las 250 ruedas más recientes, y clasifique el resultado en tres zonas por número de excepciones: verde de 0 a 4, amarilla de 5 a 9 y roja de 10 en adelante. Sobre el multiplicador base de 3 se aplica un recargo que va de 0,40 a 0,85 dentro de la zona amarilla, tramo por tramo, y de 1,00 en la roja. El requerimiento de capital es el multiplicador por el VaR, escalado a diez días."
-                        enElCapitulo="El bloque de esta sección calcula la zona y el capital de los cuatro modelos sobre la ventana regulatoria del panel —las 250 ruedas de diciembre de 2024 a diciembre de 2025— y encuentra el resultado que la norma no previó: el modelo con el peor Z₁ de los cuatro cae en zona verde y paga 61 823 millones MENOS de capital que el que mejor mide la cola."
+                        referencia="Documento de backtesting de 1996, publicado con la enmienda de riesgo de mercado · hoy sustituido por el marco MAR, que es el párrafo de abajo"
+                        k="bcbs1996backtesting"
+                        loc="secs. I a III, pp. 1–11, y cuadro 2"
+                        exige="Que el banco autorizado a usar modelos internos compare su VaR al 99 % a un día con el resultado de cada día de los últimos doce meses, unas 250 ruedas —el Comité urge a usar el efectivo y el hipotético—, con un recuento formal cada trimestre, y que el supervisor clasifique el resultado en tres zonas por número de excepciones: verde de 0 a 4, amarilla de 5 a 9 y roja de 10 en adelante. En la amarilla el aumento presunto del factor de multiplicación va de 0,40 a 0,85, tramo por tramo, y en la roja es de 1,00."
+                        enElCapitulo="El bloque de esta sección calcula la zona y el capital que esa tabla le pondría a un banco con los cuatro modelos, sobre la ventana regulatoria del panel —las 250 ruedas de diciembre de 2024 a diciembre de 2025—, y encuentra un resultado que la tabla no previó: el modelo con el peor Z₁ de los cuatro cae en zona verde y paga 61 823 millones MENOS que el que mejor mide la cola. Y ese resultado lo decide una cotización defectuosa. El fondo no paga nada de esto: mide con el modelo estándar, que es la sección 6."
+                    />
+
+                    <h3>De las excepciones al capital</h3>
+                    <p>
+                        La enmienda de 1996 fija el factor de multiplicación en 3 como mínimo, deja llevar
+                        el VaR de un día a diez por la raíz del tiempo y pone el capital en el mayor entre
+                        el VaR de la víspera y el promedio de los últimos sesenta días por ese
+                        factor <Cita k="bcbs1996mercado" loc="B.4 (c), (i) y (j), pp. 44–45" />. El marco
+                        vigente conserva las tres zonas —a la amarilla la llama ámbar— y la tabla de
+                        multiplicadores pasa a 1,50 en la verde, 1,83 con siete excepciones y 2,00 en la
+                        roja <Cita k="bcbs2020mar32" loc="MAR32.8–32.9" />; el multiplicador escala la
+                        medida del modelo interno, que es un Expected Shortfall y no un VaR <Cita k="bcbs2020mar33" loc="MAR33.15 y MAR33.41–33.42" />.
+                        La zona la sigue decidiendo el VaR al 99 % <Cita k="bcbs2020mar32" loc="MAR32.5" />.
+                    </p>
+
+                    <Eq>{'$$C_t = \\max\\left(\\mathrm{VaR}_{t-1},\\; m\\,\\overline{\\mathrm{VaR}}_{60}\\right)\\sqrt{10}\\;W$$'}</Eq>
+
+                    <Anatomia
+                        titulo="El capital de 1996, pieza por pieza"
+                        subtitulo="Con el VaR histórico al 99 % en la ventana de 2025"
+                        piezas={[
+                            { simbolo: '\\(m\\)', que: 'El multiplicador: 3 más el recargo de la zona. En el marco vigente va de 1,50 a 2,00 y multiplica un ES.', vale: '3,65 con 7 excepciones · 1,83 hoy' },
+                            { simbolo: '\\(\\overline{\\mathrm{VaR}}_{60}\\)', que: 'El promedio del VaR a un día de las últimas sesenta ruedas.', vale: '4,0251 %' },
+                            { simbolo: '\\(\\mathrm{VaR}_{t-1}\\)', que: 'El de la víspera. Manda solo si supera al promedio multiplicado, y con m de 3 o más no lo hace en ninguno de los cuatro modelos.', vale: 'no decide aquí' },
+                            { simbolo: '\\(\\sqrt{10}\\)', que: 'De un día a diez por la raíz del tiempo, que exige rendimientos independientes; el capítulo 4 mostró que este panel no los tiene.', vale: '3,1623' },
+                            { simbolo: '\\(W\\)', que: 'Los 800 000 millones del fondo, que convierten la convención w′r en pesos.', vale: '371 675 de capital · 360 089 en el fondo rebalanceado' },
+                        ]}
+                        nota="Es el capital de un banco con este portafolio. El fondo no lo paga: mide con el modelo estándar de la Circular Básica Financiera." /* fuente-ok: la norma se cita en la ficha de la sección 6 (sfc2026cbf) y la de Basilea en la sección 5 (bcbs1996backtesting, bcbs2020mar32) */
                     />
 
                     <CodeTabs titulo="La zona, el multiplicador y el capital de los cuatro modelos" bloques={EJ_SEMAFORO}
-                        nota="La segunda mitad del bloque contrasta la tabla del Comité con el veredicto de Kupiec sobre el mismo conteo. No coinciden en ningún extremo: el semáforo penaliza conteos que Kupiec no rechaza y absuelve el conteo cero, que Kupiec sí rechaza." />
+                        nota="La segunda parte del bloque contrasta la tabla de 1996 con el veredicto de Kupiec sobre el mismo conteo: coinciden con 4 y con 10 excepciones, y discrepan en el cero, que Kupiec rechaza y el semáforo absuelve, y en la quinta y la sexta, que el semáforo cobra y Kupiec no rechaza. Después vienen el multiplicador vigente con los mismos conteos, la ventana sin el par defectuoso de febrero de 2025 y el capital del fondo rebalanceado. Sin ese par la paradoja se invierte: el normal cae en amarilla con 7 excepciones y el histórico con 6." />
 
-                    <ChartFrame id="cap6-semaforo" height="chart-h-360"
+                    <ChartFrame id="cap6-semaforo" height="chart-h-360" fuente={{ propia: true, children: 'con los cierres ajustados del panel congelado del curso (datos/bvc_diario.csv)' }}
                         caption="Excepciones acumuladas en las 250 ruedas anteriores, recalculadas cada rueda, con las tres zonas de fondo. El fondo entra en zona amarilla el 9 de marzo de 2020 y no la abandona hasta el 23 de marzo de 2021 — 250 ruedas seguidas pagando recargo, exactamente lo que tarda marzo de 2020 en salir de la ventana; vuelve a entrar en 2022 y otra vez en 2025. En el 47,7 % de las ventanas del periodo el modelo habría estado pagando recargo. En ninguna llega a roja: hacen falta diez excepciones en un año y el máximo fueron nueve." />
 
                     <Box type="warn" label="El semáforo y la prueba no dicen lo mismo, y la brecha va en las dos direcciones">
@@ -4899,14 +5329,16 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         modelo con <strong>cero excepciones</strong> en el año da LR_uc = 5,025 y{' '}
                         <strong>Kupiec lo rechaza</strong> — está sobreestimando el riesgo y ese capital
                         inmovilizado tiene un costo—, pero el semáforo lo pinta de verde y no cobra
-                        nada. La asimetría es deliberada: al supervisor le preocupa el capital que
-                        falta, no el que sobra. A la entidad debería preocuparle el otro.
+                        nada. El documento de 1996 no castiga el exceso de prudencia: con cero
+                        excepciones el recargo es cero, y en la amarilla es el banco el que tiene que
+                        probar que su modelo es sólido <Cita k="bcbs1996backtesting" loc="sec. III(e), p. 8, y cuadro 2" />.
+                        A la entidad debería preocuparle el otro lado.
                     </Box>
 
                     <Laboratorio
                         titulo="R9 · El multiplicador, en pesos"
                         id="cap6-lab-capital"
-                        enunciado="Los dos números de los que depende el requerimiento: cuántas excepciones se contaron en el año y a cuánto está el VaR medio de las últimas sesenta ruedas. La curva es el capital exigido en función del número de excepciones, y el punto negro es dónde está usted. La escalera no es suave: cada tramo de la zona amarilla es un salto."
+                        enunciado="Los dos números de los que depende el capital de un banco bajo el marco de 1996: cuántas excepciones se contaron en el año y a cuánto está el VaR medio de las últimas sesenta ruedas. La curva es el capital exigido en función del número de excepciones, y el punto negro es dónde está usted. La escalera no es suave: cada tramo de la zona amarilla es un salto."
                         controles={[
                             { id: 'exc', etiqueta: 'Excepciones en las últimas 250 ruedas', min: 0, max: 14, paso: 1, valor: 7, formato: v => `${v}` },
                             { id: 'var60', etiqueta: 'VaR 99 % medio de las últimas 60 ruedas', min: 2.0, max: 6.0, paso: 0.05, valor: 4.03, formato: v => `${dec(v, 2)} %` },
@@ -4953,15 +5385,15 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                             const base = 3 * s.var60 * Math.sqrt(10) / 100 * VALOR;
                             return `${s.exc} excepciones en 250 ruedas: zona ${z.zona}, recargo ${dec(z.rec, 2)}, `
                                 + `multiplicador m = ${dec(m, 2)}. Con un VaR medio de ${dec(s.var60, 2)} % a un día `
-                                + `—${dec(s.var60 * Math.sqrt(10), 2)} % a diez— el requerimiento es `
-                                + `${miles(cap)} millones sobre los ${miles(VALOR)} del fondo, es decir `
-                                + `${dec(cap / VALOR * 100, 2)} % del patrimonio. `
+                                + `—${dec(s.var60 * Math.sqrt(10), 2)} % a diez— el capital de un banco con este portafolio sería `
+                                + `${miles(cap)} millones sobre ${miles(VALOR)}, es decir `
+                                + `${dec(cap / VALOR * 100, 2)} % del portafolio. `
                                 + (z.rec > 0
                                     ? `De esos, ${miles(cap - base)} millones son sobrecosto por el historial de fallos: capital que no responde a que el riesgo haya subido, sino a que el modelo lo midió mal.`
                                     : 'No hay sobrecosto: el multiplicador está en su valor base.');
                         }}
-                        pregunta="Ponga el deslizador en 4 excepciones y anote el capital; póngalo en 5 y anótelo otra vez. Una sola rueda de diferencia cuesta lo que cuesta. Ahora responda: si su modelo lleva 4 excepciones y quedan veinte ruedas del año, ¿qué incentivo tiene el área de riesgo, y qué salvaguarda del procedimiento de la sección 1 existe precisamente para eso?"
-                        nota="Todo es aritmética del navegador y reproduce el bloque: en la posición de arranque —7 excepciones y 4,03 %— el laboratorio da 372 124 millones contra los 371 675 del bloque, y la diferencia entera son las cinco milésimas del VaR medio que el deslizador redondea, 4,03 % contra 4,0251 %. La tabla de recargos es la del marco: 0,40 · 0,50 · 0,65 · 0,75 · 0,85 y 1,00. Y una advertencia sobre la magnitud: el requerimiento sale cerca del 46 % del fondo porque el portafolio del curso es 100 % renta variable por la decisión D-A, no porque el multiplicador sea desproporcionado. Un fondo real tiene la mayor parte del libro en TES, cuyo VaR diario es un orden de magnitud menor; eso llega en la unidad 2."
+                        pregunta="Ponga el deslizador en 4 excepciones y anote el capital; póngalo en 5 y anótelo otra vez. Una sola rueda de diferencia cuesta lo que cuesta. Ahora responda: si su modelo lleva 4 excepciones en la ventana y la próxima rueda puede traer la quinta, ¿qué incentivo tiene el área de riesgo, y qué salvaguarda del procedimiento de la sección 1 existe precisamente para eso?"
+                        nota="Todo es aritmética del navegador y reproduce el bloque: en la posición de arranque —7 excepciones y 4,03 %— el laboratorio da 372 124 millones contra los 371 675 del bloque, y la diferencia entera son las cinco milésimas del VaR medio que el deslizador redondea, 4,03 % contra 4,0251 %. La tabla de recargos es la del marco de 1996: 0,40 · 0,50 · 0,65 · 0,75 · 0,85 y 1,00. Y una advertencia sobre la magnitud: el capital sale cerca del 46 % del portafolio porque el del curso es 100 % renta variable por la decisión D-A, no porque el multiplicador sea desproporcionado. El tramo de TES de la unidad 2 cambia esa proporción."
                     />
 
                     <Ejercicio tipo="R7">
@@ -4969,7 +5401,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                             pregunta="Sobre la ventana regulatoria del panel, el VaR histórico cae en zona amarilla con 7 excepciones y paga 371 675 millones de capital; el paramétrico normal cae en verde con 4 y paga 309 852. Pero el normal tiene un Z₁ de +0,6107 contra +0,2487 del histórico. ¿Cómo se lee esto?"
                             opciones={[
                                 { texto: 'Como una inconsistencia de las cifras: si el normal mide peor la cola, su VaR tiene que ser menor y por tanto debería tener más excepciones, no menos.', correcta: false },
-                                { texto: 'Como una consecuencia directa del diseño del semáforo, que se limita a contar excepciones en un año y por eso es ciego a su magnitud.', correcta: true, justificacion: 'Los 61 823 millones son la diferencia entre 371 675 y 309 852, y son el precio que el marco le pone a un año de conteo. El histórico paga más por siete excepciones bien medidas y el normal paga menos por cuatro que se quedan 2,5 veces cortas en la cola. No es una inconsistencia de las cifras sino el diseño del semáforo, que no premia medir bien: premia romperse pocas veces, y las dos cosas se pueden separar — y es el mismo argumento con el que Basilea pasó del VaR al ES en el capítulo 5—.' },
+                                { texto: 'Como una consecuencia directa del diseño del semáforo, que se limita a contar excepciones en un año y por eso es ciego a su magnitud.', correcta: true, justificacion: 'Los 61 823 millones son la diferencia entre 371 675 y 309 852, y son el precio que la tabla de 1996 le pondría a un banco por un año de conteo. Y en esta ventana el orden lo decide la cotización defectuosa de febrero de 2025: sin ella, el normal cae en amarilla con 7 excepciones y el histórico con 6. El histórico paga más por siete excepciones bien medidas y el normal paga menos por cuatro que se quedan 2,5 veces cortas en la cola. No es una inconsistencia de las cifras sino el diseño del semáforo, que no premia medir bien: premia romperse pocas veces, y las dos cosas se pueden separar — una lógica parecida a la del paso al ES del capítulo 5, que mira el tamaño de la pérdida además de su frecuencia—.' },
                                 { texto: 'Como un problema de ventana: con 250 ruedas el conteo tiene demasiada varianza, y sobre las 1 666 del panel los dos modelos tendrían la misma zona y el mismo capital.', correcta: false },
                                 { texto: 'Como una razón para preferir el modelo normal: el capital exigido es la medida regulatoria de la calidad de un modelo, y 61 823 millones de ahorro son la prueba de que mide mejor.', correcta: false },
                             ]}
@@ -4986,37 +5418,39 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
         const Seccion6 = () => (
             <>
                 <Motivacion icon="fa-building-columns"
-                    gancho="Basilea dice cómo se mide. La Superintendencia dice quién firma, cada cuánto, y qué pasa si el modelo se cae.">
+                    gancho="Basilea dice cómo se mide. La Superintendencia dice quién firma, cada cuánto, y qué pasa si el modelo se cae." /* fuente-ok: la norma se cita en la ficha de la sección 6 (sfc2026cbf) y la de Basilea en la sección 5 (bcbs1996backtesting, bcbs2020mar32) */>
                     Un fondo de pensiones colombiano no reporta a Basilea. Reporta a la
-                    Superintendencia Financiera, y lo que esta le exige no es un número sino un{' '}
-                    <em>sistema</em>: políticas escritas, una estructura con responsables con nombre,
-                    y la obligación de que el modelo en uso se contraste con lo ocurrido y quede a
-                    disposición del supervisor. El backtesting deja de ser un ejercicio y pasa a ser
+                    Superintendencia Financiera, y lo que esta le exige no es solo un número sino un{' '}
+                    <em>sistema</em>: políticas escritas, una estructura con responsables definidos,
+                    y la obligación de que, si usa un modelo interno, lo contraste con lo ocurrido y
+                    lo deje a disposición del supervisor <Cita k="sfc2026cbf" loc="1.1.1.8–1.1.1.11, 1.1.1.43, 1.1.1.63, 1.1.2.91 a. y 1.1.2.93–1.1.2.102" />. El backtesting deja de ser un ejercicio y pasa a ser
                     un anexo con fechas.
                 </Motivacion>
 
                 <FichaNorma
                     norma="Sistema Integral de Administración de Riesgos (SIAR) · riesgo de mercado"
                     emisor="Superintendencia Financiera de Colombia"
-                    referencia="Circular Básica Financiera (Circular Externa 004 de 2026), parte 1, capítulo 1, sección 2, párrafos 1.1.2.76 a 1.1.2.113 · hasta 2023, SARM: capítulo XXI de la Circular Básica Contable y Financiera"
-                    exige="Que la entidad vigilada administre el riesgo de mercado dentro de un sistema integral —no un cálculo— con cuatro etapas: identificación, medición, control y monitoreo. El sistema parte de un marco de apetito de riesgo que aprueba la junta directiva, y se apoya en políticas, una función de gestión de riesgos independiente de las áreas de negocio, infraestructura tecnológica y documentación, modelos incluidos. Una administradora de fondos de pensiones mide y reporta con el modelo estándar de la propia circular. Si además usa un modelo interno, como los de este capítulo, ese modelo tiene que calcular el VaR a diario con al menos un año de datos y pasar pruebas de desempeño: cada día contra la pérdida que de verdad hubo —la norma las llama sucias— y cada mes contra la que habría dado el portafolio sin tocarlo —limpias—. El modelo, sus pruebas y las de estrés, que van como mínimo cada trimestre, quedan a disposición de la Superintendencia."
+                    referencia="Circular Básica Financiera (Circular Externa 004 de 2026), parte 1, capítulo 1 · contrastada el 16/11/2026"
+                    k="sfc2026cbf"
+                    loc="1.1.1.8–1.1.1.11, 1.1.1.43, 1.1.1.63, 1.1.2.91 a. y 1.1.2.93–1.1.2.102"
+                    exige="Que la entidad vigilada administre el riesgo de mercado dentro de un sistema integral —no un cálculo— con cuatro etapas: identificación, medición, control y monitoreo. El sistema parte de un marco de apetito de riesgo cuyos umbrales y límites aprueba la junta directiva, y se apoya en políticas, una función de gestión de riesgos independiente de las áreas de negocio y documentación, modelos incluidos. Una administradora de fondos de pensiones mide y reporta con el modelo estándar de la propia circular. Si además usa un modelo interno, como los de este capítulo, ese modelo tiene que calcular el VaR a diario con al menos un año de datos y someterse a pruebas de desempeño: cada día contra la pérdida que de verdad hubo —la norma las llama sucias— y cada mes contra la que habría dado el portafolio sin tocarlo —limpias—. El modelo, sus pruebas y las de estrés, que van como mínimo cada trimestre, quedan a disposición de la Superintendencia."
                     enElCapitulo="El backtest de las secciones 2 y 3 —el VaR de cada rueda contra la pérdida de la siguiente, con los pesos fijos— es lo que la norma llama una prueba de desempeño limpia. El bloque de esta sección produce el anexo que sostiene la etapa de monitoreo: una fila por excepción de la ventana regulatoria, con la fecha, la pérdida, el VaR que se había reportado, el exceso en pesos y lo que hizo el índice ese día. La última columna no la pide la norma; la pide el sentido común, y es la que permite separar el fallo del modelo del dato defectuoso — que es la sección 7."
                     enlace="https://www.superfinanciera.gov.co/publicaciones/10116084/circular-basica-financiera-circular-externa-004-de-2026/"
                 />
 
                 <Box type="info" label="Una advertencia sobre las citas normativas">
-                    Una cita normativa envejece más rápido que una fórmula. El SARM fue el capítulo
-                    XXI de la Circular Básica Contable y Financiera hasta el 31 de mayo de 2023: la
-                    Circular Externa 018 de 2021 lo derogó y llevó la gestión de los riesgos de
-                    mercado, crédito, liquidez y operacional a un solo sistema, el SIAR, que fue el
-                    capítulo XXXI de esa misma circular. Después, la Circular Externa 004 de 2026
-                    sustituyó la circular entera por la <strong>Circular Básica Financiera</strong>,
-                    vigente desde el 1 de junio de 2026, donde el SIAR es la parte 1, capítulo 1, y
+                    Una cita normativa envejece más rápido que una fórmula. La Circular Externa 018 de
+                    2021 derogó desde el 1 de junio de 2023 seis capítulos de la Circular Básica
+                    Contable y Financiera, el XXI entre ellos, y llevó la gestión de los riesgos de
+                    crédito, mercado, operacional y liquidez, entre otros, a un solo sistema, el
+                    SIAR, que fue el capítulo XXXI de esa misma circular <Cita k="sfc2021siar" loc="preámbulo e instrucciones primera, segunda y cuarta" />. Después, la Circular Externa 004 de 2026
+                    expidió la <strong>Circular Básica Financiera</strong>,
+                    vigente desde el 1 de junio de 2026, donde el SIAR es la parte 1, capítulo 1 <Cita k="sfc2026cbf" loc="parte 1, cap. 1, e instrucción sexta" />, y
                     cada párrafo lleva su propio número. Una cita que diga «CBCF, capítulo XXI» apunta
                     hoy a un texto derogado desde 2023, y una que diga «CBCF, capítulo XXXI», a un
                     capítulo que ya no existe. Lo que esta sección usa —un sistema y no un cálculo, un
                     modelo contrastado con lo ocurrido— sigue en el texto vigente, en los párrafos que
-                    cita la ficha, comprobados el 13 de noviembre de 2026. Antes de usar una referencia de
+                    cita la ficha, comprobados de nuevo el 16 de noviembre de 2026. Antes de usar una referencia de
                     este material en un documento que salga del aula, contraste el texto vigente en la
                     página de la Superintendencia: verificar la fuente es parte del oficio, y este
                     capítulo trata precisamente de no firmar lo que no se ha comprobado.
@@ -5033,7 +5467,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                     izquierda={[
                         'Prueba de Kupiec (LR_uc)',
                         'Prueba de Christoffersen (LR_ind)',
-                        'Zona semáforo del Comité de Basilea',
+                        'Zona semáforo del Comité de Basilea', /* fuente-ok: la norma se cita en la ficha de la sección 6 (sfc2026cbf) y la de Basilea en la sección 5 (bcbs1996backtesting, bcbs2020mar32) */
                         'SIAR de la Circular Básica Financiera',
                     ]}
                     derecha={[
@@ -5060,12 +5494,15 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                                     razón de verosimilitud lo rechazan al 5 %: Kupiec con p = 0,0336,
                                     independencia con p = 0,0000 y la conjunta con p = 0,0000.
                                     El fallo no es de calibración sino de especificación: la frecuencia
-                                    está cerca de lo prometido y lo que falla es el reparto —tras una
-                                    excepción la siguiente es quince veces más probable—, y de las tres
+                                    falla por poco —sin la cotización defectuosa de febrero de 2025, o
+                                    medida sobre el fondo rebalanceado, Kupiec ya no rechaza— y lo que
+                                    falla sin ambigüedad es el reparto —tras una excepción la siguiente
+                                    es quince veces más probable—, y de las tres
                                     pruebas solo la de independencia distingue esa diferencia, porque es
-                                    la única que mira el orden. El modelo cuesta hoy 66 189 millones de
-                                    sobrecosto de capital al año, sobre un requerimiento de 371 675, por
-                                    estar en zona amarilla con 7 excepciones y un multiplicador de 3,65.
+                                    la única que mira el orden. Si el fondo fuera un banco con modelo
+                                    interno, el marco de Basilea de 1996 le cobraría hoy 66 189 millones
+                                    de sobrecosto sobre un capital de 371 675, por estar en zona amarilla
+                                    con 7 excepciones y un multiplicador de 3,65.
                                     Se sustituye el VaR histórico por una especificación con volatilidad
                                     condicional y cola pesada antes del cierre del próximo trimestre, y
                                     se trae al comité de abril el backtest de la candidata con las cuatro
@@ -5086,10 +5523,13 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                                     <strong>Tres errores frecuentes.</strong> Escribir que «el modelo
                                     falla» sin decir en qué prueba. Atribuir el fallo a marzo de 2020
                                     como si fuera mala suerte, cuando el agrupamiento es justamente lo
-                                    que un modelo con volatilidad condicional habría anticipado. Y
+                                    que un modelo con volatilidad condicional intenta capturar: el
+                                    EWMA-t de la sección 7 reparte mejor que el histórico, aunque
+                                    tampoco pase. Y
                                     prometer la sustitución sin decir por qué candidata: el capítulo ya
-                                    ensayó la suya —el EWMA-t de esta sección—, que mejora las cuatro
-                                    columnas del EWMA y aun así solo pasa una de las cuatro pruebas.
+                                    ensayó la suya —el EWMA-t de la sección 7—, que mejora las cuatro
+                                    columnas del EWMA y aun así pasa una de las cuatro pruebas, dos con
+                                    el crítico de la t.
                                 </p>
                             </div>
                         }>
@@ -5098,15 +5538,16 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                             hechos son los del capítulo: sobre 1 666 ruedas, el VaR histórico al 99 %
                             produjo 26 excepciones donde se esperaban 16,7; Kupiec da p = 0,0336,
                             independencia p = 0,0000 y la conjunta p = 0,0000; Z₁ = +0,2487 contra un
-                            crítico de +0,0515. En la ventana regulatoria hay 7 excepciones, el
-                            multiplicador está en 3,65 y el sobrecosto de capital es de 66 189 millones.
+                            crítico de +0,0515. En la ventana regulatoria hay 7 excepciones: a un banco
+                            con este portafolio, el marco de Basilea de 1996 le pondría el multiplicador
+                            en 3,65 y un sobrecosto de capital de 66 189 millones.
                         </p>
                         <p>
                             Redacte la conclusión en <strong>cuatro frases</strong>. La primera dice
                             qué se rechaza y con qué prueba. La segunda distingue lo que es un problema
                             de calibración de lo que es un problema de <em>especificación</em> —y solo
-                            una de las tres pruebas apunta al segundo—. La tercera cuantifica el costo
-                            en pesos de no arreglarlo. La cuarta compromete una acción con fecha, sin
+                            una de las tres pruebas apunta al segundo—. La tercera cuantifica en pesos lo
+                            que costaría no arreglarlo si el fondo fuera un banco. La cuarta compromete una acción con fecha, sin
                             usar las palabras «se seguirá monitoreando».
                         </p>
                     </Reto>
@@ -5134,19 +5575,19 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                 <Accordion items={[
                     {
                         titulo: '1 · El dato — antes de tocar el modelo, mire la rueda',
-                        contenido: 'Una excepción puede ser un precio malo. En la ventana regulatoria de este fondo, el 19 de febrero de 2025 el portafolio pierde 13,17 % mientras el ETF que lo replica GANA 1,54 %: es la cotización defectuosa declarada en el manifiesto de datos y diagnosticada en la sección 3 del capítulo 4. Excluir ese par de ruedas deja el conteo en 25 de 1 664 y mueve la p de Kupiec de 0,0336 a 0,0552 — de rechazar a no rechazar. Ojo con la tentación que eso abre: la decisión de excluir se documenta con el diagnóstico que la sostiene y se toma ANTES de mirar el resultado, o es otra cosa.',
+                        contenido: 'Una excepción puede ser un precio malo. En la ventana regulatoria de este fondo, el 19 de febrero de 2025 el portafolio pierde 13,17 % mientras el ETF que lo replica GANA 1,54 %: es la cotización defectuosa declarada en el manifiesto de datos y diagnosticada en la sección 3 del capítulo 4. Excluir ese par de ruedas deja el conteo en 25 de 1 664 y mueve la p de Kupiec de 0,0336 a 0,0552 — de rechazar a no rechazar. No es la única decisión que cruza ese umbral: medida sobre el fondo rebalanceado en vez de la convención w′r, la p sube a 0,0559 sin excluir nada (sección 2). Ojo con la tentación que eso abre: la decisión de excluir se documenta con el diagnóstico que la sostiene y se toma ANTES de mirar el resultado, o es otra cosa.',
                     },
                     {
                         titulo: '2 · El nivel y el horizonte — puede que el modelo mida bien otra cosa',
-                        contenido: 'Un modelo calibrado al 95 % contrastado al 99 % falla, y no por estar mal. Lo mismo con el horizonte: un VaR a un día escalado a diez por la raíz del tiempo hereda el supuesto de independencia temporal, que este panel no cumple —es el agrupamiento de la sección 3—. Antes de descartar el modelo conviene comprobar que se le está pidiendo cuentas de lo que prometió.',
+                        contenido: 'Un modelo calibrado al 95 % contrastado al 99 % falla, y no por estar mal. Lo mismo con el horizonte: un VaR a un día escalado a diez por la raíz del tiempo hereda el supuesto de rendimientos independientes e idénticamente distribuidos, que este panel no cumple: el capítulo 4 midió la autocorrelación de sus rendimientos y la sección 3 el agrupamiento de sus excepciones. Antes de descartar el modelo conviene comprobar que se le está pidiendo cuentas de lo que prometió.',
                     },
                     {
                         titulo: '3 · La calibración — el modelo es el adecuado y sus parámetros no',
-                        contenido: 'Es el caso más fácil y el menos frecuente. Lo delata un fallo de Kupiec con independencia limpia: el modelo reparte bien y cuenta mal, así que basta con reestimar, cambiar la ventana o ajustar el nivel. Sobre este panel no ocurre en ninguno de los cuatro modelos, y el laboratorio de la sección 3 mide hasta dónde llega la recalibración pura: de las 170 combinaciones de ventana y nivel que permiten los deslizadores, 127 pasan Kupiec, solo cinco pasan la independencia y una sola pasa la conjunta — ventana de 175 ruedas al 99,5 %, con 14 excepciones, que no son ni la ventana ni el nivel que la norma contrasta. Encontrar esa casilla buscando entre 170 no es calibrar: es elegir el resultado. Por eso el nivel, la ventana y las pruebas se fijan por escrito antes, que es el segundo paso del R5.',
+                        contenido: 'Es el caso más fácil. Lo delata un fallo de Kupiec con independencia limpia: el modelo reparte bien y cuenta mal, así que basta con reestimar, cambiar la ventana o ajustar el nivel. Sobre este panel no ocurre en ninguno de los cuatro modelos, y el laboratorio de la sección 3 mide hasta dónde llega la recalibración pura: de las 170 combinaciones de ventana y nivel que permiten los deslizadores, 127 pasan Kupiec, solo cinco pasan la independencia y una sola pasa la conjunta — ventana de 175 ruedas al 99,5 %, con 14 excepciones, que no son ni la ventana ni el nivel que la norma contrasta. Encontrar esa casilla buscando entre 170 no es calibrar: es elegir el resultado. Por eso el nivel, la ventana y las pruebas se fijan por escrito antes, que son los dos primeros pasos del R5.',
                     },
                     {
                         titulo: '4 · La especificación — el modelo es el equivocado',
-                        contenido: 'Lo delata el fallo de independencia. Un modelo cuyas excepciones se agrupan no está mal calibrado: le falta un ingrediente, y el ingrediente casi siempre es el mismo — la volatilidad no es constante y el modelo la trata como si lo fuera. Ninguna reestimación arregla eso, porque el defecto está en la forma del modelo y no en sus números. Es lo que el bloque de abajo intenta.',
+                        contenido: 'Lo delata el fallo de independencia. Un modelo cuyas excepciones se agrupan no está mal calibrado: le falta un ingrediente, y en este panel el candidato es el que midió el capítulo 2: la volatilidad no es constante y el modelo la trata como si lo fuera. Ninguna reestimación arregla eso, porque el defecto está en la forma del modelo y no en sus números. Es lo que el bloque de abajo intenta.',
                     },
                 ]} />
 
@@ -5160,15 +5601,16 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                 </p>
 
                 <CodeTabs titulo="El remedio, y hasta dónde llega" bloques={EJ_REMEDIO}
-                    nota="El EWMA-t mejora las cuatro columnas del EWMA a la vez —y todas menos Kupiec las de la t, cuya p baja de 0,3044 a 0,1399—, que es lo que un remedio bien diagnosticado debería hacer, y aun así solo pasa una de las cuatro pruebas. Su Z₁ baja de +0,3377 a +0,0974 —3,5 veces— y sigue al doble del crítico." />
+                    nota="El EWMA-t mejora las cuatro columnas del EWMA a la vez —y todas menos Kupiec las de la t, cuya p baja de 0,3044 a 0,1399—, que es lo que un remedio bien diagnosticado debería hacer, y aun así pasa una de las cuatro pruebas. Su Z₁ baja de +0,3377 a +0,0974 —3,5 veces—: queda al doble del crítico de la normal y por debajo del de la t, así que con este pasa dos. Las últimas líneas muestran lo que encontraría buscar otro λ después de mirar: con 0,90 o 0,92 el EWMA-t pasa las tres pruebas de conteo, y elegirlo así es justo lo que la sección 1 prohíbe." />
 
                 <Box type="warn" label="Que ninguno pase es el resultado, no el fracaso del capítulo">
                     Los cinco modelos ensayados rechazan la prueba conjunta. No es que falte buscar
                     mejor: es que este panel contiene <strong>marzo de 2020</strong> —tres pérdidas
-                    de dos dígitos en siete ruedas, de 12,77 %, 17,76 % y 11,24 %— y ninguna familia paramétrica calibrada sobre las
-                    250 ruedas anteriores puede anticipar eso. Lo que el capítulo enseña no es cómo
+                    de dos dígitos en siete ruedas, de 12,77 %, 17,76 % y 11,24 %— y ninguno de los cinco, fijados
+                    antes de mirar, lo anticipa. Buscando después sí aparece uno —el EWMA-t con λ = 0,92
+                    pasa las tres pruebas de conteo—, y por eso mismo no cuenta: es elegir el resultado. Lo que el capítulo enseña no es cómo
                     encontrar el modelo que pasa, sino cómo saber que el suyo no pasa, cuánto cuesta
-                    y qué se hace mientras tanto: subir el multiplicador por decisión propia, añadir
+                    y qué se hace mientras tanto: ser más conservador por decisión propia, añadir
                     escenarios de tensión que el backtesting no contempla, y decirlo en el informe.
                     Un modelo que no pasa y está documentado es una posición defendible; uno que pasa
                     porque nadie lo probó, no.
@@ -5185,7 +5627,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                                 <p>
                                     <strong>A favor de excluir.</strong> El diagnóstico es objetivo y
                                     anterior al backtest: el 19 de febrero de 2025 los cuatro emisores
-                                    caen entre 10 % y 20 % mientras el ETF que los replica sube, y una
+                                    caen entre 9,3 % y 18,4 % mientras el ETF que los replica sube, y una
                                     caída real habría arrastrado al índice. Está declarado en{' '}
                                     <span className="inline-code">datos/MANIFIESTO.md</span> desde antes
                                     de que este capítulo existiera. Un modelo de riesgo de mercado
@@ -5193,8 +5635,8 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                                     responder por un dato que no ocurrió no mide su calidad.
                                 </p>
                                 <p>
-                                    <strong>En contra.</strong> La pérdida contable ocurrió: si el fondo
-                                    hubiera tenido que liquidar ese día, la habría realizado. El riesgo
+                                    <strong>En contra.</strong> El precio se publicó: si el fondo
+                                    hubiera tenido que valorar o liquidar ese día, lo habría hecho con él. El riesgo
                                     operativo de que el proveedor de precios entregue una cotización
                                     mala es un riesgo real, y excluirlo del backtesting lo deja sin
                                     dueño. Y hay un argumento de gobernanza que pesa más que los dos
@@ -5249,7 +5691,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
 
                 <Quiz titulo="Cuestionario integrador del capítulo 6" preguntas={[
                     {
-                        pregunta: 'El marco de Basilea contrasta el VaR al 99 % sobre 250 ruedas, donde lo esperado son 2,5 excepciones. ¿Por qué este capítulo hace la prueba sobre 1 666?', justificacion: 'Las dos cifras del marco son convención regulatoria, no resultado estadístico, y el capítulo lo declara antes de calcular nada. Con 1 666 ruedas la misma prueba sí separa: 26 excepciones contra 16,7 esperadas dan p = 0,0336. El precio de la convención se ve en la sección 5, donde el semáforo cobra recargo desde la quinta excepción y Kupiec, con p = 0,1619, no rechaza nada. El capítulo 14 hereda el problema cuando valide el modelo de crédito.',
+                        pregunta: 'El marco de Basilea contrasta el VaR al 99 % sobre 250 ruedas, donde lo esperado son 2,5 excepciones. ¿Por qué este capítulo hace la prueba sobre 1 666?', justificacion: 'Las dos cifras del marco son decisiones del Comité —el 99 % de la enmienda de 1996 y los últimos doce meses del documento de backtesting—, no resultados estadísticos, y el capítulo lo declara antes de calcular nada. Con 1 666 ruedas la misma prueba sí separa: 26 excepciones contra 16,7 esperadas dan p = 0,0336. El precio de la convención se ve en la sección 5, donde el semáforo cobra recargo desde la quinta excepción y Kupiec, con p = 0,1619, no rechaza nada. La validación del modelo de crédito de la unidad 3 tendrá el mismo problema.',
                         opciones: [
                             { texto: 'Porque el marco de Basilea fija las 250 ruedas para los bancos, y los fondos de pensiones contrastan sobre toda la serie disponible.', correcta: false },
                             { texto: 'Porque con 2,5 excepciones esperadas la prueba casi no distingue entre un modelo bueno y uno malo.', correcta: true },
@@ -5276,7 +5718,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         ],
                     },
                     {
-                        pregunta: 'El VaR histórico y el paramétrico normal del fondo producen 26 excepciones cada uno, con la misma matriz de transición y el mismo LR_uc. ¿Son el mismo modelo?', justificacion: 'Coinciden en 23 de las 26 y cada uno tiene tres días propios, con Z₁ de +0,2487 contra +0,6107: el normal se queda 2,5 veces más corto en la cola. Contar no distingue los modelos y medir sí, que es la tesis del capítulo: Kupiec y Christoffersen no pueden separarlos porque uno cuenta excepciones y el otro cuenta transiciones. Y la diferencia no es académica: los dos modelos caen en zonas distintas del semáforo —amarilla el histórico, verde el normal— y eso son 61 823 millones de capital, a favor precisamente del que peor mide la cola.',
+                        pregunta: 'El VaR histórico y el paramétrico normal del fondo producen 26 excepciones cada uno, con la misma matriz de transición y el mismo LR_uc. ¿Son el mismo modelo?', justificacion: 'Coinciden en 23 de las 26 y cada uno tiene tres días propios, con Z₁ de +0,2487 contra +0,6107: el normal se queda 2,5 veces más corto en la cola. Contar no distingue los modelos y medir sí, que es la tesis del capítulo: Kupiec y Christoffersen no pueden separarlos porque uno cuenta excepciones y el otro cuenta transiciones. Y la diferencia no es académica: los dos caen en zonas distintas del semáforo —amarilla el histórico, verde el normal—, y en un banco con este portafolio eso serían 61 823 millones de capital a favor del que peor mide la cola. Pero esa diferencia la decide la cotización defectuosa de febrero de 2025: sin ella, el normal cae en amarilla con 7 excepciones y el histórico con 6.',
                         opciones: [
                             { texto: 'Sí en la práctica: si las tres pruebas de razón de verosimilitud dan lo mismo, los dos modelos son estadísticamente indistinguibles a efectos del informe.', correcta: false },
                             { texto: 'No: coinciden en 23 de las 26 ruedas y cada uno tiene tres días propios. Kupiec y Christoffersen cuentan, y contar no los separa; Z₁ sí.', correcta: true },
@@ -5285,7 +5727,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         ],
                     },
                     {
-                        pregunta: 'En el VaR paramétrico t del fondo, π₀₁ = 0,97 % y π₁₁ = 23,81 %. ¿Qué significan esas dos cifras?', justificacion: 'La excepción de ayer multiplica por 24,5 la de hoy, que es lo contrario de la independencia que el modelo supone. Y el 24,5 es el multiplicador que Kupiec no puede ver, y lo tiene precisamente el único de los cuatro modelos que Kupiec no rechaza, con p = 0,3044. Adoptarlo por su buen conteo bajaría el multiplicador de 3,65 a 3,00 y liberaría 18 617 millones: cambiar a un modelo peor y cobrar por ello.',
+                        pregunta: 'En el VaR paramétrico t del fondo, π₀₁ = 0,97 % y π₁₁ = 23,81 %. ¿Qué significan esas dos cifras?', justificacion: 'La excepción de ayer multiplica por 24,5 la de hoy, que es lo contrario de la independencia que el modelo supone. Y el 24,5 es el multiplicador que Kupiec no puede ver, y lo tiene precisamente el único de los cuatro modelos que Kupiec no rechaza, con p = 0,3044. En un banco con el marco de Basilea de 1996, adoptarlo por su buen conteo bajaría el multiplicador de 3,65 a 3,00 y el capital en 18 617 millones: cambiar a un modelo peor y cobrar por ello.',
                         opciones: [
                             { texto: 'Que el 0,97 % de las ruedas tuvo excepción y que el 23,81 % de las excepciones fue consecutiva.', correcta: false },
                             { texto: 'Que la probabilidad de excepción es del 0,97 % en días normales y del 23,81 % en días de tensión, clasificados por el nivel de la volatilidad.', correcta: false },
@@ -5303,25 +5745,25 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         ],
                     },
                     {
-                        pregunta: 'Una analista cuenta las ruedas cuya pérdida superó el Expected Shortfall y las contrasta con Kupiec usando p = 1 %. ¿Qué está mal?', justificacion: 'Las dos cifras son el argumento: 0,385 % bajo una normal y 0,325 % bajo una t de 4,23 grados de libertad, para la misma medida y el mismo nivel. La tasa de excedencia del ES depende de la forma de la cola, así que contrastarla contra el 1 % es contrastar contra un número que nadie prometió. Sobre el ES al 99 % que este capítulo reestima rueda a rueda, firmar esa validación es dar por bueno un ES que se queda corto un 24,9 % los días en que se rompe. El capítulo 15 vuelve sobre la cola y sobre cuántos datos hay detrás de ella.',
+                        pregunta: 'Una analista cuenta las ruedas cuya pérdida superó el Expected Shortfall y las contrasta con Kupiec usando p = 1 %. ¿Qué está mal?', justificacion: 'Las dos cifras son el argumento: 0,385 % bajo una normal y 0,325 % bajo una t de 4,23 grados de libertad, para la misma medida y el mismo nivel, y las dos las imprime el bloque de la sección 4. La tasa de excedencia del ES depende de la forma de la cola, así que contrastarla contra el 1 % es contrastar contra un número que nadie prometió. Sobre el ES al 99 % que este capítulo reestima rueda a rueda, firmar esa validación es dar por bueno un ES que se queda corto un 24,9 % los días en que se rompe. El capítulo 15 vuelve sobre la cola y sobre cuántos datos hay detrás de ella.',
                         opciones: [
                             { texto: 'Nada: el ES al 99 % promete una tasa de excedencia del 1 %, igual que el VaR al mismo nivel, así que la prueba es aplicable.', correcta: false },
                             { texto: 'Que Kupiec se aplica al VaR histórico y no al paramétrico, porque es la medida que no supone una distribución.', correcta: false },
-                            { texto: 'Que la probabilidad de superar el ES es menor que 1 − α y depende de la forma de la cola, no del nivel al que se calculó.', correcta: true },
+                            { texto: 'Que superar el ES es menos probable que 1 − α y depende de la forma de la cola: no hay un 1 % contra el cual contrastarlo.', correcta: true },
                             { texto: 'Que hacen falta al menos 250 excedencias del ES para que la aproximación chi-cuadrado sea válida, y sobre este panel solo hubo 10.', correcta: false },
                         ],
                     },
                     {
-                        pregunta: 'Z₁ y Z₂ suman los dos sobre las ruedas en que hubo excepción. ¿En qué se diferencian?', justificacion: 'De ahí que fallar de más penalice dos veces en Z₂: una por cada exceso y otra por haber más excesos de la cuenta. Sobre este fondo la distancia al crítico es mucho mayor en el segundo —el histórico da +0,2487 contra +0,0515, y +0,9487 contra +0,4217—, y por eso es la prueba que un supervisor querría y la más difícil de pasar. Un modelo que falle el doble de veces con excesos del tamaño correcto engaña al primero y no al segundo.',
+                        pregunta: 'Z₁ y Z₂ suman los dos sobre las ruedas en que hubo excepción. ¿En qué se diferencian?', justificacion: 'De ahí que fallar de más penalice dos veces en Z₂: una por cada exceso y otra por haber más excesos de la cuenta. Sobre este fondo el histórico da +0,2487 contra +0,0515 y +0,9487 contra +0,4217: en distancia, el segundo está más lejos de su crítico, y en múltiplos del crítico, el primero. Un modelo que falle el doble de veces con excesos del tamaño correcto engaña al primero y no al segundo.',
                         opciones: [
-                            { texto: 'En el nivel: Z₁ se calcula al 99 % sobre el VaR y Z₂ al 97,5 % sobre el Expected Shortfall, como en el marco de Basilea III.', correcta: false },
+                            { texto: 'En el nivel: Z₁ se calcula al 99 % sobre el VaR y Z₂ al 97,5 % sobre el Expected Shortfall, como en el marco de Basilea III.', correcta: false }, /* fuente-ok: la norma se cita en la ficha de la sección 6 (sfc2026cbf) y la de Basilea en la sección 5 (bcbs1996backtesting, bcbs2020mar32) */
                             { texto: 'En la medida que contrastan: Z₁ contrasta el VaR predicho y Z₂ el Expected Shortfall, de modo que hacen falta los dos.', correcta: false },
                             { texto: 'En el signo: Z₁ sale positivo cuando la cola pesa de más y Z₂ cuando pesa de menos, y por eso se leen juntos.', correcta: false },
                             { texto: 'En el denominador: Z₁ divide entre las excepciones observadas y Z₂ entre las esperadas, así que Z₂ sí reacciona al número.', correcta: true },
                         ],
                     },
                     {
-                        pregunta: 'El fondo entra en zona amarilla el 9 de marzo de 2020 y no sale hasta el 23 de marzo de 2021: 250 ruedas seguidas pagando recargo. ¿Por qué exactamente 250?', justificacion: 'El recargo no mide el riesgo de hoy sino la memoria del sistema, y eso tiene precio: 66 189 millones de capital que no responden a que el riesgo haya subido, sino a que el modelo lo midió mal un año antes. En el 47,7 % de las ventanas del periodo el fondo habría estado pagando recargo, y aun así nunca llegó a zona roja: hacían falta diez excepciones en la ventana y el máximo fueron nueve.',
+                        pregunta: 'El fondo entra en zona amarilla el 9 de marzo de 2020 y no sale hasta el 23 de marzo de 2021: 250 ruedas seguidas pagando recargo. ¿Por qué exactamente 250?', justificacion: 'El recargo no mide el riesgo de hoy sino la memoria del sistema: cobra por fallos que ya salieron del modelo pero no de la ventana, y no responde a que el riesgo haya subido, sino a que el modelo lo midió mal hasta un año antes. En el 47,7 % de las ventanas del periodo el fondo habría estado pagando recargo, y aun así nunca llegó a zona roja: hacían falta diez excepciones en la ventana y el máximo fueron nueve.',
                         opciones: [
                             { texto: 'Porque el marco de Basilea fija un año de permanencia mínima en la zona antes de revisar el multiplicador.', correcta: false },
                             { texto: 'Porque el VaR tarda 250 ruedas en volver a su nivel previo, y hasta entonces la pérdida lo supera más a menudo.', correcta: false },
@@ -5330,7 +5772,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         ],
                     },
                     {
-                        pregunta: 'El backtest del fondo rechaza con p = 0,0336 y una de las excepciones es la cotización defectuosa del 19 de febrero de 2025. Excluirla lleva la p a 0,0552. ¿Cómo se procede?', justificacion: 'La p pasa de 0,0336 a 0,0552, es decir de rechazar a no rechazar, con un solo dato. Por eso el segundo paso del R5 fija las pruebas por escrito antes de correr nada: el criterio se juzga por cuándo se escribió, no por lo que dice. Si se redacta después de ver la p, lo defendible es reportar las dos cifras nombrando el diagnóstico.',
+                        pregunta: 'El backtest del fondo rechaza con p = 0,0336 y una de las excepciones es la cotización defectuosa del 19 de febrero de 2025. Excluirla lleva la p a 0,0552. ¿Cómo se procede?', justificacion: 'La p pasa de 0,0336 a 0,0552, es decir de rechazar a no rechazar, con un solo dato. Por eso el R5 pone el diagnóstico del panel, y con él la regla de exclusión, antes de reestimar nada: el criterio se juzga por cuándo se escribió, no por lo que dice. Si se redacta después de ver la p, lo defendible es reportar las dos cifras nombrando el diagnóstico.',
                         opciones: [
                             { texto: 'Se excluye sin más: es un dato malo declarado en el manifiesto y un modelo de riesgo de mercado no tiene por qué predecir errores de captura.',  correcta: false },
                             { texto: 'No se excluye nunca: la pérdida contable ocurrió y el backtesting se hace sobre los datos tal como se reportaron, sin excepciones.', correcta: false },
@@ -5388,8 +5830,8 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                             <ul>
                                 <li><strong>Kupiec (LR_uc).</strong> ¿Cuántas veces? Chi-cuadrado con 1 gl, crítico 3,8415. Ciega al orden y a la magnitud. Simétrica: fallar de menos también se rechaza.</li>
                                 <li><strong>Christoffersen (LR_ind).</strong> ¿En qué orden? Chi-cuadrado con 1 gl. Ciega al nivel de la tasa. Es la que delata que el modelo está mal especificado y no solo mal calibrado.</li>
-                                <li><strong>Conjunta (LR_cc).</strong> La suma de las dos, con 2 gl y crítico 5,9915. Es la que mira el supervisor.</li>
-                                <li><strong>Acerbi-Székely (Z₁, Z₂).</strong> ¿Cuánto de más? Los únicos que contrastan el ES. Críticos por simulación: +0,0515 y +0,4217 sobre 1 666 ruedas al 99 %.</li>
+                                <li><strong>Conjunta (LR_cc).</strong> La suma de las dos, con 2 gl y crítico 5,9915. Si rechaza, sus dos sumandos dicen si falla la tasa, el orden o los dos.</li>
+                                <li><strong>Acerbi-Székely (Z₁, Z₂).</strong> ¿Cuánto de más? Contrastan el ES. Críticos por simulación, los de la normal: +0,0515 y +0,4217 sobre 1 666 ruedas al 99 %; con la t de 4,23, 0,164 y 0,448.</li>
                             </ul>
                         ),
                     },
@@ -5400,7 +5842,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                                 <li><strong>26 excepciones de 1 666</strong> donde se esperaban 16,7. Kupiec rechaza por poco, p = 0,0336; independencia rechaza sin ambigüedad, p = 0,0000.</li>
                                 <li><strong>Siete de las 26 caen en catorce ruedas, entre finales de febrero y marzo de 2020.</strong> Cinco pares consecutivos donde se esperaban 0,4. Tras una excepción, la siguiente es entre 5 y 24 veces más probable.</li>
                                 <li><strong>Los cuatro Z son positivos y grandes.</strong> El menos malo, el histórico, se queda corto un 24,9 % de media; el peor, la normal, un 61,1 %.</li>
-                                <li><strong>El remedio EWMA-t</strong> mejora las cuatro columnas del EWMA y pasa una: la especificación importa más que la calibración, y aun así no basta.</li>
+                                <li><strong>El remedio EWMA-t</strong> mejora las cuatro columnas del EWMA y pasa una, dos con el crítico de la t: la especificación importa más que la calibración, y aun así no basta.</li>
                             </ul>
                         ),
                     },
@@ -5408,14 +5850,16 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         label: 'La norma',
                         content: (
                             <ul>
-                                <li><strong>Zona semáforo.</strong> 0–4 verde, 5–9 amarilla, 10 o más roja, sobre las últimas 250 ruedas. Recargo de 0,40 a 0,85 y de 1,00, sobre un multiplicador base de 3.</li>
-                                <li><strong>El costo, en pesos.</strong> El fondo está en amarilla con 7: m = 3,65 y 371 675 millones de capital, de los cuales 66 189 son sobrecosto por el historial de fallos.</li>
+                                <li><strong>Zona semáforo.</strong> 0–4 verde, 5–9 amarilla, 10 o más roja, sobre las últimas 250 ruedas. En el marco de 1996, recargo de 0,40 a 0,85 y de 1,00 sobre un multiplicador mínimo de 3; en el vigente, multiplicador de 1,50 a 2,00 sobre el ES.</li>
+                                <li><strong>El costo, en pesos.</strong> Si el fondo fuera un banco con el marco de 1996: amarilla con 7, m = 3,65 y 371 675 millones de capital, de los cuales 66 189 son sobrecosto por el historial de fallos. Sin el par defectuoso de febrero de 2025, 43 829.</li>
                                 <li><strong>La brecha.</strong> El semáforo cobra desde la quinta excepción, donde Kupiec da p = 0,1619; y absuelve el conteo cero, que Kupiec rechaza. Cuenta y no mide.</li>
-                                <li><strong>SIAR.</strong> El sistema que desde 2023 sustituye al SARM; hoy, Circular Básica Financiera, parte 1, capítulo 1. Cuatro etapas, una función de riesgos independiente y pruebas de desempeño del modelo interno, a disposición del supervisor. Lo que una administradora de pensiones reporta sale del modelo estándar.</li>
+                                <li><strong>SIAR.</strong> El sistema que desde 2023 sustituye al SARM; hoy, Circular Básica Financiera, parte 1, capítulo 1. Cuatro etapas, una función de riesgos independiente y pruebas de desempeño del modelo interno, a disposición del supervisor. Lo que una administradora de pensiones reporta sale del modelo estándar.{/* fuente-ok: la norma se cita en la ficha de la sección 6 (sfc2026cbf, sfc2021siar) */}</li>
                             </ul>
                         ),
                     },
                 ]} />
+
+                <Referencias />
             </>
         );
 
@@ -5429,7 +5873,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
             { id: 'sec3', title: '3. Christoffersen: independencia', icon: 'Activity', component: Seccion3 },
             { id: 'sec4', title: '4. Backtesting del ES: Acerbi-Székely', icon: 'Layers', component: Seccion4 },
             { id: 'sec5', title: '5. Zona semáforo y multiplicador', icon: 'Award', component: Seccion5 },
-            { id: 'sec6', title: '6. SIAR: qué exige la Superintendencia', icon: 'Table', component: Seccion6 },
+            { id: 'sec6', title: '6. SIAR: qué exige la Superintendencia', icon: 'Table', component: Seccion6 }, /* fuente-ok: la norma se cita en la ficha de la sección 6 (sfc2026cbf) y la de Basilea en la sección 5 (bcbs1996backtesting, bcbs2020mar32) */
             { id: 'sec7', title: '7. Qué hacer cuando el backtest falla', icon: 'Bug', component: Seccion7 },
             { id: 'eval', title: 'Evaluación', icon: 'HelpCircle', component: EvaluacionSection },
         ];
@@ -5637,6 +6081,79 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
+    <!-- === TR-REFS INICIO — no editar a mano: se genera con estampar_referencias.py === -->
+    <script type="application/json" id="tr-referencias">
+{
+  "v": 2,
+  "huella": "f06b8c9646ac6a6c1c2e0b3f9ea7559dbdd5c5017543035d1a1bd9348bfafadc",
+  "sello": "47bfabae74ba5a9e5af652e133c4ebfcc875fee18b6a7b98deed7ba89eefa39f",
+  "orden": [
+    "acerbi2014",
+    "bcbs1996mercado",
+    "bcbs1996backtesting",
+    "bcbs2020mar32",
+    "bcbs2020mar33",
+    "kupiec1995",
+    "sfc2021siar",
+    "sfc2026cbf"
+  ],
+  "entradas": {
+    "acerbi2014": {
+      "autor": "Acerbi y Székely",
+      "anio": "2014",
+      "html": "Acerbi, C., y Székely, B. (2014). Back-testing expected shortfall. \u003cem>Risk\u003c/em>, 76-81. \u003ca href=\"https://www.msci.com/documents/1296102/1636401/risk1214msci.pdf\">https://www.msci.com/documents/1296102/1636401/risk1214msci.pdf\u003c/a>",
+      "plano": "Acerbi, C., y Székely, B. (2014). Back-testing expected shortfall. Risk, 76-81. https://www.msci.com/documents/1296102/1636401/risk1214msci.pdf"
+    },
+    "bcbs1996mercado": {
+      "autor": "Basel Committee on Banking Supervision",
+      "anio": "1996a",
+      "html": "Basel Committee on Banking Supervision. (1996a). \u003cem>Amendment to the capital accord to incorporate market risks\u003c/em> (BCBS 24). \u003ca href=\"https://www.bis.org/publ/bcbs24.htm\">https://www.bis.org/publ/bcbs24.htm\u003c/a>",
+      "plano": "Basel Committee on Banking Supervision. (1996a). Amendment to the capital accord to incorporate market risks (BCBS 24). https://www.bis.org/publ/bcbs24.htm"
+    },
+    "bcbs1996backtesting": {
+      "autor": "Basel Committee on Banking Supervision",
+      "anio": "1996b",
+      "html": "Basel Committee on Banking Supervision. (1996b). \u003cem>Supervisory framework for the use of «backtesting» in conjunction with the internal models approach to market risk capital requirements\u003c/em> (BCBS 22). \u003ca href=\"https://www.bis.org/publ/bcbs22.htm\">https://www.bis.org/publ/bcbs22.htm\u003c/a>",
+      "plano": "Basel Committee on Banking Supervision. (1996b). Supervisory framework for the use of «backtesting» in conjunction with the internal models approach to market risk capital requirements (BCBS 22). https://www.bis.org/publ/bcbs22.htm"
+    },
+    "bcbs2020mar32": {
+      "autor": "Basel Committee on Banking Supervision",
+      "anio": "2020a",
+      "html": "Basel Committee on Banking Supervision. (2020a). \u003cem>MAR32: Internal models approach: backtesting and P&amp;L attribution test requirements\u003c/em>. \u003ca href=\"https://www.bis.org/basel_framework/chapter/MAR/32.htm\">https://www.bis.org/basel_framework/chapter/MAR/32.htm\u003c/a>",
+      "plano": "Basel Committee on Banking Supervision. (2020a). MAR32: Internal models approach: backtesting and P&L attribution test requirements. https://www.bis.org/basel_framework/chapter/MAR/32.htm"
+    },
+    "bcbs2020mar33": {
+      "autor": "Basel Committee on Banking Supervision",
+      "anio": "2020b",
+      "html": "Basel Committee on Banking Supervision. (2020b). \u003cem>MAR33: Internal models approach: capital requirements calculation\u003c/em>. \u003ca href=\"https://www.bis.org/basel_framework/chapter/MAR/33.htm\">https://www.bis.org/basel_framework/chapter/MAR/33.htm\u003c/a>",
+      "plano": "Basel Committee on Banking Supervision. (2020b). MAR33: Internal models approach: capital requirements calculation. https://www.bis.org/basel_framework/chapter/MAR/33.htm"
+    },
+    "kupiec1995": {
+      "autor": "Kupiec",
+      "anio": "1995",
+      "html": "Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. \u003cem>The Journal of Derivatives\u003c/em>, \u003cem>3\u003c/em>(2), 73-84. \u003ca href=\"https://doi.org/10.3905/jod.1995.407942\">https://doi.org/10.3905/jod.1995.407942\u003c/a>",
+      "plano": "Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. The Journal of Derivatives, 3(2), 73-84. https://doi.org/10.3905/jod.1995.407942"
+    },
+    "sfc2021siar": {
+      "autor": "Superintendencia Financiera de Colombia",
+      "anio": "2021",
+      "html": "Superintendencia Financiera de Colombia. (2021). \u003cem>Circular Externa 018 de 2021: Sistema Integral de Administración de Riesgos (SIAR)\u003c/em>. \u003ca href=\"https://www.superfinanciera.gov.co/publicaciones/10106589/normativa/normativa-general/circulares-externas-cartas-circulares-y-resoluciones-desde-el-ano-/circulares-externas/circulares-externas--10106589/\">https://www.superfinanciera.gov.co/publicaciones/10106589/normativa/normativa-general/circulares-externas-cartas-circulares-y-resoluciones-desde-el-ano-/circulares-externas/circulares-externas--10106589/\u003c/a>",
+      "plano": "Superintendencia Financiera de Colombia. (2021). Circular Externa 018 de 2021: Sistema Integral de Administración de Riesgos (SIAR). https://www.superfinanciera.gov.co/publicaciones/10106589/normativa/normativa-general/circulares-externas-cartas-circulares-y-resoluciones-desde-el-ano-/circulares-externas/circulares-externas--10106589/"
+    },
+    "sfc2026cbf": {
+      "autor": "Superintendencia Financiera de Colombia",
+      "anio": "2026",
+      "html": "Superintendencia Financiera de Colombia. (2026). \u003cem>Circular Externa 004 de 2026: Circular Básica Financiera\u003c/em>. \u003ca href=\"https://www.superfinanciera.gov.co/publicaciones/10116084/circular-basica-financiera-circular-externa-004-de-2026/\">https://www.superfinanciera.gov.co/publicaciones/10116084/circular-basica-financiera-circular-externa-004-de-2026/\u003c/a>",
+      "plano": "Superintendencia Financiera de Colombia. (2026). Circular Externa 004 de 2026: Circular Básica Financiera. https://www.superfinanciera.gov.co/publicaciones/10116084/circular-basica-financiera-circular-externa-004-de-2026/"
+    }
+  },
+  "profundizar": {
+    "orden": [],
+    "entradas": {}
+  }
+}
+    </script>
+    <!-- === TR-REFS FIN === -->
 </body>
 
 </html>
