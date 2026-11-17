@@ -35,6 +35,46 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | Mejora del capítulo 6 | 🟡 2026-11-16 · fases 0–8: **26 citas en «respalda» tras cuatro rondas** (marco de backtesting y enmienda de 1996, MAR32 —entró a Zotero en la tanda 06— y MAR33 vigentes, Kupiec en su documento de trabajo FEDS 95-24, Acerbi y Székely en la reimpresión de MSCI, la CBF leída en el visor el 16/11/2026 y la CE 018 de 2021; Christoffersen sin versión abierta, nombrado sin atribuirle frases), el semáforo presentado como el de 1996 con el vigente al lado, el capital como el de un banco hipotético, la convención w′r y la excepción de ν declaradas, los críticos de Acerbi-Székely con su semilla y los de la t al lado; **las 361 afirmaciones de la línea base en estado final** (352 resueltas, 9 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_06_CONTENIDO.md` |
 | Mejora del capítulo 7 | 🟡 2026-11-16 · fases 0–6: **11 citas en «respalda» tras tres rondas** (Fama y French 2004, Sharpe 1994 y `quadprog` —los dos entraron a Zotero en la tanda 07—, el comunicado del Nobel de 1990, el Decreto 2555 vigente leído el 16/11/2026 y Rockafellar y Uryasev en su versión de trabajo de 1999; Markowitz 1952 sigue sin acceso), la séptima convención aplicada a las lecturas de la frontera y del cuestionario, el titular de la sección 6 atribuido al par de febrero de 2025, la recomendación del acta puesta de acuerdo con la frontera, el TES como idealización del activo libre de riesgo y el régimen dicho solo con artículo; **las 361 afirmaciones de la línea base en estado final** (355 resueltas, 6 eliminadas) y tres auditorías de cierre · la sangría del cuerpo se redujo a la mitad en un commit aparte (`2359ae8`) para caber en 420 KB · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_07_CONTENIDO.md` |
 
+| Mejora del capítulo 8 | 🟡 2026-11-17 · fases 0–6: **20 citas en «respalda» tras nueve rondas** (Rockafellar y Uryasev en sus versiones de trabajo de 1999 y 2001 —la de 2002 y `lpSolve` entraron a Zotero en la tanda 08—, Acerbi y Tasche, MAR33, la CBF 1.1.2.91 a. y dos avisos 6-K de Grupo Aval, tanda 08b), la rueda del 31/03/2022 que decide la cola al 99 % identificada como la **escisión de BAC Holding International** que el cierre ajustado no recoge —y la de Grupo Sura del 21/07/2025—, declaradas en el manifiesto; la ganancia de optimizar la cola descompuesta (casi toda retorno: 7 millones a igual w′μ), la equivalencia con la normal dicha a igual retorno, el CVaR definido como promedio de los VaR y el desempeño fuera de muestra en el bloque; **las 315 afirmaciones de la línea base en estado final** y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_08_CONTENIDO.md` |
+
+⚠️ **Lo que la mejora del capítulo 8 (2026-11-17) dejó dicho para los demás.**
+
+- **El panel tiene dos defectos que nadie había visto, y no son de cotización sino de ajuste.** El 31/03/2022 el Banco
+  de Bogotá cae 31,74 % en logaritmos (27,20 % de precio) tras siete ruedas quietas: es la escisión del 75 % de BAC
+  Holding International, ejecutada el 25 de marzo, que el cierre ajustado de Yahoo registra como pérdida. El 21/07/2025
+  Grupo Sura cae 21,5 % por la escisión recíproca con Grupo Argos. Están en `datos/MANIFIESTO.md` y en «Datos», abajo.
+  **Lo que mueven en los capítulos 1 a 7 no se ha medido**: la volatilidad del Banco de Bogotá baja de 33,15 a 31,09 %
+  sin la de 2022, su peso en la mínima varianza del 7 sube de 38,13 a 42,11 %, y su asimetría de −1,845 es casi entera esa
+  rueda (sin ella, −0,037). Se buscan emisor por emisor: el diagnóstico del 4 mira el portafolio contra el ETF.
+- **El titular del 8 lo decidía esa escisión.** Al 99 % la mínima varianza tiene 187 millones más de cola que la
+  declarada (76 con retornos simples); sin la rueda y con los mismos pesos, 2 572 MENOS (1 960). El capítulo lo atribuía a
+  «cuatro días de marzo de 2020 en que los cuatro emisores cayeron juntos», y en esos días la mínima varianza pierde menos
+  (46,73 contra 51,35 %). Es el 4, el 6 y el 7 otra vez: **al 99 % la cola de una cartera la decide una rueda**.
+- **Los 201 millones que gana optimizar la cola son casi todos retorno.** La mínima CVaR tiene w′μ 6,78 % contra 6,32 %
+  de la mínima varianza; con el mismo w′μ, el programa gana 7 millones. Y frente a la cartera vigente rinde menos (7,69 %).
+  Fuera de la muestra —cuatro particiones, dos niveles— la mínima CVaR no gana ninguna. **Toda «mejora» de una medida de
+  riesgo entre dos carteras se mide también a igual retorno.**
+- **«Bajo una normal, minimizar el CVaR es minimizar la varianza» solo vale a igual retorno.** CVaR = −w′μ + kσ: con las
+  medias del panel el mínimo de la normal (20,85 · 37,68 · 15,96 · 25,51) queda a 0,45 pp de la mínima varianza, y el R3
+  atribuía ese término al error de simulación. Lo que sí es exacto es la equivalencia de las **fronteras**.
+- **Ni la curtosis ni la asimetría prueban que este panel no sea elíptico.** Una t multivariada tiene curtosis de 25,77, y
+  la asimetría de −0,512 no se distingue de cero con colas así (prueba de signo, p = 0,66). La mejora lo escribió mal la
+  primera vez y la auditoría lo tumbó.
+- **La convención del ES del 5 sí se puede optimizar**: el promedio de las 48 peores ruedas es el mismo programa lineal
+  con divisor 48. El capítulo decía que no porque «el conjunto cambia de tamaño a saltos», y en 20 000 carteras al azar
+  nunca cambió (96, 48 y 20). Se prefiere el exacto porque corresponde al nivel declarado y es coherente. La diapositiva de
+  la sesión 1 del 8 repite el argumento viejo.
+- **El CVaR no es E[L | L ≥ VaR]**: con escenarios esa es la CVaR⁻ de Rockafellar y Uryasev (2001), que queda por debajo y
+  no es coherente. El 8 lo define ahora como el promedio de los VaR (Acerbi y Tasche, ec. 3.3). Y el mínimo de F **vale**
+  el CVaR y **se alcanza** en el VaR, que es el extremo izquierdo de un tramo de minimizadores: con escenarios es un solo
+  punto salvo cuando la cola pide un número entero de ellos.
+- **Lo que las fuentes no dicen y el capítulo decía**: que Rockafellar y Uryasev «volvieron convexo» el CVaR (ya lo era;
+  el no convexo es el VaR, y eso lo atribuyen a otros autores), que la reducción a programa lineal pida solo escenarios
+  equiprobables (pide pérdidas y restricciones lineales, y admite probabilidades), que la optimización CVaR «se use en la
+  práctica» con decenas de miles de escenarios (ellos escriben que el CVaR «has not become a standard»), que «Basilea III
+  lo exige» al fondo y «la ventana que usa medio mercado».
+- **El 8 se pasó del presupuesto de peso** (15 KB, gastó unos 21): las líneas de bloque que hacen que toda cifra de la
+  prosa la imprima un bloque son caras. Queda en unos 384 de 420 KB.
 
 ⚠️ **Lo que la mejora del capítulo 7 (2026-11-16) dejó dicho para los demás.**
 
@@ -1847,6 +1887,21 @@ de febrero de 2025, que es una cotización defectuosa (los cuatro emisores caen 
 ETF que los replica sube). Están declarados en `datos/MANIFIESTO.md` y la sección 3 del
 capítulo 4 los diagnostica con código. Limpiar el panel en silencio rompería las cifras del
 capítulo 4 y el argumento del material.
+
+⚠️ **Y desde el 2026-11-17 tiene otros dos, que no son de cotización sino de ajuste: dos escisiones
+que el cierre ajustado de Yahoo no recoge.** El **31/03/2022** el Banco de Bogotá cae 31,74 % en
+logaritmos, después de siete ruedas quietas, porque el 25 de marzo ejecutó la escisión del 75 % de
+BAC Holding International a favor de sus accionistas (avisos 6-K de Grupo Aval del 16 y del 25 de
+marzo, en Zotero: `grupoaval2022suspension` y `grupoaval2022escision`); es una distribución a los
+accionistas registrada como pérdida. El **21/07/2025** Grupo Sura cae 21,5 % por la escisión
+recíproca con Grupo Argos, con la acción suspendida del 21 al 25 de julio. Las dos están en
+`datos/MANIFIESTO.md`. Sobre el fondo casi no se notan —la volatilidad de la declarada pasa de
+25,02 a 25,00 % sin la de 2022—, pero sobre un emisor y sobre una cola sí: la volatilidad del Banco
+de Bogotá baja de 33,15 a 31,09 %, su peso en la mínima varianza del capítulo 7 sube de 38,13 a
+42,11 %, y **la de 2022 decide el signo de la cola al 99 % del capítulo 8**. La caída de Grupo Sura
+del 7/6/2022 (−23,6 %) **no** es un evento corporativo: es mercado, en plena disputa de control.
+**Lo que mueven en los capítulos 1 a 7 no se ha medido.** El diagnóstico del capítulo 4 mira el
+portafolio contra el ETF; una caída de un solo emisor se busca emisor por emisor.
 
 **Los dos defectos no estropean lo mismo, y eso ya está medido.** Excluir el par de febrero
 de 2025 mueve el VaR histórico un 1 %, la volatilidad un **5 %**, el VaR de la ventana de

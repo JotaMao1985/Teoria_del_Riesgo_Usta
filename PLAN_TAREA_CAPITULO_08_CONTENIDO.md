@@ -280,3 +280,76 @@ medido al cerrar cada fase.
 - Los R3 respondidos en pantalla en los dos lenguajes, el R5 en orden y el R6 emparejado.
 - El cuestionario: 10/10 con la respuesta, y 3 o 4 de 10 marcando la más corta y la de dos puntos.
 - 375 px sin fórmulas fuera.
+
+## Registro de ejecución (2026-11-17)
+
+Aprobado tal cual el 2026-11-16. Commits `2ed6d6f` (fases 0 a 5) y el de cierre (fase 6).
+
+**C8-A, la rueda del 31/03/2022.** La causa se buscó en fuentes primarias y se confirmó:
+- el 25 de marzo de 2022 el Banco de Bogotá ejecutó la escisión del 75 % de BAC Holding International a favor de sus
+  accionistas;
+- la suspensión en la BVC se pidió para los días del 22 al 29 de marzo;
+- fuentes: dos avisos 6-K de Grupo Aval en EDGAR, que entraron a Zotero en la tanda 08b.
+
+El cierre ajustado de Yahoo la registra como una caída de precio: −31,74 % en logaritmos y −27,20 % de precio, tras siete
+ruedas quietas, no ocho. La misma búsqueda encontró otras dos caídas de Grupo Sura:
+- **21/07/2025:** es la escisión recíproca con Grupo Argos, también sin ajustar. Está en la cola al 99 % de la declarada;
+  lo que mueve no se ha medido.
+- **7/6/2022:** es mercado, no un evento corporativo.
+
+Las dos escisiones entraron a `datos/MANIFIESTO.md` (y a la plantilla de `datos/descargar.py`) y a `CLAUDE.md`. El bloque
+de la sección 1 imprime la brecha al 99 % sin la rueda y con los mismos pesos: −2 572 millones en la convención y
+−1 960 con retornos simples. Con la GMV reestimada sería −2 323 y −1 709; el plan citaba esta versión, y el bloque imprime
+la de los mismos pesos porque aísla la rueda. El mecanismo de «marzo de 2020» sale: sumados, en esos cuatro días la
+mínima varianza pierde menos (46,73 % contra 51,35 %).
+
+**C8-B, la ganancia.** A igual w′μ que la mínima varianza, optimizar la cola gana **7 millones**, que es la cifra que
+imprime el bloque. Los 23 del inventario B son la brecha en el punto de la mínima CVaR, como en el R4. El R7 recomienda no
+rebalancear por dos razones:
+- frente a la cartera vigente, la mejora viene con menos retorno: w′μ 6,78 % contra 7,69 %;
+- fuera de la muestra, la mínima CVaR no gana en ninguna de las ocho particiones.
+
+**C8-C, la normal.** El bloque de la sección 5 resuelve el mínimo de la normal sin simular, en forma cerrada sobre la
+frontera de la normal: 20,85 · 37,68 · 15,96 · 25,51, a 0,45 pp de la mínima varianza. La auditoría de cierre tumbó el
+argumento con que la mejora había reemplazado la curtosis: la asimetría de −0,512 **tampoco** descarta que el panel sea
+elíptico. Con colas tan pesadas no se distingue de cero (prueba de signo, p = 0,66), y la del Banco de Bogotá, −1,845, es
+casi entera la escisión de 2022. El recuadro dice ahora que no está demostrado ni descartado, y que al 97,5 % el panel se
+comporta como si lo fuera.
+
+**C8-D, el CVaR.** Se define como el promedio de los VaR de los niveles más exigentes (Acerbi y Tasche, ec. 3.3), y la
+media condicionada se nombra como lo que no es. La auditoría encontró que la razón para no optimizar la convención del 5
+era falsa. El capítulo decía que un conjunto que cambia de tamaño no se puede optimizar, y el promedio de las 48 peores
+ruedas es el mismo programa lineal con divisor 48. La razón es que el exacto corresponde al nivel declarado y es coherente.
+
+**C8-E, fuentes.** Hubo nueve rondas del verificador independiente y 20 citas quedaron en «respalda».
+- Rockafellar y Uryasev 1999 y 2001, en sus versiones de trabajo: la de 2002 entró a Zotero.
+- `lpSolve`, Acerbi y Tasche, MAR33, la CBF 1.1.2.91 a. y los dos 6-K.
+- Afirmaciones que salen por no tener fuente: que la optimización CVaR «se usa en la práctica» con decenas de miles de
+  escenarios (Rockafellar y Uryasev dicen que el CVaR «has not become a standard»), «la que usa medio mercado», «un par de
+  horas», «Basilea III lo exige», «reformulación epigráfica» como nombre y «el recurso estándar».
+
+**C8-F.** Las ocho particiones fuera de muestra están en el bloque de la sección 5.
+
+**C8-G, peso.** De 363 KB a unos 384 KB, contra el presupuesto de 15 KB. Se pasó por las líneas nuevas de los bloques
+(rueda de 2022, estadístico de orden, ganancia a igual w′μ, cola fijada, par en la varianza, 2025 sin el par, particiones,
+normal sin simular), que hacen que toda cifra de la prosa la imprima un bloque. Quedan unos 36 KB hasta el tope.
+
+**C8-H.**
+- «Primera excepción» se corrigió en `CLAUDE.md` y en `cap08_sesion1.md`.
+- El taller 8 no repite ninguna de las afirmaciones corregidas.
+- Las **diapositivas del 8** repiten otras: el mecanismo de marzo de 2020, «no se puede optimizar un conjunto que cambia de
+  tamaño» y la convención «porque es lo que el programa minimiza». Van a una revisión aparte.
+
+**Desviaciones del plan.**
+- 18 contradichas y no 17.
+- 20 citas y no las previstas.
+- El presupuesto de peso.
+- La auditoría de cifras (188 entradas sobre el diff de `2ed6d6f`) dejó cinco defectos:
+  - 31,74 % era en logaritmos;
+  - eran siete ruedas, no ocho;
+  - las pérdidas de la rueda eran de la convención;
+  - la asimetría no prueba nada;
+  - 3 777 contra 201 mezclaba niveles.
+- Las dos de estados dejaron 30 frases por reescribir, y se reescribieron: las 315 afirmaciones de la línea base quedan en estado final (299 resueltas, 16 eliminadas), y las 16 citadas se enlazan a la nota de cita que las cubre (el registro `08.yaml` pasa a 36 filas).
+- Las simulaciones del R3 de la sección 5 siguen sin imprimirse en ningún bloque, porque dependen de la semilla, y el
+  recuadro de cierre lo dice.
