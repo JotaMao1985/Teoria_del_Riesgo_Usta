@@ -248,3 +248,42 @@ barridos del R9, no las correcciones.
 - Las 361 afirmaciones de la línea base en estado final, sin ninguna en `revisar`.
 - Los R3 respondidos en pantalla en los dos lenguajes, el R5 en orden, el R6 emparejado, el cuestionario 10/10 con la
   respuesta y 3 o 4 de 10 marcando la más corta y la de dos puntos; 375 px sin fórmulas fuera.
+
+## Registro de ejecución (2026-11-16)
+
+Aprobado tal cual por el docente. Commits: `2359ae8` (solo sangría), `ab6b88a` (fases 0 a 5) y el de cierre; vault en
+el commit del mismo día. 24 reglas con `--con-salidas` en los doce capítulos; el 7 en 420 KB (419,6).
+
+- **Fase 0.** Tanda 07 a Zotero: Sharpe (1994) en «2 Complementaria» y `quadprog` 1.5-8 en «4 Datos y software», con
+  metadatos de Crossref y de CRAN; las otras colecciones no cambiaron de conteo. `<Referencias />` al final de la
+  evaluación, con seis entradas.
+- **Fase 1.** Dos lectores en contexto limpio (Fama y French, Sharpe, el Nobel de 1990, Rockafellar y Uryasev, `quadprog`
+  y CVXPY; el título 12 del Decreto 2555) y un verificador independiente en tres rondas: 11 citas en «respalda». La
+  primera ronda dejó cuatro parciales —el «endeudamiento» de Fama y French, el localizador de Sharpe, el «únicamente» del
+  2.6.12.1.22 y cuatro piezas de la frase del régimen—, y la segunda una, el 2.6.12.1.6 num. 8 que es solo del fondo
+  moderado. Rockafellar y Uryasev se leyó en la versión de trabajo de 1999 y el localizador lo dice.
+- **Fase 2.** Las 19 contradichas y los dos retos altos, con todas las cifras nuevas impresas por un bloque (la lista
+  está en el mensaje de `ab6b88a`). C7-A se cumplió con la frontera de la convención recorrida hasta el retorno real de la
+  declarada (**al menos 0,47 pp**; la mínima exacta, 0,50, no se imprime porque `quadprog` no la resuelve). C7-C con el
+  denominador en las dos convenciones. C7-B con la ventana de 250 sin el par en el bloque, el gancho, la gráfica por años y
+  el R9.
+- **Fases 3 a 5.** Hipótesis en las derivaciones (θ ≥ 0, algún activo sobre la tasa libre, la brecha como la mitad del
+  beneficio en varianza y a segundo orden), la notación que choca (κ no es la curtosis, λ no es la del EWMA), la frase del
+  capítulo 9, el `README.md` y el «tercero» de CLAUDE.md.
+- **Fase 6.** Recorrido en el navegador: ocho secciones sin errores de consola, todas las gráficas dibujadas, las seis
+  referencias, el cuestionario 10/10 con la respuesta, el R5 en «¡Secuencia correcta!» y ninguna fórmula fuera a 375 px. La
+  más corta es la correcta en 2 de 10 preguntas del cuestionario. Tres auditorías con contexto limpio: la de cifras (168
+  entradas sobre el diff de `ab6b88a`) dejó 4 discrepancias —0,49 por 0,50, 23 optimizaciones donde son 22, «no lo que el
+  fondo perdió» que vale para 9 de 14 ventanas, 1,31 por 1,30— y las dos de estados, 49 frases por reescribir: todas se
+  corrigieron. Las 361 notas de la línea base quedan en estado final (355 resueltas, 6 eliminadas) y el registro 07.yaml
+  en 22 filas: las 11 notas de cita y 11 de la línea base que ellas cubren.
+
+**Desviaciones del plan.**
+- El plan decía 1,31 pp para la pregunta 5 y el mensaje de `ab6b88a` dice 23 optimizaciones: son 1,30 y 22.
+- El costo real de w ≥ 0 en el R4 (1,03 pp) no se imprime: el R4 dice ahora que su 0,44 es de w′μ, la convención.
+- **El peso no alcanzó con 10 KB netos.** Los bloques nuevos y las citas sumaron 21 KB; se recuperaron 13 reduciendo la
+  sangría (C7-G no lo preveía: no toca contenido y va en un commit aparte) y unos 3 recortando prosa —la pregunta del R9,
+  la nota del laboratorio de la sección 6, el acta del R7 y cuatro justificaciones—.
+- Cuatro hallazgos nuevos de la auditoría de estados (`c07-s4-x01`, `x02`, `s5-x01`, `s6-x01`) no tienen nota en el vault:
+  se corrigieron en el HTML y quedan en `estados_b.json`.
+- El taller 7 queda para una sesión aparte (C7-H).

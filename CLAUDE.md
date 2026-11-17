@@ -33,7 +33,57 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | Mejora del capítulo 2 | 🟡 2026-11-12 · fases 0–8 hechas: **26 afirmaciones citadas y verificadas** (Nobel 2003, Engle 2001, RiskMetrics, Cont, FRTB, Basilea 1996, NIST, `arch`, `rugarch`), el porqué de `arch` contra `rugarch` corregido aquí y en los capítulos 1 y 7, la persistencia por tramos, la anatomía del GARCH y la derivación del pronóstico; ninguna afirmación de la línea base queda por revisar · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_02_CONTENIDO.md` |
 | Mejora del capítulo 5 | 🟡 2026-11-16 · fases 0–8: **16 citas verificadas en cinco rondas** (Acerbi y Tasche 2002, documento de consulta del FRTB de 2013, FRTB 2016, MAR33 vigente leído el 16/11/2026, enmienda de 1996, CBF), la garantía de coherencia atribuida al ES exacto y no a la convención, el ES a diez días medido como pide MAR33.4, la séptima convención declarada con el fondo rebalanceado al lado, el +16 % puesto a prueba año por año; **las 337 afirmaciones de la línea base en estado final** (326 resueltas, 11 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_05_CONTENIDO.md` |
 | Mejora del capítulo 6 | 🟡 2026-11-16 · fases 0–8: **26 citas en «respalda» tras cuatro rondas** (marco de backtesting y enmienda de 1996, MAR32 —entró a Zotero en la tanda 06— y MAR33 vigentes, Kupiec en su documento de trabajo FEDS 95-24, Acerbi y Székely en la reimpresión de MSCI, la CBF leída en el visor el 16/11/2026 y la CE 018 de 2021; Christoffersen sin versión abierta, nombrado sin atribuirle frases), el semáforo presentado como el de 1996 con el vigente al lado, el capital como el de un banco hipotético, la convención w′r y la excepción de ν declaradas, los críticos de Acerbi-Székely con su semilla y los de la t al lado; **las 361 afirmaciones de la línea base en estado final** (352 resueltas, 9 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_06_CONTENIDO.md` |
+| Mejora del capítulo 7 | 🟡 2026-11-16 · fases 0–6: **11 citas en «respalda» tras tres rondas** (Fama y French 2004, Sharpe 1994 y `quadprog` —los dos entraron a Zotero en la tanda 07—, el comunicado del Nobel de 1990, el Decreto 2555 vigente leído el 16/11/2026 y Rockafellar y Uryasev en su versión de trabajo de 1999; Markowitz 1952 sigue sin acceso), la séptima convención aplicada a las lecturas de la frontera y del cuestionario, el titular de la sección 6 atribuido al par de febrero de 2025, la recomendación del acta puesta de acuerdo con la frontera, el TES como idealización del activo libre de riesgo y el régimen dicho solo con artículo; **las 361 afirmaciones de la línea base en estado final** (355 resueltas, 6 eliminadas) y tres auditorías de cierre · la sangría del cuerpo se redujo a la mitad en un commit aparte (`2359ae8`) para caber en 420 KB · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_07_CONTENIDO.md` |
 
+
+⚠️ **Lo que la mejora del capítulo 7 (2026-11-16) dejó dicho para los demás.**
+
+- **La séptima convención estaba declarada en la portada y aplicada en un bloque, y no llegaba a las lecturas.** La
+  frontera seguía diciendo que la brecha de riesgo de la declarada «no se mueve» al medir de verdad, y se mueve: la
+  cartera de la frontera al mismo w′μ rinde 11,63 % de verdad, menos que el 11,83 % de la declarada, y el primer punto de
+  la frontera que rinde de verdad lo mismo mueve 24,55 %: **al menos 0,47 pp, no 0,62** (optimizando el retorno real, 0,50).
+  La pregunta 5 decía 3,40 pp donde son algo más de uno (11,53 % contra 10,22 %), y una pista, un reto y dos frases más
+  hacían lo mismo. **Declarar una convención no basta: cada lectura de retorno lleva su columna exacta, y se barren.**
+- **El denominador negativo de la fórmula cerrada de la tangente es de la convención.** Tiene el signo de lo que la
+  mínima varianza rinde sobre la tasa libre: con w′μ, 6,32 % contra 6,7659 % y −0,0784; con retornos simples, 12,98 % contra
+  6,7668 % y **+1,0984**, y la fórmula da 36,73 · −41,22 · 28,64 · 75,85, con cortos pero sin «monstruo». La lección del R3
+  —una fórmula cerrada trae un supuesto que nadie comprueba— se sostiene; el supuesto depende de la convención.
+- **El titular de la sección 6 lo hacía el par defectuoso de febrero de 2025.** Con 250 ruedas Ecopetrol quedaba en 0 % y
+  el Banco de Bogotá en 65,70 %; sin esas dos ruedas, **11,90 · 52,20 · 12,44 · 23,46** y la correlación media pasa de 0,398
+  a 0,136. Las cuatro celdas del laboratorio con Ecopetrol en cero lo contienen, el techo de 76,59 % del Banco de Bogotá
+  también (sin el par, 58,89 %), y el repunte de 2025 de la gráfica por años es el par (0,400 → 0,138). Es el capítulo 4
+  y el 8 otra vez: **con una ventana corta, una cotización mala mueve los pesos más que cualquier otra rueda** —aunque
+  cambiar la longitud de la ventana los mueve más que el par—.
+- **La recomendación del acta iba contra la frontera del propio capítulo.** Decía «mover peso del Banco de Bogotá hacia
+  ISA»; al mismo riesgo la frontera pone 24,10 · 20,44 · 15,73 · 39,73 contra 30/20/25/25: lo que baja es **Grupo Sura y
+  Ecopetrol**, y el Banco de Bogotá casi no se mueve (al mismo w′μ sube 6,62 pp). Solo la tangente con tope, que depende de
+  μ, baja al Banco de Bogotá.
+- **El máximo Sharpe medido de verdad pone 51,2 % en ISA, no 51,19**: el capítulo lo imprime ahora con una malla de pesos
+  en tres pasos (5 %, 0,5 % y 0,1 %), porque con el retorno real la razón ya no se resuelve con el cambio de variable. La
+  concentración baja de 94,48 % a 51,2 % pero no se va; con tope, 30/10/30/30 y razón 0,2261.
+- **El régimen de inversión de las AFP no dice «no puede vender en corto» ni «no puede endeudarse».** Lo que el Decreto
+  2555 trae (título 12, leído el 16/11/2026): una lista cerrada de inversiones admisibles (2.6.12.1.2), ninguna posición
+  neta vendedora en derivados de inversión (subnum. 3.5.2 e), los valores recibidos en repos y transferencias temporales
+  no se transfieren (3.4.1 y 3.7), y repos y simultáneas pasivas **solo** para retiros o gastos y hasta el 1 % del fondo
+  (2.6.12.1.22). Juntos cierran la venta en corto; es una lectura, y se escribe «no prevé». El 10 % por emisor suma la
+  matriz, sus filiales y subsidiarias (2.6.12.1.12) y no aplica a la Nación. **El tope del 30 % del curso es el segundo
+  criterio de D-A, no el tercero** (este archivo lo decía al revés). Y la tangente sin cortos, 94,48 % en ISA, no es
+  «ejecutable»: incumple los dos topes.
+- **Lo que las fuentes no dicen y el capítulo decía**: que Markowitz «demostró en 1952 que elegir pesos no es cuestión de
+  criterio» (el Nobel dice que lo redujo a sopesar media y varianza, y el cálculo como programa cuadrático es de 1956); que
+  la CML sea de Markowitz (es la separación de Tobin, 1958, según Fama y French p. 28); que Rockafellar y Uryasev
+  «demostraran» un programa lineal (lo construyen con escenarios, pérdida lineal y restricciones lineales); que la razón de
+  Sharpe sea «comparable entre carteras de tamaños distintos» (es invariante a la escala). Sharpe (1966) no se leyó: año y
+  nombre salen de Sharpe (1994).
+- **Lo que el 7 decía de otros capítulos y no era así**: el GARCH del 2 no tiene «mínimos locales» (la diferencia es el
+  arranque de la recursión); el 3 midió la negociación no simultánea sobre la beta contra el ETF, no entre emisores, y
+  la autocorrelación cruzada de un rezago entre emisores es casi cero; el TES sí tiene riesgo de mercado (el 10 lo mide).
+- **El peso obligó a una decisión de formato**: los bloques nuevos llevaron el capítulo a 429 KB. Se redujo a la mitad la
+  sangría del cuerpo por debajo del primer nivel —el verificador busca las declaraciones del capítulo a ocho espacios—, sin
+  tocar los literales de los bloques, en un commit aparte (`2359ae8`, `git diff -w` vacío): 13 KB. Quien escriba en el 7
+  respeta esa sangría; los otros capítulos siguen con la de siempre.
+- **Una contrabarra de R dentro de un bloque escrito con `blk.py`** se escapa sola: `sub("\\..*", …)` en el archivo de
+  código queda con cuatro en el HTML, que es lo que pide la trampa del capítulo 4.
 
 ⚠️ **Lo que la mejora del capítulo 6 (2026-11-16) dejó dicho para los demás.**
 

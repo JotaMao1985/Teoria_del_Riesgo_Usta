@@ -3262,6 +3262,8 @@ print("pesos de esa cartera :", " ".join(f"{x*100:6.2f}" for x in frontera(lo)))
 real = lambda w: np.log(np.exp(r.values) @ w).mean() * 252
 print(f"retorno real : declarada {real(w0)*100:.2f} %   frontera al mismo w'mu {real(wr)*100:.2f} %")
 #> retorno real : declarada 11.83 %   frontera al mismo w'mu 11.63 %
+print(f"retorno real de la frontera al mismo riesgo : {real(frontera(lo))*100:.2f} %   ({(real(frontera(lo)) - real(w0))*100:+.2f} pp sobre la declarada)")
+#> retorno real de la frontera al mismo riesgo : 12.30 %   (+0.47 pp sobre la declarada)
 # el primer punto de la frontera que rinde DE VERDAD lo mismo que la declarada
 lo2, hi2 = ret0, mu.max()
 for _ in range(40):
@@ -3351,6 +3353,9 @@ cat("pesos de esa cartera :", sprintf("%6.2f", frontera(lo) * 100), "
 real <- function(w) mean(log(exp(r) %*% w)) * 252
 cat(sprintf("retorno real : declarada %.2f %%   frontera al mismo w'mu %.2f %%\\n", real(w0) * 100, real(wr) * 100))
 #> retorno real : declarada 11.83 %   frontera al mismo w'mu 11.63 %
+cat(sprintf("retorno real de la frontera al mismo riesgo : %.2f %%   (%+.2f pp sobre la declarada)\\n",
+            real(frontera(lo)) * 100, (real(frontera(lo)) - real(w0)) * 100))
+#> retorno real de la frontera al mismo riesgo : 12.30 %   (+0.47 pp sobre la declarada)
 # el primer punto de la frontera que rinde DE VERDAD lo mismo que la declarada
 lo2 <- ret0; hi2 <- max(mu)
 for (k in 1:40) {
@@ -3438,6 +3443,16 @@ for nom, w in [("ISA", np.eye(4)[3]), ("tangente", wt), ("declarada", w0), ("min
 #> tangente         +12.67 %     +13.18 %    0.52 pp   0.1673       0.1819
 #> declarada         +7.69 %     +11.83 %    4.14 pp   0.0369       0.2023
 #> minima varianza   +6.32 %     +10.22 %    3.91 pp  -0.0188       0.1445
+
+# la volatilidad por la convencion y la de la serie de verdad, y Grupo Sura contra la tasa
+print(f"volatilidad de la declarada : w'Sw {vol(w0)*100:.4f} %   serie de verdad {np.log1p(np.expm1(r.values) @ w0).std(ddof=1)*np.sqrt(252)*100:.4f} %")
+#> volatilidad de la declarada : w'Sw 25.0243 %   serie de verdad 24.9850 %
+print(f"Grupo Sura : {mu[2]*100:.4f} % contra {rf*100:.4f} %   compuesto {np.expm1(mu[2])*100:.4f} % contra 7.0000 %")
+#> Grupo Sura : 6.7655 % contra 6.7659 %   compuesto 6.9996 % contra 7.0000 %
+
+# la minima varianza contra el TES, medida de verdad y pasada a pesos componiendo
+print(f"minima varianza sobre el TES : {(real(wg) - rf)*100:.2f} pp   unos {800000 * (np.exp(real(wg)) - 1.07):,.0f} millones al ano".replace(",", " "))
+#> minima varianza sobre el TES : 3.46 pp   unos 30 125 millones al ano
 
 # la brecha, exacta y por la formula de segundo orden: (sum w_i s_i^2 - w'Sw) / 2
 for nom, w in [("declarada", w0), ("tangente", wt)]:
@@ -3563,6 +3578,19 @@ for (nom in names(cs)) {
 #> tangente         +12.67 %     +13.18 %    0.52 pp   0.1673       0.1819
 #> declarada         +7.69 %     +11.83 %    4.14 pp   0.0369       0.2023
 #> minima varianza   +6.32 %     +10.22 %    3.91 pp  -0.0188       0.1445
+
+# la volatilidad por la convencion y la de la serie de verdad, y Grupo Sura contra la tasa
+cat(sprintf("volatilidad de la declarada : w'Sw %.4f %%   serie de verdad %.4f %%\\n", vol(w0) * 100,
+            sd(log1p(expm1(r) %*% w0)) * sqrt(252) * 100))
+#> volatilidad de la declarada : w'Sw 25.0243 %   serie de verdad 24.9850 %
+cat(sprintf("Grupo Sura : %.4f %% contra %.4f %%   compuesto %.4f %% contra 7.0000 %%\\n",
+            mu[3] * 100, rf * 100, expm1(mu[3]) * 100))
+#> Grupo Sura : 6.7655 % contra 6.7659 %   compuesto 6.9996 % contra 7.0000 %
+
+# la minima varianza contra el TES, medida de verdad y pasada a pesos componiendo
+cat(sprintf("minima varianza sobre el TES : %.2f pp   unos %s millones al ano\\n", (real(wg) - rf) * 100,
+            format(round(800000 * (exp(real(wg)) - 1.07)), big.mark = " ")))
+#> minima varianza sobre el TES : 3.46 pp   unos 30 125 millones al ano
 
 # la brecha, exacta y por la formula de segundo orden: (sum w_i s_i^2 - w'Sw) / 2
 for (k in list(list("declarada", w0), list("tangente", wt))) {
@@ -3889,7 +3917,11 @@ for a in range(2018, 2026):
 #> 2024                        29.60   29.62   11.68   29.10    15.88 %     16.74 %     0.086
 #> 2025                         0.00   66.27    9.47   24.26    24.77 %     29.63 %     0.400
 linea("2025 sin el par", r[(r.index.year == 2025) & ~par], 252)
-#> 2025 sin el par             11.87   52.52   12.23   23.38    17.12 %     19.72 %     0.138`,
+#> 2025 sin el par             11.87   52.52   12.23   23.38    17.12 %     19.72 %     0.138
+
+# las ruedas en que cada emisor no cambio de precio
+print("ruedas sin variacion :", "  ".join(f"{a.split('.')[0]} {(r[a] == 0).mean()*100:.1f} %" for a in acciones))
+#> ruedas sin variacion : ECOPETROL 9.9 %  BOGOTA 16.2 %  GRUPOSURA 15.1 %  ISA 11.5 %`,
           r: `suppressPackageStartupMessages(library(quadprog))
 
 precios  <- read.csv("datos/bvc_diario.csv")
@@ -3955,7 +3987,11 @@ for (a in 2018:2025) linea(as.character(a), r[substr(fechas, 1, 4) == as.charact
 #> 2024                        29.60   29.62   11.68   29.10    15.88 %     16.74 %     0.086
 #> 2025                         0.00   66.27    9.47   24.26    24.77 %     29.63 %     0.400
 linea("2025 sin el par", r[substr(fechas, 1, 4) == "2025" & !par, ], 252)
-#> 2025 sin el par             11.87   52.52   12.23   23.38    17.12 %     19.72 %     0.138`,
+#> 2025 sin el par             11.87   52.52   12.23   23.38    17.12 %     19.72 %     0.138
+
+# las ruedas en que cada emisor no cambio de precio
+cat("ruedas sin variacion :", paste(sprintf("%s %.1f %%", sub("\\\\..*", "", acciones), colMeans(r == 0) * 100), collapse = "  "), "\\n")
+#> ruedas sin variacion : ECOPETROL 9.9 %  BOGOTA 16.2 %  GRUPOSURA 15.1 %  ISA 11.5 %`,
         };
 
         /* El bloque que audita el estudiante en el R3 de la sección 5. Como el
@@ -4202,7 +4238,7 @@ linea("2025 sin el par", r[substr(fechas, 1, 4) == "2025" & !par, ], 252)
             </CalloutPro>
 
             <Box type="info" label="La convención de la tasa libre de riesgo en este capítulo">
-              Este capítulo trabaja en <strong>logarítmicos puros</strong> de punta a punta: los
+              Este capítulo trabaja en <strong>logarítmicos puros</strong> salvo donde mide de verdad: los
               retornos se anualizan multiplicando por 252 y la covarianza también. La tasa libre
               de riesgo del curso —7,00 % efectivo anual, decisión D-D— le corresponde entonces
               en su versión logarítmica,{' '}
@@ -4215,12 +4251,10 @@ linea("2025 sin el par", r[substr(fechas, 1, 4) == "2025" & !par, ], 252)
               <strong>Y hay una segunda cara de la misma convención, que sí mueve conclusiones.</strong>{' '}
               El retorno de una cartera se calcula aquí como <strong>w′μ</strong>, y los
               logarítmicos <strong>no agregan entre activos</strong>: w′μ no es el retorno de
-              ninguna cartera. Para la covarianza da igual —la volatilidad por esa vía y la real se
-              separan un 0,16 %—, pero sobre el retorno la brecha vale el beneficio de
-              diversificación, o sea <strong>cero para un activo solo y 4,14 pp para la cartera
+              ninguna cartera diversificada. Para la volatilidad da casi igual, pero sobre el retorno la brecha vale, a segundo orden, la mitad del beneficio de
+              diversificación medido en varianza, o sea <strong>cero para un activo solo y 4,14 pp para la cartera
               declarada</strong>. El bloque de la sección 4 imprime las dos columnas al lado y las
-              lecturas de ese capítulo llevan la corrección puesta; es la regla que dejó escrita la
-              auditoría del capítulo 1, y vale para los quince: <strong>toda magnitud que se
+              lecturas de este capítulo llevan la corrección puesta; es la regla del capítulo 1, y vale para los quince: <strong>toda magnitud que se
               reporte como un nivel se recalcula por la vía exacta y se compara</strong>.
             </Box>
           </>
@@ -4304,13 +4338,13 @@ linea("2025 sin el par", r[substr(fechas, 1, 4) == "2025" & !par, ], 252)
 
               <Anatomia
                 titulo="Las piezas del riesgo de una cartera, y cuánto valen aquí"
-                subtitulo="Estas ocho letras son las de las secciones 1 a 3. No cambian de significado en ninguna."
+                subtitulo="Ocho letras de la sección 1, que las secciones 2 y 3 usan sin cambiarles el significado; esas secciones añaden R, λ y κ."
                 piezas={[
-                  { simbolo: '\\(w\\)', que: 'Los pesos de la cartera, uno por emisor. Es lo único que se decide en todo el capítulo; lo demás sale del panel congelado o del comité.', vale: '30 · 20 · 25 · 25 %' },
+                  { simbolo: '\\(w\\)', que: 'Los pesos de la cartera, uno por emisor. Es la variable de decisión del optimizador; lo demás sale del panel congelado o de lo que el curso declara.', vale: '30 · 20 · 25 · 25 %' },
                   { simbolo: '\\(r_i\\)', que: 'El retorno logarítmico del emisor i en una rueda. Logarítmico porque así lo declaró el capítulo 1, con las consecuencias que la sección 4 mide.', vale: '1 916 ruedas' },
                   { simbolo: '\\(\\mu_i\\)', que: 'Su retorno medio, anualizado multiplicando por 252. Es un promedio de ocho años, y el cierre del capítulo lo llama el supuesto más débil de todos.', vale: 'ISA 12,88 %' },
                   { simbolo: '\\(\\sigma_i\\)', que: 'La volatilidad anual de ese emisor, suelto. Mirada de uno en uno no dice casi nada sobre lo que aporta a la cartera.', vale: 'de 33,15 % a 42,57 %' },
-                  { simbolo: '\\(\\sigma_{ij}\\)', que: 'La covarianza del par. Es lo que el optimizador minimiza de verdad, y por eso ordenar activos por su correlación lleva a conclusiones falsas.', vale: '6 parejas' },
+                  { simbolo: '\\(\\sigma_{ij}\\)', que: 'La covarianza del par. Es lo que el optimizador minimiza de verdad, y por eso ordenar activos por su correlación puede llevar a conclusiones falsas.', vale: '6 parejas' },
                   { simbolo: '\\(\\rho_{ij}\\)', que: 'La correlación del par: la covarianza dividida entre las dos volatilidades. Es la covarianza sin unidades, y va siempre entre −1 y 1.', vale: 'de 0,182 a 0,300' },
                   { simbolo: '\\(\\Sigma\\)', que: 'La matriz que junta las cuatro varianzas en su diagonal y las seis covarianzas fuera. Es definida positiva en este panel, y de ahí sale que el mínimo sea único.', vale: '4 × 4' },
                   { simbolo: '\\(\\sigma_p\\)', que: 'La volatilidad de la cartera entera. No es la media de las cuatro de arriba, y toda la sección 1 existe para explicar por qué.', vale: '25,02 %' },
@@ -4328,7 +4362,7 @@ linea("2025 sin el par", r[substr(fechas, 1, 4) == "2025" & !par, ], 252)
                   { eq: <Eq>{'$$\\begin{aligned} &= \\sum_i \\sum_j w_i w_j\\; \\mathbb{E}\\big[(r_i-\\mu_i)(r_j-\\mu_j)\\big] \\\\ &= \\sum_i \\sum_j w_i w_j\\, \\sigma_{ij} \\end{aligned}$$'}</Eq>,
                    porque: 'El cuadrado de una suma no es la suma de los cuadrados: es la suma de TODOS los productos cruzados. Aquí está el origen del asunto. Con cuatro activos salen dieciséis términos y solo cuatro son varianzas; los otros doce son covarianzas, seis parejas contadas dos veces cada una.' },
                   { eq: <Eq>{'$$\\begin{aligned} &= \\underbrace{\\sum_i w_i^2 \\sigma_i^2}_{\\text{lo propio}} + \\underbrace{2\\sum_{i<j} w_i w_j\\, \\rho_{ij}\\,\\sigma_i\\sigma_j}_{\\text{los pares}} \\\\ &= w^\\top \\Sigma\\, w \\end{aligned}$$'}</Eq>,
-                   porque: 'Separar la diagonal del resto y escribir cada covarianza como ρ·σ·σ deja a la vista quién manda. Sobre la cartera declarada lo propio vale 0,037540 y los pares 0,025081: el 59,9 % y el 40,1 % de una varianza de 0,062622. Dos quintas partes del riesgo de este fondo no están dentro de ningún activo, sino entre ellos.' },
+                   porque: 'Separar la diagonal del resto y escribir cada covarianza como ρ·σ·σ deja a la vista quién manda. Sobre la cartera declarada lo propio vale 0,037540 y los pares 0,025081: el 59,9 % y el 40,1 % de una varianza de 0,062622. Dos quintas partes de la varianza de este fondo no están dentro de ningún activo, sino entre ellos.' },
                   { eq: <Eq>{'$$\\begin{aligned} & \\rho_{ij}=1\\;\\;\\text{para todo par} \\\\[2pt] \\Longrightarrow\\quad & \\sigma_p^2 = \\Big(\\sum_i w_i \\sigma_i\\Big)^2 \\\\[2pt] \\Longrightarrow\\quad & \\sigma_p = \\sum_i w_i \\sigma_i \\end{aligned}$$'}</Eq>,
                    porque: 'Con todas las correlaciones en uno la suma doble se vuelve un cuadrado perfecto y la raíz sí se reparte. Con pesos no negativos, es el caso en que el riesgo se suma igual que el retorno, y es el listón contra el que se mide todo lo demás: 38,02 % para esta cartera.' },
                 ]}
@@ -4346,7 +4380,7 @@ linea("2025 sin el par", r[substr(fechas, 1, 4) == "2025" & !par, ], 252)
                 nota="Las dos pestañas dan exactamente lo mismo porque leen el mismo archivo y este capítulo no simula nada. Los cuatro retornos y las cuatro volatilidades salen de aquí, y son los que alimentan todas las gráficas del capítulo." />
 
               <ChartFrame id="cap7-corr" fuente={{ propia: true, children: 'con el panel congelado del curso (datos/bvc_diario.csv)' }} height="chart-h-400"
-                caption="Las seis correlaciones de los pares están entre 0,182 y 0,300 — bajas para cuatro emisores del mismo mercado, y por eso el ahorro por diversificación sale tan grande. Pero no son una constante: medida con una rueda de cada cinco, la correlación media pasa de 0,227 a entre 0,226 y 0,339, según la rueda en que se empiece, y la sección 6 mide qué le hace eso a la cartera. Por qué sube no está medido entre emisores: el capítulo 3 midió la negociación no simultánea sobre la beta contra el ETF, y allí el que llega tarde es el ETF." />
+                caption="Las seis correlaciones de los pares están entre 0,182 y 0,300 — lejos de 1, y por eso el ahorro por diversificación sale tan grande: con κ = 0 sería de 18,64 pp. Pero no son una constante: medida con una rueda de cada cinco, la correlación media pasa de 0,227 a entre 0,226 y 0,339, según la rueda en que se empiece, y la sección 6 mide qué le hace eso a la cartera. Por qué sube no está medido entre emisores: el capítulo 3 midió la negociación no simultánea sobre la beta contra el ETF, y allí el que llega tarde es el ETF." />
 
               <p>
                 Sumar las volatilidades ponderadas da <strong>38,02 %</strong>; el portafolio
@@ -4411,7 +4445,7 @@ ponderada   <- w * sE + w * sI`,
                   pregunta="Un fondo tiene dos activos con la misma volatilidad del 30 % y correlación cero, en partes iguales. ¿Cuál es la volatilidad del portafolio?"
                   opciones={[
                     { texto: '30 %, porque la volatilidad de una mezcla de partes iguales es el promedio de las volatilidades.', correcta: false },
-                    { texto: '21,21 %, que es 30 sobre la raíz de 2, porque con correlación nula la varianza cae a la mitad.', correcta: true, justificacion: 'Con ρ = 0 el término cruzado desaparece y queda σ² = 0,5²(30²) + 0,5²(30²) = 450, cuya raíz es 21,2132. La regla general —dividir entre la raíz de n activos independientes e igualmente ponderados— es la versión de manual de lo que el bloque de esta sección mide sobre el panel real: allí las correlaciones no son cero sino 0,18 a 0,30, y por eso el ahorro es de 12,99 pp y no de los 18,64 que darían cuatro activos independientes, que es lo que el laboratorio de la sección 3 imprime en κ = 0. Sobre los 800 000 millones del fondo, los 12,99 pp reales son 103 920 millones menos de desviación típica anual.' },
+                    { texto: '21,21 %, que es 30 sobre la raíz de 2, porque con correlación nula la varianza cae a la mitad.', correcta: true, justificacion: 'Con ρ = 0 el término cruzado desaparece y queda σ² = 0,5²(30²) + 0,5²(30²) = 450, cuya raíz es 21,2132. La regla general —dividir entre la raíz de n activos independientes, de igual volatilidad e igualmente ponderados— es la versión de manual de lo que el bloque de esta sección mide: allí las correlaciones van de 0,18 a 0,30, y el ahorro es de 12,99 pp y no de los 18,64 que el laboratorio de la sección 3 da en κ = 0. Sobre los 800 000 millones del fondo, los 12,99 pp reales son 103 920 millones menos de desviación típica anual.' },
                     { texto: '15 %: al no estar correlacionados, los riesgos se cancelan a la mitad.', correcta: false },
                     { texto: '42,43 %, porque las varianzas se suman y la raíz de la suma es mayor que cada una.', correcta: false },
                   ]}
@@ -4450,7 +4484,7 @@ ponderada   <- w * sE + w * sI`,
                 { eq: <Eq>{'$$\\mathcal{L}(w,\\lambda) \\;=\\; w^\\top \\Sigma\\, w \\;-\\; \\lambda\\,\\big(\\mathbf{1}^\\top w - 1\\big)$$'}</Eq>,
                  porque: 'El multiplicador λ es el precio de la restricción: cuánto sube la varianza mínima por cada unidad que se le añada a la suma de los pesos, y aquí vale el doble de esa varianza. Es el aparato con que se le pone precio a cualquier restricción de igualdad, también a la de un retorno objetivo.' },
                 { eq: <Eq>{'$$\\begin{gathered} \\nabla_w \\mathcal{L} \\;=\\; 2\\,\\Sigma\\, w - \\lambda\\,\\mathbf{1} \\;=\\; 0 \\\\[4pt] \\Longrightarrow\\quad w \\;=\\; \\tfrac{\\lambda}{2}\\,\\Sigma^{-1}\\mathbf{1} \\end{gathered}$$'}</Eq>,
-                 porque: 'Igualar el gradiente a cero da el mínimo porque Σ es definida positiva, y por eso ese punto es único. Si fuera solo semidefinida, es decir singular, la ecuación tendría infinitas soluciones y hablar de «la» cartera de mínima varianza sería un abuso de lenguaje.' },
+                 porque: 'Igualar el gradiente a cero da el mínimo porque Σ es definida positiva, y por eso ese punto es único. Si fuera solo semidefinida, es decir singular, la ecuación podría tener infinitas soluciones y hablar de «la» cartera de mínima varianza sería un abuso de lenguaje.' },
                 { eq: <Eq>{'$$\\begin{aligned} & \\mathbf{1}^\\top w = 1 \\\\[2pt] \\Longrightarrow\\quad & \\tfrac{\\lambda}{2} = \\frac{1}{\\mathbf{1}^\\top \\Sigma^{-1}\\mathbf{1}} \\\\[2pt] \\Longrightarrow\\quad & w^\\star \\;=\\; \\frac{\\Sigma^{-1}\\mathbf{1}}{\\mathbf{1}^\\top \\Sigma^{-1}\\mathbf{1}} \\end{aligned}$$'}</Eq>,
                  porque: 'El denominador solo normaliza, para que los pesos sumen uno. Evaluada sobre este panel la fórmula devuelve 20,76 · 38,13 · 15,97 · 25,14 con una volatilidad de 23,93 %: los mismos dígitos que los dos solucionadores del bloque de abajo, que llegan por otro camino.' },
                 { eq: <Eq>{'$$\\begin{gathered} \\Sigma = \\operatorname{diag}(\\sigma_1^2,\\ldots,\\sigma_n^2) \\\\[4pt] \\Longrightarrow\\quad w_i^\\star \\;=\\; \\frac{1/\\sigma_i^2}{\\sum_j 1/\\sigma_j^2} \\end{gathered}$$'}</Eq>,
@@ -4464,14 +4498,14 @@ ponderada   <- w * sE + w * sI`,
               posiciones en corto, y no es un tecnicismo: es, en la práctica, lo que impone el
               régimen de inversión de los fondos de pensiones obligatorios colombianos, que no prevé
               ventas en corto <Cita k="decreto2555-2010" loc="art. 2.6.12.1.2, incs. 1 y 2, y subnums. 3.4.1, 3.5.2 e) y 3.7" />, y
-              la sección 5 la trata en serio. Quitarla cambia la respuesta
+              la sección 5 la trata en serio. Quitarla puede cambiar la respuesta
               y —como se verá en la sección 5— a veces la vuelve absurda. El bloque lo resuelve
               dos veces, con cvxpy y con quadprog, cuyo <span className="inline-code">solve.QP</span>{' '}
               solo admite restricciones lineales <Cita k="turlach-quadprog" loc="solve.QP, Description" />.
             </p>
 
             <CodeTabs titulo="El programa cuadrático, con cvxpy y con quadprog" bloques={EJ_QP}
-              nota="Dos solucionadores distintos y la misma respuesta hasta el sexto decimal: 20,760313 % en Ecopetrol por las dos vías. cvxpy le pasa el problema a OSQP, y quadprog usa el método dual de Goldfarb e Idnani. Conviene saberlo porque no siempre pasa — el capítulo 2 declara una discrepancia entre `arch` y `rugarch`, que ni siquiera maximizan la misma función porque arrancan la recursión distinto—. Aquí no la hay, y la razón es que el problema es estrictamente convexo." />
+              nota="Dos solucionadores distintos y la misma respuesta hasta el sexto decimal: 20,760313 % en Ecopetrol por las dos vías. cvxpy le pasa el problema a OSQP, y quadprog usa el método dual de Goldfarb e Idnani. No siempre pasa —en el capítulo 2, `arch` y `rugarch` no maximizan la misma función—; aquí sí, porque el problema es estrictamente convexo y los dos resuelven el mismo." />
 
             <h3>Lo que la covarianza propone frente a lo que el comité decidió</h3>
             <p>
@@ -4531,14 +4565,14 @@ ponderada   <- w * sE + w * sI`,
               },
               {
                 x: [P_MISMO_RET.vol, P_DECL.vol], y: [P_MISMO_RET.ret, P_DECL.ret],
-                type: 'scatter', mode: 'lines+markers', name: `${dec(BRECHA_RIESGO, 2)} pp de riesgo evitable`,
+                type: 'scatter', mode: 'lines+markers', name: `${dec(BRECHA_RIESGO, 2)} pp de riesgo evitable (w′μ)`,
                 line: { color: '#B91C1C', width: 3, dash: 'dot' },
                 marker: { color: '#B91C1C', size: 6, symbol: 'line-ns-open', line: { width: 2 } },
                 hoverinfo: 'skip',
               },
               {
                 x: [P_DECL.vol, P_MISMO_RIESGO.vol], y: [P_DECL.ret, P_MISMO_RIESGO.ret],
-                type: 'scatter', mode: 'lines+markers', name: `${dec(BRECHA_RETORNO, 2)} pp de retorno regalado`,
+                type: 'scatter', mode: 'lines+markers', name: `${dec(BRECHA_RETORNO, 2)} pp de retorno regalado (w′μ)`,
                 line: { color: '#B45309', width: 3, dash: 'dot' },
                 marker: { color: '#B45309', size: 6, symbol: 'line-ew-open', line: { width: 2 } },
                 hoverinfo: 'skip',
@@ -4653,8 +4687,8 @@ ponderada   <- w * sE + w * sI`,
                 Las dos cifras miden la distancia a una frontera <strong>estimada con una matriz
                 concreta sobre una ventana concreta</strong>. La sección 5 mide la parte que es
                 precio del tope del 30 % por emisor —con él, la frontera al mismo retorno mueve
-                24,53 %, y a la declarada le sobran 0,49 pp—, y la sección 6, que mover la ventana cambia la frontera lo bastante
-                como para que 0,62 pp sea, en algunas ventanas, ruido — su laboratorio lo mide:
+                24,53 %, y a la declarada le sobra medio punto—, y la sección 6, que mover la ventana cambia la frontera lo bastante
+                como para que 0,62 pp sea, en algunas ventanas, ruido — su laboratorio lo mide, y la cuenta exacta de su nota dice:
                 en 45 de las 62 ventanas donde la comparación es posible, el riesgo que le sobra a la declarada es menor que los 0,62 pp del panel completo, con una mediana de 0,21 pp. Y la de retorno está medida con la convención que
                 la sección 4 desarma: los 0,74 pp son 0,47 pp cuando se miden los dos retornos de verdad, unos 4 232 millones al año ya compuestos. La de riesgo también se encoge: la cartera de la frontera al mismo w′μ rinde de verdad 11,63 %, menos que el 11,83 % de la declarada, y el primer punto de la frontera que rinde de verdad lo mismo que ella mueve 24,55 %: le sobran al menos 0,47 pp, no 0,62. Decir
                 «la declarada es ineficiente» es correcto; decir «el comité se equivocó» exige
@@ -4665,7 +4699,7 @@ ponderada   <- w * sE + w * sI`,
                 <MCQ
                   pregunta="La cartera declarada tiene un w′μ de 7,69 % con una volatilidad del 25,02 %, y la frontera ofrece 24,40 % de volatilidad a ese mismo w′μ. ¿Qué se puede afirmar con eso, y solo con eso?"
                   opciones={[
-                    { texto: 'Que la declarada es ineficiente y nada más: existe otra cartera con su mismo retorno y menos riesgo, que es exactamente lo que significa quedar por dentro de la curva.', correcta: true, justificacion: 'Es la definición de ineficiencia y no exige nada más. Los 0,62 pp equivalen a unos 4 960 millones de desviación típica anual sobre los 800 000 del fondo, o —leídos por el otro eje— a 0,74 pp de retorno que el mismo riesgo compraba con la convención, 0,47 medidos de verdad. Lo que la afirmación NO autoriza es a llamar equivocado al comité: la brecha es de la convención —medida con el retorno real se encoge a 0,47 pp—, la sección 5 mide cuánto de ella es precio del tope del 30 %, y la 6, que la frontera contra la que se mide se mueve con la ventana de estimación.' },
+                    { texto: 'Que la declarada es ineficiente y nada más: existe otra cartera con su mismo retorno y menos riesgo, que es exactamente lo que significa quedar por dentro de la curva.', correcta: true, justificacion: 'Es la definición de ineficiencia y no exige nada más: los 0,62 pp son unos 4 960 millones de desviación típica anual sobre los 800 000 del fondo. Lo que la afirmación NO autoriza es a llamar equivocado al comité: la brecha es de la convención —medida con el retorno real se encoge a 0,47 pp—, la sección 5 mide cuánto de ella es precio del tope del 30 %, y la 6, que la frontera contra la que se mide se mueve con la ventana de estimación.' },
                     { texto: 'Que la cartera de mínima varianza domina a la declarada, porque mueve un 23,93 % frente a un 25,02 % y toda cartera con más volatilidad que ella está dominada por ella.', correcta: false },
                     { texto: 'Que 0,62 pp es el ahorro máximo de riesgo alcanzable para este fondo, cualquiera que sea el retorno que acepte: ninguna cartera queda por debajo de la frontera.', correcta: false },
                     { texto: 'Que el comité se equivocó al declarar 30/20/25/25, ya que la frontera demuestra cuáles eran los pesos correctos y el error se puede cuantificar en pesos.', correcta: false },
@@ -4696,7 +4730,7 @@ ponderada   <- w * sE + w * sI`,
                 —quitar el Banco de Bogotá cuesta 3,86 pp—, pero no es cero, y ninguna cifra
                 individual de Sura la anticipa: es el más volátil de los cuatro y su razón de
                 Sharpe es cero. <strong>Esa es la razón por la que descartar activos «malos» mirándolos
-                de uno en uno destruye carteras</strong> — y el laboratorio de abajo la afila,
+                de uno en uno puede encarecerlas</strong> — y el laboratorio de abajo la afila,
                 porque enseña que las correlaciones no solo no lo sostienen sino que le{' '}
                 <em>restan</em>: con κ = 0 el optimizador le daría 19,17 % y con la matriz real
                 le da 15,97 %.
@@ -4774,7 +4808,7 @@ ponderada   <- w * sE + w * sI`,
                     + `frontera: volatilidad ${dec(e[0], 2)} % con ${dec(e[1], 2)} · ${dec(e[2], 2)} · `
                     + `${dec(e[3], 2)} · ${dec(e[4], 2)} %, y retorno ${dec(ret(e), 2)} %.`;
                 }}
-                pregunta="Tres cosas para buscar. Primera: lleve la posición al 100 % y mueva κ de 0 a 2 — la cartera no cambia, y la razón es que ese punto no depende de Σ. Segunda: la mínima varianza nunca deja fuera a ningún emisor en todo el rango de κ, ni siquiera con las correlaciones duplicadas; el peso del Banco de Bogotá sube de 31,62 % a 47,34 % y el de Grupo Sura baja de 19,17 % a 10,63 %, pero ninguno llega a cero. Tercera: el ahorro por diversificación de la declarada cae de 18,64 pp a 8,40 pp; escriba qué le pasaría a ese ahorro si la correlación más baja del panel llegara a 1, y por qué no existe ningún κ que ponga las seis en 1 a la vez — haría falta uno distinto por pareja, de 1/0,182 a 1/0,300."
+                pregunta="Tres cosas para buscar. Primera: lleve la posición al 100 % y mueva κ de 0 a 2 — la cartera no cambia, y la razón es que ese punto no depende de Σ. Segunda: la mínima varianza nunca deja fuera a ningún emisor en todo el rango de κ, ni siquiera con las correlaciones duplicadas; el peso del Banco de Bogotá sube de 31,62 % a 47,34 % y el de Grupo Sura baja de 19,17 % a 10,63 %, pero ninguno llega a cero. Tercera: el ahorro por diversificación de la declarada cae de 18,64 pp a 8,40 pp; escriba qué le pasaría si la correlación más baja llegara a 1, y por qué ningún κ pone las seis en 1 a la vez."
                 nota="Las 21 × 21 celdas están precomputadas en Python con el mismo cvxpy del bloque, sobre Σ(κ) = D [I + κ (C − I)] D. Los dos deslizadores caen siempre sobre un nodo de la malla, así que no hay interpolación: en κ = 1,0 y posición 0 % el laboratorio devuelve 23,93 % y los pesos 20,76 · 38,13 · 15,97 · 25,14, que es exactamente lo que imprime el bloque. La volatilidad y el ahorro se redondean por separado, así que en algunos κ suman 38,01 y no los 38,02 de la suma ponderada; la centésima es del redondeo y no del cálculo."
               />
             </>
@@ -4861,14 +4895,14 @@ ponderada   <- w * sE + w * sI`,
 
               <Anatomia
                 titulo="Las piezas que añade el activo libre de riesgo"
-                subtitulo="Seis letras nuevas para las secciones 4 y 5. Las ocho de la sección 1 siguen valiendo lo mismo."
+                subtitulo="Siete letras nuevas para las secciones 4 y 5, en seis filas. Las de la sección 1 siguen valiendo lo mismo, salvo μ y σ, que en la recta son las de una cartera."
                 piezas={[
                   { simbolo: '\\(r_f\\)', que: 'La tasa libre de riesgo del curso, en la versión logarítmica que este capítulo usa. Es una decisión declarada, no una estimación del panel.', vale: 'ln(1,07) = 6,7659 %' },
                   { simbolo: '\\(\\tilde\\mu\\)', que: 'Los retornos en exceso, μ − r_f·1. Es el vector con el que trabajan la cartera tangente y la fórmula cerrada de la sección 5; si una componente es negativa, ese activo rinde menos que el TES.', vale: 'ISA +6,11 pp' },
                   { simbolo: '\\(S_p\\)', que: 'La razón de Sharpe: retorno en exceso por cada punto de volatilidad. Es un cociente, y esa es toda la dificultad técnica de la sección.', vale: 'declarada 0,0369' },
-                  { simbolo: '\\(T\\)', que: 'La cartera tangente: la de máxima razón de Sharpe entre las que cumplen el régimen. Es un punto de la frontera, no una cartera aparte.', vale: '5,52 · 0 · 0 · 94,48' },
+                  { simbolo: '\\(T\\)', que: 'La cartera tangente: la de máxima razón de Sharpe entre las que no tienen cortos. Es un punto de la frontera, no una cartera aparte.', vale: '5,52 · 0 · 0 · 94,48' },
                   { simbolo: '\\(\\mu_T,\\ \\sigma_T\\)', que: 'El retorno y la volatilidad de esa cartera tangente. Son los dos números que fijan la recta entera.', vale: '12,67 % y 35,28 %' },
-                  { simbolo: '\\(\\theta\\)', que: 'La fracción del fondo que va a la cartera tangente; el resto, 1 − θ, se queda en el TES. Recorrer θ de 0 a 1 es recorrer la recta.', vale: '0,7092 al riesgo declarado' },
+                  { simbolo: '\\(\\theta\\)', que: 'La fracción del fondo que va a la cartera tangente; el resto, 1 − θ, se queda en el TES. Recorrer θ de 0 a 1 es recorrer la recta.', vale: '0,7093 al riesgo declarado' },
                 ]}
                 nota="La fracción de la mezcla se escribe θ y no λ a propósito: λ ya es el multiplicador de Lagrange de la derivación de la sección 2 —y no el λ del EWMA del capítulo 2—, y son cosas distintas. Y ojo con S: su numerador es w′μ, que el recuadro de abajo desarma."
               />
@@ -4885,7 +4919,7 @@ ponderada   <- w * sE + w * sI`,
                   { eq: <Eq>{'$$\\mu \\;=\\; r_f + \\frac{\\mu_T - r_f}{\\sigma_T}\\,\\sigma \\;=\\; r_f + S_T\\,\\sigma$$'}</Eq>,
                    porque: 'Sustituyendo θ desaparece el parámetro y queda una recta en el plano (σ, μ): corta el eje vertical en la tasa libre de riesgo y sube con pendiente igual a la razón de Sharpe de la cartera tangente.' },
                 ]}
-                cierre="Que la pendiente SEA la razón de Sharpe es lo que convierte «maximizar Sharpe» y «levantar la recta todo lo que se pueda» en la misma operación, y por eso la recta se apoya justo en la tangente. Compruébelo con las cifras del bloque: 6,7659 + 0,1673 × 25,02 = 10,95 %, que es lo que la recta ofrece al riesgo de la cartera declarada, con θ = 0,7092 en la tangente y el resto en el TES."
+                cierre="Que la pendiente SEA la razón de Sharpe es lo que convierte «maximizar Sharpe» y «levantar la recta todo lo que se pueda» en la misma operación, y por eso la recta se apoya justo en la tangente. Compruébelo con las cifras del bloque: 6,7659 + 0,1673 × 25,02 = 10,95 %, que es lo que la recta ofrece al riesgo de la cartera declarada, con θ = 0,7093 en la tangente y el resto en el TES."
               />
 
 
@@ -4930,7 +4964,7 @@ ponderada   <- w * sE + w * sI`,
                 bien: la volatilidad por esa vía (25,0243 %) y la de la cartera de verdad
                 (24,9850 %) se separan un 0,16 %. Pero los logarítmicos{' '}
                 <strong>no agregan entre activos</strong>, así que w′μ no es el retorno de nadie,
-                y la brecha vale, a segundo orden, el beneficio de diversificación medido en varianza: <strong>0,00 pp
+                y la brecha vale, a segundo orden, la mitad del beneficio de diversificación medido en varianza: <strong>0,00 pp
                 para un activo solo</strong>, 0,52 pp para la tangente —que es casi ISA sola— y{' '}
                 <strong>4,14 pp para la declarada</strong>. Castiga justo a las carteras
                 repartidas, que son las que este capítulo compara. Las tres lecturas de abajo
@@ -4948,7 +4982,7 @@ ponderada   <- w * sE + w * sI`,
                   { eq: <Eq>{'$$r_p \\;\\approx\\; w^\\top r \\;+\\; \\tfrac{1}{2}\\Big(\\textstyle\\sum_i w_i r_i^2 \\;-\\; (w^\\top r)^2\\Big)$$'}</Eq>,
                    porque: 'Desarrollando la exponencial y el logaritmo hasta el segundo orden queda el término de la convención más una corrección. El primer orden coincide, y por eso la convención parece inocente cuando se mira una sola rueda.' },
                   { eq: <Eq>{'$$\\begin{gathered} \\mathbb{E}[r_p] - w^\\top\\mu \\\\ \\approx\\; \\tfrac{1}{2}\\Big(\\underbrace{\\textstyle\\sum_i w_i \\sigma_i^2}_{\\substack{\\text{media de las}\\\\ \\text{varianzas}}} \\;-\\; \\underbrace{w^\\top \\Sigma\\, w}_{\\substack{\\text{varianza de}\\\\ \\text{la cartera}}}\\Big) \\end{gathered}$$'}</Eq>,
-                   porque: 'Tomando valor esperado, la brecha resulta ser media diferencia entre la varianza media de los activos y la varianza de la cartera, que es, a segundo orden, el beneficio de diversificación de la sección 1 medido en varianza —con las varianzas de cada rueda; el bloque las anualiza por 252—. La convención no comete un error cualquiera: se come la diversificación, y por eso castiga a las carteras repartidas y deja casi intactas a las concentradas.' },
+                   porque: 'Tomando valor esperado, la brecha resulta ser media diferencia entre la varianza media de los activos y la varianza de la cartera, que es, a segundo orden, la mitad del beneficio de diversificación de la sección 1 medido en varianza —con las varianzas de cada rueda; el bloque las anualiza por 252—. La convención no comete un error cualquiera: se come la diversificación, y por eso castiga a las carteras repartidas y deja casi intactas a las concentradas.' },
                 ]}
                 cierre="De ahí sale que la brecha valga 0,00 pp para un activo solo, donde no hay nada que diversificar, y que crezca con el reparto. La fórmula da 4,1487 pp para la cartera declarada y 0,5178 para la tangente; medidas exactas sobre el panel son 4,1394 y 0,5168, y el bloque imprime las cuatro. Es una aproximación de segundo orden y se reporta como tal, que es la sexta convención del curso."
               />
@@ -4957,7 +4991,7 @@ ponderada   <- w * sE + w * sI`,
               <p>
                 <strong>La primera es una coincidencia que conviene mirar dos veces</strong>, y es
                 la única de las tres a la que la convención no le hace nada: Grupo Sura es un
-                activo solo, y ahí w′μ sí es su retorno — la tabla lo dice con 0,00 pp de brecha.
+                activo solo, y ahí w′μ sí es su retorno — la fila de ISA, otro activo solo, lo dice con 0,00 pp de brecha.
                 Rindió <strong>6,7655 %</strong> en logarítmicos contra los{' '}
                 <strong>{dec(RF, 4)} %</strong> de la tasa libre de riesgo: cuatro diezmilésimas
                 de punto porcentual por debajo, o un 6,9996 % compuesto anual contra el 7,00 % del
@@ -4988,8 +5022,8 @@ ponderada   <- w * sE + w * sI`,
                 sola —{dec(SHARPE.isa, 4)}—, pero medida de verdad la tangente rinde 13,18 % con
                 razón 0,1819, y <em>la declarada la supera</em> con 0,2023. La ventaja de la
                 tangente es, en buena parte, un artefacto de la convención. <strong>La
-                concentración no lo es</strong>: la cartera de máximo Sharpe calculada sobre el
-                retorno real sigue poniendo el <strong>51,2 % en ISA</strong>, muy por encima del
+                concentración baja, pero no se va</strong>: la cartera de máximo Sharpe calculada sobre el
+                retorno real sigue poniendo el <strong>51,2 % en ISA</strong> —contra el 94,48 % de la convención—, muy por encima del
                 tope del 30 % que la sección 5 va a imponer — y por eso esa sección sigue en pie.
                 Sobre la recta, al riesgo de la declarada —{dec(P_DECL.vol, 2)} %— la CML ofrece{' '}
                 {dec(CML.ret, 2)} % contra el 7,69 %: {dec(CML.brecha, 2)} pp por la convención,
@@ -5042,14 +5076,14 @@ falta      <- 23.93 - vol_mez    # la GMV de la seccion 3`,
                   { paso: '7', instruccion: 'lo que le falta para llegar a la cartera de acciones menos volátil: 23,93 − paso 4', valor: '9.8180' },
                 ]}
                 ocultas={['valor']}
-                pista="El paso 6 le va a dar 0,1673, que es exactamente la razón de Sharpe que el bloque declara para la tangente sola, y esa coincidencia es toda la gracia de la recta: la mezcla cambia el retorno y cambia la volatilidad, pero no cambia lo que se paga por unidad de riesgo. Pruebe con otra proporción y vuelve a salir 0,1673. Y mire el paso 7 antes de cerrar: con 14,11 % de volatilidad no existe NINGUNA cartera de acciones, porque la menos volátil de todas mueve 23,93 %. La mezcla tiene ahí un w′μ de 9,13 %, más que el 6,32 % de la cartera de mínima varianza y con bastante menos riesgo que ella. Las dos son de la convención: medida de verdad la ventaja en retorno se encoge, como muestra el bloque para la mezcla mitad y mitad (11,53 % contra 10,22 %); la de riesgo no."
+                pista="El paso 6 le va a dar 0,1673, que es exactamente la razón de Sharpe que el bloque declara para la tangente sola, y esa coincidencia es toda la gracia de la recta: la mezcla cambia el retorno y cambia la volatilidad, pero no cambia lo que se paga por unidad de riesgo. Pruebe con otra proporción y vuelve a salir 0,1673. Y mire el paso 7 antes de cerrar: con 14,11 % de volatilidad no existe NINGUNA cartera de acciones, porque la menos volátil de todas mueve 23,93 %. La mezcla tiene ahí un w′μ de 9,13 %, más que el 6,32 % de la mínima varianza y con bastante menos riesgo; medida de verdad la ventaja en retorno se encoge (el bloque lo muestra para la mezcla mitad y mitad) y la de riesgo no."
               />
 
               <Ejercicio tipo="R7">
                 <MCQ
                   pregunta="Usted lleva al comité de riesgos la cartera tangente: 12,67 % de retorno y razón de Sharpe 0,1673, contra 7,69 % y 0,0369 de la cartera vigente. ¿Qué decisión sostiene ese par de números?"
                   opciones={[
-                    { texto: 'Aplazar la decisión: la tangente concentra el 94,48 % en ISA, por encima del tope del 30 % por emisor, y lo que se lleve al comité tiene que poder ejecutarse.', correcta: true, justificacion: 'El número es correcto y la decisión que parece implicar es inviable, que es la situación más frecuente en un área de riesgo. La sección 5 vuelve a resolver el mismo problema con las restricciones puestas y la razón de Sharpe alcanzable cae de 0,1673 a 0,0714 con la convención —medida con el retorno real la caída es del 11,8 %, no de más de la mitad—, con una cartera que sí se puede ejecutar. Llevar al comité el 0,1673 sin decir de dónde sale es prometer un retorno que la mesa no puede comprar: los 3,26 pp que la CML parece ofrecer sobre la declarada son 0,77 pp medidos de verdad, unos 6 990 millones al año ya compuestos, y ni esos se pueden ejecutar mientras la tangente esté en el 94,48 %.' },
+                    { texto: 'Aplazar la decisión: la tangente concentra el 94,48 % en ISA, por encima del tope del 30 % por emisor, y lo que se lleve al comité tiene que poder ejecutarse.', correcta: true, justificacion: 'El número es correcto y la decisión que parece implicar es inviable. La sección 5 vuelve a resolver el mismo problema con las restricciones puestas y la razón de Sharpe alcanzable cae de 0,1673 a 0,0714 con la convención —medida con el retorno real la caída es del 11,8 %, no de más de la mitad—, con una cartera que cumple el tope del curso. Y los 3,26 pp que la CML parece ofrecer sobre la declarada son 0,77 pp medidos de verdad, unos 6 990 millones al año, y ni esos se pueden ejecutar mientras la tangente esté en el 94,48 %.' },
                     { texto: 'Rebalancear a la tangente de inmediato: una razón de Sharpe 4,5 veces mayor con datos de ocho años es una diferencia demasiado grande para atribuirla al azar de la estimación.', correcta: false },
                     { texto: 'Rebalancear la mitad del fondo a la tangente y dejar el resto como está, para capturar parte de la mejora sin la concentración completa.', correcta: false },
                     { texto: 'Descartar la tangente y quedarse con la de mínima varianza, que es la única cartera del capítulo cuya composición no depende de los retornos esperados y por tanto la única defendible.', correcta: false },
@@ -5065,14 +5099,14 @@ falta      <- 23.93 - vol_mez    # la GMV de la seccion 3`,
                   'Diagnosticar sobre esa misma ventana el panel de precios —ruedas sin variación, cotizaciones defectuosas, huecos— y documentar qué se hace con cada anomalía, antes de que ninguna de ellas entre en una media o en una covarianza',
                   'Estimar el vector de retornos y la matriz de covarianzas sobre el panel ya diagnosticado, con la ventana y la convención ya declaradas',
                   'Contrastar esa matriz recién estimada contra una medición de menor frecuencia, para ver cuánto cambian las correlaciones cuando se mide cada varias ruedas',
-                  'Escribir, con la matriz ya estimada y contrastada contra la medición de menor frecuencia, y antes de resolver nada, las restricciones que impone el régimen de inversión —sin cortos, tope por emisor, límites por tipo de activo—, comprobando que la cartera vigente las cumple',
+                  'Escribir, con la matriz ya estimada y contrastada contra la medición de menor frecuencia, y antes de resolver nada, las restricciones de la política de inversión —sin cortos, tope por emisor, límites por tipo de activo—, comprobando que la cartera vigente las cumple',
                   'Resolver el programa cuadrático para cada retorno objetivo y trazar la frontera que resulta de todo lo anterior',
                   'Situar sobre esa frontera la cartera vigente y medir su distancia en las dos monedas: riesgo evitable y retorno regalado',
                   'Repetir el ejercicio completo con al menos dos ventanas alternativas y reportar cuánto se mueven los pesos entre ellas',
                   'Presentar al comité el punto propuesto acompañado de ese rango, del costo de rebalanceo y de lo que la propuesta NO cubre',
                   'Dejar aprobada y escrita la política de rebalanceo —cada cuánto se revisa y con qué umbral se actúa— antes de ejecutar la primera orden',
                 ]}
-                pista="Dos trampas, y las dos son de orden y no de contenido. Hay un paso que, hecho con los pesos delante, convierte el optimizador en un generador de propuestas que hay que ir podando, y podar a mano es elegir el resultado. Y hay otro que, hecho después de que alguien pregunte, convierte una cifra frágil en una recomendación firme: la sección 6 muestra que en este panel el peso del Banco de Bogotá va del 21,61 % al 76,59 % según qué ventana se mire, y esa cifra no se puede improvisar en una reunión."
+                pista="Dos trampas, y las dos son de orden y no de contenido. Hay un paso que, hecho con los pesos delante, convierte el optimizador en un generador de propuestas que hay que ir podando, y podar a mano es elegir el resultado. Y hay otro que, hecho después de que alguien pregunte, convierte una cifra frágil en una recomendación firme: la sección 6 muestra que en este panel el peso del Banco de Bogotá va del 21,61 % al 76,59 % según qué ventana se mire —el techo lo pone una ventana con el par defectuoso de febrero de 2025—, y esa cifra no se puede improvisar en una reunión."
               />
             </>
           );
@@ -5108,9 +5142,10 @@ falta      <- 23.93 - vol_mez    # la GMV de la seccion 3`,
                 vender los valores que recibe en repos o préstamos de valores, tiene topes por
                 emisor y por tipo de activo, y si se pasa de un límite tiene que ajustarse, con un
                 plan ante la Superintendencia Financiera cuando el exceso lo causó la valorización
-                o desvalorización y dura quince días <Cita k="decreto2555-2010" loc="arts. 2.6.12.1.2 (subnums. 3.4.1, 3.5.2 e) y 3.7), 2.6.12.1.4 (num. 1), 2.6.12.1.12 (inc. 1) y 2.6.12.1.18 (incs. 1 y 3)" />. Todo eso entra en el problema
-                de la misma forma: como restricciones lineales. Lo interesante es que no todas
-                cuestan lo mismo, y una de ellas —en este panel— no cuesta nada.
+                o desvalorización y dura quince días <Cita k="decreto2555-2010" loc="arts. 2.6.12.1.2 (subnums. 3.4.1, 3.5.2 e) y 3.7), 2.6.12.1.4 (num. 1), 2.6.12.1.12 (inc. 1) y 2.6.12.1.18 (incs. 1 y 3)" />. Lo que el capítulo modela de todo eso —no tener cortos y no pasar
+                de un tope por emisor— entra en el problema de la misma forma: como restricciones
+                lineales. Y no cuestan lo mismo: una de ellas, sobre la mínima varianza de este
+                panel, no cuesta nada.
               </Motivacion>
 
               <h3>Tres regímenes sobre el mismo problema</h3>
@@ -5174,10 +5209,10 @@ falta      <- 23.93 - vol_mez    # la GMV de la seccion 3`,
                 convención de la sección 4, y el signo negativo es suyo: medidas con el retorno
                 real de cada cartera valen 0,1445 y 0,1809, y lo que importa aquí —que el tope
                 sube la razón— no cambia. Y el tope también mueve la frontera: al retorno de la
-                declarada, con él la frontera mueve 24,53 % en vez de 24,40 %, así que de los
-                0,62 pp que le sobran a la declarada 0,13 son precio del tope. <strong>Sobre la
-                tangente</strong>, en cambio, la prohibición de cortos lo es todo: sin ella el
-                resultado no es implementable ni es una cartera.
+                declarada, con él la frontera mueve 24,53 % en vez de 24,40 %, así que con el tope a la declarada le sobra
+                medio punto, no 0,62 pp. <strong>Sobre la
+                tangente</strong>, en cambio, la prohibición de cortos lo cambia todo: sin ella la
+                fórmula devuelve una cartera que suma uno y que ningún fondo sin cortos puede tener.
               </Box>
 
               <ChartFrame id="cap7-regimenes" fuente={{ propia: true, children: 'con el panel congelado del curso (datos/bvc_diario.csv)' }} height="chart-h-360"
@@ -5212,8 +5247,8 @@ falta      <- 23.93 - vol_mez    # la GMV de la seccion 3`,
                 lineaCorrecta={{ python: 12, r: 9 }}
                 tipos={TIPOS_ERROR_RIESGO}
                 tipoCorrecto={IDX_ERROR.supuesto}
-                explicacion="La línea de la fórmula cerrada aplica el resultado clásico de la cartera tangente, que describe la solución del problema SIN restricciones. Nadie comprobó su condición de uso, y en este panel no se cumple por partida doble: el régimen de los fondos de pensiones obligatorios no prevé pesos negativos, y el denominador que la fórmula usa para normalizar —la suma de las componentes de Σ⁻¹(μ − r_f)— vale −0,0784 con w′μ, es decir, es negativo, así que la normalización invierte el signo de toda la cartera. La línea siguiente, la que divide entre la suma, no es el error: es una operación legítima que hereda el problema de la anterior. Y la clasificación no es «estimador inconsistente» —Σ y μ están bien estimados— sino un supuesto que nadie verificó."
-                impacto="El resultado pide vender prestado el equivalente al 708 % del fondo en ISA para comprar el 927 % en el Banco de Bogotá: sobre 800 000 millones son 5,7 billones de posición corta que este fondo, con w ≥ 0, no puede montar, y que el régimen de los fondos de pensiones obligatorios no admite. Y aunque se pudiera, no convendría: su razón de Sharpe es −0,2891, peor que la de cualquiera de los cuatro emisores por separado. El mismo problema con w ≥ 0 devuelve una cartera ejecutable con Sharpe 0,1673, y con el tope del 30 %, 0,0714."
+                explicacion="La línea de la fórmula cerrada aplica el resultado clásico de la cartera tangente, que describe la solución del problema SIN restricciones. Nadie comprobó su condición de uso, y en este panel no se cumple por partida doble: el fondo del curso no admite pesos negativos, y el denominador que la fórmula usa para normalizar —la suma de las componentes de Σ⁻¹(μ − r_f)— vale −0,0784 con w′μ, es decir, es negativo, así que la normalización invierte el signo de toda la cartera. La línea siguiente, la que divide entre la suma, no es el error: es una operación legítima que hereda el problema de la anterior. Y la clasificación no es «estimador inconsistente» —Σ y μ son los estimadores muestrales de siempre, y no es ahí donde falla— sino un supuesto que nadie verificó."
+                impacto="El resultado pide vender prestado el equivalente al 708 % del fondo en ISA para comprar el 927 % en el Banco de Bogotá: sobre 800 000 millones son 5,7 billones de posición corta que este fondo, con w ≥ 0, no puede montar, y que pasa de lejos el tope del 10 % por emisor del régimen de los fondos obligatorios. Y aunque se pudiera, no convendría: su razón de Sharpe es −0,2891, peor que la de cualquiera de los cuatro emisores por separado. El mismo problema con w ≥ 0 devuelve una cartera sin cortos con Sharpe 0,1673, y con el tope del 30 %, 0,0714."
               />
 
               <Comparador
@@ -5236,7 +5271,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.120018, rep(0, 4)), meq = 2)
 # ECO 22.02  BOG   0.00  SUR  0.57  ISA 77.40
 # retorno +12.00 %   volatilidad 32.00 %`,
                   },
-                  nota: 'El tope de riesgo obliga a soltar el Banco de Bogotá por completo y casi todo Grupo Sura: para llegar al 12 % sin cortos hay que concentrarse en ISA.',
+                  nota: 'Pedir el máximo retorno con un 32 % de volatilidad obliga a soltar el Banco de Bogotá por completo y casi todo Grupo Sura: para llegar al 12 % sin cortos hay que concentrarse en ISA.',
                 }}
                 b={{
                   etiqueta: 'B · sin esa línea',
@@ -5254,11 +5289,11 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
 # ECO 30.46  BOG -13.24  SUR 15.27  ISA 67.51
 # retorno +12.45 %   volatilidad 32.00 %`,
                   },
-                  nota: 'Vende prestado el 13,24 % en el Banco de Bogotá —el emisor de peor retorno— y con eso financia quedarse con Grupo Sura, que diversifica. Gana 0,44 pp de w′μ, la convención — los dos retornos redondeados restan 0,45, y el exacto es 0,4435.',
+                  nota: 'Vende prestado el 13,24 % en el Banco de Bogotá —el emisor de peor retorno— y con eso financia quedarse con más Grupo Sura. Gana 0,44 pp de w′μ, la convención — los dos retornos redondeados restan 0,45, y el exacto es 0,4435.',
                 }}
                 pregunta="Al 25,02 % de volatilidad las dos versiones dan exactamente la misma cartera, y al 32 % B rinde 0,44 pp más que A. ¿Qué explica que la misma restricción no cueste nada en un caso y sí en el otro?"
                 opciones={[
-                  { texto: 'Que la restricción solo cuesta cuando ata: al 25,02 % la solución libre ya tenía los cuatro pesos positivos, y al objetivo del 32 % ya deja de tenerlos.', correcta: true, justificacion: 'Es la diferencia entre una restricción activa y una inactiva, y se ve entera en este par de cifras: al 25,02 % las dos versiones devuelven 24,10 · 20,44 · 15,73 · 39,73 y un retorno de 8,43 %, y al 32 % la libre ya quiere vender prestado el 13,24 % del Banco de Bogotá. El costo crece con la exigencia: 0,00 pp al 28 %, 0,44 pp al 32 % y 1,06 pp al 35 %. Por eso «la restricción no importa en este panel» es una afirmación que solo vale para el punto donde se comprobó, y por eso la del régimen se escribe antes de resolver y no después de mirar el resultado.' },
+                  { texto: 'Que la restricción solo cuesta cuando ata: al 25,02 % la solución libre ya tenía los cuatro pesos positivos, y al objetivo del 32 % ya deja de tenerlos.', correcta: true, justificacion: 'Es la diferencia entre una restricción activa y una inactiva, y se ve entera en este par de cifras: al 25,02 % las dos versiones devuelven 24,10 · 20,44 · 15,73 · 39,73 y un retorno de 8,43 %, y al 32 % la libre ya quiere vender prestado el 13,24 % del Banco de Bogotá. El costo crece con la exigencia, así que «la restricción no importa en este panel» solo vale para el punto donde se comprobó, y por eso se escribe antes de resolver y no después de mirar el resultado.' },
                   { texto: 'Que al 32 % la matriz de covarianzas está peor condicionada: el solucionador de B aprovecha esa holgura numérica para encontrar una solución que A no alcanza.', correcta: false },
                   { texto: 'Que al 25,02 % el problema tiene solución única y al 32 % tiene varias, de modo que A y B convergen a dos óptimos distintos del mismo conjunto de soluciones.', correcta: false },
                   { texto: 'Que la restricción de no negatividad solo importa cuando el retorno objetivo supera el del activo más rentable, que es donde la cartera necesita apalancarse para llegar.', correcta: false },
@@ -5267,7 +5302,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
 
               <Emparejamiento
                 titulo="R6 · Cada restricción con lo que impide y con lo que cuesta"
-                enunciado="Las cuatro restricciones que aparecen en los programas de este capítulo. Tres son estructurales y una es la que convierte un problema en una curva. Empareje cada una con lo que hace de verdad sobre ESTE panel."
+                enunciado="Cuatro de las restricciones que aparecen en los programas de este capítulo. Tres son estructurales y una es la que convierte un problema en una curva. Empareje cada una con lo que hace de verdad sobre ESTE panel."
                 etiquetaIzq="Restricción"
                 etiquetaDer="Qué impide, y qué cuesta aquí"
                 izquierda={[
@@ -5279,7 +5314,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                 derecha={[
                   'Impide que un solo emisor domine la cartera. Sí ata: le cuesta 0,19 pp de volatilidad a la mínima varianza, y a cambio le sube la razón de Sharpe de −0,0188 a 0,0136',
                   'No impide nada por sí sola: es la que convierte un único problema en una familia de problemas, y al recorrer sus valores dibuja la frontera entera',
-                  'Impide financiar una posición vendiendo prestada otra. Sobre la mínima varianza de este panel no cuesta nada, porque la solución libre ya era positiva; sobre la tangente lo es todo',
+                  'Impide financiar una posición vendiendo prestada otra. Sobre la mínima varianza de este panel no cuesta nada, porque la solución libre ya era positiva; sobre la tangente lo cambia todo',
                   'Impide que la escala de la cartera quede indeterminada: obliga a invertir el fondo entero y nada más que el fondo, y es la que hace comparables dos soluciones cualesquiera',
                 ]}
                 solucion={[2, 0, 3, 1]}
@@ -5333,31 +5368,31 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                 precisión.
               </Motivacion>
 
-              <h3>La misma pregunta, siete respuestas</h3>
+              <h3>La misma pregunta, muchas respuestas</h3>
               <p>
                 El bloque de abajo hace tres cosas con el mismo panel: cambia la longitud de la
                 ventana, la corta por años y cambia la forma de medir. Cada vez vuelve a pedir la
                 cartera de mínima varianza, que es el problema más estable de todos los del
-                capítulo —no depende de los retornos esperados, que son lo más difícil de
-                estimar—. Y aun así:
+                capítulo —no depende de los retornos esperados, que son el supuesto más débil del
+                capítulo—. Y aun así:
               </p>
 
               <CodeTabs titulo="La mínima varianza según la ventana, el año y la forma de medir" bloques={EJ_FRAGILIDAD}
-                nota="Veintitrés optimizaciones en cada pestaña sobre el mismo archivo de precios. La columna de la derecha es el promedio de las seis correlaciones de pares: sube y baja con la volatilidad de las dos carteras, pero no explica sola los pesos." />
+                nota="Veintidós optimizaciones en cada pestaña sobre el mismo archivo de precios. La columna de la derecha es el promedio de las seis correlaciones de pares: sube y baja con la volatilidad de las dos carteras, pero no explica sola los pesos." />
 
               <p>
                 <strong>Con la ventana.</strong> Las 250 ruedas más recientes dejan a Ecopetrol
                 en <strong>0,00 %</strong> y suben el Banco de Bogotá al{' '}
                 <strong>65,70 %</strong>; las 1 000 más recientes reparten 24,59 · 30,68 · 17,40 ·
-                27,33, que se parece bastante al panel completo. Pero la de 250 no mide solo la
+                27,33, que queda más cerca del panel completo. Pero la de 250 no mide solo la
                 ventana: contiene el par defectuoso del 19 y 20 de febrero de 2025, y sin esas dos
                 ruedas reparte <strong>11,90 · 52,20 · 12,44 · 23,46</strong>, con la correlación
                 media en 0,136 y no en 0,398. Con 250 ruedas, una sola cotización mala mueve los
-                pesos más que todo lo demás —es la sección 3 del capítulo 4, y el capítulo 8 lo
+                pesos más que cualquier otra rueda de la ventana —es la sección 3 del capítulo 4, y el capítulo 8 lo
                 mide sobre la cola—. Sobre {miles(VALOR)} millones,
-                pasar de una ventana a la otra son <strong>{miles(VALOR * 0.2459)} millones</strong>{' '}
-                que entran o salen de un emisor según qué ventana se declaró — y las dos
-                ventanas son defendibles.
+                pasar de una ventana a la otra mueve <strong>{miles(VALOR * 0.2459)} millones</strong>{' '}
+                en Ecopetrol y {miles(VALOR * 0.3502)} en el Banco de Bogotá, según qué ventana se
+                declaró — y las dos ventanas son defendibles.
               </p>
               <p>
                 <strong>Con el año.</strong> La correlación media va de <strong>0,043 en 2022</strong>{' '}
@@ -5369,8 +5404,8 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                 existía.
               </p>
               <p>
-                <strong>Con la forma de medir.</strong> Aquí aparecen los dos defectos declarados
-                del panel, y no estropean lo mismo. Quitar el par defectuoso del 19 y 20 de
+                <strong>Con la forma de medir.</strong> Aquí aparecen dos cosas que no estropean lo
+                mismo: un defecto declarado del panel y la frecuencia con que se mide. Quitar el par defectuoso del 19 y 20 de
                 febrero de 2025 mueve la volatilidad de la cartera declarada del 25,02 % al
                 23,75 % —1,27 pp por dos ruedas de 1 916— y los pesos unos 2 pp. Medir el
                 retorno <strong>cada quinta rueda</strong> en lugar de cada rueda sube la
@@ -5454,8 +5489,8 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                     + `de un emisor. La cartera declarada, medida con esta ventana, rinde `
                     + `${dec(m.d[1], 2)} % con ${dec(m.d[0], 2)} % de volatilidad.`;
                 }}
-                pregunta="Cinco barridos, y los cinco dan cifras que conviene tener a mano antes de defender una ventana. De las 80 combinaciones: en 4 la mínima varianza deja a Ecopetrol en cero —de 125 y 250 ruedas, terminadas cerca de hoy, aunque NO la más reciente de todas, que le da 21,25 %—, y las cuatro contienen el par defectuoso de febrero de 2025; en 16 el Banco de Bogotá pasa del 50 %; en 14 el w′μ de la cartera declarada es negativo, que es la convención y no lo que el fondo perdió; y 4 quedan a menos de 3 pp de los pesos del panel completo, de 750 ruedas o más, con una quinta —la de 750 ruedas sin desplazar— justo en el límite: 3,0014 pp desde el panel y 3,00 con los pesos redondeados que muestra la lectura. El quinto barrido es el que la sección 3 prometió: midiendo en cada ventana el riesgo que le sobra a la declarada —su volatilidad menos la de su frontera al mismo retorno—, en 46 de las 62 ventanas donde la comparación es posible la brecha es MENOR que los 0,62 pp del panel completo, y la mediana es 0,19 pp, con la cuenta interpolada del laboratorio (exacta, 45 y 0,21). En las otras 18 la declarada rinde menos que la mínima varianza de su ventana, y a ese retorno no hay frontera eficiente contra la cual medirla. Escriba, con esas cifras, qué ventana declararía usted y qué le respondería a un miembro del comité que propusiera la que deja al Banco de Bogotá en el 76,59 % —una de las que contienen el par—."
-                nota="Las 80 celdas —8 longitudes × 10 desplazamientos— están precomputadas en Python con el mismo cvxpy del bloque. Los deslizadores caen siempre sobre un nodo, así que no hay interpolación. En 1 000 ruedas y desplazamiento 0 el laboratorio devuelve 24,59 · 30,68 · 17,40 · 27,33 y 23,63 %, que es la cuarta fila del bloque. La brecha del quinto barrido sí se interpola, sobre los nueve nodos de cada curva, y la interpolación la deja corta: la volatilidad de la frontera crece de forma convexa con el retorno, y la recta entre dos nodos pasa por encima de la curva en 61 de las 62 ventanas. Calculada exacta en cada ventana son 45 de 62 y no 46, la mediana sube de 0,19 a 0,21 pp y desaparecen las 11 brechas negativas que deja la cuenta interpolada."
+                pregunta="Cinco barridos, y los cinco dan cifras que conviene tener a mano antes de defender una ventana. De las 80 combinaciones: en 4 la mínima varianza deja a Ecopetrol en cero —de 125 y 250 ruedas, y no la más reciente, que le da 21,25 %—, y las cuatro contienen el par defectuoso de febrero de 2025; en 16 el Banco de Bogotá pasa del 50 %; en 14 el w′μ de la cartera declarada es negativo, que es la convención y no siempre lo que el fondo perdió; y 4 quedan a menos de 3 pp de los pesos del panel completo, todas de 750 ruedas o más. El quinto barrido mide en cada ventana el riesgo que le sobra a la declarada —su volatilidad menos la de su frontera al mismo retorno—: en 46 de las 62 ventanas donde la comparación es posible la brecha es MENOR que los 0,62 pp del panel completo, y la mediana es 0,19 pp, con la cuenta interpolada del laboratorio (exacta, 45 y 0,21). En las otras 18 la declarada rinde menos que la mínima varianza de su ventana y no hay frontera contra la cual medirla. Escriba, con esas cifras, qué ventana declararía usted y qué le respondería a un miembro del comité que propusiera la que deja al Banco de Bogotá en el 76,59 % —una de las que contienen el par—."
+                nota="Las 80 celdas —8 longitudes × 10 desplazamientos— están precomputadas en Python con el mismo cvxpy del bloque. Los deslizadores caen siempre sobre un nodo: en 1 000 ruedas y desplazamiento 0 devuelve la cuarta fila del bloque. La brecha del quinto barrido sí se interpola, sobre los nueve nodos de cada curva, y la deja corta, porque la frontera es convexa y la recta entre dos nodos pasa por encima de ella en 61 de las 62 ventanas. Calculada exacta en cada ventana son 45 de 62 y no 46, la mediana sube de 0,19 a 0,21 pp y desaparecen las 11 brechas negativas que deja la cuenta interpolada."
               />
 
               <Ejercicio tipo="R7">
@@ -5464,24 +5499,23 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                     <p>
                       Un acta defendible dice cuatro cosas y ninguna de ellas es «la cartera
                       óptima es esta». Primero: <strong>qué se midió y sobre qué</strong> —1 916
-                      ruedas del 3 de enero de 2018 al 30 de diciembre de 2025, retornos
-                      logarítmicos, anualización por 252, con los dos defectos del panel
-                      declarados y no corregidos—. Segundo: <strong>la distancia de la cartera
-                      vigente a la frontera, en las dos monedas</strong>, medida de verdad: al menos 0,47 pp de riesgo evitable al mismo retorno —unos 3 760 millones de desviación típica—, o 0,47 pp de retorno al mismo riesgo, unos 4 232 millones al año; los 0,62 y 0,74 pp de la convención no van a un acta. Tercero:{' '}
+                      ruedas de 2018 a 2025, retornos logarítmicos, con los dos defectos del
+                      panel declarados—. Segundo: <strong>la distancia de la cartera
+                      vigente a la frontera, en las dos monedas</strong>, medida de verdad: al menos 0,47 pp de riesgo al mismo retorno, o 0,47 pp de retorno al mismo riesgo, unos 4 232 millones al año; los 0,62 y 0,74 pp de la convención no van a un acta. Tercero:{' '}
                       <strong>el rango, no el punto</strong> — con otras ventanas del mismo panel
-                      el peso del Banco de Bogotá va del 21,61 % al 76,59 %, y esa dispersión es
-                      parte del resultado, no una objeción a él. Y cuarto:{' '}
+                      el peso del Banco de Bogotá va del 21,61 % al 76,59 % —el techo, de una ventana con el par defectuoso de febrero—, y esa dispersión es
+                      parte del resultado. Y cuarto:{' '}
                       <strong>qué NO cubre el cálculo</strong>: no hay costo de transacción, no
-                      hay impuestos, no hay liquidez —cada emisor deja de cotizar entre el 9,9 % y el
-                      16,2 % de las ruedas—,
+                      hay impuestos, no hay liquidez —el precio de cada emisor no cambia entre el 9,9 % y
+                      el 16,2 % de las ruedas—,
                       y el retorno esperado de cada emisor es su promedio histórico, que es el
                       supuesto más débil de todo el capítulo.
                     </p>
                     <p>
-                      Y una recomendación concreta, porque un acta sin decisión no sirve: mover
-                      peso de Grupo Sura y de Ecopetrol hacia ISA, que es la dirección que la
-                      frontera indica al mismo riesgo —24,10 · 20,44 · 15,73 · 39,73 contra
-                      30/20/25/25, con el Banco de Bogotá casi quieto—,
+                      Y una recomendación concreta: mover peso de Grupo Sura y de Ecopetrol hacia
+                      ISA, hasta el tope del 30 %, que es la dirección que la frontera indica al
+                      mismo riesgo —24,10 · 20,44 · 15,73 · 39,73, con el Banco de Bogotá casi
+                      quieto—,
                       <strong> por tramos y con umbral</strong>, revisando en cada tramo si la
                       señal sobrevive al cambio de ventana. Lo que no se sostiene es el salto de
                       una vez a la cartera de la sección 4.
@@ -5507,13 +5541,13 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                       de ver los pesos que produce. Es el mismo vicio que el capítulo 6 fija
                       por escrito para el backtesting (prueba retrospectiva) —las pruebas se declaran antes de
                       correrlas— y aquí tiene la misma forma: con ocho longitudes y diez
-                      desplazamientos hay 80 respuestas disponibles y siempre habrá una que
+                      desplazamientos hay 80 respuestas disponibles y casi siempre habrá una que
                       confirme lo que se quería hacer.
                     </p>
                     <p>
                       <strong>Defendible A · el panel completo (1 916 ruedas).</strong> Máximo
                       número de observaciones para estimar diez parámetros de covarianza, que
-                      es lo que Σ pide; incluye 2020, que es la única crisis del panel, y por
+                      es lo que Σ pide; incluye 2020, el año de correlación más alta del panel, y por
                       tanto no subestima lo que pasa cuando las correlaciones suben.
                       Contra: mezcla ocho años en los que la correlación media fue de 0,043 a
                       0,513, así que su Σ no describe ningún régimen en particular.
@@ -5573,8 +5607,8 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
           <>
             <Motivacion icon="fa-clipboard-check"
               gancho="Diez preguntas sobre un capítulo cuyo resultado principal no es un número sino una curva, y cuya lección principal es que la curva se mueve.">
-              Todo lo que se pregunta abajo salió de un bloque ejecutado de este capítulo o de una
-              consecuencia directa de uno. Si una respuesta le parece discutible, vuelva a la
+              Casi todo lo que se pregunta abajo salió de un bloque ejecutado de este capítulo o de una
+              consecuencia directa de uno; lo demás remite a los capítulos 2, 3 y 8. Si una respuesta le parece discutible, vuelva a la
               sección y mueva el deslizador: aquí casi siempre la discusión se cierra con un
               barrido.
             </Motivacion>
@@ -5612,7 +5646,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
               },
               {
                 pregunta: 'La cartera de mínima varianza del fondo tiene razón de Sharpe −0,0188. ¿Qué está diciendo ese signo?',
-                justificacion: 'El signo es de la convención y no de la cartera: con w′μ el numerador sale −0,0188, pero esa cartera rindió 10,22 % de verdad contra el 6,7659 % del TES, y su razón es +0,1445. Lo que el ejercicio deja en pie es lo que importa: minimizar varianza sin mirar el retorno no garantiza un buen cociente, y medida sin la convención la de mínima varianza es la peor de las cuatro carteras del bloque, por detrás de la declarada. En pesos, esa cartera batió al TES por 3,46 pp, unos 30 125 millones al año ya compuestos, y aun así es la que peor paga el riesgo que soporta. El capítulo 8 cambia el objetivo por el CVaR y se topa con la misma pregunta.',
+                justificacion: 'El signo es de la convención y no de la cartera: con w′μ la razón sale −0,0188, pero esa cartera rindió 10,22 % de verdad contra el 6,7659 % del TES, y su razón es +0,1445. Lo que el ejercicio deja en pie es lo que importa: minimizar varianza sin mirar el retorno no garantiza un buen cociente, y medida sin la convención la de mínima varianza es la peor de las cuatro carteras del bloque, por detrás de la declarada. En pesos, esa cartera batió al TES por 3,46 pp, unos 30 125 millones al año ya compuestos, y aun así es la que peor paga el riesgo que soporta. El capítulo 8 cambia el objetivo por el CVaR y se topa con la misma pregunta.',
                 opciones: [
                   { texto: 'Que el numerador se armó con la convención del capítulo: medido con el retorno real de la cartera, 10,22 %, la razón de Sharpe es +0,1445 y el signo se da vuelta.', correcta: true },
                   { texto: 'Que la tasa libre de riesgo del curso está mal convertida: con la conversión del capítulo 3 —6,7668 %— el signo cambiaría y la razón de Sharpe pasaría a ser positiva.', correcta: false },
@@ -5622,7 +5656,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
               },
               {
                 pregunta: 'La mitad del fondo en el TES y la mitad en la cartera tangente da una mezcla que mueve 17,64 % con un w′μ de 9,72 %. La cartera de acciones menos volátil de todas mueve 23,93 % con un w′μ de 6,32 %. ¿Qué muestra esa comparación?',
-                justificacion: 'La recta domina a la curva en todo el tramo que el fondo puede recorrer —de la tasa libre de riesgo hasta la tangente—, y esta comparación lo hace tangible: 6,29 pp menos de volatilidad que la mejor cartera de acciones por ese lado, y más retorno —3,40 pp de w′μ, que medidos de verdad son 1,31: 11,53 % contra 10,22 %—. Lo que la comparación NO dice es que sea ejecutable: la tangente pone el 94,48 % en un solo emisor, y ahí es donde entra la sección 5.',
+                justificacion: 'La recta domina a la curva en todo el tramo que el fondo puede recorrer —de la tasa libre de riesgo hasta la tangente—, y esta comparación lo hace tangible: 6,29 pp menos de volatilidad que la mejor cartera de acciones por ese lado, y más retorno —3,40 pp de w′μ, que medidos de verdad son algo más de un punto: 11,53 % contra 10,22 %—. Lo que la comparación NO dice es que sea ejecutable: la tangente pone el 94,48 % en un solo emisor, y ahí es donde entra la sección 5.',
                 opciones: [
                   { texto: 'Que hay puntos de la recta fuera del alcance de las acciones: con 17,64 % de volatilidad no existe una cartera de acciones, porque la menos volátil de todas mueve 23,93 %.', correcta: true },
                   { texto: 'Que la cartera de mínima varianza está mal calculada: una cartera eficiente no puede quedar dominada en las dos dimensiones a la vez por otra cartera del mismo problema.', correcta: false },
@@ -5642,7 +5676,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
               },
               {
                 pregunta: 'La correlación media del panel va de 0,043 en 2022 a 0,513 en 2020, y en 2020 la cartera declarada movió el 40,87 %. ¿Qué implica ese par de cifras?',
-                justificacion: 'No se ve en ninguna cifra del panel completo: la correlación media de los ocho años, 0,227, promedia un 2022 en que los cuatro emisores se movían casi por libre con un 2020 en que se movieron juntos. El capítulo 8 vuelve sobre lo mismo desde la cola: al 97,5 % la cartera se decide con 47,9 escenarios, y en una crisis son todos el mismo día repetido. El 40,87 % de 2020 son 326 960 millones de desviación típica anual sobre el fondo.',
+                justificacion: 'No se ve en ninguna cifra del panel completo: la correlación media de los ocho años, 0,227, promedia un 2022 en que los cuatro emisores se movían casi por libre con un 2020 en que se movieron juntos. El capítulo 8 vuelve sobre lo mismo desde la cola: al 97,5 % la cartera se decide con 47,9 escenarios, y en una crisis esos pocos escenarios se parecen entre sí. El 40,87 % de 2020 son 326 960 millones de desviación típica anual sobre el fondo.',
                 opciones: [
                   { texto: 'Que la diversificación se encogió justo el año en que hacía falta, porque cuando todo cae a la vez el término cruzado que la sostiene resta bastante menos.', correcta: true },
                   { texto: 'Que 2020 es un año atípico y conviene excluirlo del panel antes de estimar Σ: su correlación no representa el comportamiento normal de estos cuatro emisores.', correcta: false },
@@ -5657,7 +5691,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                   { texto: 'Supuesto no verificado: la fórmula cerrada resuelve un problema sin restricciones, y nadie comprobó que su solución cumpliera el régimen de inversión del fondo.', correcta: true },
                   { texto: 'Estimador inconsistente: la matriz de covarianzas anualizada por 252 no es el estadístico que la fórmula cerrada de la cartera tangente necesita como insumo.', correcta: false },
                   { texto: 'Interpretación indebida: los pesos son correctos para el problema planteado y lo único incorrecto es presentarlos como una recomendación de inversión ejecutable.', correcta: false },
-                  { texto: 'Confusión de medida: se reporta una razón de Sharpe calculada sobre retornos logarítmicos como si fuera la de una cartera medida en retornos aritméticos.', correcta: false },
+                  { texto: 'Confusión de medida: la fórmula cerrada usa la volatilidad donde debería usar la varianza, y esa sustitución es la que invierte el signo de los pesos.', correcta: false },
                 ],
               },
               {
