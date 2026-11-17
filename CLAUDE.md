@@ -32,8 +32,53 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | Mejora del capítulo 4 | 🟡 2026-11-13 · fases 0–8: **6 citas verificadas** (Basilea 1996, SIAR/CBF y los cuatro hitos de la línea de tiempo, tres de ellos reescritos porque la fuente no decía lo que se les atribuía; el informe del Grupo de los Treinta de 1993 entró a Zotero), la séptima convención medida en dinero, el cuantil de tipo 7 descompuesto en las dos ruedas que lo deciden, la derivación de Euler y la del (1 − k/h), la fragilidad de ν y el error estándar del Montecarlo nombrado como convención · **las 153 afirmaciones en estado final** (146 resueltas, 6 verificadas, 1 eliminada) y 125 cifras del diff auditadas · **cerrado contra la «Verificación» del plan el 2026-11-14**: las seis citas en «respalda» (la de la CBF tras dos rondas más, con el texto vigente copiado del visor), recorrido a 375 px y ninguna afirmación sin clase · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_04_CONTENIDO.md` |
 | Mejora del capítulo 2 | 🟡 2026-11-12 · fases 0–8 hechas: **26 afirmaciones citadas y verificadas** (Nobel 2003, Engle 2001, RiskMetrics, Cont, FRTB, Basilea 1996, NIST, `arch`, `rugarch`), el porqué de `arch` contra `rugarch` corregido aquí y en los capítulos 1 y 7, la persistencia por tramos, la anatomía del GARCH y la derivación del pronóstico; ninguna afirmación de la línea base queda por revisar · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_02_CONTENIDO.md` |
 | Mejora del capítulo 5 | 🟡 2026-11-16 · fases 0–8: **16 citas verificadas en cinco rondas** (Acerbi y Tasche 2002, documento de consulta del FRTB de 2013, FRTB 2016, MAR33 vigente leído el 16/11/2026, enmienda de 1996, CBF), la garantía de coherencia atribuida al ES exacto y no a la convención, el ES a diez días medido como pide MAR33.4, la séptima convención declarada con el fondo rebalanceado al lado, el +16 % puesto a prueba año por año; **las 337 afirmaciones de la línea base en estado final** (326 resueltas, 11 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_05_CONTENIDO.md` |
+| Mejora del capítulo 6 | 🟡 2026-11-16 · fases 0–8: **26 citas en «respalda» tras cuatro rondas** (marco de backtesting y enmienda de 1996, MAR32 —entró a Zotero en la tanda 06— y MAR33 vigentes, Kupiec en su documento de trabajo FEDS 95-24, Acerbi y Székely en la reimpresión de MSCI, la CBF leída en el visor el 16/11/2026 y la CE 018 de 2021; Christoffersen sin versión abierta, nombrado sin atribuirle frases), el semáforo presentado como el de 1996 con el vigente al lado, el capital como el de un banco hipotético, la convención w′r y la excepción de ν declaradas, los críticos de Acerbi-Székely con su semilla y los de la t al lado; **las 361 afirmaciones de la línea base en estado final** (352 resueltas, 9 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_06_CONTENIDO.md` |
 
 
+⚠️ **Lo que la mejora del capítulo 6 (2026-11-16) dejó dicho para los demás.**
+
+- **El semáforo que el curso cobraba es el de 1996, y el capítulo lo presentaba como vigente.** Las zonas (0–4, 5–9,
+  10 o más sobre 250 ruedas al 99 %) sí pasaron a MAR32.8–32.9; la tabla de recargos (3 + 0,40…0,85 y 1,00) no: hoy el
+  multiplicador es **1,50 · 1,70–1,92 · 2,00** (MAR32.9, MAR33.42), escala el **ES** y no el VaR (MAR33.15 y 33.41), y la
+  zona la sigue decidiendo el VaR al 99 % (MAR32.5). Con 7 excepciones son 3,65 en 1996 y **1,83** hoy. Y el capital de
+  1996 es el **mayor** entre el VaR de la víspera y el promedio de 60 días por el multiplicador (enmienda, B.4 (i)); con
+  m ≥ 3 la víspera no decide en ningún modelo del curso. **Todo capital que calcule el curso es el de un banco con este
+  portafolio**: el fondo mide con el modelo estándar (CBF 1.1.2.91 a.).
+- **La paradoja de la sección 5 tiene dos partes, y el par de febrero de 2025 solo decide una.** El normal, que peor mide
+  la cola, cae en verde con 4 y el histórico en amarilla con 7 (61 823 millones de diferencia). Sin el par del 19–20 de
+  febrero las **zonas se invierten** (normal 7, histórico 6), pero el normal **sigue pidiendo menos capital**, 64 995
+  millones, porque su VaR medio es más bajo. La primera redacción de la mejora decía que «la paradoja se invierte», y la
+  auditoría de cifras la tumbó: la zona y el capital no son lo mismo.
+- **El «Kupiec rechaza» del histórico (p = 0,0336) es por poco y depende de dos decisiones**: sin el par de febrero, p =
+  0,0552; sobre el fondo rebalanceado y no la convención w′r, **25 excepciones y p = 0,0559**. El bloque de Kupiec imprime
+  las dos.
+- **ν = 4,23 es la única pieza que mira el futuro.** El capítulo 4 lo saca de las 1 916 ruedas y el 6 lo deja fijo
+  mientras reestima μ y σ; reestimado en cada ventana (ν = 6/κ̂ + 4) el t falla **23** veces y no 21 (p = 0,1399), con
+  **12** ventanas sin t. Ningún veredicto cambia. Es una excepción declarada a la tercera convención, no un descuido.
+- **Los críticos de Acerbi-Székely son de la normal y se usaban para los cuatro modelos.** Con 200 000 réplicas y las
+  semillas 2026–2028: Z₁ 0,0515–0,0516 y Z₂ 0,4216–0,4230 (con 40 semillas la media de Z₂ es 0,4205: la tercera cifra no
+  es estable). Bajo la t de 4,23 son **0,164 y 0,448**: los de Z₂ casi no se mueven —es lo que Acerbi y Székely dicen
+  de los suyos, y solo de los de Z₂—, los de Z₁ se triplican. Con el crítico de la t, el EWMA-t pasa Z₁. Y el artículo
+  escribe X como ganancia o pérdida y Z con «+1»: el curso usa L = pérdida y «− 1», con el signo cambiado.
+- **El ES histórico de una ventana de 250 al 99 % promedia siempre tres ruedas** donde la cola pedida es de 2,5. Con el ES
+  exacto del capítulo 5, Z₁ del histórico baja de +0,2487 a +0,1981 y sigue rechazando.
+- **Las «19 excepciones» del GARCH del capítulo 2 son 18**: GARCH(1,1)-t de media constante sobre su propia muestra, con
+  `arch` y con `rugarch` (bloque `EJ_FUGA` de la sección 1). Con la normal serían 33 y rechazaría (p = 0,004): «un backtest
+  en muestra casi siempre pasa» era falso, y el capítulo dice ahora «tiende a pasar».
+- **Buscar λ después de mirar sí encuentra un EWMA-t que pasa** las tres pruebas de conteo (0,90 y 0,92). El capítulo
+  decía que «ninguna familia paramétrica» podía, y lo correcto es que ninguno de los cinco fijados antes de mirar pasa.
+- **Lo que las fuentes no dicen y el capítulo decía**: que el supervisor «no audita el modelo» (la enmienda pide solidez
+  conceptual e integridad), que mire la prueba conjunta (la zona se decide por el número de excepciones), que Basilea
+  cuente por la mala aproximación de la χ² (cuenta por sencillez y pocos supuestos), que la asimetría sea «deliberada»,
+  que la industria «no supo» contrastar el ES ni que fueran «dos líneas» (son tres pruebas, Z₁, Z₂ y Z₃).
+- **Christoffersen (1998) no tiene versión abierta oficial** y no se leyó; el capítulo lo nombra como autor sin atribuirle
+  frases. **Kupiec (1995) se leyó en su documento de trabajo FEDS 95-24**, y el localizador lo dice; su «Type I error
+  about 75 percent» de la p. 22 no se reproduce. La CE 018 de 2021 se bajó entera del sitio de la Superintendencia
+  (`idFile=1055683`, .doc): el pasaje que el capítulo 1 había copiado era un recorte que no bastaba.
+- **El taller 6 tiene la respuesta al revés en una pregunta**: pide comprobar que los críticos son «notablemente
+  insensibles» a la distribución con una t de 4,23, y lo son los de Z₂, no los de Z₁. Va en una sesión aparte.
+- **La contrabarra se volvió a perder** en dos fórmulas nuevas (`\;`) al escribir los cambios con `repr`; el barrido de la
+  contrabarra sola, corrido después de cada lote, las cazó.
 ⚠️ **Lo que la mejora del capítulo 5 (2026-11-16) dejó dicho para los demás.**
 
 - **La convención del ES del curso no es coherente, y el capítulo decía que sí.** El promedio de las ruedas que

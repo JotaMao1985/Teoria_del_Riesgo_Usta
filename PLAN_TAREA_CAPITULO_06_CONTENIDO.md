@@ -255,3 +255,35 @@ fase. Si no alcanza, lo primero que se recorta son las anatomías de la fase 4, 
 - Las 361 afirmaciones de la línea base en estado final, sin ninguna en `revisar`.
 - Los R3 respondidos en pantalla en los dos lenguajes, el R5 en orden, el cuestionario 10/10 con la respuesta y 3 o 4
   de 10 marcando la más corta y la de dos puntos; 375 px sin fórmulas fuera.
+
+## Registro de ejecución (2026-11-16)
+Aprobado «tal cual» el mismo día. Fases 0 a 8 hechas en la rama `claude/course-content-improvement-4a310a`
+(commit `9743a2b` y el de cierre); el vault en su git local.
+
+- **Fuentes (C6-G).** MAR32 entró a Zotero en la **tanda 06** (el plan decía 07: la numeración siguió a la 05). Se
+  leyeron el marco de backtesting y la enmienda de 1996, MAR32, MAR33 y MAR99 vigentes, Kupiec en su documento de
+  trabajo FEDS 95-24, Acerbi y Székely en la reimpresión de MSCI del artículo de Risk (con su URL y fecha de consulta
+  corregidas en Zotero por la regla 21), la CBF en el visor oficial y la CE 018 de 2021 completa. Christoffersen (1998)
+  no tiene versión abierta oficial: se nombra sin atribuirle frases. **26 apariciones de cita en «respalda» tras cuatro
+  rondas** de un verificador independiente (15 · 6 · 4 · 2 en cada una; ninguna «no-respalda» en ninguna ronda).
+- **C6-A.** ν fijo y declarado en la portada y en la sección 1; el bloque de Kupiec imprime 23 excepciones y p = 0,1399
+  con ν reestimado, y 12 ventanas sin t.
+- **C6-B.** El semáforo es el de 1996 en la ficha y en el bloque, con el multiplicador vigente al lado (MAR32.9, MAR33.42);
+  todo capital es el de un banco con este portafolio. Fórmula del capital con el máximo de la víspera y su anatomía.
+- **C6-C.** Desviación: la paradoja **no** se invierte entera sin el par de febrero. Se invierten las zonas (7 y 6), pero
+  el normal sigue pidiendo 64 995 millones menos, por su VaR; el bloque imprime ahora el capital sin el par, y las cuatro
+  frases que decían otra cosa se corrigieron tras la auditoría de cifras.
+- **C6-D.** Portada con la convención; el fondo rebalanceado da 25 excepciones y p = 0,0559 en Kupiec y 360 089 millones
+  de capital (pérdida simple, la misma del capítulo 5).
+- **C6-E.** Críticos de la normal con semillas y rango, los de la t al lado, el EWMA-t juzgado con los dos; el ES exacto
+  del 5 da Z₁ = +0,1981 (el plan decía +0,2050, de otra fórmula del ES exacto: se usó la del capítulo 5).
+- **C6-F.** Bloque `EJ_FUGA` en la sección 1: 18 excepciones con `arch` y `rugarch`.
+- **C6-H.** La promesa del capítulo 2 se corrigió; la semilla que cita el 8 ya existe en el 6; el «lo vuelve a pagar» del 5
+  se sostiene ahora que el 6 declara la convención del ES. El **taller 6** queda para una sesión aparte.
+- **Fases 3–5.** Derivaciones de LR_ind y de E[Z₁] = E[Z₂] = 0; la de LR_uc ya existía. No se escribió la anatomía de la
+  matriz de transición: el presupuesto de peso no alcanzaba (414 KB al cerrar).
+- **Cierre.** 24 reglas con `--con-salidas` en los doce capítulos; en pantalla, los dos R3 en Python y en R, el R5 en
+  orden, el cuestionario 10/10, 3 de 10 marcando la más corta y 3,83 la de dos puntos, y ninguna fórmula fuera a 375 ni a
+  360 px. Tres auditorías con contexto limpio: la de cifras del diff (198 entradas, 7 discrepancias, todas corregidas) y
+  dos de estados, que dejaron 42 frases por reescribir —reescritas— y las 361 notas de la línea base en estado final
+  (352 resueltas, 9 eliminadas). Registro `06.yaml` con 69 filas.
