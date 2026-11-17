@@ -683,6 +683,28 @@
     "language": "en"
   },
   {
+    "id": "berkelaar-lpsolve",
+    "type": "software",
+    "author": [
+      {
+        "family": "Berkelaar",
+        "given": "Michel"
+      }
+    ],
+    "title": "lpSolve: Interface to 'Lp_solve' v. 5.5 to solve linear/integer programs",
+    "publisher": "CRAN",
+    "issued": {
+      "date-parts": [
+        [
+          "2024"
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "DOI": "10.32614/CRAN.package.lpSolve",
+    "URL": "https://CRAN.R-project.org/package=lpSolve"
+  },
+  {
     "id": "black1973",
     "type": "article-journal",
     "author": [
@@ -1207,6 +1229,68 @@
     "genre": "Computer software",
     "DOI": "10.32614/CRAN.package.rugarch",
     "URL": "https://CRAN.R-project.org/package=rugarch"
+  },
+  {
+    "id": "grupoaval2022escision",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Grupo Aval Acciones y Valores S.A."
+      }
+    ],
+    "title": "Notice of relevant information dated March 25, 2022 (Form 6-K)",
+    "container-title": "SEC EDGAR",
+    "issued": {
+      "date-parts": [
+        [
+          "2022",
+          3,
+          25
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          17
+        ]
+      ]
+    },
+    "URL": "https://www.sec.gov/Archives/edgar/data/1504764/000095010322005261/dp169885_6k.htm",
+    "language": "en"
+  },
+  {
+    "id": "grupoaval2022suspension",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Grupo Aval Acciones y Valores S.A."
+      }
+    ],
+    "title": "Notice of relevant information dated March 16, 2022 (Form 6-K)",
+    "container-title": "SEC EDGAR",
+    "issued": {
+      "date-parts": [
+        [
+          "2022",
+          3,
+          16
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          17
+        ]
+      ]
+    },
+    "URL": "https://www.sec.gov/Archives/edgar/data/1504764/000095010322004688/dp169297_6k.htm",
+    "language": "en"
   },
   {
     "id": "hammersley1956",
@@ -2232,6 +2316,46 @@
     "page": "21-41",
     "DOI": "10.21314/jor.2000.038",
     "URL": "https://doi.org/10.21314/jor.2000.038",
+    "language": "en"
+  },
+  {
+    "id": "rockafellar2002",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Rockafellar",
+        "given": "R. Tyrrell"
+      },
+      {
+        "family": "Uryasev",
+        "given": "Stanislav"
+      }
+    ],
+    "title": "Conditional value-at-risk for general loss distributions",
+    "container-title": "Journal of Banking & Finance",
+    "issued": {
+      "date-parts": [
+        [
+          "2002",
+          7
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          17
+        ]
+      ]
+    },
+    "volume": "26",
+    "issue": "7",
+    "page": "1443-1471",
+    "DOI": "10.1016/S0378-4266(02)00271-6",
+    "ISSN": "0378-4266",
+    "URL": "https://sites.math.washington.edu/~rtr/papers/rtr187-CVaR2.pdf",
     "language": "en"
   },
   {

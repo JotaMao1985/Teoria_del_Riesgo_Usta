@@ -815,10 +815,10 @@ ruedas que exceden el VaR**, no el ES exacto de la muestra. La brecha está medi
 capítulo que vuelva a calcular un ES —el 8, el 15— usa esa misma convención o declara por qué
 no.
 
-El **capítulo 8** minimiza la cola y trae **la primera excepción declarada a una convención
-del curso**: el ES del capítulo 5 es el promedio simple de las ruedas que exceden el VaR, y
-aquí no se puede usar, porque la función de Rockafellar-Uryasev **es** el CVaR exacto por
-construcción. La portada lo declara y el primer bloque imprime las dos columnas al lado: la
+El **capítulo 8** minimiza la cola y trae **una excepción declarada a una convención del
+curso** —no la primera: el 6 ya había declarado la suya con ν—: el ES del capítulo 5 es el
+promedio simple de las ruedas que exceden el VaR, y aquí no se puede usar, porque el
+**mínimo** de la función de Rockafellar-Uryasev es el CVaR exacto. La portada lo declara y el primer bloque imprime las dos columnas al lado: la
 brecha es de **30 millones al 97,5 %** y **884 al 99 %**, las mismas que midió el capítulo 5.
 Sus cifras de referencia: cartera declarada CVaR 97,5 % **4,7311 %** (37 849 millones),
 mínima varianza 4,6067 % y **mínima CVaR 4,5815 %** con 19,36 · 34,61 · 16,43 · 29,60 y

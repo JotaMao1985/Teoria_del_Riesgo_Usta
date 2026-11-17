@@ -43,7 +43,7 @@ Una cifra suya en millones **no es dinero de nadie**: la cola de la declarada so
 :::
 
 ???
-La segunda es la primera excepción declarada a una convención del curso; la brecha es de 30 millones al 97,5 % y de 884 al 99 %, la misma que midió el capítulo 5. La tercera es la séptima convención del curso (capítulo 7): los logarítmicos no agregan entre activos. El capítulo la conserva porque es lo que el programa lineal minimiza, e imprime la columna exacta en la sección 3. La sesión 2 abre con ella.
+La segunda es una excepción declarada a una convención del curso, como la ν fija del capítulo 6; la brecha es de 30 millones al 97,5 % y de 884 al 99 %, la misma que midió el capítulo 5. La tercera es la séptima convención del curso (capítulo 7): los logarítmicos no agregan entre activos. El capítulo la conserva porque es lo que el programa lineal minimiza, e imprime la columna exacta en la sección 3. La sesión 2 abre con ella.
 
 # Por qué la cola y no la varianza {seccion=sec1}
 

@@ -94,6 +94,21 @@ ellas—. Limpiar el panel en silencio enseñaría que los datos llegan limpios.
   Excluir el par mueve la volatilidad de 1,5764 % a 1,4963 %, el VaR histórico
   al 99 % de la muestra completa de 4,077 % a 4,037 %, y el de la ventana de
   250 ruedas de 4,294 % a 3,858 %.
+- **31 de marzo de 2022, Banco de Bogotá: escisión que el cierre ajustado no
+  recoge.** El precio queda quieto del 18 al 30 de marzo y el 31 cae 31,74 % en
+  logaritmos, sin recuperarse, mientras el ETF sube. El 25 de marzo el Banco de
+  Bogotá ejecutó la escisión del 75 % de su participación en BAC Holding
+  International a favor de sus accionistas, con la suspensión de la acción en la BVC
+  pedida para los días del 22 al 29 de marzo (avisos 6-K de Grupo Aval del 16 y del 25 de marzo de
+  2022, en EDGAR de la SEC). Es una distribución a los accionistas registrada
+  como pérdida. La encontró la línea base del capítulo 8 (2026-11-16): decide el
+  signo de la cola al 99 % entre la cartera de mínima varianza y la declarada.
+- **21 de julio de 2025, Grupo Sura: escisión recíproca que el cierre ajustado
+  no recoge.** −21,5 % en logaritmos el 21 y precio quieto hasta el 25; la BVC
+  suspendió la acción del 21 al 25 de julio por la escisión recíproca con Grupo
+  Argos (boletín normativo 026 de la BVC, del 11 de julio de 2025, y
+  comunicados de Grupo Sura del 18 y del 26 de julio). Está en la cola al 99 %
+  de la cartera declarada; lo que mueve en cada capítulo no se ha medido.
 
 El diagnóstico que las delata —comparar el rendimiento del portafolio con el
 del índice que lo replica— está implementado en la sección 3 del capítulo 4.
