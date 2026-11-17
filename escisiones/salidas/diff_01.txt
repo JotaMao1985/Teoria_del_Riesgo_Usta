@@ -1,0 +1,154 @@
+
+## 00 EJ_PANEL
+   base | Ruedas: 1917   Series: 5   2018-01-02 a 2025-12-30
+   Bq   | Ruedas: 1916   Series: 5   2018-01-02 a 2025-12-30
+   Sq   | Ruedas: 1916   Series: 5   2018-01-02 a 2025-12-30
+   Aq   | Ruedas: 1915   Series: 5   2018-01-02 a 2025-12-30
+   base | ECOPETROL.CL        895 ->    1,782     +99.1 % en ocho anios
+   Bq   | ECOPETROL.CL        910 ->    1,782     +95.8 % en ocho anios
+   Sq   | ECOPETROL.CL        905 ->    1,782     +96.9 % en ocho anios
+   Aq   | ECOPETROL.CL        920 ->    1,782     +93.6 % en ocho anios
+   base | BOGOTA.CL        37,694 ->   38,591      +2.4 % en ocho anios
+   B0   | BOGOTA.CL        27,442 ->   38,591     +40.6 % en ocho anios
+   Bq   | BOGOTA.CL        27,442 ->   38,591     +40.6 % en ocho anios
+   Sq   | BOGOTA.CL        37,342 ->   38,591      +3.3 % en ocho anios
+   A0   | BOGOTA.CL        27,442 ->   38,591     +40.6 % en ocho anios
+   Aq   | BOGOTA.CL        27,186 ->   38,591     +42.0 % en ocho anios
+   base | GRUPOSURA.CL     31,477 ->   52,649     +67.3 % en ocho anios
+   Bq   | GRUPOSURA.CL     35,093 ->   52,649     +50.0 % en ocho anios
+   S0   | GRUPOSURA.CL     25,389 ->   52,649    +107.4 % en ocho anios
+   Sq   | GRUPOSURA.CL     25,389 ->   52,649    +107.4 % en ocho anios
+   A0   | GRUPOSURA.CL     25,389 ->   52,649    +107.4 % en ocho anios
+   Aq   | GRUPOSURA.CL     28,306 ->   52,649     +86.0 % en ocho anios
+   base | ISA.CL            9,192 ->   24,471    +166.2 % en ocho anios
+   Bq   | ISA.CL            9,065 ->   24,471    +169.9 % en ocho anios
+   Sq   | ISA.CL            9,228 ->   24,471    +165.2 % en ocho anios
+   Aq   | ISA.CL            9,100 ->   24,471    +168.9 % en ocho anios
+   base | ICOLCAP.CL       10,561 ->   19,555     +85.2 % en ocho anios
+   Bq   | ICOLCAP.CL       10,716 ->   19,555     +82.5 % en ocho anios
+   Sq   | ICOLCAP.CL       10,483 ->   19,555     +86.5 % en ocho anios
+   Aq   | ICOLCAP.CL       10,638 ->   19,555     +83.8 % en ocho anios
+
+## 01 EJ_DEFINICIONES
+   base | Sobre las 1916 ruedas de la muestra:
+   Bq   | Sobre las 1915 ruedas de la muestra:
+   Sq   | Sobre las 1915 ruedas de la muestra:
+   Aq   | Sobre las 1914 ruedas de la muestra:
+
+## 02 EJ_PORTAFOLIO
+   base | Sesiones                        : 1916
+   Bq   | Sesiones                        : 1915
+   Sq   | Sesiones                        : 1915
+   Aq   | Sesiones                        : 1914
+   base | Brecha media                    : -1.643 pb
+   B0   | Brecha media                    : -1.594 pb
+   Bq   | Brecha media                    : -1.589 pb
+   S0   | Brecha media                    : -1.620 pb
+   Sq   | Brecha media                    : -1.621 pb
+   A0   | Brecha media                    : -1.572 pb
+   Aq   | Brecha media                    : -1.567 pb
+   base | Brecha maxima en valor absoluto : 103.95 pb
+   B0   | Brecha maxima en valor absoluto : 89.53 pb
+   Bq   | Brecha maxima en valor absoluto : 89.53 pb
+   A0   | Brecha maxima en valor absoluto : 89.53 pb
+   Aq   | Brecha maxima en valor absoluto : 89.53 pb
+   base | Ruedas con brecha mayor a 10 pb : 35
+   Bq   | Ruedas con brecha mayor a 10 pb : 34
+   S0   | Ruedas con brecha mayor a 10 pb : 34
+   Sq   | Ruedas con brecha mayor a 10 pb : 34
+   A0   | Ruedas con brecha mayor a 10 pb : 34
+   Aq   | Ruedas con brecha mayor a 10 pb : 33
+   base | Volatilidad diaria, exacta      : 1.5739 %
+   B0   | Volatilidad diaria, exacta      : 1.5743 %
+   Bq   | Volatilidad diaria, exacta      : 1.5733 %
+   S0   | Volatilidad diaria, exacta      : 1.5702 %
+   Sq   | Volatilidad diaria, exacta      : 1.5706 %
+   A0   | Volatilidad diaria, exacta      : 1.5706 %
+   Aq   | Volatilidad diaria, exacta      : 1.5700 %
+   base | Volatilidad diaria, aproximada  : 1.5764 %
+   B0   | Volatilidad diaria, aproximada  : 1.5757 %
+   Bq   | Volatilidad diaria, aproximada  : 1.5748 %
+   S0   | Volatilidad diaria, aproximada  : 1.5720 %
+   Sq   | Volatilidad diaria, aproximada  : 1.5724 %
+   A0   | Volatilidad diaria, aproximada  : 1.5713 %
+   Aq   | Volatilidad diaria, aproximada  : 1.5707 %
+   base | Cuantil 1 %, exacto             : -3.9553 %
+   Bq   | Cuantil 1 %, exacto             : -3.9572 %
+   S0   | Cuantil 1 %, exacto             : -3.7982 %
+   Sq   | Cuantil 1 %, exacto             : -3.7982 %
+   A0   | Cuantil 1 %, exacto             : -3.7982 %
+   Aq   | Cuantil 1 %, exacto             : -3.7982 %
+   base | Cuantil 1 %, aproximado         : -4.0771 %
+   Bq   | Cuantil 1 %, aproximado         : -4.0772 %
+   S0   | Cuantil 1 %, aproximado         : -4.0321 %
+   Sq   | Cuantil 1 %, aproximado         : -4.0346 %
+   A0   | Cuantil 1 %, aproximado         : -4.0321 %
+   Aq   | Cuantil 1 %, aproximado         : -4.0371 %
+
+## 03 EJ_MOMENTOS
+   base | Portafolio BVC   1916  +0.0305 %  1.5764 %    -0.512         25.77
+   B0   | Portafolio BVC   1916  +0.0338 %  1.5757 %    -0.510         25.82
+   Bq   | Portafolio BVC   1915  +0.0323 %  1.5748 %    -0.511         25.90
+   S0   | Portafolio BVC   1916  +0.0333 %  1.5720 %    -0.503         26.04
+   Sq   | Portafolio BVC   1915  +0.0332 %  1.5724 %    -0.503         26.02
+   A0   | Portafolio BVC   1916  +0.0366 %  1.5713 %    -0.501         26.09
+   Aq   | Portafolio BVC   1914  +0.0350 %  1.5707 %    -0.502         26.15
+   base | Volatilidad anualizada del portafolio : 25.02 %
+   B0   | Volatilidad anualizada del portafolio : 25.01 %
+   Bq   | Volatilidad anualizada del portafolio : 25.00 %
+   S0   | Volatilidad anualizada del portafolio : 24.95 %
+   Sq   | Volatilidad anualizada del portafolio : 24.96 %
+   A0   | Volatilidad anualizada del portafolio : 24.94 %
+   Aq   | Volatilidad anualizada del portafolio : 24.93 %
+
+## 04 EJ_SIGMAS
+   base |       > 2 sd             74                 87.18          0.8x
+   Bq   |       > 2 sd             74                 87.13          0.8x
+   Sq   |       > 2 sd             74                 87.13          0.8x
+   A0   |       > 2 sd             73                 87.18          0.8x
+   Aq   |       > 2 sd             73                 87.09          0.8x
+   base |       > 3 sd             17                  5.17          3.3x
+   S0   |       > 3 sd             16                  5.17          3.1x
+   Sq   |       > 3 sd             16                  5.17          3.1x
+   A0   |       > 3 sd             16                  5.17          3.1x
+   Aq   |       > 3 sd             16                  5.17          3.1x
+   base |       > 4 sd             11                  0.12         90.6x
+   Bq   |       > 4 sd             11                  0.12         90.7x
+   Sq   |       > 4 sd             11                  0.12         90.7x
+   Aq   |       > 4 sd             11                  0.12         90.7x
+   base |       > 5 sd              8                  0.00       7283.0x
+   Bq   |       > 5 sd              8                  0.00       7286.8x
+   Sq   |       > 5 sd              8                  0.00       7286.8x
+   Aq   |       > 5 sd              8                  0.00       7290.6x
+   base |       > 6 sd              8                  0.00      2116064.1x
+   Bq   |       > 6 sd              8                  0.00      2117169.1x
+   Sq   |       > 6 sd              8                  0.00      2117169.1x
+   Aq   |       > 6 sd              8                  0.00      2118275.2x
+
+## 05 EJ_PUENTE
+   base | 2022    245         -0.08 %        +10.21 %   +10.29 pp      27.59 %
+   B0   | 2022    245         +6.47 %        +16.35 %    +9.88 pp      27.51 %
+   Bq   | 2022    244         +3.46 %        +12.93 %    +9.47 pp      27.41 %
+   A0   | 2022    245         +6.47 %        +16.35 %    +9.88 pp      27.51 %
+   Aq   | 2022    244         +3.46 %        +12.93 %    +9.47 pp      27.41 %
+   base | 2025    244        +43.95 %        +49.06 %    +5.11 pp      29.63 %
+   S0   | 2025    244        +51.90 %        +56.62 %    +4.72 pp      29.14 %
+   Sq   | 2025    243        +51.53 %        +56.23 %    +4.71 pp      29.20 %
+   A0   | 2025    244        +51.90 %        +56.62 %    +4.72 pp      29.14 %
+   Aq   | 2025    243        +51.53 %        +56.23 %    +4.71 pp      29.20 %
+   base | Ocho anios juntos: la convencion acumula +79.44 % donde el fondo hizo +145.82 %.
+   B0   | Ocho anios juntos: la convencion acumula +91.21 % donde el fondo hizo +159.52 %.
+   Bq   | Ocho anios juntos: la convencion acumula +85.79 % donde el fondo hizo +151.88 %.
+   S0   | Ocho anios juntos: la convencion acumula +89.35 % donde el fondo hizo +158.27 %.
+   Sq   | Ocho anios juntos: la convencion acumula +88.89 % donde el fondo hizo +157.64 %.
+   A0   | Ocho anios juntos: la convencion acumula +101.76 % donde el fondo hizo +172.67 %.
+   Aq   | Ocho anios juntos: la convencion acumula +95.57 % donde el fondo hizo +164.00 %.
+
+## 06 EJ_HUELLA
+   base | bvc_diario.csv     a85a47257ae6b4ab...  coincide
+   B0   | bvc_diario.csv     ab855d95864011f1...  NO COINCIDE
+   Bq   | bvc_diario.csv     eee6a3f145bdc2e4...  NO COINCIDE
+   S0   | bvc_diario.csv     395c7ee48174ac15...  NO COINCIDE
+   Sq   | bvc_diario.csv     2c1cf42329bde6c0...  NO COINCIDE
+   A0   | bvc_diario.csv     485bed82c25d47c0...  NO COINCIDE
+   Aq   | bvc_diario.csv     a5adbcf006c7b866...  NO COINCIDE

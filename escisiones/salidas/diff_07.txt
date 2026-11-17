@@ -1,0 +1,637 @@
+
+## 00 EJ_COVARIANZA
+   base | ECOPETROL.CL    +9.06 %    38.65 %
+   Bq   | ECOPETROL.CL    +8.84 %    38.65 %
+   Sq   | ECOPETROL.CL    +8.92 %    38.66 %
+   Aq   | ECOPETROL.CL    +8.70 %    38.66 %
+   base | BOGOTA.CL       +0.31 %    33.15 %
+   B0   | BOGOTA.CL       +4.48 %    31.09 %
+   Bq   | BOGOTA.CL       +4.49 %    31.09 %
+   Sq   | BOGOTA.CL       +0.43 %    33.16 %
+   A0   | BOGOTA.CL       +4.48 %    31.09 %
+   Aq   | BOGOTA.CL       +4.61 %    31.10 %
+   base | GRUPOSURA.CL    +6.77 %    42.57 %
+   Bq   | GRUPOSURA.CL    +5.34 %    42.40 %
+   S0   | GRUPOSURA.CL    +9.59 %    41.85 %
+   Sq   | GRUPOSURA.CL    +9.60 %    41.86 %
+   A0   | GRUPOSURA.CL    +9.59 %    41.85 %
+   Aq   | GRUPOSURA.CL    +8.17 %    41.69 %
+   base | ISA.CL         +12.88 %    36.60 %
+   Bq   | ISA.CL         +13.07 %    36.61 %
+   Sq   | ISA.CL         +12.83 %    36.61 %
+   Aq   | ISA.CL         +13.02 %    36.62 %
+   base | ECOPETROL.CL    1.000  0.182  0.255  0.300
+   B0   | ECOPETROL.CL    1.000  0.200  0.255  0.300
+   Bq   | ECOPETROL.CL    1.000  0.200  0.254  0.300
+   S0   | ECOPETROL.CL    1.000  0.182  0.261  0.300
+   Sq   | ECOPETROL.CL    1.000  0.182  0.261  0.300
+   A0   | ECOPETROL.CL    1.000  0.200  0.261  0.300
+   Aq   | ECOPETROL.CL    1.000  0.200  0.261  0.300
+   base | BOGOTA.CL       0.182  1.000  0.200  0.197
+   B0   | BOGOTA.CL       0.200  1.000  0.247  0.205
+   Bq   | BOGOTA.CL       0.200  1.000  0.248  0.205
+   S0   | BOGOTA.CL       0.182  1.000  0.201  0.197
+   Sq   | BOGOTA.CL       0.182  1.000  0.201  0.198
+   A0   | BOGOTA.CL       0.200  1.000  0.249  0.205
+   Aq   | BOGOTA.CL       0.200  1.000  0.250  0.205
+   base | GRUPOSURA.CL    0.255  0.200  1.000  0.227
+   B0   | GRUPOSURA.CL    0.255  0.247  1.000  0.227
+   Bq   | GRUPOSURA.CL    0.254  0.248  1.000  0.229
+   S0   | GRUPOSURA.CL    0.261  0.201  1.000  0.231
+   Sq   | GRUPOSURA.CL    0.261  0.201  1.000  0.231
+   A0   | GRUPOSURA.CL    0.261  0.249  1.000  0.231
+   Aq   | GRUPOSURA.CL    0.261  0.250  1.000  0.234
+   base | ISA.CL          0.300  0.197  0.227  1.000
+   B0   | ISA.CL          0.300  0.205  0.227  1.000
+   Bq   | ISA.CL          0.300  0.205  0.229  1.000
+   S0   | ISA.CL          0.300  0.197  0.231  1.000
+   Sq   | ISA.CL          0.300  0.198  0.231  1.000
+   A0   | ISA.CL          0.300  0.205  0.231  1.000
+   Aq   | ISA.CL          0.300  0.205  0.234  1.000
+   base | Suma ponderada de volatilidades : 38.02 %
+   B0   | Suma ponderada de volatilidades : 37.61 %
+   Bq   | Suma ponderada de volatilidades : 37.57 %
+   S0   | Suma ponderada de volatilidades : 37.84 %
+   Sq   | Suma ponderada de volatilidades : 37.85 %
+   A0   | Suma ponderada de volatilidades : 37.42 %
+   Aq   | Suma ponderada de volatilidades : 37.39 %
+   base | Volatilidad real del portafolio : 25.02 %
+   B0   | Volatilidad real del portafolio : 25.01 %
+   Bq   | Volatilidad real del portafolio : 25.00 %
+   S0   | Volatilidad real del portafolio : 24.95 %
+   Sq   | Volatilidad real del portafolio : 24.96 %
+   A0   | Volatilidad real del portafolio : 24.94 %
+   Aq   | Volatilidad real del portafolio : 24.93 %
+   base | Ahorro por diversificacion      : 12.99 pp
+   B0   | Ahorro por diversificacion      : 12.59 pp
+   Bq   | Ahorro por diversificacion      : 12.57 pp
+   S0   | Ahorro por diversificacion      : 12.88 pp
+   Sq   | Ahorro por diversificacion      : 12.89 pp
+   A0   | Ahorro por diversificacion      : 12.48 pp
+   Aq   | Ahorro por diversificacion      : 12.46 pp
+
+## 01 EJ_QP
+   base | ECOPETROL.CL    30.00 %      20.76 %
+   B0   | ECOPETROL.CL    30.00 %      19.71 %
+   Bq   | ECOPETROL.CL    30.00 %      19.70 %
+   S0   | ECOPETROL.CL    30.00 %      20.53 %
+   Sq   | ECOPETROL.CL    30.00 %      20.53 %
+   A0   | ECOPETROL.CL    30.00 %      19.52 %
+   Aq   | ECOPETROL.CL    30.00 %      19.51 %
+   base | BOGOTA.CL       20.00 %      38.13 %
+   B0   | BOGOTA.CL       20.00 %      42.16 %
+   Bq   | BOGOTA.CL       20.00 %      42.11 %
+   S0   | BOGOTA.CL       20.00 %      37.96 %
+   Sq   | BOGOTA.CL       20.00 %      37.96 %
+   A0   | BOGOTA.CL       20.00 %      41.97 %
+   Aq   | BOGOTA.CL       20.00 %      41.91 %
+   base | GRUPOSURA.CL    25.00 %      15.97 %
+   B0   | GRUPOSURA.CL    25.00 %      13.81 %
+   Bq   | GRUPOSURA.CL    25.00 %      13.94 %
+   S0   | GRUPOSURA.CL    25.00 %      16.56 %
+   Sq   | GRUPOSURA.CL    25.00 %      16.56 %
+   A0   | GRUPOSURA.CL    25.00 %      14.35 %
+   Aq   | GRUPOSURA.CL    25.00 %      14.48 %
+   base | ISA.CL          25.00 %      25.14 %
+   B0   | ISA.CL          25.00 %      24.32 %
+   Bq   | ISA.CL          25.00 %      24.26 %
+   S0   | ISA.CL          25.00 %      24.95 %
+   Sq   | ISA.CL          25.00 %      24.95 %
+   A0   | ISA.CL          25.00 %      24.17 %
+   Aq   | ISA.CL          25.00 %      24.10 %
+   base | retorno         +7.69 %      +6.32 %
+   B0   | retorno         +8.53 %      +7.74 %
+   Bq   | retorno         +8.15 %      +7.55 %
+   S0   | retorno         +8.40 %      +6.78 %
+   Sq   | retorno         +8.37 %      +6.79 %
+   A0   | retorno         +9.23 %      +8.14 %
+   Aq   | retorno         +8.83 %      +7.95 %
+   base | volatilidad     25.02 %      23.93 %
+   B0   | volatilidad     25.01 %      23.59 %
+   Bq   | volatilidad     25.00 %      23.59 %
+   S0   | volatilidad     24.95 %      23.90 %
+   Sq   | volatilidad     24.96 %      23.90 %
+   A0   | volatilidad     24.94 %      23.57 %
+   Aq   | volatilidad     24.93 %      23.57 %
+   base | Ecopetrol con seis decimales : 20.760313 %
+   B0   | Ecopetrol con seis decimales : 19.707373 %
+   Bq   | Ecopetrol con seis decimales : 19.701574 %
+   S0   | Ecopetrol con seis decimales : 20.529911 %
+   Sq   | Ecopetrol con seis decimales : 20.529247 %
+   A0   | Ecopetrol con seis decimales : 19.515028 %
+   Aq   | Ecopetrol con seis decimales : 19.505939 %
+
+## 02 EJ_FRONTERA
+   base |   6.32 %     23.93 %   20.76  38.13  15.97  25.14
+   B0   |   7.74 %     23.59 %   19.71  42.16  13.81  24.32
+   Bq   |   7.55 %     23.59 %   19.70  42.11  13.94  24.26
+   S0   |   6.78 %     23.90 %   20.53  37.96  16.56  24.95
+   Sq   |   6.79 %     23.90 %   20.53  37.96  16.56  24.95
+   A0   |   8.14 %     23.57 %   19.52  41.97  14.35  24.17
+   Aq   |   7.95 %     23.57 %   19.51  41.91  14.48  24.10
+   base |   7.14 %     24.10 %   22.06  31.25  15.88  30.81
+   B0   |   8.38 %     23.82 %   20.48  35.07  12.56  31.89
+   Bq   |   8.24 %     23.82 %   20.50  35.95  11.40  32.15
+   S0   |   7.54 %     24.04 %   21.21  31.33  17.93  29.54
+   Sq   |   7.54 %     24.04 %   21.12  31.31  17.97  29.61
+   A0   |   8.73 %     23.75 %   19.49  34.38  15.74  30.39
+   Aq   |   8.59 %     23.79 %   19.36  34.40  14.57  31.67
+   base |   7.96 %     24.60 %   23.36  24.38  15.78  36.48
+   B0   |   9.03 %     24.47 %   21.26  27.98  11.30  39.45
+   Bq   |   8.93 %     24.49 %   21.31  29.79   8.87  40.03
+   S0   |   8.30 %     24.45 %   21.89  24.70  19.30  34.12
+   Sq   |   8.30 %     24.46 %   21.71  24.66  19.37  34.26
+   A0   |   9.32 %     24.30 %   19.47  26.79  17.12  36.62
+   Aq   |   9.22 %     24.44 %   19.22  26.88  14.67  39.23
+   base |   8.78 %     25.41 %   24.65  17.50  15.69  42.15
+   B0   |   9.67 %     25.51 %   22.04  20.89  10.05  47.02
+   Bq   |   9.62 %     25.56 %   22.11  23.63   6.34  47.92
+   S0   |   9.07 %     25.12 %   22.57  18.07  20.66  38.70
+   Sq   |   9.05 %     25.14 %   22.30  18.01  20.78  38.91
+   A0   |   9.92 %     25.19 %   19.44  19.20  18.51  42.85
+   Aq   |   9.85 %     25.49 %   19.08  19.36  14.76  46.80
+   base |   9.60 %     26.50 %   25.95  10.63  15.60  47.82
+   B0   |  10.31 %     26.91 %   22.82  13.80   8.80  54.58
+   Bq   |  10.31 %     26.98 %   22.91  17.47   3.81  55.81
+   S0   |   9.83 %     26.03 %   23.25  11.44  22.03  43.29
+   Sq   |   9.81 %     26.06 %   22.89  11.36  22.18  43.57
+   A0   |  10.51 %     26.39 %   19.42  11.61  19.89  49.08
+   Aq   |  10.49 %     26.89 %   18.94  11.85  14.85  54.37
+   base |  10.42 %     27.83 %   27.25   3.75  15.50  53.49
+   B0   |  10.95 %     28.60 %   23.59   6.71   7.54  62.15
+   Bq   |  11.00 %     28.72 %   23.72  11.31   1.28  63.70
+   S0   |  10.59 %     27.16 %   23.92   4.81  23.40  47.87
+   Sq   |  10.57 %     27.20 %   23.48   4.71  23.59  48.22
+   A0   |  11.10 %     27.85 %   19.39   4.02  21.28  55.31
+   Aq   |  11.12 %     28.58 %   18.79   4.33  14.94  61.93
+   base |  11.24 %     29.50 %   26.01   0.00  10.58  63.41
+   B0   |  11.59 %     30.55 %   24.15   0.00   5.91  69.94
+   Bq   |  11.69 %     30.70 %   24.16   4.19   0.00  71.64
+   S0   |  11.35 %     28.55 %   20.51   0.00  22.55  56.93
+   Sq   |  11.32 %     28.62 %   19.72   0.00  22.84  57.44
+   A0   |  11.69 %     29.67 %   14.19   0.00  19.57  66.24
+   Aq   |  11.76 %     30.58 %   15.76   0.00  12.08  72.15
+   base |  12.06 %     32.22 %   21.47   0.00   0.00  78.53
+   B0   |  12.24 %     32.99 %   16.80   0.00   0.00  83.20
+   Bq   |  12.38 %     33.08 %   16.34   0.00   0.00  83.66
+   S0   |  12.12 %     31.61 %    6.31   0.00  15.86  77.82
+   Sq   |  12.08 %     31.64 %    5.38   0.00  16.85  77.78
+   A0   |  12.29 %     32.54 %    3.15   0.00  14.37  82.48
+   Aq   |  12.39 %     33.28 %    8.81   0.00   5.22  85.98
+   base |  12.88 %     36.60 %    0.00   0.00   0.00 100.00
+   Bq   |  13.07 %     36.61 %    0.00   0.00   0.00 100.00
+   Sq   |  12.83 %     36.61 %    0.00   0.00   0.00 100.00
+   Aq   |  13.02 %     36.62 %    0.00   0.00   0.00 100.00
+   base | declarada  : retorno +7.69 %  volatilidad 25.02 %
+   B0   | declarada  : retorno +8.53 %  volatilidad 25.01 %
+   Bq   | declarada  : retorno +8.15 %  volatilidad 25.00 %
+   S0   | declarada  : retorno +8.40 %  volatilidad 24.95 %
+   Sq   | declarada  : retorno +8.37 %  volatilidad 24.96 %
+   A0   | declarada  : retorno +9.23 %  volatilidad 24.94 %
+   Aq   | declarada  : retorno +8.83 %  volatilidad 24.93 %
+   base | frontera   : retorno +7.69 %  volatilidad 24.40 %
+   B0   | frontera   : retorno +8.53 %  volatilidad 23.92 %
+   Bq   | frontera   : retorno +8.15 %  volatilidad 23.77 %
+   S0   | frontera   : retorno +8.40 %  volatilidad 24.52 %
+   Sq   | frontera   : retorno +8.37 %  volatilidad 24.51 %
+   A0   | frontera   : retorno +9.23 %  volatilidad 24.20 %
+   Aq   | frontera   : retorno +8.83 %  volatilidad 24.00 %
+   base | riesgo evitable al mismo retorno : 0.62 pp
+   B0   | riesgo evitable al mismo retorno : 1.09 pp
+   Bq   | riesgo evitable al mismo retorno : 1.23 pp
+   S0   | riesgo evitable al mismo retorno : 0.44 pp
+   Sq   | riesgo evitable al mismo retorno : 0.45 pp
+   A0   | riesgo evitable al mismo retorno : 0.75 pp
+   Aq   | riesgo evitable al mismo retorno : 0.94 pp
+   base | frontera   : retorno +8.43 %  volatilidad 25.02 %
+   B0   | frontera   : retorno +9.39 %  volatilidad 25.01 %
+   Bq   | frontera   : retorno +9.29 %  volatilidad 25.00 %
+   S0   | frontera   : retorno +8.90 %  volatilidad 24.95 %
+   Sq   | frontera   : retorno +8.88 %  volatilidad 24.96 %
+   A0   | frontera   : retorno +9.77 %  volatilidad 24.94 %
+   Aq   | frontera   : retorno +9.55 %  volatilidad 24.93 %
+   base | retorno regalado al mismo riesgo : 0.74 pp
+   B0   | retorno regalado al mismo riesgo : 0.87 pp
+   Bq   | retorno regalado al mismo riesgo : 1.14 pp
+   S0   | retorno regalado al mismo riesgo : 0.51 pp
+   Sq   | retorno regalado al mismo riesgo : 0.51 pp
+   A0   | retorno regalado al mismo riesgo : 0.54 pp
+   Aq   | retorno regalado al mismo riesgo : 0.71 pp
+   base | pesos de esa cartera :  24.10  20.44  15.73  39.73
+   B0   | pesos de esa cartera :  21.70  23.96  10.59  43.75
+   Bq   | pesos de esa cartera :  21.73  26.57   7.55  44.16
+   S0   | pesos de esa cartera :  22.42  19.48  20.37  37.73
+   Sq   | pesos de esa cartera :  22.16  19.54  20.45  37.84
+   A0   | pesos de esa cartera :  19.45  21.09  18.16  41.30
+   Aq   | pesos de esa cartera :  19.15  23.02  14.71  43.12
+   base | retorno real : declarada 11.83 %   frontera al mismo w'mu 11.63 %
+   B0   | retorno real : declarada 12.54 %   frontera al mismo w'mu 12.18 %
+   Bq   | retorno real : declarada 12.16 %   frontera al mismo w'mu 11.77 %
+   S0   | retorno real : declarada 12.48 %   frontera al mismo w'mu 12.37 %
+   Sq   | retorno real : declarada 12.45 %   frontera al mismo w'mu 12.34 %
+   A0   | retorno real : declarada 13.19 %   frontera al mismo w'mu 12.98 %
+   Aq   | retorno real : declarada 12.78 %   frontera al mismo w'mu 12.51 %
+   base | retorno real de la frontera al mismo riesgo : 12.30 %   (+0.47 pp sobre la declarada)
+   B0   | retorno real de la frontera al mismo riesgo : 12.93 %   (+0.39 pp sobre la declarada)
+   Bq   | retorno real de la frontera al mismo riesgo : 12.71 %   (+0.55 pp sobre la declarada)
+   S0   | retorno real de la frontera al mismo riesgo : 12.84 %   (+0.36 pp sobre la declarada)
+   Sq   | retorno real de la frontera al mismo riesgo : 12.82 %   (+0.36 pp sobre la declarada)
+   A0   | retorno real de la frontera al mismo riesgo : 13.49 %   (+0.29 pp sobre la declarada)
+   Aq   | retorno real de la frontera al mismo riesgo : 13.15 %   (+0.37 pp sobre la declarada)
+   base | frontera al mismo retorno real : volatilidad 24.55 %   riesgo evitable 0.47 pp
+   B0   | frontera al mismo retorno real : volatilidad 24.32 %   riesgo evitable 0.69 pp
+   Bq   | frontera al mismo retorno real : volatilidad 24.10 %   riesgo evitable 0.90 pp
+   S0   | frontera al mismo retorno real : volatilidad 24.61 %   riesgo evitable 0.35 pp
+   Sq   | frontera al mismo retorno real : volatilidad 24.61 %   riesgo evitable 0.35 pp
+   A0   | frontera al mismo retorno real : volatilidad 24.46 %   riesgo evitable 0.48 pp
+   Aq   | frontera al mismo retorno real : volatilidad 24.31 %   riesgo evitable 0.62 pp
+   base | minima varianza sin ECO : 25.19 %   (+1.25 pp)
+   B0   | minima varianza sin ECO : 24.73 %   (+1.14 pp)
+   Bq   | minima varianza sin ECO : 24.73 %   (+1.14 pp)
+   S0   | minima varianza sin ECO : 25.12 %   (+1.22 pp)
+   Sq   | minima varianza sin ECO : 25.13 %   (+1.22 pp)
+   A0   | minima varianza sin ECO : 24.68 %   (+1.11 pp)
+   Aq   | minima varianza sin ECO : 24.69 %   (+1.11 pp)
+   base | minima varianza sin BOG : 27.79 %   (+3.86 pp)
+   B0   | minima varianza sin BOG : 27.79 %   (+4.19 pp)
+   Bq   | minima varianza sin BOG : 27.77 %   (+4.18 pp)
+   S0   | minima varianza sin BOG : 27.72 %   (+3.82 pp)
+   Sq   | minima varianza sin BOG : 27.72 %   (+3.82 pp)
+   A0   | minima varianza sin BOG : 27.72 %   (+4.15 pp)
+   Aq   | minima varianza sin BOG : 27.71 %   (+4.14 pp)
+   base | minima varianza sin SUR : 24.84 %   (+0.91 pp)
+   B0   | minima varianza sin SUR : 24.27 %   (+0.67 pp)
+   Bq   | minima varianza sin SUR : 24.27 %   (+0.68 pp)
+   S0   | minima varianza sin SUR : 24.84 %   (+0.95 pp)
+   Sq   | minima varianza sin SUR : 24.85 %   (+0.95 pp)
+   A0   | minima varianza sin SUR : 24.27 %   (+0.70 pp)
+   Aq   | minima varianza sin SUR : 24.28 %   (+0.71 pp)
+   base | minima varianza sin ISA : 25.64 %   (+1.71 pp)
+   B0   | minima varianza sin ISA : 25.21 %   (+1.62 pp)
+   Bq   | minima varianza sin ISA : 25.20 %   (+1.61 pp)
+   S0   | minima varianza sin ISA : 25.58 %   (+1.68 pp)
+   Sq   | minima varianza sin ISA : 25.58 %   (+1.68 pp)
+   A0   | minima varianza sin ISA : 25.16 %   (+1.59 pp)
+   Aq   | minima varianza sin ISA : 25.16 %   (+1.58 pp)
+
+## 03 EJ_TANGENTE
+   base | cartera tangente : ECO 5.52 %  BOG 0.00 %  SUR 0.00 %  ISA 94.48 %
+   Bq   | cartera tangente : ECO 1.23 %  BOG 0.00 %  SUR 0.00 %  ISA 98.77 %
+   S0   | cartera tangente : ECO 1.93 %  BOG 0.00 %  SUR 13.80 %  ISA 84.26 %
+   Sq   | cartera tangente : ECO 0.00 %  BOG 0.00 %  SUR 14.58 %  ISA 85.42 %
+   A0   | cartera tangente : ECO 1.93 %  BOG 0.00 %  SUR 13.80 %  ISA 84.26 %
+   Aq   | cartera tangente : ECO 0.00 %  BOG 0.00 %  SUR 0.00 %  ISA 100.00 %
+   base | Ecopetrol           +9.06 %     38.65 %    0.0593
+   Bq   | Ecopetrol           +8.84 %     38.65 %    0.0537
+   Sq   | Ecopetrol           +8.92 %     38.66 %    0.0556
+   Aq   | Ecopetrol           +8.70 %     38.66 %    0.0500
+   base | Banco de Bogota     +0.31 %     33.15 %   -0.1948
+   B0   | Banco de Bogota     +4.48 %     31.09 %   -0.0734
+   Bq   | Banco de Bogota     +4.49 %     31.09 %   -0.0733
+   Sq   | Banco de Bogota     +0.43 %     33.16 %   -0.1910
+   A0   | Banco de Bogota     +4.48 %     31.09 %   -0.0734
+   Aq   | Banco de Bogota     +4.61 %     31.10 %   -0.0692
+   base | Grupo Sura          +6.77 %     42.57 %   -0.0000
+   Bq   | Grupo Sura          +5.34 %     42.40 %   -0.0337
+   S0   | Grupo Sura          +9.59 %     41.85 %    0.0675
+   Sq   | Grupo Sura          +9.60 %     41.86 %    0.0676
+   A0   | Grupo Sura          +9.59 %     41.85 %    0.0675
+   Aq   | Grupo Sura          +8.17 %     41.69 %    0.0337
+   base | ISA                +12.88 %     36.60 %    0.1670
+   Bq   | ISA                +13.07 %     36.61 %    0.1722
+   Sq   | ISA                +12.83 %     36.61 %    0.1657
+   Aq   | ISA                +13.02 %     36.62 %    0.1709
+   base | minima varianza     +6.32 %     23.93 %   -0.0188
+   B0   | minima varianza     +7.74 %     23.59 %    0.0414
+   Bq   | minima varianza     +7.55 %     23.59 %    0.0330
+   S0   | minima varianza     +6.78 %     23.90 %    0.0006
+   Sq   | minima varianza     +6.79 %     23.90 %    0.0009
+   A0   | minima varianza     +8.14 %     23.57 %    0.0582
+   Aq   | minima varianza     +7.95 %     23.57 %    0.0503
+   base | declarada           +7.69 %     25.02 %    0.0369
+   B0   | declarada           +8.53 %     25.01 %    0.0703
+   Bq   | declarada           +8.15 %     25.00 %    0.0554
+   S0   | declarada           +8.40 %     24.95 %    0.0654
+   Sq   | declarada           +8.37 %     24.96 %    0.0642
+   A0   | declarada           +9.23 %     24.94 %    0.0989
+   Aq   | declarada           +8.83 %     24.93 %    0.0828
+   base | tangente           +12.67 %     35.28 %    0.1673
+   Bq   | tangente           +13.02 %     36.30 %    0.1722
+   S0   | tangente           +12.35 %     32.92 %    0.1697
+   Sq   | tangente           +12.36 %     33.22 %    0.1685
+   A0   | tangente           +12.35 %     32.92 %    0.1697
+   Aq   | tangente           +13.02 %     36.62 %    0.1709
+   base | ISA              +12.88 %     +12.88 %    0.00 pp   0.1670       0.1670
+   Bq   | ISA              +13.07 %     +13.07 %    0.00 pp   0.1722       0.1722
+   Sq   | ISA              +12.83 %     +12.83 %    0.00 pp   0.1657       0.1657
+   Aq   | ISA              +13.02 %     +13.02 %    0.00 pp   0.1709       0.1709
+   base | tangente         +12.67 %     +13.18 %    0.52 pp   0.1673       0.1819
+   Bq   | tangente         +13.02 %     +13.14 %    0.12 pp   0.1722       0.1755
+   S0   | tangente         +12.35 %     +13.93 %    1.58 pp   0.1697       0.2178
+   Sq   | tangente         +12.36 %     +13.85 %    1.49 pp   0.1685       0.2133
+   A0   | tangente         +12.35 %     +13.93 %    1.58 pp   0.1697       0.2178
+   Aq   | tangente         +13.02 %     +13.02 %    0.00 pp   0.1709       0.1709
+   base | declarada         +7.69 %     +11.83 %    4.14 pp   0.0369       0.2023
+   B0   | declarada         +8.53 %     +12.54 %    4.02 pp   0.0703       0.2310
+   Bq   | declarada         +8.15 %     +12.16 %    4.00 pp   0.0554       0.2156
+   S0   | declarada         +8.40 %     +12.48 %    4.08 pp   0.0654       0.2290
+   Sq   | declarada         +8.37 %     +12.45 %    4.08 pp   0.0642       0.2279
+   A0   | declarada         +9.23 %     +13.19 %    3.96 pp   0.0989       0.2577
+   Aq   | declarada         +8.83 %     +12.78 %    3.95 pp   0.0828       0.2412
+   base | minima varianza   +6.32 %     +10.22 %    3.91 pp  -0.0188       0.1445
+   B0   | minima varianza   +7.74 %     +11.35 %    3.60 pp   0.0414       0.1942
+   Bq   | minima varianza   +7.55 %     +11.15 %    3.60 pp   0.0330       0.1856
+   S0   | minima varianza   +6.78 %     +10.66 %    3.88 pp   0.0006       0.1630
+   Sq   | minima varianza   +6.79 %     +10.67 %    3.88 pp   0.0009       0.1633
+   A0   | minima varianza   +8.14 %     +11.72 %    3.58 pp   0.0582       0.2103
+   Aq   | minima varianza   +7.95 %     +11.53 %    3.58 pp   0.0503       0.2022
+   base | volatilidad de la declarada : w'Sw 25.0243 %   serie de verdad 24.9850 %
+   B0   | volatilidad de la declarada : w'Sw 25.0131 %   serie de verdad 24.9915 %
+   Bq   | volatilidad de la declarada : w'Sw 24.9985 %   serie de verdad 24.9753 %
+   S0   | volatilidad de la declarada : w'Sw 24.9543 %   serie de verdad 24.9257 %
+   Sq   | volatilidad de la declarada : w'Sw 24.9607 %   serie de verdad 24.9322 %
+   A0   | volatilidad de la declarada : w'Sw 24.9430 %   serie de verdad 24.9321 %
+   Aq   | volatilidad de la declarada : w'Sw 24.9347 %   serie de verdad 24.9223 %
+   base | Grupo Sura : 6.7655 % contra 6.7659 %   compuesto 6.9996 % contra 7.0000 %
+   Bq   | Grupo Sura : 5.3378 % contra 6.7659 %   compuesto 5.4829 % contra 7.0000 %
+   S0   | Grupo Sura : 9.5926 % contra 6.7659 %   compuesto 10.0678 % contra 7.0000 %
+   Sq   | Grupo Sura : 9.5976 % contra 6.7659 %   compuesto 10.0733 % contra 7.0000 %
+   A0   | Grupo Sura : 9.5926 % contra 6.7659 %   compuesto 10.0678 % contra 7.0000 %
+   Aq   | Grupo Sura : 8.1707 % contra 6.7659 %   compuesto 8.5138 % contra 7.0000 %
+   base | minima varianza sobre el TES : 3.46 pp   unos 30 125 millones al ano
+   B0   | minima varianza sobre el TES : 4.58 pp   unos 40 126 millones al ano
+   Bq   | minima varianza sobre el TES : 4.38 pp   unos 38 322 millones al ano
+   S0   | minima varianza sobre el TES : 3.90 pp   unos 34 002 millones al ano
+   Sq   | minima varianza sobre el TES : 3.90 pp   unos 34 082 millones al ano
+   A0   | minima varianza sobre el TES : 4.96 pp   unos 43 497 millones al ano
+   Aq   | minima varianza sobre el TES : 4.77 pp   unos 41 794 millones al ano
+   base | brecha declarada: exacta 4.1394 pp   segundo orden 4.1487 pp
+   B0   | brecha declarada: exacta 4.0178 pp   segundo orden 4.0188 pp
+   Bq   | brecha declarada: exacta 4.0047 pp   segundo orden 4.0059 pp
+   S0   | brecha declarada: exacta 4.0828 pp   segundo orden 4.0899 pp
+   Sq   | brecha declarada: exacta 4.0846 pp   segundo orden 4.0917 pp
+   A0   | brecha declarada: exacta 3.9612 pp   segundo orden 3.9601 pp
+   Aq   | brecha declarada: exacta 3.9499 pp   segundo orden 3.9489 pp
+   base | brecha tangente : exacta 0.5168 pp   segundo orden 0.5178 pp
+   Bq   | brecha tangente : exacta 0.1204 pp   segundo orden 0.1207 pp
+   S0   | brecha tangente : exacta 1.5834 pp   segundo orden 1.5792 pp
+   Sq   | brecha tangente : exacta 1.4894 pp   segundo orden 1.4848 pp
+   A0   | brecha tangente : exacta 1.5834 pp   segundo orden 1.5792 pp
+   Aq   | brecha tangente : exacta 0.0000 pp   segundo orden 0.0000 pp
+   base | CML al riesgo de la declarada : 70.93 % en la tangente, 29.07 % a la tasa libre
+   B0   | CML al riesgo de la declarada : 70.90 % en la tangente, 29.10 % a la tasa libre
+   Bq   | CML al riesgo de la declarada : 68.86 % en la tangente, 31.14 % a la tasa libre
+   S0   | CML al riesgo de la declarada : 75.81 % en la tangente, 24.19 % a la tasa libre
+   Sq   | CML al riesgo de la declarada : 75.14 % en la tangente, 24.86 % a la tasa libre
+   A0   | CML al riesgo de la declarada : 75.77 % en la tangente, 24.23 % a la tasa libre
+   Aq   | CML al riesgo de la declarada : 68.10 % en la tangente, 31.90 % a la tasa libre
+   base |    retorno de esa mezcla : +10.95 %
+   Bq   |    retorno de esa mezcla : +11.07 %
+   S0   |    retorno de esa mezcla : +11.00 %
+   Sq   |    retorno de esa mezcla : +10.97 %
+   A0   |    retorno de esa mezcla : +11.00 %
+   Aq   |    retorno de esa mezcla : +11.03 %
+   base |    retorno de la declarada : +7.69 %
+   B0   |    retorno de la declarada : +8.53 %
+   Bq   |    retorno de la declarada : +8.15 %
+   S0   |    retorno de la declarada : +8.40 %
+   Sq   |    retorno de la declarada : +8.37 %
+   A0   |    retorno de la declarada : +9.23 %
+   Aq   |    retorno de la declarada : +8.83 %
+   base |    diferencia : 3.26 pp
+   B0   |    diferencia : 2.42 pp
+   Bq   |    diferencia : 2.92 pp
+   S0   |    diferencia : 2.60 pp
+   Sq   |    diferencia : 2.60 pp
+   A0   |    diferencia : 1.77 pp
+   Aq   |    diferencia : 2.20 pp
+   base |    la misma mezcla, medida de verdad : +12.60 %
+   Bq   |    la misma mezcla, medida de verdad : +12.57 %
+   S0   |    la misma mezcla, medida de verdad : +13.20 %
+   Sq   |    la misma mezcla, medida de verdad : +13.12 %
+   A0   |    la misma mezcla, medida de verdad : +13.19 %
+   Aq   |    la misma mezcla, medida de verdad : +12.49 %
+   base |    contra la declarada, medida igual : +11.83 %
+   B0   |    contra la declarada, medida igual : +12.54 %
+   Bq   |    contra la declarada, medida igual : +12.16 %
+   S0   |    contra la declarada, medida igual : +12.48 %
+   Sq   |    contra la declarada, medida igual : +12.45 %
+   A0   |    contra la declarada, medida igual : +13.19 %
+   Aq   |    contra la declarada, medida igual : +12.78 %
+   base |    diferencia : 0.77 pp
+   B0   |    diferencia : 0.06 pp
+   Bq   |    diferencia : 0.41 pp
+   S0   |    diferencia : 0.72 pp
+   Sq   |    diferencia : 0.67 pp
+   A0   |    diferencia : 0.00 pp
+   Aq   |    diferencia : -0.30 pp
+   base | mitad TES y mitad tangente : w'mu +9.72 %   real +11.53 %   volatilidad 17.64 %
+   Bq   | mitad TES y mitad tangente : w'mu +9.89 %   real +11.60 %   volatilidad 18.15 %
+   S0   | mitad TES y mitad tangente : w'mu +9.56 %   real +11.70 %   volatilidad 16.46 %
+   Sq   | mitad TES y mitad tangente : w'mu +9.56 %   real +11.69 %   volatilidad 16.61 %
+   A0   | mitad TES y mitad tangente : w'mu +9.56 %   real +11.70 %   volatilidad 16.46 %
+   Aq   | mitad TES y mitad tangente : w'mu +9.89 %   real +11.57 %   volatilidad 18.31 %
+   base | maximo Sharpe real, tope 100 % :  27.6   0.0  21.2  51.2   Sharpe real 0.2563
+   B0   | maximo Sharpe real, tope 100 % :  25.2   8.1  18.8  47.9   Sharpe real 0.2587
+   Bq   | maximo Sharpe real, tope 100 % :  25.6   9.5  14.5  50.4   Sharpe real 0.2509
+   S0   | maximo Sharpe real, tope 100 % :  24.2   0.0  28.8  47.0   Sharpe real 0.2800
+   Sq   | maximo Sharpe real, tope 100 % :  23.8   0.0  29.0  47.2   Sharpe real 0.2781
+   A0   | maximo Sharpe real, tope 100 % :  22.6   5.8  26.9  44.7   Sharpe real 0.2813
+   Aq   | maximo Sharpe real, tope 100 % :  22.4   7.7  22.8  47.1   Sharpe real 0.2675
+   base | maximo Sharpe real, tope  30 % :  30.0  10.0  30.0  30.0   Sharpe real 0.2261
+   B0   | maximo Sharpe real, tope  30 % :  30.0  16.6  23.4  30.0   Sharpe real 0.2423
+   Bq   | maximo Sharpe real, tope  30 % :  30.0  19.8  20.2  30.0   Sharpe real 0.2292
+   S0   | maximo Sharpe real, tope  30 % :  30.0  10.0  30.0  30.0   Sharpe real 0.2568
+   Sq   | maximo Sharpe real, tope  30 % :  30.0  10.0  30.0  30.0   Sharpe real 0.2552
+   A0   | maximo Sharpe real, tope  30 % :  28.1  11.9  30.0  30.0   Sharpe real 0.2701
+   Aq   | maximo Sharpe real, tope  30 % :  28.8  14.6  26.6  30.0   Sharpe real 0.2525
+
+## 04 EJ_RESTRICCIONES
+   base | sin restricciones      -147.15   927.45    28.04  -708.34    -99.78 %   368.55 %  -0.2891
+   B0   | sin restricciones        46.92  -206.03   -30.08   289.19    +30.22 %   115.65 %   0.2028
+   Bq   | sin restricciones        56.65  -241.43  -102.57   387.35    +39.32 %   152.51 %   0.2135
+   S0   | sin restricciones      3348.96 -32466.62  6720.87 22496.80  +3744.81 % 12648.58 %   0.2955
+   Sq   | sin restricciones      1840.85 -20460.70  4349.69 14370.16  +2337.29 %  8003.33 %   0.2912
+   A0   | sin restricciones        18.84  -164.51    52.07   193.60    +24.26 %    84.13 %   0.2079
+   Aq   | sin restricciones        15.46  -171.69    17.11   239.12    +25.97 %    94.83 %   0.2025
+   base | solo sin cortos           5.52     0.00     0.00    94.48    +12.67 %    35.28 %   0.1673
+   Bq   | solo sin cortos           1.23     0.00     0.00    98.77    +13.02 %    36.30 %   0.1722
+   S0   | solo sin cortos           1.93     0.00    13.80    84.26    +12.35 %    32.92 %   0.1697
+   Sq   | solo sin cortos           0.00     0.00    14.58    85.42    +12.36 %    33.22 %   0.1685
+   A0   | solo sin cortos           1.93     0.00    13.80    84.26    +12.35 %    32.92 %   0.1697
+   Aq   | solo sin cortos           0.00     0.00     0.00   100.00    +13.02 %    36.62 %   0.1709
+   base | tope 30 % por emisor     30.00    10.00    30.00    30.00     +8.64 %    26.26 %   0.0714
+   B0   | tope 30 % por emisor     30.00    10.00    30.00    30.00     +9.06 %    26.29 %   0.0872
+   Bq   | tope 30 % por emisor     30.00    17.94    22.06    30.00     +8.56 %    25.09 %   0.0713
+   S0   | tope 30 % por emisor     30.00    10.00    30.00    30.00     +9.49 %    26.17 %   0.1041
+   Sq   | tope 30 % por emisor     30.00    10.00    30.00    30.00     +9.45 %    26.18 %   0.1024
+   A0   | tope 30 % por emisor     30.00    10.00    30.00    30.00     +9.91 %    26.20 %   0.1199
+   Aq   | tope 30 % por emisor     30.00    10.00    30.00    30.00     +9.43 %    26.18 %   0.1017
+   base | declarada (referencia)   30.00    20.00    25.00    25.00     +7.69 %    25.02 %   0.0369
+   B0   | declarada (referencia)   30.00    20.00    25.00    25.00     +8.53 %    25.01 %   0.0703
+   Bq   | declarada (referencia)   30.00    20.00    25.00    25.00     +8.15 %    25.00 %   0.0554
+   S0   | declarada (referencia)   30.00    20.00    25.00    25.00     +8.40 %    24.95 %   0.0654
+   Sq   | declarada (referencia)   30.00    20.00    25.00    25.00     +8.37 %    24.96 %   0.0642
+   A0   | declarada (referencia)   30.00    20.00    25.00    25.00     +9.23 %    24.94 %   0.0989
+   Aq   | declarada (referencia)   30.00    20.00    25.00    25.00     +8.83 %    24.93 %   0.0828
+   base | sin restricciones        20.76    38.13    15.97    25.14     +6.32 %    23.93 %  -0.0188
+   B0   | sin restricciones        19.71    42.16    13.81    24.32     +7.74 %    23.59 %   0.0414
+   Bq   | sin restricciones        19.70    42.11    13.94    24.26     +7.55 %    23.59 %   0.0330
+   S0   | sin restricciones        20.53    37.96    16.56    24.95     +6.78 %    23.90 %   0.0006
+   Sq   | sin restricciones        20.53    37.96    16.56    24.95     +6.79 %    23.90 %   0.0009
+   A0   | sin restricciones        19.52    41.97    14.35    24.17     +8.14 %    23.57 %   0.0582
+   Aq   | sin restricciones        19.51    41.91    14.48    24.10     +7.95 %    23.57 %   0.0503
+   base | solo sin cortos          20.76    38.13    15.97    25.14     +6.32 %    23.93 %  -0.0188
+   B0   | solo sin cortos          19.71    42.16    13.81    24.32     +7.74 %    23.59 %   0.0414
+   Bq   | solo sin cortos          19.70    42.11    13.94    24.26     +7.55 %    23.59 %   0.0330
+   S0   | solo sin cortos          20.53    37.96    16.56    24.95     +6.78 %    23.90 %   0.0006
+   Sq   | solo sin cortos          20.53    37.96    16.56    24.95     +6.79 %    23.90 %   0.0009
+   A0   | solo sin cortos          19.52    41.97    14.35    24.17     +8.14 %    23.57 %   0.0582
+   Aq   | solo sin cortos          19.51    41.91    14.48    24.10     +7.95 %    23.57 %   0.0503
+   base | tope 30 % por emisor     23.30    30.00    18.37    28.33     +7.09 %    24.12 %   0.0136
+   B0   | tope 30 % por emisor     23.44    30.00    17.68    28.88     +8.38 %    23.97 %   0.0675
+   Bq   | tope 30 % por emisor     23.41    30.00    17.82    28.77     +8.13 %    23.97 %   0.0568
+   S0   | tope 30 % por emisor     22.98    30.00    18.97    28.05     +7.61 %    24.08 %   0.0349
+   Sq   | tope 30 % por emisor     22.98    30.00    18.97    28.05     +7.60 %    24.08 %   0.0346
+   A0   | tope 30 % por emisor     23.14    30.00    18.26    28.60     +8.88 %    23.93 %   0.0882
+   Aq   | tope 30 % por emisor     23.11    30.00    18.41    28.49     +8.61 %    23.93 %   0.0770
+   base | w'mu     minima varianza   6.32 % contra 6.7659 %   denominador -0.0784   pesos -147.15  927.45   28.04 -708.34
+   B0   | w'mu     minima varianza   7.74 % contra 6.7659 %   denominador +0.1754   pesos   46.92 -206.03  -30.08  289.19
+   Bq   | w'mu     minima varianza   7.55 % contra 6.7659 %   denominador +0.1400   pesos   56.65 -241.43 -102.57  387.35
+   S0   | w'mu     minima varianza   6.78 % contra 6.7659 %   denominador +0.0023   pesos 3348.96 -32466.62 6720.87 22496.80
+   Sq   | w'mu     minima varianza   6.79 % contra 6.7659 %   denominador +0.0036   pesos 1840.85 -20460.70 4349.69 14370.16
+   A0   | w'mu     minima varianza   8.14 % contra 6.7659 %   denominador +0.2471   pesos   18.84 -164.51   52.07  193.60
+   Aq   | w'mu     minima varianza   7.95 % contra 6.7659 %   denominador +0.2135   pesos   15.46 -171.69   17.11  239.12
+   base | simples  minima varianza  12.98 % contra 6.7668 %   denominador +1.0984   pesos   36.73  -41.22   28.64   75.85
+   B0   | simples  minima varianza  14.15 % contra 6.7668 %   denominador +1.3317   pesos   27.98   -8.30   20.90   59.42
+   Bq   | simples  minima varianza  13.96 % contra 6.7668 %   denominador +1.2967   pesos   28.57   -6.70   14.48   63.65
+   S0   | simples  minima varianza  13.39 % contra 6.7668 %   denominador +1.1720   pesos   31.36  -41.23   41.14   68.74
+   Sq   | simples  minima varianza  13.40 % contra 6.7668 %   denominador +1.1734   pesos   30.34  -39.94   41.18   68.42
+   A0   | simples  minima varianza  14.51 % contra 6.7668 %   denominador +1.3980   pesos   24.16  -10.89   32.02   54.71
+   Aq   | simples  minima varianza  14.33 % contra 6.7668 %   denominador +1.3648   pesos   23.80   -8.23   26.12   58.31
+   base | frontera con tope al 7.69 % :  27.96  24.01  18.03  30.00   volatilidad 24.53 %
+   B0   | frontera con tope al 8.53 % :  26.56  29.95  13.49  30.00   volatilidad 24.05 %
+   Bq   | frontera con tope al 8.15 % :  23.35  30.00  17.54  29.12   volatilidad 23.97 %
+   S0   | frontera con tope al 8.40 % :  25.55  22.03  22.43  30.00   volatilidad 24.62 %
+   Sq   | frontera con tope al 8.37 % :  25.34  22.11  22.55  30.00   volatilidad 24.62 %
+   A0   | frontera con tope al 9.23 % :  24.51  23.79  21.70  30.00   volatilidad 24.41 %
+   Aq   | frontera con tope al 8.83 % :  25.33  26.12  18.55  30.00   volatilidad 24.21 %
+   base | minima varianza sin tope : Sharpe con w'mu -0.0188   con el retorno real +0.1445
+   B0   | minima varianza sin tope : Sharpe con w'mu +0.0414   con el retorno real +0.1942
+   Bq   | minima varianza sin tope : Sharpe con w'mu +0.0330   con el retorno real +0.1856
+   S0   | minima varianza sin tope : Sharpe con w'mu +0.0006   con el retorno real +0.1630
+   Sq   | minima varianza sin tope : Sharpe con w'mu +0.0009   con el retorno real +0.1633
+   A0   | minima varianza sin tope : Sharpe con w'mu +0.0582   con el retorno real +0.2103
+   Aq   | minima varianza sin tope : Sharpe con w'mu +0.0503   con el retorno real +0.2022
+   base | minima varianza tope 30 %: Sharpe con w'mu +0.0136   con el retorno real +0.1809
+   B0   | minima varianza tope 30 %: Sharpe con w'mu +0.0675   con el retorno real +0.2286
+   Bq   | minima varianza tope 30 %: Sharpe con w'mu +0.0568   con el retorno real +0.2176
+   S0   | minima varianza tope 30 %: Sharpe con w'mu +0.0349   con el retorno real +0.2011
+   Sq   | minima varianza tope 30 %: Sharpe con w'mu +0.0346   con el retorno real +0.2008
+   A0   | minima varianza tope 30 %: Sharpe con w'mu +0.0882   con el retorno real +0.2482
+   Aq   | minima varianza tope 30 %: Sharpe con w'mu +0.0770   con el retorno real +0.2367
+
+## 05 EJ_FRAGILIDAD
+   base |   125 desde 2025-06-27      21.25   50.49    5.98   22.28    15.70 %     19.45 %     0.078
+   S0   |   125 desde 2025-06-27      17.43   50.01   10.72   21.84    15.44 %     17.95 %     0.088
+   Sq   |   125 desde 2025-06-26      17.26   50.20   10.75   21.79    15.43 %     17.95 %     0.088
+   A0   |   125 desde 2025-06-27      17.43   50.01   10.72   21.84    15.44 %     17.95 %     0.088
+   Aq   |   125 desde 2025-06-26      17.26   50.20   10.75   21.79    15.43 %     17.95 %     0.088
+   base |   250 desde 2024-12-20       0.00   65.70    9.80   24.50    24.54 %     29.32 %     0.398
+   S0   |   250 desde 2024-12-20       0.00   62.68   14.30   23.02    24.33 %     28.83 %     0.423
+   Sq   |   250 desde 2024-12-19       0.00   62.89   14.08   23.03    24.32 %     28.85 %     0.420
+   A0   |   250 desde 2024-12-20       0.00   62.68   14.30   23.02    24.33 %     28.83 %     0.423
+   Aq   |   250 desde 2024-12-19       0.00   62.89   14.08   23.03    24.32 %     28.85 %     0.420
+   base |   500 desde 2023-11-21      11.23   46.72   11.01   31.05    21.68 %     23.80 %     0.272
+   S0   |   500 desde 2023-11-21      10.35   45.97   13.16   30.52    21.58 %     23.51 %     0.282
+   Sq   |   500 desde 2023-11-20      10.40   46.05   13.01   30.53    21.59 %     23.52 %     0.281
+   A0   |   500 desde 2023-11-21      10.35   45.97   13.16   30.52    21.58 %     23.51 %     0.282
+   Aq   |   500 desde 2023-11-20      10.40   46.05   13.01   30.53    21.59 %     23.52 %     0.281
+   base |  1000 desde 2021-10-29      24.59   30.68   17.40   27.33    23.63 %     24.27 %     0.139
+   B0   |  1000 desde 2021-10-29      22.94   35.71   15.13   26.22    23.24 %     24.25 %     0.155
+   Bq   |  1000 desde 2021-10-28      22.95   35.57   15.33   26.15    23.23 %     24.21 %     0.156
+   S0   |  1000 desde 2021-10-29      24.21   30.46   18.19   27.15    23.56 %     24.14 %     0.141
+   Sq   |  1000 desde 2021-10-28      24.21   30.42   18.20   27.16    23.56 %     24.14 %     0.141
+   A0   |  1000 desde 2021-10-29      22.63   35.42   15.86   26.09    23.18 %     24.11 %     0.157
+   Aq   |  1000 desde 2021-10-27      22.62   35.28   16.08   26.02    23.17 %     24.07 %     0.157
+   base |  1916 desde 2018-01-03      20.76   38.13   15.97   25.14    23.93 %     25.02 %     0.227
+   B0   |  1916 desde 2018-01-03      19.71   42.16   13.81   24.32    23.59 %     25.01 %     0.239
+   Bq   |  1915 desde 2018-01-03      19.70   42.11   13.94   24.26    23.59 %     25.00 %     0.240
+   S0   |  1916 desde 2018-01-03      20.53   37.96   16.56   24.95    23.90 %     24.95 %     0.229
+   Sq   |  1915 desde 2018-01-03      20.53   37.96   16.56   24.95    23.90 %     24.96 %     0.229
+   A0   |  1916 desde 2018-01-03      19.52   41.97   14.35   24.17    23.57 %     24.94 %     0.241
+   Aq   |  1914 desde 2018-01-03      19.51   41.91   14.48   24.10    23.57 %     24.93 %     0.242
+   base | completo                    20.76   38.13   15.97   25.14    23.93 %     25.02 %     0.227
+   B0   | completo                    19.71   42.16   13.81   24.32    23.59 %     25.01 %     0.239
+   Bq   | completo                    19.70   42.11   13.94   24.26    23.59 %     25.00 %     0.240
+   S0   | completo                    20.53   37.96   16.56   24.95    23.90 %     24.95 %     0.229
+   Sq   | completo                    20.53   37.96   16.56   24.95    23.90 %     24.96 %     0.229
+   A0   | completo                    19.52   41.97   14.35   24.17    23.57 %     24.94 %     0.241
+   Aq   | completo                    19.51   41.91   14.48   24.10    23.57 %     24.93 %     0.242
+   base | sin el par de feb-2025      22.68   36.89   16.19   24.24    22.79 %     23.75 %     0.195
+   B0   | sin el par de feb-2025      21.66   40.77   14.11   23.47    22.47 %     23.74 %     0.207
+   Bq   | sin el par de feb-2025      21.65   40.71   14.24   23.40    22.47 %     23.73 %     0.207
+   S0   | sin el par de feb-2025      22.45   36.71   16.79   24.05    22.75 %     23.68 %     0.197
+   Sq   | sin el par de feb-2025      22.45   36.71   16.79   24.05    22.76 %     23.69 %     0.197
+   A0   | sin el par de feb-2025      21.46   40.57   14.65   23.31    22.44 %     23.67 %     0.209
+   Aq   | sin el par de feb-2025      21.45   40.51   14.79   23.24    22.44 %     23.66 %     0.209
+   base | 250 sin el par              11.90   52.20   12.44   23.46    16.98 %     19.55 %     0.136
+   S0   | 250 sin el par               8.81   50.27   18.73   22.19    16.57 %     18.81 %     0.148
+   Sq   | 250 sin el par               8.88   50.51   18.37   22.24    16.58 %     18.84 %     0.146
+   A0   | 250 sin el par               8.81   50.27   18.73   22.19    16.57 %     18.81 %     0.148
+   Aq   | 250 sin el par               8.88   50.51   18.37   22.24    16.58 %     18.84 %     0.146
+   base | cada quinta rueda, fase 0   12.79   42.07   13.72   31.41    25.70 %     27.42 %     0.339
+   B0   | cada quinta rueda, fase 0   11.82   47.49   11.16   29.53    25.31 %     27.42 %     0.357
+   Bq   | cada quinta rueda, fase 0   10.72   50.53   11.54   27.21    25.49 %     27.83 %     0.366
+   S0   | cada quinta rueda, fase 0   12.60   41.72   14.36   31.33    25.66 %     27.32 %     0.339
+   Sq   | cada quinta rueda, fase 0   12.64   41.07   14.51   31.78    25.64 %     27.27 %     0.336
+   A0   | cada quinta rueda, fase 0   11.67   47.12   11.74   29.48    25.28 %     27.32 %     0.357
+   Aq   | cada quinta rueda, fase 0   10.50   50.17   12.61   26.72    25.54 %     27.83 %     0.370
+   base | cada quinta rueda, fase 1   11.28   40.32   18.36   30.04    24.94 %     26.51 %     0.320
+   B0   | cada quinta rueda, fase 1   11.02   45.19   15.41   28.37    24.66 %     26.52 %     0.338
+   Bq   | cada quinta rueda, fase 1   12.40   46.34   12.50   28.76    24.20 %     26.12 %     0.320
+   S0   | cada quinta rueda, fase 1   10.90   39.76   19.42   29.91    24.86 %     26.40 %     0.321
+   Sq   | cada quinta rueda, fase 1   10.76   39.95   19.73   29.55    24.95 %     26.51 %     0.323
+   A0   | cada quinta rueda, fase 1   10.72   44.59   16.39   28.31    24.60 %     26.40 %     0.339
+   Aq   | cada quinta rueda, fase 1   12.65   46.13   11.88   29.34    24.08 %     26.01 %     0.320
+   base | cada quinta rueda, fase 2   13.76   44.54   12.52   29.18    25.26 %     27.07 %     0.325
+   B0   | cada quinta rueda, fase 2   12.76   49.48    9.30   28.47    24.87 %     27.10 %     0.342
+   Bq   | cada quinta rueda, fase 2   13.43   48.58    9.36   28.63    24.53 %     26.59 %     0.324
+   S0   | cada quinta rueda, fase 2   13.80   44.60   12.53   29.07    25.26 %     27.07 %     0.327
+   Sq   | cada quinta rueda, fase 2   13.99   44.38   11.87   29.76    25.14 %     26.96 %     0.325
+   A0   | cada quinta rueda, fase 2   12.78   49.53    9.30   28.38    24.87 %     27.10 %     0.344
+   Aq   | cada quinta rueda, fase 2   13.27   48.61    9.16   28.96    24.62 %     26.71 %     0.325
+   base | cada quinta rueda, fase 3   13.61   43.60   16.15   26.65    22.05 %     24.00 %     0.226
+   B0   | cada quinta rueda, fase 3   12.54   47.67   13.74   26.05    21.72 %     24.05 %     0.241
+   Bq   | cada quinta rueda, fase 3   13.67   49.45   10.47   26.41    22.40 %     25.08 %     0.259
+   S0   | cada quinta rueda, fase 3   13.66   43.58   16.23   26.53    22.05 %     23.99 %     0.227
+   Sq   | cada quinta rueda, fase 3   13.47   43.64   15.83   27.07    22.17 %     24.13 %     0.228
+   A0   | cada quinta rueda, fase 3   12.59   47.66   13.80   25.95    21.72 %     24.03 %     0.242
+   Aq   | cada quinta rueda, fase 3   13.73   50.04   10.88   25.35    22.33 %     24.98 %     0.260
+   base | cada quinta rueda, fase 4   13.72   49.91    9.23   27.15    24.65 %     27.41 %     0.309
+   B0   | cada quinta rueda, fase 4   12.93   53.78    7.09   26.21    24.31 %     27.45 %     0.322
+   Bq   | cada quinta rueda, fase 4   11.14   49.33   13.52   26.01    24.42 %     26.84 %     0.335
+   S0   | cada quinta rueda, fase 4   13.66   49.85    9.37   27.12    24.64 %     27.38 %     0.309
+   Sq   | cada quinta rueda, fase 4   13.74   50.52    9.59   26.15    24.59 %     27.31 %     0.311
+   A0   | cada quinta rueda, fase 4   12.88   53.72    7.22   26.18    24.31 %     27.42 %     0.322
+   Aq   | cada quinta rueda, fase 4   10.92   48.35   14.27   26.46    24.39 %     26.70 %     0.331
+   base | 2022                        25.75   24.11   20.20   29.95    27.16 %     27.59 %     0.043
+   B0   | 2022                        22.58   32.83   16.63   27.96    26.33 %     27.51 %     0.070
+   Bq   | 2022                        22.67   32.60   17.01   27.73    26.32 %     27.41 %     0.070
+   A0   | 2022                        22.58   32.83   16.63   27.96    26.33 %     27.51 %     0.070
+   Aq   | 2022                        22.67   32.60   17.01   27.73    26.32 %     27.41 %     0.070
+   base | 2025                         0.00   66.27    9.47   24.26    24.77 %     29.63 %     0.400
+   S0   | 2025                         0.00   63.25   13.90   22.85    24.56 %     29.14 %     0.425
+   Sq   | 2025                         0.00   63.34   13.87   22.79    24.61 %     29.20 %     0.426
+   A0   | 2025                         0.00   63.25   13.90   22.85    24.56 %     29.14 %     0.425
+   Aq   | 2025                         0.00   63.34   13.87   22.79    24.61 %     29.20 %     0.426
+   base | 2025 sin el par             11.87   52.52   12.23   23.38    17.12 %     19.72 %     0.138
+   S0   | 2025 sin el par              8.84   50.57   18.45   22.14    16.71 %     18.97 %     0.149
+   Sq   | 2025 sin el par              8.76   50.68   18.46   22.10    16.73 %     19.00 %     0.150
+   A0   | 2025 sin el par              8.84   50.57   18.45   22.14    16.71 %     18.97 %     0.149
+   Aq   | 2025 sin el par              8.76   50.68   18.46   22.10    16.73 %     19.00 %     0.150
+   base | ruedas sin variacion : ECOPETROL 9.9 %  BOGOTA 16.2 %  GRUPOSURA 15.1 %  ISA 11.5 %
+   B0   | ruedas sin variacion : ECOPETROL 9.9 %  BOGOTA 16.3 %  GRUPOSURA 15.1 %  ISA 11.5 %
+   S0   | ruedas sin variacion : ECOPETROL 9.9 %  BOGOTA 16.2 %  GRUPOSURA 15.2 %  ISA 11.5 %
+   A0   | ruedas sin variacion : ECOPETROL 9.9 %  BOGOTA 16.3 %  GRUPOSURA 15.2 %  ISA 11.5 %
+   Aq   | ruedas sin variacion : ECOPETROL 9.9 %  BOGOTA 16.2 %  GRUPOSURA 15.2 %  ISA 11.5 %

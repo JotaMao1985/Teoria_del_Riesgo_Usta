@@ -1,0 +1,422 @@
+## 00 EJ_CARTERAS: sin cambios
+## 01 EJ_BONOS: sin cambios
+
+## 02 EJ_PANEL
+   base | BOGOTA.CL        160,000        6,632      10,967
+   B0   | BOGOTA.CL        160,000        6,520      10,047
+   Bq   | BOGOTA.CL        160,000        6,523      10,047
+   Sq   | BOGOTA.CL        160,000        6,634      10,967
+   A0   | BOGOTA.CL        160,000        6,520      10,047
+   Aq   | BOGOTA.CL        160,000        6,526      10,047
+   base | GRUPOSURA.CL     200,000       10,449      17,289
+   Bq   | GRUPOSURA.CL     200,000       10,451      17,289
+   S0   | GRUPOSURA.CL     200,000       10,389      16,611
+   Sq   | GRUPOSURA.CL     200,000       10,390      16,611
+   A0   | GRUPOSURA.CL     200,000       10,389      16,611
+   Aq   | GRUPOSURA.CL     200,000       10,392      16,611
+   base | ISA.CL           200,000        9,048      13,200
+   Bq   | ISA.CL           200,000        9,052      13,200
+   Sq   | ISA.CL           200,000        9,052      13,200
+   Aq   | ISA.CL           200,000        9,056      13,200
+   base | suma             800,000       37,873      59,706
+   B0   | suma             800,000       37,761      58,786
+   Bq   | suma             800,000       37,770      58,786
+   S0   | suma             800,000       37,813      59,028
+   Sq   | suma             800,000       37,820      59,028
+   A0   | suma             800,000       37,701      58,108
+   Aq   | suma             800,000       37,718      58,108
+   base | portafolio       800,000       23,662      37,820
+   B0   | portafolio       800,000       23,603      37,733
+   Bq   | portafolio       800,000       23,604      37,733
+   S0   | portafolio       800,000       23,603      37,458
+   Sq   | portafolio       800,000       23,604      37,458
+   A0   | portafolio       800,000       23,185      37,370
+   Aq   | portafolio       800,000       23,208      37,370
+   base | diversificacion: VaR 14,211   ES 21,886 millones
+   B0   | diversificacion: VaR 14,158   ES 21,053 millones
+   Bq   | diversificacion: VaR 14,165   ES 21,053 millones
+   S0   | diversificacion: VaR 14,210   ES 21,570 millones
+   Sq   | diversificacion: VaR 14,216   ES 21,570 millones
+   A0   | diversificacion: VaR 14,516   ES 20,738 millones
+   Aq   | diversificacion: VaR 14,509   ES 20,738 millones
+   base | VaR 97,5 %   A 1.7060 + B 1.9354 = 3.6414 %   A+B 2.9577 %
+   B0   | VaR 97,5 %   A 1.7018 + B 1.9354 = 3.6372 %   A+B 2.9503 %
+   Bq   | VaR 97,5 %   A 1.7019 + B 1.9357 = 3.6376 %   A+B 2.9505 %
+   S0   | VaR 97,5 %   A 1.7060 + B 1.9276 = 3.6336 %   A+B 2.9503 %
+   Sq   | VaR 97,5 %   A 1.7062 + B 1.9277 = 3.6340 %   A+B 2.9505 %
+   A0   | VaR 97,5 %   A 1.7018 + B 1.9276 = 3.6294 %   A+B 2.8981 %
+   Aq   | VaR 97,5 %   A 1.7020 + B 1.9279 = 3.6300 %   A+B 2.9010 %
+   base | ES  97,5 %   A 2.7673 + B 3.0385 = 5.8058 %   A+B 4.7275 %
+   B0   | ES  97,5 %   A 2.6810 + B 3.0385 = 5.7195 %   A+B 4.7166 %
+   Bq   | ES  97,5 %   A 2.6810 + B 3.0385 = 5.7195 %   A+B 4.7166 %
+   S0   | ES  97,5 %   A 2.7673 + B 2.9688 = 5.7361 %   A+B 4.6822 %
+   Sq   | ES  97,5 %   A 2.7673 + B 2.9688 = 5.7361 %   A+B 4.6822 %
+   A0   | ES  97,5 %   A 2.6810 + B 2.9688 = 5.6498 %   A+B 4.6712 %
+   Aq   | ES  97,5 %   A 2.6810 + B 2.9688 = 5.6498 %   A+B 4.6712 %
+
+## 03 EJ_ES
+   base | alfa  95.0 %   VaR  2.192 % ( 17,538)   ES  3.622 % ( 28,980)   ES/VaR 1.652   ruedas en la cola  96
+   B0   | alfa  95.0 %   VaR  2.186 % ( 17,490)   ES  3.609 % ( 28,872)   ES/VaR 1.651   ruedas en la cola  96
+   Bq   | alfa  95.0 %   VaR  2.186 % ( 17,491)   ES  3.609 % ( 28,872)   ES/VaR 1.651   ruedas en la cola  96
+   S0   | alfa  95.0 %   VaR  2.186 % ( 17,490)   ES  3.592 % ( 28,734)   ES/VaR 1.643   ruedas en la cola  96
+   Sq   | alfa  95.0 %   VaR  2.186 % ( 17,491)   ES  3.592 % ( 28,734)   ES/VaR 1.643   ruedas en la cola  96
+   A0   | alfa  95.0 %   VaR  2.184 % ( 17,472)   ES  3.578 % ( 28,627)   ES/VaR 1.638   ruedas en la cola  96
+   Aq   | alfa  95.0 %   VaR  2.184 % ( 17,474)   ES  3.578 % ( 28,627)   ES/VaR 1.638   ruedas en la cola  96
+   base | alfa  97.5 %   VaR  2.958 % ( 23,662)   ES  4.727 % ( 37,820)   ES/VaR 1.598   ruedas en la cola  48
+   B0   | alfa  97.5 %   VaR  2.950 % ( 23,603)   ES  4.717 % ( 37,733)   ES/VaR 1.599   ruedas en la cola  48
+   Bq   | alfa  97.5 %   VaR  2.951 % ( 23,604)   ES  4.717 % ( 37,733)   ES/VaR 1.599   ruedas en la cola  48
+   S0   | alfa  97.5 %   VaR  2.950 % ( 23,603)   ES  4.682 % ( 37,458)   ES/VaR 1.587   ruedas en la cola  48
+   Sq   | alfa  97.5 %   VaR  2.951 % ( 23,604)   ES  4.682 % ( 37,458)   ES/VaR 1.587   ruedas en la cola  48
+   A0   | alfa  97.5 %   VaR  2.898 % ( 23,185)   ES  4.671 % ( 37,370)   ES/VaR 1.612   ruedas en la cola  48
+   Aq   | alfa  97.5 %   VaR  2.901 % ( 23,208)   ES  4.671 % ( 37,370)   ES/VaR 1.610   ruedas en la cola  48
+   base | alfa  99.0 %   VaR  4.077 % ( 32,617)   ES  6.599 % ( 52,792)   ES/VaR 1.619   ruedas en la cola  20
+   Bq   | alfa  99.0 %   VaR  4.077 % ( 32,618)   ES  6.599 % ( 52,792)   ES/VaR 1.619   ruedas en la cola  20
+   S0   | alfa  99.0 %   VaR  4.032 % ( 32,257)   ES  6.546 % ( 52,368)   ES/VaR 1.623   ruedas en la cola  20
+   Sq   | alfa  99.0 %   VaR  4.035 % ( 32,277)   ES  6.546 % ( 52,368)   ES/VaR 1.622   ruedas en la cola  20
+   A0   | alfa  99.0 %   VaR  4.032 % ( 32,257)   ES  6.546 % ( 52,368)   ES/VaR 1.623   ruedas en la cola  20
+   Aq   | alfa  99.0 %   VaR  4.037 % ( 32,297)   ES  6.546 % ( 52,368)   ES/VaR 1.621   ruedas en la cola  20
+   base |    alfa  97.0 %   cola pedida  57.5 ruedas   cola usada  58   ES simple  4.402 %   ES exacto  4.417 %   brecha  -120
+   B0   |    alfa  97.0 %   cola pedida  57.5 ruedas   cola usada  58   ES simple  4.389 %   ES exacto  4.404 %   brecha  -120
+   Bq   |    alfa  97.0 %   cola pedida  57.5 ruedas   cola usada  58   ES simple  4.389 %   ES exacto  4.405 %   brecha  -126
+   S0   |    alfa  97.0 %   cola pedida  57.5 ruedas   cola usada  58   ES simple  4.360 %   ES exacto  4.375 %   brecha  -117
+   Sq   |    alfa  97.0 %   cola pedida  57.5 ruedas   cola usada  58   ES simple  4.360 %   ES exacto  4.376 %   brecha  -124
+   A0   |    alfa  97.0 %   cola pedida  57.5 ruedas   cola usada  58   ES simple  4.348 %   ES exacto  4.362 %   brecha  -118
+   Aq   |    alfa  97.0 %   cola pedida  57.4 ruedas   cola usada  58   ES simple  4.348 %   ES exacto  4.364 %   brecha  -131
+   base |    alfa  97.5 %   cola pedida  47.9 ruedas   cola usada  48   ES simple  4.727 %   ES exacto  4.731 %   brecha   -30
+   B0   |    alfa  97.5 %   cola pedida  47.9 ruedas   cola usada  48   ES simple  4.717 %   ES exacto  4.720 %   brecha   -29
+   Bq   |    alfa  97.5 %   cola pedida  47.9 ruedas   cola usada  48   ES simple  4.717 %   ES exacto  4.721 %   brecha   -37
+   S0   |    alfa  97.5 %   cola pedida  47.9 ruedas   cola usada  48   ES simple  4.682 %   ES exacto  4.686 %   brecha   -29
+   Sq   |    alfa  97.5 %   cola pedida  47.9 ruedas   cola usada  48   ES simple  4.682 %   ES exacto  4.687 %   brecha   -36
+   A0   |    alfa  97.5 %   cola pedida  47.9 ruedas   cola usada  48   ES simple  4.671 %   ES exacto  4.675 %   brecha   -30
+   Aq   |    alfa  97.5 %   cola pedida  47.9 ruedas   cola usada  48   ES simple  4.671 %   ES exacto  4.677 %   brecha   -44
+   base |    alfa  98.0 %   cola pedida  38.3 ruedas   cola usada  39   ES simple  5.109 %   ES exacto  5.142 %   brecha  -266
+   B0   |    alfa  98.0 %   cola pedida  38.3 ruedas   cola usada  39   ES simple  5.102 %   ES exacto  5.136 %   brecha  -272
+   Bq   |    alfa  98.0 %   cola pedida  38.3 ruedas   cola usada  39   ES simple  5.102 %   ES exacto  5.137 %   brecha  -280
+   S0   |    alfa  98.0 %   cola pedida  38.3 ruedas   cola usada  39   ES simple  5.060 %   ES exacto  5.093 %   brecha  -266
+   Sq   |    alfa  98.0 %   cola pedida  38.3 ruedas   cola usada  39   ES simple  5.060 %   ES exacto  5.094 %   brecha  -273
+   A0   |    alfa  98.0 %   cola pedida  38.3 ruedas   cola usada  39   ES simple  5.052 %   ES exacto  5.085 %   brecha  -267
+   Aq   |    alfa  98.0 %   cola pedida  38.3 ruedas   cola usada  39   ES simple  5.052 %   ES exacto  5.087 %   brecha  -283
+   base |    alfa  98.5 %   cola pedida  28.7 ruedas   cola usada  29   ES simple  5.707 %   ES exacto  5.727 %   brecha  -161
+   B0   |    alfa  98.5 %   cola pedida  28.7 ruedas   cola usada  29   ES simple  5.707 %   ES exacto  5.727 %   brecha  -162
+   Bq   |    alfa  98.5 %   cola pedida  28.7 ruedas   cola usada  29   ES simple  5.707 %   ES exacto  5.728 %   brecha  -171
+   S0   |    alfa  98.5 %   cola pedida  28.7 ruedas   cola usada  29   ES simple  5.650 %   ES exacto  5.670 %   brecha  -158
+   Sq   |    alfa  98.5 %   cola pedida  28.7 ruedas   cola usada  29   ES simple  5.650 %   ES exacto  5.671 %   brecha  -167
+   A0   |    alfa  98.5 %   cola pedida  28.7 ruedas   cola usada  29   ES simple  5.649 %   ES exacto  5.669 %   brecha  -159
+   Aq   |    alfa  98.5 %   cola pedida  28.7 ruedas   cola usada  29   ES simple  5.649 %   ES exacto  5.671 %   brecha  -177
+   base |    alfa  99.0 %   cola pedida  19.2 ruedas   cola usada  20   ES simple  6.599 %   ES exacto  6.710 %   brecha  -884
+   Bq   |    alfa  99.0 %   cola pedida  19.2 ruedas   cola usada  20   ES simple  6.599 %   ES exacto  6.711 %   brecha  -895
+   S0   |    alfa  99.0 %   cola pedida  19.2 ruedas   cola usada  20   ES simple  6.546 %   ES exacto  6.656 %   brecha  -882
+   Sq   |    alfa  99.0 %   cola pedida  19.2 ruedas   cola usada  20   ES simple  6.546 %   ES exacto  6.657 %   brecha  -892
+   A0   |    alfa  99.0 %   cola pedida  19.2 ruedas   cola usada  20   ES simple  6.546 %   ES exacto  6.656 %   brecha  -882
+   Aq   |    alfa  99.0 %   cola pedida  19.1 ruedas   cola usada  20   ES simple  6.546 %   ES exacto  6.659 %   brecha  -902
+   base | brecha con el corte en una rueda:  97.0 % -120  97.5 % -30  98.0 % -263  98.5 % -159  99.0 % -884
+   B0   | brecha con el corte en una rueda:  97.0 % -119  97.5 % -29  98.0 % -271  98.5 % -159  99.0 % -884
+   Bq   | brecha con el corte en una rueda:  97.0 % -126  97.5 % -37  98.0 % -279  98.5 % -168  99.0 % -895
+   S0   | brecha con el corte en una rueda:  97.0 % -117  97.5 % -29  98.0 % -265  98.5 % -157  99.0 % -869
+   Sq   | brecha con el corte en una rueda:  97.0 % -124  97.5 % -36  98.0 % -273  98.5 % -166  99.0 % -879
+   A0   | brecha con el corte en una rueda:  97.0 % -117  97.5 % -29  98.0 % -267  98.5 % -159  99.0 % -869
+   Aq   | brecha con el corte en una rueda:  97.0 % -130  97.5 % -43  98.0 % -283  98.5 % -177  99.0 % -890
+   base | ultimas 250 ruedas   ES 97,5 % 5.178 %   ruedas en la cola 7
+   S0   | ultimas 250 ruedas   ES 97,5 % 4.819 %   ruedas en la cola 7
+   Sq   | ultimas 250 ruedas   ES 97,5 % 4.819 %   ruedas en la cola 7
+   A0   | ultimas 250 ruedas   ES 97,5 % 4.819 %   ruedas en la cola 7
+   Aq   | ultimas 250 ruedas   ES 97,5 % 4.819 %   ruedas en la cola 7
+   base | VaR 99 %                               32,617              31,025
+   Bq   | VaR 99 %                               32,618              31,039
+   S0   | VaR 99 %                               32,257              29,816
+   Sq   | VaR 99 %                               32,277              29,816
+   A0   | VaR 99 %                               32,257              29,816
+   Aq   | VaR 99 %                               32,297              29,816
+   base | ES 97,5 %                              37,820              35,954
+   B0   | ES 97,5 %                              37,733              35,954
+   Bq   | ES 97,5 %                              37,733              35,954
+   S0   | ES 97,5 %                              37,458              35,662
+   Sq   | ES 97,5 %                              37,458              35,662
+   A0   | ES 97,5 %                              37,370              35,662
+   Aq   | ES 97,5 %                              37,370              35,662
+   base | ES 99 %                                52,792              49,654
+   S0   | ES 99 %                                52,368              49,310
+   Sq   | ES 99 %                                52,368              49,310
+   A0   | ES 99 %                                52,368              49,310
+   Aq   | ES 99 %                                52,368              49,310
+   base | pasar de VaR 99 a ES 97,5               5,203               4,930
+   B0   | pasar de VaR 99 a ES 97,5               5,116               4,930
+   Bq   | pasar de VaR 99 a ES 97,5               5,115               4,915
+   S0   | pasar de VaR 99 a ES 97,5               5,201               5,846
+   Sq   | pasar de VaR 99 a ES 97,5               5,181               5,845
+   A0   | pasar de VaR 99 a ES 97,5               5,113               5,846
+   Aq   | pasar de VaR 99 a ES 97,5               5,073               5,845
+   base | lo que el VaR 99 no ve                 20,175              18,629
+   Bq   | lo que el VaR 99 no ve                 20,174              18,615
+   S0   | lo que el VaR 99 no ve                 20,111              19,494
+   Sq   | lo que el VaR 99 no ve                 20,091              19,494
+   A0   | lo que el VaR 99 no ve                 20,111              19,494
+   Aq   | lo que el VaR 99 no ve                 20,071              19,493
+   base | brecha de la convencion al 99            -884                -817
+   Bq   | brecha de la convencion al 99            -895                -826
+   S0   | brecha de la convencion al 99            -882                -855
+   Sq   | brecha de la convencion al 99            -892                -865
+   A0   | brecha de la convencion al 99            -882                -855
+   Aq   | brecha de la convencion al 99            -902                -876
+
+## 04 EJ_PARAM
+   base | mu -0.0305 %   sigma 1.5764 %   curtosis de exceso 25.77   nu 4.23
+   B0   | mu -0.0338 %   sigma 1.5757 %   curtosis de exceso 25.82   nu 4.23
+   Bq   | mu -0.0323 %   sigma 1.5748 %   curtosis de exceso 25.90   nu 4.23
+   S0   | mu -0.0333 %   sigma 1.5720 %   curtosis de exceso 26.04   nu 4.23
+   Sq   | mu -0.0332 %   sigma 1.5724 %   curtosis de exceso 26.02   nu 4.23
+   A0   | mu -0.0366 %   sigma 1.5713 %   curtosis de exceso 26.09   nu 4.23
+   Aq   | mu -0.0350 %   sigma 1.5707 %   curtosis de exceso 26.15   nu 4.23
+   base | alfa  97.5 %  VaR  normal  3.059   t  3.081   historico  2.958
+   B0   | alfa  97.5 %  VaR  normal  3.054   t  3.076   historico  2.950
+   Bq   | alfa  97.5 %  VaR  normal  3.054   t  3.075   historico  2.951
+   S0   | alfa  97.5 %  VaR  normal  3.048   t  3.069   historico  2.950
+   Sq   | alfa  97.5 %  VaR  normal  3.049   t  3.070   historico  2.951
+   A0   | alfa  97.5 %  VaR  normal  3.043   t  3.064   historico  2.898
+   Aq   | alfa  97.5 %  VaR  normal  3.044   t  3.065   historico  2.901
+   base |              ES   normal  3.655   t  4.382   historico  4.727
+   B0   |              ES   normal  3.650   t  4.377   historico  4.717
+   Bq   |              ES   normal  3.649   t  4.376   historico  4.717
+   S0   |              ES   normal  3.642   t  4.367   historico  4.682
+   Sq   |              ES   normal  3.643   t  4.368   historico  4.682
+   A0   |              ES   normal  3.637   t  4.362   historico  4.671
+   Aq   |              ES   normal  3.637   t  4.362   historico  4.671
+   base | alfa  99.0 %  VaR  normal  3.637   t  4.132   historico  4.077
+   B0   | alfa  99.0 %  VaR  normal  3.632   t  4.127   historico  4.077
+   Bq   | alfa  99.0 %  VaR  normal  3.631   t  4.126   historico  4.077
+   S0   | alfa  99.0 %  VaR  normal  3.624   t  4.118   historico  4.032
+   Sq   | alfa  99.0 %  VaR  normal  3.625   t  4.119   historico  4.035
+   A0   | alfa  99.0 %  VaR  normal  3.619   t  4.112   historico  4.032
+   Aq   | alfa  99.0 %  VaR  normal  3.619   t  4.113   historico  4.037
+   base |              ES   normal  4.171   t  5.683   historico  6.599
+   B0   |              ES   normal  4.166   t  5.678   historico  6.599
+   Bq   |              ES   normal  4.165   t  5.676   historico  6.599
+   S0   |              ES   normal  4.156   t  5.666   historico  6.546
+   Sq   |              ES   normal  4.158   t  5.667   historico  6.546
+   A0   |              ES   normal  4.151   t  5.660   historico  6.546
+   Aq   |              ES   normal  4.151   t  5.660   historico  6.546
+   base | los datos la dan +61.9% por encima
+   S0   | los datos la dan +62.3% por encima
+   Sq   | los datos la dan +62.2% por encima
+   A0   | los datos la dan +62.3% por encima
+   Aq   | los datos la dan +62.1% por encima
+
+## 05 EJ_MONTECARLO
+   base | Montecarlo t  VaR 97,5 % = 3.0673 %   EE = 0.0080 pp   IC 95 % [3.0512 · 3.0834]
+   B0   | Montecarlo t  VaR 97,5 % = 3.0627 %   EE = 0.0076 pp   IC 95 % [3.0475 · 3.0780]
+   Bq   | Montecarlo t  VaR 97,5 % = 3.0624 %   EE = 0.0076 pp   IC 95 % [3.0472 · 3.0776]
+   S0   | Montecarlo t  VaR 97,5 % = 3.0554 %   EE = 0.0078 pp   IC 95 % [3.0399 · 3.0709]
+   Sq   | Montecarlo t  VaR 97,5 % = 3.0563 %   EE = 0.0078 pp   IC 95 % [3.0408 · 3.0718]
+   A0   | Montecarlo t  VaR 97,5 % = 3.0511 %   EE = 0.0076 pp   IC 95 % [3.0359 · 3.0663]
+   Aq   | Montecarlo t  VaR 97,5 % = 3.0517 %   EE = 0.0076 pp   IC 95 % [3.0365 · 3.0668]
+   base | Montecarlo t  ES  97,5 % = 4.3550 %   EE = 0.0162 pp   IC 95 % [4.3226 · 4.3875]
+   B0   | Montecarlo t  ES  97,5 % = 4.3498 %   EE = 0.0162 pp   IC 95 % [4.3174 · 4.3822]
+   Bq   | Montecarlo t  ES  97,5 % = 4.3487 %   EE = 0.0162 pp   IC 95 % [4.3164 · 4.3811]
+   S0   | Montecarlo t  ES  97,5 % = 4.3400 %   EE = 0.0162 pp   IC 95 % [4.3077 · 4.3724]
+   Sq   | Montecarlo t  ES  97,5 % = 4.3412 %   EE = 0.0162 pp   IC 95 % [4.3089 · 4.3736]
+   A0   | Montecarlo t  ES  97,5 % = 4.3348 %   EE = 0.0162 pp   IC 95 % [4.3025 · 4.3671]
+   Aq   | Montecarlo t  ES  97,5 % = 4.3350 %   EE = 0.0161 pp   IC 95 % [4.3027 · 4.3673]
+   base | con los mismos escenarios, estimar el ES cuesta 2.0 veces mas error que el VaR
+   B0   | con los mismos escenarios, estimar el ES cuesta 2.1 veces mas error que el VaR
+   Bq   | con los mismos escenarios, estimar el ES cuesta 2.1 veces mas error que el VaR
+   S0   | con los mismos escenarios, estimar el ES cuesta 2.1 veces mas error que el VaR
+   Sq   | con los mismos escenarios, estimar el ES cuesta 2.1 veces mas error que el VaR
+   A0   | con los mismos escenarios, estimar el ES cuesta 2.1 veces mas error que el VaR
+   Aq   | con los mismos escenarios, estimar el ES cuesta 2.1 veces mas error que el VaR
+   base | semilla 2026   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.02   sobre el del VaR 99 %: 1.23
+   B0   | semilla 2026   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.12   sobre el del VaR 99 %: 1.21
+   Bq   | semilla 2026   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.13   sobre el del VaR 99 %: 1.20
+   S0   | semilla 2026   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.09   sobre el del VaR 99 %: 1.18
+   Sq   | semilla 2026   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.09   sobre el del VaR 99 %: 1.18
+   A0   | semilla 2026   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.13   sobre el del VaR 99 %: 1.19
+   Aq   | semilla 2026   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.14   sobre el del VaR 99 %: 1.18
+   base | semilla 2027   EE del ES 97,5 % sobre el del VaR 97,5 %: 1.88   sobre el del VaR 99 %: 1.03
+   B0   | semilla 2027   EE del ES 97,5 % sobre el del VaR 97,5 %: 1.87   sobre el del VaR 99 %: 0.98
+   Bq   | semilla 2027   EE del ES 97,5 % sobre el del VaR 97,5 %: 1.88   sobre el del VaR 99 %: 1.00
+   S0   | semilla 2027   EE del ES 97,5 % sobre el del VaR 97,5 %: 1.85   sobre el del VaR 99 %: 1.00
+   Sq   | semilla 2027   EE del ES 97,5 % sobre el del VaR 97,5 %: 1.85   sobre el del VaR 99 %: 1.00
+   A0   | semilla 2027   EE del ES 97,5 % sobre el del VaR 97,5 %: 1.83   sobre el del VaR 99 %: 0.99
+   Aq   | semilla 2027   EE del ES 97,5 % sobre el del VaR 97,5 %: 1.82   sobre el del VaR 99 %: 0.99
+   base | semilla 2028   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.02   sobre el del VaR 99 %: 1.14
+   B0   | semilla 2028   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.08   sobre el del VaR 99 %: 1.13
+   Bq   | semilla 2028   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.12   sobre el del VaR 99 %: 1.14
+   S0   | semilla 2028   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.08   sobre el del VaR 99 %: 1.15
+   Sq   | semilla 2028   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.08   sobre el del VaR 99 %: 1.15
+   A0   | semilla 2028   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.13   sobre el del VaR 99 %: 1.11
+   Aq   | semilla 2028   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.13   sobre el del VaR 99 %: 1.12
+   base | semilla 2029   EE del ES 97,5 % sobre el del VaR 97,5 %: 1.97   sobre el del VaR 99 %: 1.15
+   B0   | semilla 2029   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.00   sobre el del VaR 99 %: 1.17
+   Bq   | semilla 2029   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.00   sobre el del VaR 99 %: 1.18
+   S0   | semilla 2029   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.00   sobre el del VaR 99 %: 1.17
+   Sq   | semilla 2029   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.00   sobre el del VaR 99 %: 1.17
+   A0   | semilla 2029   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.02   sobre el del VaR 99 %: 1.18
+   Aq   | semilla 2029   EE del ES 97,5 % sobre el del VaR 97,5 %: 2.01   sobre el del VaR 99 %: 1.18
+
+## 06 EJ_BASILEA
+   base | normal                3.637 %     3.655 %   +0.5%         +144
+   B0   | normal                3.632 %     3.650 %   +0.5%         +144
+   Bq   | normal                3.631 %     3.649 %   +0.5%         +144
+   S0   | normal                3.624 %     3.642 %   +0.5%         +144
+   Sq   | normal                3.625 %     3.643 %   +0.5%         +144
+   A0   | normal                3.619 %     3.637 %   +0.5%         +144
+   Aq   | normal                3.619 %     3.637 %   +0.5%         +144
+   base | t de Student          4.132 %     4.382 %   +6.1%       +2,002
+   B0   | t de Student          4.127 %     4.377 %   +6.1%       +2,001
+   Bq   | t de Student          4.126 %     4.376 %   +6.1%       +2,000
+   S0   | t de Student          4.118 %     4.367 %   +6.1%       +1,996
+   Sq   | t de Student          4.119 %     4.368 %   +6.1%       +1,997
+   A0   | t de Student          4.112 %     4.362 %   +6.1%       +1,995
+   Aq   | t de Student          4.113 %     4.362 %   +6.1%       +1,995
+   base | historico             4.077 %     4.727 %  +16.0%       +5,203
+   B0   | historico             4.077 %     4.717 %  +15.7%       +5,116
+   Bq   | historico             4.077 %     4.717 %  +15.7%       +5,115
+   S0   | historico             4.032 %     4.682 %  +16.1%       +5,201
+   Sq   | historico             4.035 %     4.682 %  +16.1%       +5,181
+   A0   | historico             4.032 %     4.671 %  +15.8%       +5,113
+   Aq   | historico             4.037 %     4.671 %  +15.7%       +5,073
+   base | solo 8 de las 1916 ruedas perdieron mas que el ES 97,5 %: queda por encima del 99.58 % de ellas
+   Bq   | solo 8 de las 1915 ruedas perdieron mas que el ES 97,5 %: queda por encima del 99.58 % de ellas
+   S0   | solo 7 de las 1916 ruedas perdieron mas que el ES 97,5 %: queda por encima del 99.63 % de ellas
+   Sq   | solo 7 de las 1915 ruedas perdieron mas que el ES 97,5 %: queda por encima del 99.63 % de ellas
+   Aq   | solo 8 de las 1914 ruedas perdieron mas que el ES 97,5 %: queda por encima del 99.58 % de ellas
+   base | 2018   sin ese ano +20.1%   solo ese ano  +1.6%
+   B0   | 2018   sin ese ano +19.8%   solo ese ano  +1.6%
+   Bq   | 2018   sin ese ano +19.7%   solo ese ano  +1.6%
+   S0   | 2018   sin ese ano +19.4%   solo ese ano  +1.6%
+   Sq   | 2018   sin ese ano +19.4%   solo ese ano  +1.6%
+   A0   | 2018   sin ese ano +19.1%   solo ese ano  +1.6%
+   Aq   | 2018   sin ese ano +19.1%   solo ese ano  +1.6%
+   base | 2019   sin ese ano +20.1%   solo ese ano  +7.7%
+   B0   | 2019   sin ese ano +19.9%   solo ese ano  +7.7%
+   Bq   | 2019   sin ese ano +19.8%   solo ese ano  +7.7%
+   S0   | 2019   sin ese ano +19.5%   solo ese ano  +7.7%
+   Sq   | 2019   sin ese ano +19.5%   solo ese ano  +7.7%
+   A0   | 2019   sin ese ano +19.2%   solo ese ano  +7.7%
+   Aq   | 2019   sin ese ano +19.2%   solo ese ano  +7.7%
+   base | 2020   sin ese ano  +8.0%   solo ese ano -12.9%
+   B0   | 2020   sin ese ano  +7.5%   solo ese ano -12.9%
+   Bq   | 2020   sin ese ano  +7.5%   solo ese ano -12.9%
+   S0   | 2020   sin ese ano  +7.7%   solo ese ano -12.9%
+   Sq   | 2020   sin ese ano  +7.7%   solo ese ano -12.9%
+   A0   | 2020   sin ese ano  +7.7%   solo ese ano -12.9%
+   Aq   | 2020   sin ese ano  +7.6%   solo ese ano -12.9%
+   base | 2021   sin ese ano +19.9%   solo ese ano  -6.4%
+   B0   | 2021   sin ese ano +19.6%   solo ese ano  -6.4%
+   Bq   | 2021   sin ese ano +19.6%   solo ese ano  -6.4%
+   S0   | 2021   sin ese ano +19.5%   solo ese ano  -6.4%
+   Sq   | 2021   sin ese ano +19.5%   solo ese ano  -6.4%
+   A0   | 2021   sin ese ano +19.2%   solo ese ano  -6.4%
+   Aq   | 2021   sin ese ano +19.2%   solo ese ano  -6.4%
+   base | 2022   sin ese ano +28.4%   solo ese ano  -0.0%
+   Bq   | 2022   sin ese ano +28.4%   solo ese ano  -0.1%
+   Aq   | 2022   sin ese ano +28.4%   solo ese ano  -0.1%
+   base | 2023   sin ese ano +19.0%   solo ese ano +10.0%
+   B0   | 2023   sin ese ano +18.7%   solo ese ano +10.0%
+   Bq   | 2023   sin ese ano +18.7%   solo ese ano +10.0%
+   S0   | 2023   sin ese ano +18.2%   solo ese ano +10.0%
+   Sq   | 2023   sin ese ano +18.2%   solo ese ano +10.0%
+   A0   | 2023   sin ese ano +17.9%   solo ese ano +10.0%
+   Aq   | 2023   sin ese ano +17.9%   solo ese ano +10.0%
+   base | 2024   sin ese ano +19.7%   solo ese ano  -1.8%
+   B0   | 2024   sin ese ano +19.5%   solo ese ano  -1.8%
+   Bq   | 2024   sin ese ano +19.5%   solo ese ano  -1.8%
+   S0   | 2024   sin ese ano +19.1%   solo ese ano  -1.8%
+   Sq   | 2024   sin ese ano +19.1%   solo ese ano  -1.8%
+   A0   | 2024   sin ese ano +18.8%   solo ese ano  -1.8%
+   Aq   | 2024   sin ese ano +19.9%   solo ese ano  -1.8%
+   base | 2025   sin ese ano +18.3%   solo ese ano +20.3%
+   B0   | 2025   sin ese ano +18.0%   solo ese ano +20.3%
+   Bq   | 2025   sin ese ano +17.9%   solo ese ano +20.3%
+   S0   | 2025   sin ese ano +18.3%   solo ese ano +23.9%
+   Sq   | 2025   sin ese ano +18.3%   solo ese ano +23.7%
+   A0   | 2025   sin ese ano +18.0%   solo ese ano +23.9%
+   Aq   | 2025   sin ese ano +17.9%   solo ese ano +23.7%
+
+## 07 EJ_LIQUIDEZ
+   base | ECOPETROL.CL   ruedas sin variacion  9.86 %   horizonte  10 dias
+   Bq   | ECOPETROL.CL   ruedas sin variacion  9.87 %   horizonte  10 dias
+   Sq   | ECOPETROL.CL   ruedas sin variacion  9.87 %   horizonte  10 dias
+   Aq   | ECOPETROL.CL   ruedas sin variacion  9.87 %   horizonte  10 dias
+   base | BOGOTA.CL      ruedas sin variacion 16.23 %   horizonte  60 dias
+   B0   | BOGOTA.CL      ruedas sin variacion 16.28 %   horizonte  60 dias
+   Bq   | BOGOTA.CL      ruedas sin variacion 16.24 %   horizonte  60 dias
+   Sq   | BOGOTA.CL      ruedas sin variacion 16.24 %   horizonte  60 dias
+   A0   | BOGOTA.CL      ruedas sin variacion 16.28 %   horizonte  60 dias
+   Aq   | BOGOTA.CL      ruedas sin variacion 16.25 %   horizonte  60 dias
+   base | GRUPOSURA.CL   ruedas sin variacion 15.14 %   horizonte  40 dias
+   S0   | GRUPOSURA.CL   ruedas sin variacion 15.19 %   horizonte  40 dias
+   A0   | GRUPOSURA.CL   ruedas sin variacion 15.19 %   horizonte  40 dias
+   Aq   | GRUPOSURA.CL   ruedas sin variacion 15.15 %   horizonte  40 dias
+   base | ISA.CL         ruedas sin variacion 11.48 %   horizonte  20 dias
+   Bq   | ISA.CL         ruedas sin variacion 11.49 %   horizonte  20 dias
+   Sq   | ISA.CL         ruedas sin variacion 11.49 %   horizonte  20 dias
+   Aq   | ISA.CL         ruedas sin variacion 11.49 %   horizonte  20 dias
+   base |   ES_3  (se mueve lo de horizonte >=  40 dias)   8.3246 %
+   S0   |   ES_3  (se mueve lo de horizonte >=  40 dias)   8.2799 %
+   Sq   |   ES_3  (se mueve lo de horizonte >=  40 dias)   8.2799 %
+   A0   |   ES_3  (se mueve lo de horizonte >=  40 dias)   8.2799 %
+   Aq   |   ES_3  (se mueve lo de horizonte >=  40 dias)   8.2799 %
+   base |   ES_4  (se mueve lo de horizonte >=  60 dias)   4.4319 %
+   B0   |   ES_4  (se mueve lo de horizonte >=  60 dias)   3.8603 %
+   Bq   |   ES_4  (se mueve lo de horizonte >=  60 dias)   3.8603 %
+   A0   |   ES_4  (se mueve lo de horizonte >=  60 dias)   3.8603 %
+   Aq   |   ES_4  (se mueve lo de horizonte >=  60 dias)   3.8603 %
+   base | ES del FRTB          24.4823 %   ( 195,859 millones)
+   B0   | ES del FRTB          24.2880 %   ( 194,304 millones)
+   Bq   | ES del FRTB          24.2880 %   ( 194,304 millones)
+   S0   | ES del FRTB          24.4520 %   ( 195,616 millones)
+   Sq   | ES del FRTB          24.4520 %   ( 195,616 millones)
+   A0   | ES del FRTB          24.2574 %   ( 194,059 millones)
+   Aq   | ES del FRTB          24.2574 %   ( 194,059 millones)
+   base | lo que cuesta la iliquidez: +41.6%  =  57,557 millones
+   B0   | lo que cuesta la iliquidez: +40.5%  =  56,002 millones
+   Bq   | lo que cuesta la iliquidez: +40.5%  =  56,002 millones
+   S0   | lo que cuesta la iliquidez: +41.4%  =  57,314 millones
+   Sq   | lo que cuesta la iliquidez: +41.4%  =  57,314 millones
+   A0   | lo que cuesta la iliquidez: +40.3%  =  55,758 millones
+   Aq   | lo que cuesta la iliquidez: +40.3%  =  55,758 millones
+   base | escalando el ES de un dia por raiz de 10: plano 119,596   FRTB 184,901   recargo +54.6%
+   B0   | escalando el ES de un dia por raiz de 10: plano 119,322   FRTB 182,444   recargo +52.9%
+   Bq   | escalando el ES de un dia por raiz de 10: plano 119,322   FRTB 182,444   recargo +52.9%
+   S0   | escalando el ES de un dia por raiz de 10: plano 118,451   FRTB 181,806   recargo +53.5%
+   Sq   | escalando el ES de un dia por raiz de 10: plano 118,451   FRTB 181,806   recargo +53.5%
+   A0   | escalando el ES de un dia por raiz de 10: plano 118,173   FRTB 179,329   recargo +51.8%
+   Aq   | escalando el ES de un dia por raiz de 10: plano 118,173   FRTB 179,329   recargo +51.8%
+   base | las 24 maneras de repartir 10, 20, 40 y 60 dias: de +36.6% a +80.0%
+   B0   | las 24 maneras de repartir 10, 20, 40 y 60 dias: de +35.1% a +80.0%
+   Bq   | las 24 maneras de repartir 10, 20, 40 y 60 dias: de +35.1% a +80.0%
+   S0   | las 24 maneras de repartir 10, 20, 40 y 60 dias: de +36.6% a +79.7%
+   Sq   | las 24 maneras de repartir 10, 20, 40 y 60 dias: de +36.6% a +79.7%
+   A0   | las 24 maneras de repartir 10, 20, 40 y 60 dias: de +35.1% a +79.7%
+   Aq   | las 24 maneras de repartir 10, 20, 40 y 60 dias: de +35.1% a +79.7%
+   base | ECOPETROL.CL   con diez puntos menos: -6.3%
+   B0   | ECOPETROL.CL   con diez puntos menos: -6.4%
+   Bq   | ECOPETROL.CL   con diez puntos menos: -6.4%
+   A0   | ECOPETROL.CL   con diez puntos menos: -6.4%
+   Aq   | ECOPETROL.CL   con diez puntos menos: -6.4%
+   base | BOGOTA.CL      con diez puntos menos: -11.3%
+   B0   | BOGOTA.CL      con diez puntos menos: -10.8%
+   Bq   | BOGOTA.CL      con diez puntos menos: -10.8%
+   S0   | BOGOTA.CL      con diez puntos menos: -11.5%
+   Sq   | BOGOTA.CL      con diez puntos menos: -11.5%
+   A0   | BOGOTA.CL      con diez puntos menos: -11.0%
+   Aq   | BOGOTA.CL      con diez puntos menos: -11.0%
+   base | GRUPOSURA.CL   con diez puntos menos: -12.8%
+   B0   | GRUPOSURA.CL   con diez puntos menos: -13.2%
+   Bq   | GRUPOSURA.CL   con diez puntos menos: -13.2%
+   S0   | GRUPOSURA.CL   con diez puntos menos: -12.7%
+   Sq   | GRUPOSURA.CL   con diez puntos menos: -12.7%
+   A0   | GRUPOSURA.CL   con diez puntos menos: -13.1%
+   Aq   | GRUPOSURA.CL   con diez puntos menos: -13.1%
+   base | ISA.CL         con diez puntos menos: -6.5%
+   B0   | ISA.CL         con diez puntos menos: -6.6%
+   Bq   | ISA.CL         con diez puntos menos: -6.6%
+   A0   | ISA.CL         con diez puntos menos: -6.6%
+   Aq   | ISA.CL         con diez puntos menos: -6.6%
+   base | la mitad de Banco de Bogota pasada a Ecopetrol: -3.3%
+   B0   | la mitad de Banco de Bogota pasada a Ecopetrol: -2.7%
+   Bq   | la mitad de Banco de Bogota pasada a Ecopetrol: -2.7%
+   S0   | la mitad de Banco de Bogota pasada a Ecopetrol: -3.4%
+   Sq   | la mitad de Banco de Bogota pasada a Ecopetrol: -3.4%
+   A0   | la mitad de Banco de Bogota pasada a Ecopetrol: -2.9%
+   Aq   | la mitad de Banco de Bogota pasada a Ecopetrol: -2.9%
