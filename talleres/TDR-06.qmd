@@ -46,8 +46,12 @@ cálculo cerrado salvo la parte 4, que remuestrea, y allí se declara la semilla
 **Mirar hacia adelante.** El VaR de la rueda *t* se estima con información
 disponible al cierre de *t*−1 y con nada más. Ajustar el modelo sobre la muestra
 completa y contar excepciones sobre esa misma muestra produce un backtest que
-casi siempre pasa: el modelo ya vio los días malos. Si su código no reestima el
-VaR una vez por rueda, está midiendo otra cosa.
+tiende a pasar: el modelo ya vio los días malos. El GARCH del capítulo 2,
+ajustado sobre las 1 916 ruedas y contrastado sobre ellas, da 18 excepciones
+donde se esperaban 19,16, y Kupiec no lo rechaza (p = 0,7879): no rechaza
+porque el modelo ya conocía las ruedas que tenía que predecir, no porque sea
+bueno. Si su código no reestima el VaR una vez por rueda, está midiendo otra
+cosa.
 
 **Elegir la prueba después de ver el resultado.** Con cuatro pruebas disponibles
 y dos deslizadores, siempre hay una casilla que pasa: sobre este panel, de las
@@ -94,6 +98,15 @@ round(kupiec(sum(exc), T, 1 - ALFA), 4)
 —histórico, normal, t de 4,23 gl y EWMA con λ = 0,94—. Debe obtener
 **26, 26, 21 y 32** excepciones y un LR~uc~ de **4,5175** para los dos primeros.
 Si no coinciden, el resto del taller estará mal y no lo sabrá.
+
+Ojo con el tercero. El capítulo reestima μ y σ en cada ventana, pero deja
+**ν = 4,23 fijo**, sacado por el capítulo 4 de las 1 916 ruedas: es la única
+pieza del backtest que mira el futuro, y el capítulo la declara como excepción
+a su propia regla, no como descuido. Reestime también ν en cada ventana, con
+ν = 6/κ̂ + 4 sobre la curtosis de exceso de las 250 ruedas, y compruebe que el t
+falla **23** veces y no 21, con p = **0,1399**, y que en **12** ventanas la
+curtosis sale negativa y la receta no da una t. Diga si cambia algún veredicto
+y qué hizo con esas doce ventanas.
 
 **1.2** El histórico y el normal dan el mismo conteo, la misma tasa y el mismo
 LR~uc~. Compruebe **en código**, con `stopifnot()`, que sin embargo no fallan las
@@ -142,19 +155,32 @@ agrupamiento.
 
 **3.1** Calcule Z~1~ y Z~2~ de Acerbi-Székely para los cuatro modelos del
 capítulo. Debe obtener **+0,2487** y **+0,9487** para el histórico. Reporte los
-ocho valores en una tabla.
+ocho valores en una tabla. El ES histórico de cada ventana es la convención del
+capítulo 5 —el promedio de las ruedas que pasan el VaR—, que con 250 ruedas al
+99 % promedia tres donde la cola pedida es de 2,5: repita el histórico con el ES
+exacto del capítulo 5 y compruebe que Z~1~ baja a **+0,1981** y que sigue
+rechazando.
 
-**3.2** Los valores críticos del capítulo —+0,0515 y +0,4217— se obtuvieron
-simulando 200 000 réplicas normales de 1 666 ruedas. **Reprodúzcalos** con su
-propia simulación, con semilla declarada y al menos 50 000 réplicas, y reporte
-cuánto se separan los suyos de los del capítulo. Diga cuántas réplicas hicieron
-falta para estabilizar la tercera cifra.
+**3.2** Los valores críticos del capítulo —+0,0515 y +0,4217 al 5 %— se
+obtuvieron simulando 200 000 réplicas normales de 1 666 ruedas al 99 % con tres
+semillas, que dieron entre 0,0515 y 0,0516 para Z~1~ y entre 0,4216 y 0,4230
+para Z~2~. **Reprodúzcalos** con su propia simulación, con semilla declarada y
+al menos 50 000 réplicas, y reporte cuánto se separan los suyos de los del
+capítulo. Después repita con otras dos semillas y diga si la tercera cifra
+decimal es estable. No dé por hecho que sí: en el capítulo, con 200 000
+réplicas, la de Z~2~ todavía cambia de una semilla a otra. Diga qué implica eso
+para un modelo cuyo Z~2~ quede a dos milésimas del crítico.
 
 **3.3** Repita 3.2 bajo una t de 4,23 grados de libertad estandarizada en vez de
-una normal. Acerbi y Székely afirman que los críticos son notablemente
-insensibles a la distribución supuesta. Compruébelo o refútelo con sus cifras, y
-diga qué implica para un supervisor que tiene que fijar un umbral común a
-entidades con carteras distintas.
+una normal, que es la predictiva del tercer modelo. Acerbi y Székely encontraron,
+con 250 ruedas, que los umbrales de **uno** de los dos estadísticos apenas
+dependen de la distribución supuesta. Con sus cifras diga de cuál de los dos, y
+cuánto se mueve el otro: compare los dos críticos bajo la normal y bajo la t y
+reporte la razón entre ellos. Después responda dos cosas. Qué implica para un
+supervisor que tiene que fijar un umbral común a entidades con carteras
+distintas, con cuál de los dos estadísticos puede hacerlo y con cuál no. Y qué
+le pasa al veredicto de Z~1~ del EWMA-t del capítulo (Z~1~ = +0,0974) si se le
+aplica el crítico de la normal o el de la t.
 
 **3.4** Un modelo da Z~1~ = +0,02 y Z~2~ = +0,80. Explique con las fórmulas —no
 con palabras— cómo es posible, y construya un ejemplo numérico pequeño (diez
@@ -209,7 +235,7 @@ supervisor»*. Pegue aquí el prompt exacto y la respuesta completa, sin editarl
 |---|---|
 | **Dónde** está | La línea o el paso concreto |
 | **Qué tipo** de error es | Uno de los siete del capítulo: supuesto no verificado, confusión de medida, fuga de información, convención equivocada, estimador inconsistente, resultado sin incertidumbre, interpretación indebida |
-| **Cuánto cuesta** | Qué decisión cambiaría, y en qué dirección, en pesos de capital |
+| **Cuánto cuesta** | Qué decisión cambiaría, y en qué dirección, en pesos (de capital, si el portafolio fuera de un banco) |
 | **Cómo se arregla** | El cálculo correcto, ejecutado sobre sus datos |
 
 Mire con especial atención cinco cosas, que son los dos R3 del capítulo más lo
@@ -237,25 +263,49 @@ IA en absoluto, escríbalo aquí y firme esa afirmación.
 
 ## Parte 7 · El semáforo, el capital y el informe
 
+El fondo no calcula capital con su modelo interno: una administradora de
+fondos de pensiones mide y reporta el riesgo de mercado con el **modelo
+estándar** (Circular Básica Financiera, 1.1.2.91 a.). Todo capital de esta parte
+es, como en el capítulo, el de un **banco hipotético** con este mismo
+portafolio, bajo el semáforo de la enmienda de Basilea de 1996: zonas por
+número de excepciones, multiplicador de 3 más el recargo de la zona, y capital
+igual al mayor entre el VaR de la víspera y el multiplicador por el promedio de
+60 días, llevado a diez días por √10.
+
 **7.1** Reproduzca el cálculo de la zona semáforo de los cuatro modelos sobre la
 ventana regulatoria —las últimas 250 ruedas— y compruebe que obtiene **7, 4, 2 y
 5** excepciones y un capital de **371 675** millones para el histórico. Reporte
-los cuatro multiplicadores y los cuatro capitales.
+los cuatro multiplicadores y los cuatro capitales. Al lado de cada
+multiplicador de 1996 ponga el del marco vigente (MAR32.9): con 7 excepciones
+son **3,65 contra 1,83**. Diga por qué no basta con cambiar el multiplicador en
+su fórmula para obtener el capital vigente: ¿qué medida escala hoy el
+multiplicador?
 
-**7.2** Repita el cálculo con **su** emisor como única posición del fondo.
+**7.2** Repita 7.1 sin la cotización defectuosa del 19–20 de febrero de 2025.
+Compruebe que las zonas del histórico y del normal **se invierten** —el normal
+cae en amarilla con 7 excepciones y el histórico con 6— y que, aun así, el
+normal **sigue pidiendo menos capital**: 64 995 millones menos. Explique en tres
+líneas por qué la zona y el capital no son lo mismo, y qué parte de la paradoja
+del capítulo —el modelo que peor mide la cola paga menos— decide ese par de
+ruedas y cuál no.
+
+**7.3** Repita el cálculo con **su** emisor como única posición del portafolio.
 Reporte su zona, su multiplicador y su capital, y diga cuál de los cuatro
 emisores saldría más caro y cuál más barato bajo el semáforo. Compare ese orden
 con el orden de los cuatro por Z~1~: si no coinciden, explique por qué.
 
-**7.3** El fondo está en zona amarilla y el área de riesgo propone cambiar al
-modelo paramétrico t, que caería en verde y liberaría 18 617 millones. Escriba el
+**7.4** El banco hipotético está en zona amarilla con el histórico, y su área de
+riesgo propone cambiar al modelo paramétrico t, que caería en verde y liberaría
+18 617 millones bajo el marco de 1996. Escriba el
 **párrafo de la objeción** que usted llevaría al comité, con las cifras que la
 sostienen. Debe caber en seis líneas y no puede usar la palabra
 «agrupamiento» — tiene que explicarla.
 
-**7.4** El comité de riesgos le pidió una nota de **una página**, sin fórmulas y
-sin código, sobre **qué hace el fondo con un modelo que no pasa su propia prueba
-de validación**. Debe contener la recomendación en la primera frase, la evidencia
+**7.5** El comité de riesgos del fondo le pidió una nota de **una página**, sin
+fórmulas y sin código, sobre **qué hace el fondo con un modelo que no pasa su
+propia prueba de validación**. El fondo reporta con el modelo estándar, así que
+lo que está en juego no es su capital regulatorio sino el modelo interno con que
+gestiona y fija sus límites. Debe contener la recomendación en la primera frase, la evidencia
 en cifras que un lector sin estadística pueda seguir, qué se pierde con cada
 alternativa, y —esto es lo que separa una nota defendible de una ingenua— qué
 compromiso con fecha adquiere el área.
@@ -271,11 +321,11 @@ terminada.
 |---|---:|
 | Parte 1: modelo, nivel, ventana y pruebas declarados **antes**; las tres pruebas reproducen las cifras del capítulo y la aditividad comprobada en código | 15 % |
 | Parte 2: backtest completo de la posición propia y lectura del agrupamiento | 15 % |
-| Parte 3: Z₁ y Z₂ reproducidos y valores críticos simulados con semilla declarada | 20 % |
+| Parte 3: Z₁ y Z₂ reproducidos, valores críticos simulados con semilla declarada y su sensibilidad a la distribución leída por estadístico | 20 % |
 | Parte 4: potencia estimada por simulación, curva contra T y respuesta concreta a 4.3 | 20 % |
 | Parte 5: auditoría con los cuatro elementos (dónde, qué tipo, cuánto, cómo se arregla) | 15 % |
 | Parte 6: bitácora completa y honesta | 5 % |
-| Parte 7: semáforo y capital reproducidos, objeción con cifras y nota legible para quien no sabe estadística | 10 % |
+| Parte 7: semáforo y capital del banco hipotético reproducidos, con y sin el par de febrero; objeción con cifras y nota legible para quien no sabe estadística | 10 % |
 
 Se descuenta: estimar el VaR sobre la muestra completa y contar excepciones sobre
 ella; concluir «validado» apoyándose en una sola prueba; aplicar una prueba de
