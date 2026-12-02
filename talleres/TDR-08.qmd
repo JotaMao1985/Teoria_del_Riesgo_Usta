@@ -51,13 +51,28 @@ no al revés.
 
 **Alimentar el programa con escenarios que no ocurrieron.** Simular de una normal
 ajustada a los mismos datos y llamar histórico al resultado no solo subestima la
-cola: bajo una normal, minimizar el CVaR y minimizar la varianza son el mismo
-problema, así que la simulación borra la razón de ser del método.
+cola: bajo una normal el CVaR es −w′μ más un múltiplo fijo de la volatilidad, así
+que a igual retorno minimizarlo es minimizar la varianza, y la simulación borra la
+razón de ser del método.
 
 **No contar cuántos escenarios hay en la cola.** Con α = 99 % y una ventana de 250
 ruedas, la cola son **2,5 escenarios**. Declare el nivel y la ventana **por
 escrito, en la parte 1**, y reporte ese conteo al lado de cada cifra. Se califica
 que estén fijados antes.
+:::
+
+::: {.callout-note}
+## Cuatro ruedas del panel que no son mercado
+
+Una cola son las peores ruedas, y en este panel cuatro de las ruedas extremas no las
+hizo el mercado. Dos son la **cotización defectuosa del 19 y 20 de febrero de
+2025**. Las otras dos son **escisiones que el cierre ajustado no recoge**: el
+**31/03/2022** el Banco de Bogotá cae 31,74 % en logaritmos porque el 25 de marzo
+repartió a sus accionistas el 75 % de su participación en BAC Holding International, y el
+**21/07/2025** Grupo Sura cae 21,50 % en logaritmos por su escisión recíproca con Grupo Argos. En las dos el
+panel registra como caída de precio lo que fue un evento corporativo, y el cierre
+ajustado no lo corrige. Las cuatro están declaradas en `datos/MANIFIESTO.md`, el
+panel no se corrige, y este taller le pide medir qué hace cada una.
 :::
 
 ---
@@ -115,16 +130,29 @@ declarada son 37 849 millones en la convención y **35 982** de verdad.
 **1.2** Verifique la solución como manda el procedimiento: el valor óptimo que
 devuelve el programa y el CVaR recalculado con `cvar()` sobre los pesos que
 entrega tienen que coincidir. Reporte los dos y diga en qué decimal se separan.
+`cvar()` calcula el CVaR como lo define el capítulo, el promedio de los VaR de la
+cola, con la fracción de la última rueda; el promedio de las ruedas que exceden el
+VaR es la convención del capítulo 5, y es otra cifra.
 
 **1.3** Repita 1.1 al **95 %** y al **99 %**. Reporte los tres juegos de pesos y
 diga cuántos escenarios caen en la cola en cada nivel. Al 99 %, compare el CVaR
 de la cartera de mínima varianza con el de la declarada: debe encontrar que la de
 mínima varianza es **peor**, y por **188 millones** con `cvar()` —**86** en la lectura
-exacta—. Explique por qué en dos líneas. El capítulo imprime 187 y 76, y no es que
-alguno de los dos esté mal: su primer bloque evalúa F en el cuantil interpolado, que
-es el «ES exacto» del capítulo 5, y `cvar()` la evalúa en el estadístico de orden. Con
-19,16 ruedas en la cola, ese cambio de estimador mueve la cifra exacta nueve millones
-y la de la convención 0,3; el signo no lo mueve.
+exacta—. El capítulo imprime 187 y 76, y no es que alguno de los dos esté mal: su
+primer bloque evalúa F en el cuantil interpolado, que es el «ES exacto» del capítulo
+5, y `cvar()` la evalúa en el estadístico de orden. Con 19,16 ruedas en la cola, ese
+cambio de estimador mueve la cifra exacta unos nueve millones (85,55 contra 76,31) y la
+de la convención 0,3 (187,57 contra 187,24); el signo no lo mueve.
+
+Lo que sí lo mueve es una rueda, y la pregunta es cuál. Ordene las pérdidas de la
+cartera de mínima varianza y busque la del **31/03/2022**: es su **quinta** peor, con
+un 10,370 % en la convención, y a la declarada le cuesta un 3,477 %, que no llega a su
+cola al 99 %. Quítela del panel y vuelva a medir las dos carteras **con los mismos
+pesos**: la de mínima varianza pasa a tener **2 572 millones menos** de cola que la
+declarada en la convención, y **1 952** en la lectura exacta (el capítulo imprime
+1 960 con su estimador). Explique en dos líneas por qué el resultado se invierte, y
+diga qué fue esa rueda y por qué no es una pérdida del fondo. «Al 99 % la varianza no
+protege la cola» no es la respuesta: aquí la cola la decide una escisión.
 
 **1.4** Con la fórmula de Rockafellar-Uryasev evaluada a mano —sin optimizar—,
 dibuje F(ζ) para la cartera declarada al 97,5 % y búsquele el mínimo sobre cuatro
@@ -143,10 +171,26 @@ los tres, los tres valores se separan en el **sexto decimal** —cuatro centési
 millón sobre el fondo— y ninguna malla uniforme lo va a contener nunca. Diga cuál
 es y por qué.
 
+Reconcilie la respuesta con lo que dice el capítulo: que el mínimo de F **vale** el
+CVaR y **se alcanza** en el VaR. ¿Cuál de los tres puntos es ese VaR, y por qué el
+cuantil interpolado, que también es un VaR, no lo alcanza?
+
 Al reportar el mínimo de una malla escriba **su paso al lado**, que es la
 convención del curso para todo método aproximado —el árbol reporta su amplitud, el
 Montecarlo su error estándar y una malla su paso—. Es lo que separa «el mínimo es
 4,7337 %» de «el mínimo está por debajo de 4,7337 %, con un paso de 0,1724 pp».
+
+**1.6** La cartera de mínima CVaR al 97,5 % tiene **201 millones** menos de cola que
+la de mínima varianza. Antes de atribuírselo al método, compare sus w′μ: **6,78 %**
+anual contra **6,32 %**, y una pérdida media de la cola baja también cuando la media
+sube. Añada al programa una restricción de igualdad —una fila más en `A`, con
+`colMeans(R)` como coeficientes, `"="` y el w′μ de la mínima varianza a la derecha— y
+resuelva otra vez. Con el **mismo w′μ**, optimizar la cola gana **7 millones**, con
+22,37 · 38,06 · 15,11 · 24,46. Así que de los 201, 194 solo se consiguen moviéndose a
+otro w′μ. Separe esos 194 en dos: cuánto es el efecto directo de la media —la
+diferencia de w′μ diario por el fondo— y cuánto es que la cola de una cartera de
+mayor w′μ queda, además, menos lejos de su propia media. Diga después qué rinde,
+frente a las dos, la cartera declarada (**7,69 %**).
 
 ---
 
@@ -180,8 +224,16 @@ respuesta con el conteo de 2.1, no con la intuición.
 
 **2.4** Con su ventana y su nivel, quite del panel el **par del 19 y 20 de febrero
 de 2025** y repita 2.1. Reporte cuánto se mueven el CVaR y los pesos. En el panel
-completo al 99 % ese par vale 3 777 millones de cola; diga si en su ventana pesa
-más o menos, y por qué.
+completo al 99 %, sobre la cartera declarada y con sus pesos fijos, ese par vale
+3 777 millones de cola; diga si en su ventana pesa más o menos, y por qué.
+
+**2.5** Haga lo mismo con las **dos escisiones** del recuadro inicial, las que caigan
+en su ventana: la de Grupo Sura del 21/07/2025 está en las cuatro ventanas posibles,
+y la del Banco de Bogotá del 31/03/2022 solo en las de 1 000 y 1 916 ruedas. Sobre la
+declarada y el panel entero, las dos juntas valen 418 millones al 99 %, casi todos de
+la de Grupo Sura, contra los 3 777 del par. Con las cifras de 2.4 y 2.5 responda: en su ventana, ¿qué anomalía
+mueve más el **CVaR** y cuál mueve más los **pesos**? Si no es la misma, explique por
+qué una rueda puede cambiar mucho la cifra y poco la cartera, o al revés.
 
 ---
 
@@ -196,10 +248,13 @@ el óptimo verdadero y qué tiene eso de peligroso.
 
 **3.2** Reproduzca el error de los **escenarios simulados**: ajuste una normal
 multivariada a los retornos del panel, simule escenarios con semilla declarada y
-resuelva sobre ellos el mismo programa. Compare los pesos con los de la cartera de
-mínima varianza del capítulo 7 —**20,76 · 38,13 · 15,97 · 25,14**— y reporte la
-distancia máxima. Explique por qué esa distancia es pequeña **por una razón
-teórica** y no por casualidad.
+resuelva sobre ellos el mismo programa. Compare los pesos con dos carteras y reporte
+la distancia máxima a cada una: la de mínima varianza del capítulo 7 —**20,76 · 38,13
+· 15,97 · 25,14**— y el mínimo del CVaR bajo esa misma normal, que se resuelve sin
+simular y el capítulo imprime: **20,85 · 37,68 · 15,96 · 25,51**, a 0,45 pp de la
+mínima varianza. Escriba el CVaR de una normal en función de w′μ y de σ, y explique
+con esa expresión dos cosas: por qué la simulación tiene que caer cerca de la mínima
+varianza **por una razón teórica**, y por qué no cae exactamente en ella.
 
 Cuántos escenarios simular no es libre, y conviene saberlo antes de lanzar el
 bloque: el programa crece **una variable y una restricción por escenario**. Con
@@ -207,9 +262,13 @@ cien mil, la matriz del andamio de `lpSolve` —que es densa— pide del orden d
 80 GB solo para su identidad, y R aborta sin llegar al solucionador. En la ruta de
 R simule **10 000**, que se resuelve en unos cuatro segundos; en la de Python,
 `cvxpy` arma la matriz dispersa y los cien mil salen en uno. **Declare cuántos
-usó**, porque la distancia depende de eso y bastante: sobre cuatro semillas, con
-10 000 escenarios queda entre 1 y 3 pp, y con 2 000 se va a entre 4 y 8 pp, que es
-ruido de simulación y no el resultado teórico que la pregunta persigue.
+usó**, porque la distancia depende de eso y bastante. Con `MASS::mvrnorm` y las
+semillas 2026 a 2029, con 10 000 escenarios la distancia al mínimo de la normal queda
+entre 0,9 y 5,5 pp, y con 2 000, entre 3,5 y 8,4: eso es ruido de simulación, y en los
+dos casos es mayor que los 0,45 pp que separan el mínimo de la normal de la mínima
+varianza. Con cien mil, en Python y con semilla 2026, el capítulo obtiene 21,08 ·
+37,57 · 15,98 · 25,36: 0,24 pp del mínimo de la normal y 0,56 de la mínima varianza.
+Diga si con sus escenarios puede distinguir entre las dos carteras de referencia.
 
 **3.3** Con las cifras de 3.2, calcule cuánto subestima la cola la versión
 simulada: el CVaR que reporta contra el CVaR histórico de esa misma cartera.
@@ -227,8 +286,10 @@ estándar al lado no se califica.
 
 ## Parte 4 · Lo que ninguna de las dos formulaciones promete
 
-El capítulo compara las dos fronteras **dentro de la muestra**, que es donde el
-optimizador siempre gana. Esta parte mide qué pasa fuera.
+Dentro de la muestra el optimizador siempre gana. La sección 5 del capítulo mide qué
+pasa fuera, con cuatro particiones y a dos niveles. Haga sus mediciones **antes** de
+mirar esa tabla, compárelas después, y responda lo que el capítulo no pregunta: de
+qué depende el resultado.
 
 **4.1** Parta el panel por la mitad: las **primeras 958 ruedas** para optimizar y
 las **958 siguientes** para medir. Con la primera mitad, calcule tres carteras: la
@@ -242,27 +303,34 @@ orden coincide con el que tenían dentro de la muestra.
 respecto de 4.2, explique con el conteo de escenarios de la cola por qué cambia
 justo ahí — y no lo explique con la frase «sobreajuste» sin decir a qué.
 
-**4.4** Con las cifras de 4.2 y 4.3, responda a la pregunta que el capítulo deja
-abierta: **¿el trabajo adicional de optimizar la cola se paga fuera de la
-muestra?** La respuesta debe contener un número por nivel y una condición: bajo
-qué circunstancias esperaría usted que se pagara.
+**4.4** Con las cifras de 4.2 y 4.3, responda: **¿el trabajo adicional de optimizar
+la cola se paga fuera de la muestra?** La respuesta debe contener un número por nivel
+—cuántos millones de cola cuesta o ahorra la de mínima CVaR frente a la mejor de las
+otras dos— y una condición: bajo qué circunstancias esperaría usted que se pagara.
 
 **4.5** Un último control, que es el que separa una conclusión de una anécdota.
 Antes de repetir nada, compruebe algo: las **primeras 958 ruedas** de 4.1 son
 exactamente **2018–2021** —235 + 236 + 242 + 245—, así que partir el panel por esos
-años no es una partición nueva, es la misma de antes con otro nombre. Las dos que
-sí lo son:
+años no es una partición nueva, es la misma de antes con otro nombre. Las tres que
+sí lo son, y que completan las cuatro del capítulo:
 
 - **La invertida.** Optimice sobre **2022–2025** y mida sobre **2018–2021**, al
   revés que en 4.1.
 - **Los años alternos.** Optimice sobre los **pares** (955 ruedas) y mida sobre los
   **impares** (961).
+- **Los alternos al revés.** Optimice sobre los impares y mida sobre los pares.
 
-Reporte las tres tablas juntas —la de 4.2 y estas dos— y diga si su conclusión de
-4.4 sobrevive a las tres. Fíjese en dos cosas que no son la misma: si sobrevive el
+Reporte las cuatro tablas juntas —la de 4.2 y estas tres— y diga si su conclusión de
+4.4 sobrevive a las cuatro. Fíjese en dos cosas que no son la misma: si sobrevive el
 **orden completo** de las tres carteras, y si sobrevive solo aquello que usted
 afirmó en 4.4. Es probable que una de las dos cambie y la otra no, y distinguirlas
 es el ejercicio. Si su conclusión no sobrevive, esa es la conclusión.
+
+**4.6** La escisión del 31/03/2022 está en la mitad de medir de 4.1, en la de
+optimizar de la invertida y en los años pares. Repita las ocho mediciones —cuatro
+particiones, dos niveles— **sin esa rueda**, y cuente otra vez cuántas gana cada
+cartera. Diga cuántas de las victorias de la declarada eran de la escisión, y si
+sobrevive lo que el capítulo afirma: que la de mínima CVaR no gana ninguna.
 
 ---
 
@@ -320,9 +388,12 @@ tabla.
 
 **7.2** El área de inversiones propone adoptar la optimización CVaR como criterio
 permanente. Escriba el **párrafo de la recomendación** —seis líneas— con las
-cifras de las partes 1, 4 y 7.1. Debe decir qué recomienda, qué le concede al
-argumento contrario y qué condición lo haría cambiar de opinión. No puede usar la
-palabra «coherente» sin explicar qué significa.
+cifras de las partes 1 —con la 1.6—, 4 y 7.1. Debe decir qué recomienda, qué le
+concede al argumento contrario y qué condición lo haría cambiar de opinión, y tiene
+que comparar la de mínima CVaR también contra la cartera **vigente**, no solo contra
+la de mínima varianza. No puede usar la palabra «coherente» sin explicar qué
+significa, ni atribuírsela a una cifra que no la tiene: el CVaR exacto es coherente,
+la convención del capítulo 5 no.
 
 **7.3** El comité pregunta por qué el fondo debería pagar un programa de 1 921
 variables si el de cuatro da casi lo mismo. Responda en **una página**, sin
@@ -345,10 +416,10 @@ terminada.
 
 | Criterio | Peso |
 |---|---:|
-| Parte 1: nivel, ventana y restricciones declarados **antes**; las cifras del capítulo reproducidas, la solución verificada contra el CVaR recalculado y el mínimo de cada malla reportado con su paso | 15 % |
-| Parte 2: cartera con nivel y ventana propios, con el conteo de escenarios de la cola al lado de cada cifra y el efecto del par defectuoso medido | 15 % |
-| Parte 3: los dos errores reproducidos, con la explicación teórica de por qué la versión simulada devuelve la cartera de mínima varianza, y el CVaR simulado con su conteo de escenarios y su error estándar | 15 % |
-| Parte 4: partición honesta, las tres carteras medidas fuera de muestra a dos niveles, y la conclusión contrastada con tres particiones distintas | 25 % |
+| Parte 1: nivel, ventana y restricciones declarados **antes**; las cifras del capítulo reproducidas, la solución verificada contra el CVaR recalculado, el mínimo de cada malla reportado con su paso, la rueda que decide el 99 % identificada y la ganancia separada en cola y retorno | 15 % |
+| Parte 2: cartera con nivel y ventana propios, con el conteo de escenarios de la cola al lado de cada cifra y el efecto del par defectuoso y de las escisiones medido por separado | 15 % |
+| Parte 3: los dos errores reproducidos, con la explicación teórica —el CVaR de una normal— de por qué la versión simulada cae cerca de la mínima varianza y no en ella, y el CVaR simulado con su conteo de escenarios y su error estándar | 15 % |
+| Parte 4: partición honesta, las tres carteras medidas fuera de muestra a dos niveles, la conclusión contrastada con cuatro particiones y el recuento repetido sin la escisión | 25 % |
 | Parte 5: auditoría con los cuatro elementos (dónde, qué tipo, cuánto, cómo se arregla) | 15 % |
 | Parte 6: bitácora completa y honesta | 5 % |
 | Parte 7: tabla de las dos fronteras, recomendación con su condición de cambio y nota legible para quien no sabe estadística | 10 % |
@@ -357,6 +428,9 @@ Se descuenta: fijar la cola antes de optimizar; presentar como histórico un
 resultado obtenido sobre escenarios simulados; reportar un CVaR sin decir sobre
 cuántos escenarios se calculó; reportar el resultado de una simulación o el mínimo
 de una malla sin su incertidumbre al lado —el error estándar, el paso—; concluir
-que una formulación es mejor con una sola partición de la muestra; y elegir el nivel o la ventana después de haber visto los
+que una formulación es mejor con una sola partición de la muestra; atribuirle a la
+medida de riesgo una mejora que es retorno, comparando dos carteras sin hacerlo también
+a igual w′μ; tomar por pérdida de mercado una rueda que el manifiesto declara como
+escisión; y elegir el nivel o la ventana después de haber visto los
 pesos —lo cual, si la parte 1 está bien hecha, queda registrado en el propio
 documento—.
