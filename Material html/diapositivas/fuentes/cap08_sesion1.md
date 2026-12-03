@@ -370,7 +370,7 @@ $$ \begin{aligned} \min_{w,\,\zeta,\,u} \;\; & \zeta + \frac{1}{(1-\alpha)S}\sum
 El objetivo, las restricciones y las cotas son lineales: crece una variable, una fila y una cota por escenario. El tope del 30 % por emisor serían **cuatro cotas** más.
 
 ???
-Esto lo separa del capítulo 7 en algo más que la forma. Rockafellar y Uryasev ya lo resolvían en 1999 con 20 000 escenarios simulados; que el solucionador aguante ese tamaño es otra cosa, y la sección 5 muestra uno que no. Fijarse en lo que falta: no hay restricción de retorno. Este programa busca la cola más pequeña sin fijar cuánto rinde la cartera, y por eso puede bajar la cola subiendo el retorno: la sesión 2 abre con eso.
+Esto lo separa del capítulo 7 en algo más que la forma. Rockafellar y Uryasev ya lo resolvían en 1999 con 20 000 escenarios simulados; que el solucionador aguante ese tamaño es otra cosa, y la sección 5 muestra uno que no. Fijarse en lo que falta: no hay restricción de retorno. Este programa busca la cola más pequeña sin fijar cuánto rinde la cartera, y por eso puede bajar la cola moviéndose a una cartera de otro w′μ: la sesión 2 abre con eso.
 
 ## Tiene 1 921 variables, y 1 916 son andamio
 
@@ -434,7 +434,7 @@ Esta es la única diapositiva de la sesión con R, y está por una razón: el `1
 Con ζ* = 2,7215 %.
 
 ???
-Los pesos son 19,36 · 34,61 · 16,43 · 29,60: baja el Banco de Bogotá del 38,13 % al 34,61 % y sube ISA del 25,14 % al 29,60 %. Ganó cola, pagó 0,07 pp de volatilidad y rinde más que la de mínima varianza: w′μ de 6,78 % contra 6,32 %. Fijarse en esa columna, porque la sesión 2 abre con ella: lo que vale esa mejora en pesos, y cuánto de ella es retorno. Estos CVaR salen del estadístico de orden de la sección 3; a cuatro decimales, el de la declarada coincide con el de la sección 1.
+Los pesos son 19,36 · 34,61 · 16,43 · 29,60: baja el Banco de Bogotá del 38,13 % al 34,61 % y sube ISA del 25,14 % al 29,60 %. Ganó cola, pagó 0,07 pp de volatilidad y tiene más w′μ que la de mínima varianza: 6,78 % contra 6,32 %. Fijarse en esa columna, porque la sesión 2 abre con ella: lo que vale esa mejora en pesos, y cuánto de ella se consigue cambiando de w′μ. Estos CVaR salen del estadístico de orden de la sección 3; a cuatro decimales, el de la declarada coincide con el de la sección 1.
 
 ## ¿Qué hace mal este código? {.pregunta etiqueta="R3 · Audita a la IA"}
 

@@ -5,7 +5,7 @@ agenda: si
 etiqueta: Sesión 2 de 2 · 90 min
 asignatura: Teoría del Riesgo
 subtitulo: ¿Vale la pena? — cuánto gana optimizar la cola sobre este fondo, por qué casi no cambia nada y sobre cuántos datos se apoya
-objetivo: Al salir, usted sabrá cuánto gana de verdad la cartera de mínima CVaR y cuánto de eso es retorno, por qué sobre cuatro acciones casi coincide con la de mínima varianza, cuándo dejaría de coincidir y cuántos escenarios deciden de verdad el número que se lleva al comité.
+objetivo: Al salir, usted sabrá cuánto gana de verdad la cartera de mínima CVaR y cuánto de eso se consigue cambiando de w′μ, por qué sobre cuatro acciones casi coincide con la de mínima varianza, cuándo dejaría de coincidir y cuántos escenarios deciden de verdad el número que se lleva al comité.
 ---
 
 <!--
@@ -69,7 +69,7 @@ CVaR al 97,5 %, en millones sobre los 800 000. Los logarítmicos no agregan en
 ???
 Es la séptima convención del curso, declarada en el capítulo 7. El bloque de la sección 3 imprime las dos columnas al lado. El capítulo conserva la convención, como el resto del curso, y añade la columna exacta, como hicieron el capítulo 1 y el 7. Y la pérdida exacta también es lineal en w, así que el mismo programa la puede minimizar: dos diapositivas más adelante.
 
-## Optimizar la cola gana 201 millones, y casi todo es retorno: a igual w′μ son 7
+## Optimizar la cola gana 201 millones; a igual w′μ, solo 7
 
 ::: tarjetas
 ### En la convención
@@ -77,13 +77,13 @@ Es la séptima convención del curso, declarada en el capítulo 7. El bloque de 
 ### Sobre lo que el fondo cobra
 **147 millones**: un 27 % menos
 ### Con el mismo w′μ
-**7 millones**: lo demás lo pone una cartera que rinde más
+**7 millones**: lo demás solo se consigue con un w′μ más alto
 :::
 
-> La mínima CVaR tiene un w′μ de 6,78 % contra 6,32 %, y una pérdida media de la cola baja también cuando la media sube.
+> La media misma explica unos 15 millones; los otros cerca de 180 son que la cartera de mayor w′μ tiene, además, una cola menos alejada de su media.
 
 ???
-Las tres cifras salen del bloque de la sección 3: «201 millones en la convención, 147 exactos» y, en la línea siguiente, el mismo programa con la restricción de que rinda lo mismo que la mínima varianza, que gana 7. El programa de la sesión 1 no fija el retorno, así que podía bajar la cola subiendo la media, y es lo que hizo. Lo que pagó: 0,07 pp de volatilidad, 24,00 % contra 23,93 %. Y frente a la cartera vigente rinde menos, 6,78 % contra 7,69 %: el R7 del final lo usa. Pedir que anoten las tres: el R7 y el R8 hablan de «201 millones», y se refieren a la convención.
+Las tres cifras salen del bloque de la sección 3: «201 millones en la convención, 147 exactos» y, en la línea siguiente, el mismo programa con la restricción de que rinda lo mismo que la mínima varianza, que gana 7. El programa de la sesión 1 no fija el w′μ, así que podía bajar la cola moviéndose a otro, y es lo que hizo: 6,78 % contra 6,32 %. Pero casi nada de eso es la media misma: subirla resta de la cola su valor diario, el w′μ diario por el fondo, unos 15 millones, que el mismo bloque imprime. Los otros cerca de 180 son la forma de la cola de esa cartera: otro punto de la frontera, que es lo que la sección 4 ve. Lo que pagó: 0,07 pp de volatilidad, 24,00 % contra 23,93 %. Y frente a la cartera vigente rinde menos, 6,78 % contra 7,69 %: el R7 del final lo usa. Pedir que anoten las tres: el R7 y el R8 hablan de «201 millones», y se refieren a la convención.
 
 ## Decidir con la convención cuesta 49 millones; reportar con ella se equivoca en 1 783 {.idea}
 
@@ -347,7 +347,7 @@ El área de inversiones propone adoptar la optimización CVaR como criterio perm
 ### ¿Medir la cola?
 Sí: el ES exacto es coherente y medirlo cuesta ordenar una serie. Basilea lo exige a los bancos con modelos internos, no al fondo.
 ### ¿Optimizarla con estas cuatro acciones?
-No compensa: 201 millones en la convención, casi todos retorno, sobre 47,9 ruedas y sin ganar fuera de la muestra.
+No compensa: 201 millones, 7 a igual w′μ, sobre 47,9 ruedas y sin ganar fuera de la muestra.
 ### ¿Tener el programa escrito?
 Sí, y es la que importa: el día que entre una opción vendida, la varianza no describirá esos pagos.
 :::
@@ -366,7 +366,7 @@ Es el cierre de la solución del R8. El capítulo 12 trae uno de esos activos: u
 
 ## Lo que se llevan hoy {.cierre}
 
-- Lo que gana optimizar la cola es casi todo retorno: 201 millones en la convención, **7** a igual w′μ, y ninguna partición ganada fuera de la muestra
+- Lo que gana optimizar la cola se consigue casi todo cambiando de w′μ: 201 millones en la convención, **7** a igual w′μ, y ninguna partición ganada fuera de la muestra
 - Una cifra de los escenarios no es dinero: decidir con la convención cuesta 49 millones, y reportar con ella se equivoca en 1 783
 - Sobre cuatro acciones las dos fronteras casi coinciden: «no hace falta aquí» no es «no hace falta», y con pagos asimétricos dejan de coincidir
 - Toda cifra de cola va con su conteo: 47,9 ruedas, o 2,5 con 250 ruedas al 99 %
