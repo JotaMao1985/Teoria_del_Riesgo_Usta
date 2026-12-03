@@ -51,7 +51,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
   **+6 pb leída efectiva contra +89 continua**, con la mediana de las TIR del día. Con la última operación o ponderando
   por nominal, de −8 a +6 contra +76 a +89: la convención resiste cualquier agregación, la cifra suelta no. El «+6» y los
   50 pb de RMSE hasta diez años los hace el TES de 2026, que se negoció **una sola vez** (+130 pb); sin él, −2 y 31. **El
-  taller 9 sigue pidiendo el contraste de septiembre.**
+  taller 9 se alineó el mismo día**: pide el contraste de diciembre y, aparte, repetirlo con la última operación y con la TIR ponderada por nominal.
 - **Arango, Melo y Vásquez (2002) no es «el documento con que el Banco fundó su metodología».** Es un *Borrador de
   Economía* cuyas opiniones son «de responsabilidad exclusiva de los autores». Su **método de estimación** descuenta en
   continua (A.1.2.3, p. 26), pero su sección 2 escribe la spot de un cero «compuesta anualmente», y estima los cuatro
