@@ -353,3 +353,8 @@ normal sin simular), que hacen que toda cifra de la prosa la imprima un bloque. 
 - Las dos de estados dejaron 30 frases por reescribir, y se reescribieron: las 315 afirmaciones de la línea base quedan en estado final (299 resueltas, 16 eliminadas), y las 16 citadas se enlazan a la nota de cita que las cubre (el registro `08.yaml` pasa a 36 filas).
 - Las simulaciones del R3 de la sección 5 siguen sin imprimirse en ningún bloque, porque dependen de la semilla, y el
   recuadro de cierre lo dice.
+
+**Corrección posterior (2026-12-02).** «La ganancia es casi toda retorno» era impreciso. A igual w′μ son 7 millones y
+el resto solo se consigue cambiando de w′μ, pero el efecto directo de la media son unos 15; los otros cerca de 180 son la
+forma de la cola de la cartera de mayor w′μ. Se corrigieron la prosa de la sección 3, el R7, el acta y los comentarios de
+los dos bloques, que imprimen ahora los 15. Lo encontró la auditoría de la alineación del taller 8 (`f78de39`).

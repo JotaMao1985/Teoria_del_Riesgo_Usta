@@ -3445,8 +3445,8 @@ print(f"lo que gana optimizar la cola frente a optimizar la varianza: "
       f"{(cvar(wg, alfa)-cvar(wc, alfa))/100*W:,.0f} millones")
 #> lo que gana optimizar la cola frente a optimizar la varianza: 201 millones
 
-# Casi toda esa ganancia es retorno: la minima CVaR tiene mas w'mu que la de minima
-# varianza. Con el mismo w'mu, el programa le saca a la cola esto:
+# Casi toda esa ganancia se consigue cambiando de w'mu: la minima CVaR tiene mas w'mu
+# que la de minima varianza. Con el mismo w'mu, el programa le saca a la cola esto:
 wm_ = cp.Variable(4)
 zm_ = cp.Variable()
 um_ = cp.Variable(S)
@@ -3457,6 +3457,9 @@ wm = np.maximum(np.array(wm_.value).ravel(), 0)
 print(f"con el mismo w'mu que la minima varianza ({wg @ mu * 100:.2f} %), optimizar la cola gana "
       f"{(cvar(wg, alfa)-cvar(wm, alfa))/100*W:,.0f} millones")
 #> con el mismo w'mu que la minima varianza (6.32 %), optimizar la cola gana 7 millones
+# Y de lo demas, la media sola explica poco: una rueda media mejor resta su w'mu diario
+print(f"efecto directo de la media (w'mu diario por el fondo): {(wc - wg) @ mu / 252 * W:,.0f} millones")
+#> efecto directo de la media (w'mu diario por el fondo): 15 millones
 
 # El R3 de esta seccion: fijar la cola de la declarada y optimizar sobre esos dias
 L0 = -(R @ w0)
@@ -3565,13 +3568,17 @@ cat(sprintf("lo que gana optimizar la cola frente a optimizar la varianza: %s mi
             mil((cvar(wg, alfa) - cvar(wc, alfa)) / 100 * W)))
 #> lo que gana optimizar la cola frente a optimizar la varianza: 201 millones
 
-# Casi toda esa ganancia es retorno: la minima CVaR tiene mas w'mu que la de minima
-# varianza. Con el mismo w'mu, el programa le saca a la cola esto:
+# Casi toda esa ganancia se consigue cambiando de w'mu: la minima CVaR tiene mas w'mu
+# que la de minima varianza. Con el mismo w'mu, el programa le saca a la cola esto:
 Am <- rbind(A, c(mu, rep(0, 2 + S)))
 wm <- lp("min", obj, Am, c(rep(">=", S), "=", "="), c(rep(0, S), 1, sum(wg * mu)))$solution[1:4]
 cat(sprintf("con el mismo w'mu que la minima varianza (%.2f %%), optimizar la cola gana %s millones\\n",
             sum(wg * mu) * 100, mil((cvar(wg, alfa) - cvar(wm, alfa)) / 100 * W)))
 #> con el mismo w'mu que la minima varianza (6.32 %), optimizar la cola gana 7 millones
+# Y de lo demas, la media sola explica poco: una rueda media mejor resta su w'mu diario
+cat(sprintf("efecto directo de la media (w'mu diario por el fondo): %s millones\\n",
+            mil(sum((wc - wg) * mu) / 252 * W)))
+#> efecto directo de la media (w'mu diario por el fondo): 15 millones
 
 # El R3 de esta seccion: fijar la cola de la declarada y optimizar sobre esos dias
 L0 <- as.vector(-(R %*% w0))
@@ -4686,12 +4693,15 @@ F(15000); F(26000); F(48000); F(60000)`,
                     </p>
                     <p>
                         Pero esa permuta no es lo que parece. La de mínima CVaR tiene un w′μ de 6,78 %
-                        contra el 6,32 % de la de mínima varianza, y una pérdida media de la cola baja
-                        también cuando la media sube. El bloque lo separa: con el <strong>mismo
-                        w′μ</strong> que la de mínima varianza, optimizar la cola gana{' '}
-                        <strong>7 millones</strong>. Casi todo lo que el programa encontró es una cartera
-                        que rinde algo más con casi la misma dispersión, y eso mismo es lo que la sección
-                        4 ve en las dos fronteras. Si compensa, y si aguanta fuera de la muestra, es la
+                        contra el 6,32 % de la de mínima varianza, y el bloque separa lo que eso pesa:
+                        con el <strong>mismo w′μ</strong> que la de mínima varianza, optimizar la cola
+                        gana <strong>7 millones</strong>. Lo demás solo se consigue cambiando de w′μ, pero
+                        casi nada de eso es la media misma: subirla resta de la cola su valor diario, unos 15
+                        millones. Los otros cerca de 180 son que la cartera de mayor w′μ que encontró el
+                        programa tiene, además, una cola menos alejada de su media. Casi todo lo que el
+                        programa encontró es, entonces, otro punto de la frontera, una cartera que rinde
+                        algo más con casi la misma dispersión, y eso mismo es lo que la sección 4 ve en
+                        las dos fronteras. Si compensa, y si aguanta fuera de la muestra, es la
                         pregunta de la sección 5.
                     </p>
 
@@ -5214,7 +5224,7 @@ lp("min", obj, A, c(rep(">=", S), "=", "="),
                                     <strong>Segunda: ¿compensa OPTIMIZAR la cola sobre estos cuatro
                                     activos?</strong> Con las cifras de este capítulo, la mejora es de 201
                                     millones al 97,5 % en la convención —147 con retornos simples, y casi
-                                    toda retorno: a igual w′μ son 7—, y el precio son 0,07 pp de
+                                    toda se consigue cambiando de w′μ: a igual w′μ son 7—, y el precio son 0,07 pp de
                                     volatilidad adicional y un estimador que se apoya en 47,9 ruedas. Al
                                     99 % la cifra crece, pero la deciden 19,2 ruedas, y fuera de la
                                     muestra la de mínima CVaR no gana en ninguna de las ocho particiones. Sobre una cartera de cuatro acciones colombianas
@@ -5397,8 +5407,9 @@ lp("min", obj, A, c(rep(">=", S), "=", "="),
                                 34 870 millones contra los 35 982 de la cartera vigente, medidas sobre lo que
                                 el fondo cobra —en la convención w′r del curso serían 36 652 y 37 849—.{' '}
                                 <strong>Cuánto es eso</strong>: 1 112 millones frente a la cartera vigente,
-                                el 0,14 % del fondo. Frente a la de mínima varianza son 147, y casi todo es
-                                retorno: a igual w′μ la mejora es de 7 millones en la convención. Conviene
+                                el 0,14 % del fondo. Frente a la de mínima varianza son 147, y casi todo se
+                                consigue con un w′μ más alto: a igual w′μ la mejora es de 7 millones en la
+                                convención. Conviene
                                 decirlo en esos términos y no solo en pesos.
                             </p>
                             <p>
