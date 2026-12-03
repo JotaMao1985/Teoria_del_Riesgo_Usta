@@ -3500,6 +3500,13 @@ L250 = L[-250:]
 v250 = np.quantile(L250, 0.975)
 print(f"ultimas 250 ruedas   ES 97,5 % {L250[L250 > v250].mean():.3f} %   ruedas en la cola {(L250 > v250).sum()}")
 #> ultimas 250 ruedas   ES 97,5 % 5.178 %   ruedas en la cola 7
+# Una de esas siete es la escision de Grupo Sura (21/07/2025, capitulo 8). Con esa rueda en cero:
+x = np.log(precios[acciones]).diff().dropna()
+x.loc["2025-07-21", "GRUPOSURA.CL"] = 0
+Ls = -(x.values @ w)[-250:] * 100
+vs = np.quantile(Ls, 0.975)
+print(f"sin la escision      ES 97,5 % {Ls[Ls > vs].mean():.3f} %")
+#> sin la escision      ES 97,5 % 4.819 %
 
 # La septima convencion: w'r por 800 000 no es dinero de nadie. El fondo que
 # rebalancea cada rueda pierde -(w' (e^r - 1)): la columna exacta, al lado.
@@ -3600,6 +3607,13 @@ v250 <- quantile(L250, 0.975, names = FALSE)
 cat(sprintf("ultimas 250 ruedas   ES 97,5 %% %.3f %%   ruedas en la cola %d\\n",
             mean(L250[L250 > v250]), sum(L250 > v250)))
 #> ultimas 250 ruedas   ES 97,5 % 5.178 %   ruedas en la cola 7
+# Una de esas siete es la escision de Grupo Sura (21/07/2025, capitulo 8). Con esa rueda en cero:
+x <- diff(log(as.matrix(precios[, acciones])))
+x[precios$fecha[-1] == "2025-07-21", "GRUPOSURA.CL"] <- 0
+Ls <- tail(-as.vector(x %*% w) * 100, 250)
+vs <- quantile(Ls, 0.975, names = FALSE)
+cat(sprintf("sin la escision      ES 97,5 %% %.3f %%\\n", mean(Ls[Ls > vs])))
+#> sin la escision      ES 97,5 % 4.819 %
 
 # La septima convencion: w'r por 800 000 no es dinero de nadie. El fondo que
 # rebalancea cada rueda pierde -(w' (e^r - 1)): la columna exacta, al lado.
@@ -4818,7 +4832,7 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                         filas={[
                             { celdas: ['Paramétrico normal', { v: '3,655', lee: 'Con la normal el ES apenas se despega del VaR: 3,655 contra 3,059 al mismo nivel. Es la aritmética de una cola liviana, no una lectura prudente de los datos. Sobre este portafolio subestima el ES histórico en un 23 %.' }, '4,171', 'Rendimientos normales; μ y σ estables'] },
                             { celdas: ['Paramétrico t (4,23 gl)', { v: '4,382', lee: 'Un solo parámetro leído de la curtosis muestral recupera la mayor parte de la distancia: al 97,5 % queda a 0,345 puntos del histórico, donde la normal quedaba a 1,072. Al 99 % la distancia vuelve a abrirse, 5,683 contra 6,599.' }, '5,683', 'Rendimientos t simétricos; ν del método de los momentos'] },
-                            { celdas: ['Histórico', { v: '4,727', lee: 'La media de las 48 ruedas que superan el corte. No supone forma alguna y por eso hereda entera la sensibilidad a la ventana: con las últimas 250 ruedas el mismo cálculo da 5,178 % apoyado en siete observaciones.' }, '6,599', 'El pasado reciente representa el mañana'] },
+                            { celdas: ['Histórico', { v: '4,727', lee: 'La media de las 48 ruedas que superan el corte. No supone forma alguna y por eso hereda entera la sensibilidad a la ventana: con las últimas 250 ruedas el mismo cálculo da 5,178 % apoyado en siete observaciones, y una de ellas es la escisión de Grupo Sura (rueda del 21/07/2025), que el cierre ajustado registra como pérdida (capítulo 8): sin ella, 4,819 %.' }, '6,599', 'El pasado reciente representa el mañana'] },
                             { celdas: ['Montecarlo t (4,23 gl)', { v: '4,36 / 4,40', lee: 'Dos cifras porque son dos generadores de números aleatorios, igual que en la sección 4 del capítulo 4. Convergen al paramétrico t, que es la distribución que se les pidió simular. Lo que aporta el bloque no es la cifra: es su error estándar.' }, '—', 'Innovaciones t multivariantes con la misma Σ'] },
                         ]}
                         nota="Para pasar a millones se multiplica por 800 000, que es la séptima convención: el ES histórico al 97,5 % son 37 820 millones y al 99 %, 52 792. El fondo rebalanceado da 35 954 y 49 654. Todas las cifras salen de los bloques ejecutados de este capítulo."

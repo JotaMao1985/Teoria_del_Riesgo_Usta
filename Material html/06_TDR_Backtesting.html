@@ -3779,6 +3779,13 @@ print("sin el par de febrero:")
 zona_y_sobrecosto(L[~fuera])
 #>    historico  N = 6   amarilla  m = 3.50   capital  306,806   sobrecosto  43,829
 #>    normal     N = 7   amarilla  m = 3.65   capital  241,811   sobrecosto  43,062
+x = ret.copy()                                    # la escision de Grupo Sura (capitulo 8), en cero
+x.loc["2025-07-21", "GRUPOSURA.CL"] = 0
+print("sin la escision de Grupo Sura del 21/07/2025:")
+#> sin la escision de Grupo Sura del 21/07/2025:
+zona_y_sobrecosto(-(x.values @ w) * 100)
+#>    historico  N = 6   amarilla  m = 3.50   capital  306,806   sobrecosto  43,829
+#>    normal     N = 3   verde     m = 3.00   capital  302,736   sobrecosto       0
 
 # Y en pesos todo es la convencion w'r. Sobre la perdida del fondo que
 # rebalancea cada rueda, -(w' (e^r - 1)), el VaR historico da:
@@ -3912,6 +3919,13 @@ cat("sin el par de febrero:\\n")
 zona_y_sobrecosto(L[!fuera])
 #>    historico  N = 6   amarilla  m = 3.50   capital  306,806   sobrecosto  43,829
 #>    normal     N = 7   amarilla  m = 3.65   capital  241,811   sobrecosto  43,062
+x <- diff(log(as.matrix(precios[, acciones])))  # la escision de Grupo Sura (capitulo 8), en cero
+x[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0
+cat("sin la escision de Grupo Sura del 21/07/2025:\\n")
+#> sin la escision de Grupo Sura del 21/07/2025:
+zona_y_sobrecosto(-as.vector(x %*% w) * 100)
+#>    historico  N = 6   amarilla  m = 3.50   capital  306,806   sobrecosto  43,829
+#>    normal     N = 3   verde     m = 3.00   capital  302,736   sobrecosto       0
 
 # Y en pesos todo es la convencion w'r. Sobre la perdida del fondo que
 # rebalancea cada rueda, -(w' (e^r - 1)), el VaR historico da:
@@ -3970,31 +3984,45 @@ for i in exc:
 #> 2025-12-03      4.218 %   3.919 %   +0.299   7.554 %   0.56   +0.22 %      2,390
 print(f"excepciones {len(exc)} de 250   perdida agregada del exceso "
       f"{(Lt[exc]-var[exc]).sum()/100*W:,.0f} millones")
-
 #> excepciones 7 de 250   perdida agregada del exceso 133,410 millones
-# Una de las filas no es un fallo del modelo. El 19 de febrero de 2025 los
+
+# Dos de las filas no son un fallo del modelo. El 19 de febrero de 2025 los
 # cuatro emisores caen y el ETF que los replica sube: es la cotizacion
 # defectuosa que el manifiesto de datos declara y el capitulo 4 diagnostica.
+# El 21 de julio de 2025 cae solo Grupo Sura: es su escision con Grupo Argos,
+# que el cierre ajustado registra como perdida (capitulo 8).
 malo = ft[exc] == pd.Timestamp("2025-02-19")
 if malo.any():
     i = exc[malo][0]
     print(f"la rueda {ft[i].date()}: el portafolio pierde {Lt[i]:.2f} % y el ETF que lo "
           f"replica gana {ixt[i]:.2f} %, asi que la caida no fue del mercado")
 #> la rueda 2025-02-19: el portafolio pierde 13.17 % y el ETF que lo replica gana 1.54 %, asi que la caida no fue del mercado
+i = exc[ft[exc] == pd.Timestamp("2025-07-21")][0]
+print(f"la rueda {ft[i].date()}: el portafolio pierde {Lt[i]:.2f} %, el ETF {ixt[i]:.2f} % y Grupo Sura "
+      f"{ret['GRUPOSURA.CL'].iloc[VENT + i] * 100:.2f} % en logaritmos, por su escision")
+#> la rueda 2025-07-21: el portafolio pierde 5.13 %, el ETF -0.74 % y Grupo Sura -21.50 % en logaritmos, por su escision
 
 def kupiec(N, T, p=0.01):
     pi = N / T
     lr = -2*((T-N)*np.log(1-p) + N*np.log(p) - (T-N)*np.log(1-pi) - N*np.log(pi))
     return lr, 1 - chi2.cdf(lr, 1)
 
-Ntot = int((Lt > var).sum())
-for etiqueta, N, TT in (("con todas las ruedas", Ntot, T),
-                        ("sin el par defectuoso de febrero de 2025", Ntot - 1, T - 2)):
+# Cada anomalia fuera de la prueba: sus excepciones y sus ruedas.
+anom = {"sin el par defectuoso de febrero de 2025": ["2025-02-19", "2025-02-20"],
+        "sin la escision de Bogota (31/03/2022)": ["2022-03-31"],
+        "sin la escision de Sura (21/07/2025)": ["2025-07-21"]}
+anom["sin las tres anomalias"] = sum(anom.values(), [])
+for etiqueta, dias in [("con todas las ruedas", [])] + list(anom.items()):
+    dentro = ~ft.isin(pd.to_datetime(dias))
+    N, TT = int((Lt > var)[dentro].sum()), int(dentro.sum())
     lr, p = kupiec(N, TT)
     print(f"Kupiec {etiqueta:<40} N = {N}   LR_uc = {lr:.4f}   p = {p:.4f}   "
           f"{'RECHAZA' if p < 0.05 else 'no rechaza'}")
 #> Kupiec con todas las ruedas                     N = 26   LR_uc = 4.5175   p = 0.0336   RECHAZA
-#> Kupiec sin el par defectuoso de febrero de 2025 N = 25   LR_uc = 3.6758   p = 0.0552   no rechaza`,
+#> Kupiec sin el par defectuoso de febrero de 2025 N = 25   LR_uc = 3.6758   p = 0.0552   no rechaza
+#> Kupiec sin la escision de Bogota (31/03/2022)   N = 25   LR_uc = 3.6657   p = 0.0555   no rechaza
+#> Kupiec sin la escision de Sura (21/07/2025)     N = 25   LR_uc = 3.6657   p = 0.0555   no rechaza
+#> Kupiec sin las tres anomalias                   N = 23   LR_uc = 2.2096   p = 0.1372   no rechaza`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w <- c(0.30, 0.20, 0.25, 0.25)
@@ -4029,6 +4057,7 @@ for (i in exc) {
   cat(sprintf("%-12s%9.3f %%%8.3f %%%+9.3f%8.3f %%%7.2f%+8.2f %%%11s\\n", ft[i], Lt[i],
               var[i], Lt[i] - var[i], es[i], Lt[i] / es[i], ixt[i],
               mil((Lt[i] - var[i]) / 100 * W)))
+}
 #> 2025-02-19     13.167 %   2.261 %  +10.906   2.293 %   5.74   +1.54 %     87,245
 #> 2025-03-03      2.619 %   2.288 %   +0.330   5.922 %   0.44   -0.57 %      2,643
 #> 2025-04-04      3.173 %   2.300 %   +0.873   6.029 %   0.53   -2.42 %      6,985
@@ -4036,21 +4065,26 @@ for (i in exc) {
 #> 2025-04-10      3.453 %   2.901 %   +0.551   6.902 %   0.50   -2.35 %      4,411
 #> 2025-07-21      5.130 %   3.316 %   +1.814   6.995 %   0.73   -0.74 %     14,513
 #> 2025-12-03      4.218 %   3.919 %   +0.299   7.554 %   0.56   +0.22 %      2,390
-}
 cat(sprintf("excepciones %d de 250   perdida agregada del exceso %s millones\\n",
             length(exc), mil(sum(Lt[exc] - var[exc]) / 100 * W)))
 #> excepciones 7 de 250   perdida agregada del exceso 133,410 millones
 
-# Una de las filas no es un fallo del modelo. El 19 de febrero de 2025 los
+# Dos de las filas no son un fallo del modelo. El 19 de febrero de 2025 los
 # cuatro emisores caen y el ETF que los replica sube: es la cotizacion
 # defectuosa que el manifiesto de datos declara y el capitulo 4 diagnostica.
+# El 21 de julio de 2025 cae solo Grupo Sura: es su escision con Grupo Argos,
+# que el cierre ajustado registra como perdida (capitulo 8).
 malo <- exc[ft[exc] == "2025-02-19"]
 if (length(malo)) {
   i <- malo[1]
   cat(sprintf("la rueda %s: el portafolio pierde %.2f %% y el ETF que lo replica gana %.2f %%, asi que la caida no fue del mercado\\n",
               ft[i], Lt[i], ixt[i]))
-#> la rueda 2025-02-19: el portafolio pierde 13.17 % y el ETF que lo replica gana 1.54 %, asi que la caida no fue del mercado
 }
+#> la rueda 2025-02-19: el portafolio pierde 13.17 % y el ETF que lo replica gana 1.54 %, asi que la caida no fue del mercado
+i <- exc[ft[exc] == "2025-07-21"][1]
+cat(sprintf("la rueda %s: el portafolio pierde %.2f %%, el ETF %.2f %% y Grupo Sura %.2f %% en logaritmos, por su escision\\n",
+            ft[i], Lt[i], ixt[i], diff(log(precios$GRUPOSURA.CL))[VENT + i] * 100))
+#> la rueda 2025-07-21: el portafolio pierde 5.13 %, el ETF -0.74 % y Grupo Sura -21.50 % en logaritmos, por su escision
 
 kupiec <- function(N, T, p = 0.01) {
   pi <- N / T
@@ -4058,16 +4092,24 @@ kupiec <- function(N, T, p = 0.01) {
   c(lr = lr, p = 1 - pchisq(lr, 1))
 }
 
-Ntot <- sum(Lt > var)
-casos <- list(list("con todas las ruedas", Ntot, T),
-              list("sin el par defectuoso de febrero de 2025", Ntot - 1, T - 2))
-for (cs in casos) {
-  k <- kupiec(cs[[2]], cs[[3]])
+# Cada anomalia fuera de la prueba: sus excepciones y sus ruedas.
+anom <- list("sin el par defectuoso de febrero de 2025" = c("2025-02-19", "2025-02-20"),
+             "sin la escision de Bogota (31/03/2022)" = "2022-03-31",
+             "sin la escision de Sura (21/07/2025)" = "2025-07-21")
+anom[["sin las tres anomalias"]] <- unlist(anom, use.names = FALSE)
+casos <- c(list("con todas las ruedas" = character(0)), anom)
+for (et in names(casos)) {
+  dentro <- !(ft %in% casos[[et]])
+  N <- sum((Lt > var)[dentro])
+  k <- kupiec(N, sum(dentro))
   cat(sprintf("Kupiec %-40s N = %d   LR_uc = %.4f   p = %.4f   %s\\n",
-              cs[[1]], cs[[2]], k["lr"], k["p"], if (k["p"] < 0.05) "RECHAZA" else "no rechaza"))
+              et, N, k["lr"], k["p"], if (k["p"] < 0.05) "RECHAZA" else "no rechaza"))
+}
 #> Kupiec con todas las ruedas                     N = 26   LR_uc = 4.5175   p = 0.0336   RECHAZA
 #> Kupiec sin el par defectuoso de febrero de 2025 N = 25   LR_uc = 3.6758   p = 0.0552   no rechaza
-}`,
+#> Kupiec sin la escision de Bogota (31/03/2022)   N = 25   LR_uc = 3.6657   p = 0.0555   no rechaza
+#> Kupiec sin la escision de Sura (21/07/2025)     N = 25   LR_uc = 3.6657   p = 0.0555   no rechaza
+#> Kupiec sin las tres anomalias                   N = 23   LR_uc = 2.2096   p = 0.1372   no rechaza`,
         };
 
         const EJ_REMEDIO = {
@@ -4883,7 +4925,7 @@ pi <- N / T
                         subtitulo="1 666 ruedas de prueba · VaR al 99 % · ventana de estimación de 250"
                         columnas={['Modelo', 'N', 'p de Kupiec', 'p de independencia', 'p conjunta']}
                         filas={[
-                            { celdas: ['Histórico 250', '26', { v: '0,0336', lee: 'Rechaza por poco. Nueve excepciones de más en siete años bastan para descartar la tasa del 1 %, pero la p está lo bastante cerca del umbral como para que una sola rueda la cruce: quitando el par defectuoso de febrero de 2025 sube a 0,0552 y deja de rechazar, y medida sobre el fondo rebalanceado en vez de la convención w′r, a 0,0559.' }, { v: '0,0000', lee: 'Rechaza sin ambigüedad. LR_ind = 17,6911 contra un valor crítico de 3,8415. Tras una excepción, la probabilidad de otra al día siguiente pasa del 1,28 % al 19,23 %.' }, '0,0000'] },
+                            { celdas: ['Histórico 250', '26', { v: '0,0336', lee: 'Rechaza por poco. Nueve excepciones de más en siete años bastan para descartar la tasa del 1 %, pero la p está lo bastante cerca del umbral como para que una sola rueda la cruce: quitando el par defectuoso de febrero de 2025 sube a 0,0552 y deja de rechazar; sacando cualquiera de las dos escisiones del panel (capítulo 8), a 0,0555; y medida sobre el fondo rebalanceado en vez de la convención w′r, a 0,0559.' }, { v: '0,0000', lee: 'Rechaza sin ambigüedad. LR_ind = 17,6911 contra un valor crítico de 3,8415. Tras una excepción, la probabilidad de otra al día siguiente pasa del 1,28 % al 19,23 %.' }, '0,0000'] },
                             { celdas: ['Paramétrico normal', '26', { v: '0,0336', lee: 'Exactamente el mismo valor que el histórico, porque los dos fallan 26 veces. Y la misma matriz de transición (1618, 21, 21, 5), porque los tres días que cada uno tiene de propio son excepciones aisladas: es una coincidencia de este panel. Son dos modelos distintos que Kupiec y Christoffersen no pueden distinguir.' }, '0,0000', '0,0000'] },
                             { celdas: ['Paramétrico t (4,23 gl)', '21', { v: '0,3044', lee: 'Pasa con holgura. Es el único de los cuatro que Kupiec no rechaza, y es también el que peor agrupa: quien se detenga en esta columna adopta el modelo con las excepciones más apiladas de los cuatro. Con ν reestimado en cada ventana sigue pasando (p = 0,1399). Es el R3 de esta sección.' }, { v: '0,0000', lee: 'El peor de los cuatro: LR_ind = 22,2724, π₁₁ = 23,81 % contra π₀₁ = 0,97 %. Tras una excepción, la siguiente es 24,5 veces más probable.' }, '0,0000'] },
                             { celdas: ['EWMA (λ = 0,94)', '32', { v: '0,0008', lee: 'El que peor cuenta: 32 excepciones donde se esperaban 16,7.' }, { v: '0,0237', lee: 'Y a la vez el que mejor reparte: LR_ind = 5,1139, 3,5 veces menor que el del histórico. Es la contrapartida de reaccionar rápido, y es la pista de la sección 7.' }, '0,0003'] },
@@ -5283,7 +5325,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         k="bcbs1996backtesting"
                         loc="secs. I a III, pp. 1–11, y cuadro 2"
                         exige="Que el banco autorizado a usar modelos internos compare su VaR al 99 % a un día con el resultado de cada día de los últimos doce meses, unas 250 ruedas —el Comité urge a usar el efectivo y el hipotético—, con un recuento formal cada trimestre, y que el supervisor clasifique el resultado en tres zonas por número de excepciones: verde de 0 a 4, amarilla de 5 a 9 y roja de 10 en adelante. En la amarilla el aumento presunto del factor de multiplicación va de 0,40 a 0,85, tramo por tramo, y en la roja es de 1,00."
-                        enElCapitulo="El bloque de esta sección calcula la zona y el capital que esa tabla le pondría a un banco con los cuatro modelos, sobre la ventana regulatoria del panel —las 250 ruedas de diciembre de 2024 a diciembre de 2025—, y encuentra un resultado que la tabla no previó: el modelo con el peor Z₁ de los cuatro cae en zona verde y paga 61 823 millones MENOS que el que mejor mide la cola. Sin la cotización defectuosa de febrero de 2025 las zonas se invierten, pero el normal sigue pidiendo menos capital, porque su VaR medio es más bajo. El fondo no paga nada de esto: mide con el modelo estándar, que es la sección 6."
+                        enElCapitulo="El bloque de esta sección calcula la zona y el capital que esa tabla le pondría a un banco con los cuatro modelos, sobre la ventana regulatoria del panel —las 250 ruedas de diciembre de 2024 a diciembre de 2025—, y encuentra un resultado que la tabla no previó: el modelo con el peor Z₁ de los cuatro cae en zona verde y paga 61 823 millones MENOS que el que mejor mide la cola. Sin la cotización defectuosa de febrero de 2025 las zonas se invierten, pero el normal sigue pidiendo menos capital, porque su VaR medio es más bajo. Con la escisión de Grupo Sura (rueda del 21/07/2025, capítulo 8) en cero, las zonas se quedan y la diferencia cae a 4 070 millones. El fondo no paga nada de esto: mide con el modelo estándar, que es la sección 6."
                     />
 
                     <h3>De las excepciones al capital</h3>
@@ -5399,7 +5441,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                             pregunta="Sobre la ventana regulatoria del panel, el VaR histórico cae en zona amarilla con 7 excepciones y paga 371 675 millones de capital; el paramétrico normal cae en verde con 4 y paga 309 852. Pero el normal tiene un Z₁ de +0,6107 contra +0,2487 del histórico. ¿Cómo se lee esto?"
                             opciones={[
                                 { texto: 'Como una inconsistencia de las cifras: si el normal mide peor la cola, su VaR tiene que ser menor y por tanto debería tener más excepciones, no menos.', correcta: false },
-                                { texto: 'Como una consecuencia directa del diseño del semáforo, que se limita a contar excepciones en un año y por eso es ciego a su magnitud.', correcta: true, justificacion: 'Los 61 823 millones son la diferencia entre 371 675 y 309 852, y son 66 189 de recargo menos 4 366 que el normal pide de más por su VaR medio. Sin la cotización defectuosa de febrero de 2025 las zonas se invierten —el normal cae en amarilla con 7 excepciones y el histórico con 6— y aun así el normal pide 64 995 millones menos, porque su VaR es más bajo. Sobre las 1 666 ruedas, las excepciones del normal se quedan 2,5 veces más cortas en la cola que las del histórico. No es una inconsistencia de las cifras sino el diseño del semáforo, que no premia medir bien: premia romperse pocas veces, y las dos cosas se pueden separar — una lógica parecida a la del paso al ES del capítulo 5, que mira el tamaño de la pérdida además de su frecuencia—.' },
+                                { texto: 'Como una consecuencia directa del diseño del semáforo, que se limita a contar excepciones en un año y por eso es ciego a su magnitud.', correcta: true, justificacion: 'Los 61 823 millones son la diferencia entre 371 675 y 309 852, y son 66 189 de recargo menos 4 366 que el normal pide de más por su VaR medio. Sin la cotización defectuosa de febrero de 2025 las zonas se invierten —el normal cae en amarilla con 7 excepciones y el histórico con 6— y aun así el normal pide 64 995 millones menos, porque su VaR es más bajo; con la escisión de Grupo Sura (rueda del 21/07/2025) en cero, las zonas se quedan y la diferencia cae a 4 070. Sobre las 1 666 ruedas, las excepciones del normal se quedan 2,5 veces más cortas en la cola que las del histórico. No es una inconsistencia de las cifras sino el diseño del semáforo, que no premia medir bien: premia romperse pocas veces, y las dos cosas se pueden separar — una lógica parecida a la del paso al ES del capítulo 5, que mira el tamaño de la pérdida además de su frecuencia—.' },
                                 { texto: 'Como un problema de ventana: con 250 ruedas el conteo tiene demasiada varianza, y sobre las 1 666 del panel los dos modelos tendrían la misma zona y el mismo capital.', correcta: false },
                                 { texto: 'Como una razón para preferir el modelo normal: el capital exigido es la medida regulatoria de la calidad de un modelo, y 61 823 millones de ahorro son la prueba de que mide mejor.', correcta: false },
                             ]}
@@ -5563,9 +5605,9 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                     gancho="Un backtest que falla no dice qué hay que arreglar. Dice que hay cuatro cosas posibles y que hay que descartarlas en orden.">
                     El informe está firmado y las tres pruebas rechazan. La reacción natural es
                     cambiar de modelo, y suele ser la equivocada: antes hay que descartar que el
-                    problema esté en el dato, en el nivel o en el horizonte. Una de las 26 excepciones
-                    del backtest —y una de las siete de la ventana regulatoria— no es un fallo del
-                    modelo: es la cotización defectuosa que el capítulo 4 diagnosticó, y ella sola
+                    problema esté en el dato, en el nivel o en el horizonte. Tres de las 26 excepciones
+                    del backtest no son fallos del modelo: la cotización defectuosa que diagnosticó el
+                    capítulo 4 y las dos escisiones que documentó el 8. Cualquiera de las tres, sola,
                     cruza la p de Kupiec por el 5 %.
                 </Motivacion>
 
@@ -5573,7 +5615,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                 <Accordion items={[
                     {
                         titulo: '1 · El dato — antes de tocar el modelo, mire la rueda',
-                        contenido: 'Una excepción puede ser un precio malo. En la ventana regulatoria de este fondo, el 19 de febrero de 2025 el portafolio pierde 13,17 % mientras el ETF que lo replica GANA 1,54 %: es la cotización defectuosa declarada en el manifiesto de datos y diagnosticada en la sección 3 del capítulo 4. Excluir ese par de ruedas deja el conteo en 25 de 1 664 y mueve la p de Kupiec de 0,0336 a 0,0552 — de rechazar a no rechazar. No es la única decisión que cruza ese umbral: medida sobre el fondo rebalanceado en vez de la convención w′r, la p sube a 0,0559 sin excluir nada (sección 2). Ojo con la tentación que eso abre: la decisión de excluir se documenta con el diagnóstico que la sostiene y se toma ANTES de mirar el resultado, o es otra cosa.',
+                        contenido: 'Una excepción puede ser un precio malo. En la ventana regulatoria de este fondo, el 19 de febrero de 2025 el portafolio pierde 13,17 % mientras el ETF que lo replica GANA 1,54 %: es la cotización defectuosa declarada en el manifiesto de datos y diagnosticada en la sección 3 del capítulo 4. Excluir ese par de ruedas deja el conteo en 25 de 1 664 y mueve la p de Kupiec de 0,0336 a 0,0552 — de rechazar a no rechazar. Y no es la única rueda que no es mercado: el 31/03/2022 y el 21/07/2025 el portafolio cae porque cae un solo emisor, el Banco de Bogotá y Grupo Sura, por las dos escisiones que el capítulo 8 documenta y el 4 diagnostica; sacar de la prueba cualquiera deja la p en 0,0555, y las tres anomalías juntas, en 0,1372. Esas dos no son precios malos sino escisiones que el cierre ajustado registra como pérdidas, y su exclusión pide otro diagnóstico. Tampoco es la única decisión que cruza ese umbral: medida sobre el fondo rebalanceado en vez de la convención w′r, la p sube a 0,0559 sin excluir nada (sección 2). Ojo con la tentación que eso abre: la decisión de excluir se documenta con el diagnóstico que la sostiene y se toma ANTES de mirar el resultado, o es otra cosa.',
                     },
                     {
                         titulo: '2 · El nivel y el horizonte — puede que el modelo mida bien otra cosa',
@@ -5641,7 +5683,9 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                                     anteriores: la exclusión mueve la p de Kupiec de 0,0336 a 0,0552,
                                     justo a través del umbral, y en la dirección que le conviene a quien
                                     reporta. Una regla que solo se invoca cuando cambia el veredicto no
-                                    es una regla.
+                                    es una regla. Y el par no es la única rueda que lo cruza: cada una
+                                    de las dos escisiones del panel también (0,0555), así que una regla
+                                    escrita para el par tiene que decir qué hace con ellas.
                                 </p>
                                 <p>
                                     <strong>Lo que decide.</strong> El orden. Si la política escrita
@@ -5770,7 +5814,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         ],
                     },
                     {
-                        pregunta: 'El backtest del fondo rechaza con p = 0,0336 y una de las excepciones es la cotización defectuosa del 19 de febrero de 2025. Excluirla lleva la p a 0,0552. ¿Cómo se procede?', justificacion: 'La p pasa de 0,0336 a 0,0552, es decir de rechazar a no rechazar, con un solo dato. Por eso el R5 pone el diagnóstico del panel, y con él la regla de exclusión, antes de reestimar nada: el criterio se juzga primero por cuándo se escribió, y después por lo que dice. Si se redacta después de ver la p, lo defendible es reportar las dos cifras nombrando el diagnóstico.',
+                        pregunta: 'El backtest del fondo rechaza con p = 0,0336 y una de las excepciones es la cotización defectuosa del 19 de febrero de 2025. Excluirla lleva la p a 0,0552. ¿Cómo se procede?', justificacion: 'La p pasa de 0,0336 a 0,0552, es decir de rechazar a no rechazar, con un solo dato, y cualquiera de las dos escisiones del panel la lleva a 0,0555. Por eso el R5 pone el diagnóstico del panel, y con él la regla de exclusión, antes de reestimar nada: el criterio se juzga primero por cuándo se escribió, y después por lo que dice. Si se redacta después de ver la p, lo defendible es reportar las dos cifras nombrando el diagnóstico.',
                         opciones: [
                             { texto: 'Se excluye sin más: es un dato malo declarado en el manifiesto y un modelo de riesgo de mercado no tiene por qué predecir errores de captura.',  correcta: false },
                             { texto: 'No se excluye nunca: la pérdida contable ocurrió y el backtesting se hace sobre los datos tal como se reportaron, sin excepciones.', correcta: false },
@@ -5837,7 +5881,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         label: 'Lo que salió',
                         content: (
                             <ul>
-                                <li><strong>26 excepciones de 1 666</strong> donde se esperaban 16,7. Kupiec rechaza por poco, p = 0,0336; independencia rechaza sin ambigüedad, p = 0,0000.</li>
+                                <li><strong>26 excepciones de 1 666</strong> donde se esperaban 16,7. Kupiec rechaza por poco, p = 0,0336, y sin el par o sin cualquiera de las dos escisiones del panel no rechaza; independencia rechaza sin ambigüedad, p = 0,0000.</li>
                                 <li><strong>Siete de las 26 caen en catorce ruedas, entre finales de febrero y marzo de 2020.</strong> Cinco pares consecutivos donde se esperaban 0,4. Tras una excepción, la siguiente es entre 5 y 24 veces más probable.</li>
                                 <li><strong>Los cuatro Z son positivos y grandes.</strong> El menos malo, el histórico, se queda corto un 24,9 % de media; el peor, la normal, un 61,1 %.</li>
                                 <li><strong>El remedio EWMA-t</strong> mejora las cuatro columnas del EWMA y pasa una, dos con el crítico de la t: la especificación importa más que la calibración, y aun así no basta.</li>
@@ -5849,7 +5893,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                         content: (
                             <ul>
                                 <li><strong>Zona semáforo.</strong> 0–4 verde, 5–9 amarilla, 10 o más roja, sobre las últimas 250 ruedas. En el marco de 1996, recargo de 0,40 a 0,85 y de 1,00 sobre un multiplicador mínimo de 3; en el vigente, multiplicador de 1,50 a 2,00 sobre el ES.</li>
-                                <li><strong>El costo, en pesos.</strong> Si el fondo fuera un banco con el marco de 1996: amarilla con 7, m = 3,65 y 371 675 millones de capital, de los cuales 66 189 son sobrecosto por el historial de fallos. Sin el par defectuoso de febrero de 2025, 43 829.</li>
+                                <li><strong>El costo, en pesos.</strong> Si el fondo fuera un banco con el marco de 1996: amarilla con 7, m = 3,65 y 371 675 millones de capital, de los cuales 66 189 son sobrecosto por el historial de fallos. Sin el par defectuoso de febrero de 2025, 43 829, y con la escisión de Grupo Sura en cero, también, a 4 070 millones del normal.</li>
                                 <li><strong>La brecha.</strong> El semáforo cobra desde la quinta excepción, donde Kupiec da p = 0,1619; y absuelve el conteo cero, que Kupiec rechaza. Cuenta y no mide.</li>
                                 <li><strong>SIAR.</strong> El sistema que desde 2023 sustituye al SARM; hoy, Circular Básica Financiera, parte 1, capítulo 1. Cuatro etapas, una función de riesgos independiente y pruebas de desempeño del modelo interno, a disposición del supervisor. Lo que una administradora de pensiones reporta sale del modelo estándar.{/* fuente-ok: la norma se cita en la ficha de la sección 6 (sfc2026cbf, sfc2021siar) */}</li>
                             </ul>

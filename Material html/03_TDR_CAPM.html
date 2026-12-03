@@ -3276,6 +3276,16 @@ for a in acciones + ["PORTAFOLIO"]:
 #> ISA.CL         0.6165   +7.59 %    +12.88 %       +5.29 %
 #> PORTAFOLIO     0.6779   +7.67 %     +7.69 %       +0.02 %
 
+# Dos ruedas no son mercado (capitulo 8): las escisiones del Banco de Bogota (31/03/2022)
+# y de Grupo Sura (21/07/2025). El alfa de cada uno con esa rueda en cero:
+for a, dia in [("BOGOTA.CL", "2022-03-31"), ("GRUPOSURA.CL", "2025-07-21")]:
+    y = r[a].copy()
+    y[dia] = 0
+    b = beta(y.values, rm)
+    print(f"{a:14s} sin la escision: beta {b:.4f}   alfa {(y.mean() - rf - b * prima) * 252 * 100:+6.2f} %")
+#> BOGOTA.CL      sin la escision: beta 0.3604   alfa  -2.76 %
+#> GRUPOSURA.CL   sin la escision: beta 0.7318   alfa  +1.85 %
+
 # La fila PORTAFOLIO es w'mu, la convencion del capitulo 1: sirve para la beta,
 # que es dispersion, y no para decir cuanto rindio el fondo, que es un nivel.
 # El fondo rebalanceado cada rueda a 30/20/25/25 compone los aritmeticos:
@@ -3325,6 +3335,17 @@ for (a in c(acciones, "PORTAFOLIO")) {
 #> GRUPOSURA.CL   0.7369   +7.75 %     +6.77 %       -0.99 %
 #> ISA.CL         0.6165   +7.59 %    +12.88 %       +5.29 %
 #> PORTAFOLIO     0.6779   +7.67 %     +7.69 %       +0.02 %
+
+# Dos ruedas no son mercado (capitulo 8): las escisiones del Banco de Bogota (31/03/2022)
+# y de Grupo Sura (21/07/2025). El alfa de cada uno con esa rueda en cero:
+for (e in list(c("BOGOTA.CL", "2022-03-31"), c("GRUPOSURA.CL", "2025-07-21"))) {
+  y <- r[, e[1]]
+  y[precios$fecha[-1] == e[2]] <- 0
+  b <- beta(y, rm)
+  cat(sprintf("%-14s sin la escision: beta %.4f   alfa %+6.2f %%\\n", e[1], b, (mean(y) - rf - b * prima) * 252 * 100))
+}
+#> BOGOTA.CL      sin la escision: beta 0.3604   alfa  -2.76 %
+#> GRUPOSURA.CL   sin la escision: beta 0.7318   alfa  +1.85 %
 
 # La fila PORTAFOLIO es w'mu, la convencion del capitulo 1: sirve para la beta,
 # que es dispersion, y no para decir cuanto rindio el fondo, que es un nivel.
@@ -4383,7 +4404,10 @@ alfa    <- obs_isa - exigido`,
                                 7,00 % y el alfa resultante es +4,16 puntos porcentuales, con un error
                                 estándar de 7,50.
                                 Dentro del portafolio, ISA tiene un alfa de +5,29 y Banco de Bogotá de
-                                −6,92.
+                                −6,92, que lleva dentro la escisión de BAC Holding International, que el
+                                cierre ajustado registra como pérdida el 31/03/2022 (capítulo 8): con
+                                esa rueda en cero, −2,76. Grupo Sura, sin la suya de 2025, pasa de −0,99 a
+                                +1,85. Las dos cifras las imprime el bloque de la SML.
                             </p>
                             <p>
                                 Escriba las <strong>tres frases</strong> de la diapositiva. La primera
@@ -4811,7 +4835,9 @@ sd <- sd(as.vector(r %*% w)) * 100`,
                     emisores —el ETF subió esos dos días 1,55 % y 2,02 %— y en el numerador sus dos
                     productos cruzados tienen signos opuestos y se compensan en parte. Pero es el <strong>único</strong> de los
                     cuatro al que le hace daño el otro defecto, el de las ruedas sin variación, que a los
-                    otros tres apenas los mueve —la volatilidad, un 2,7 %—. No hay un dato limpio: hay estimadores sensibles a
+                    otros tres apenas los mueve —la volatilidad, un 2,7 %—. Y las dos escisiones del panel (capítulo 8) la
+                    mueven por emisor: sin la de 2022 la del Banco de Bogotá pasa de 0,3466 a 0,3604, como imprime el
+                    bloque de la SML. No hay un dato limpio: hay estimadores sensibles a
                     cosas distintas.
                 </Box>
 

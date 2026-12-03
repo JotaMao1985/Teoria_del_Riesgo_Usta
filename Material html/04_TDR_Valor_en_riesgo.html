@@ -3482,7 +3482,33 @@ for d in ("2025-02-19", "2025-02-20"):
     v = (precios.loc[d, acciones] / precios[acciones].shift(1).loc[d] - 1) * 100
     print(f"  {d}: " + "  ".join(f"{a.split('.')[0]} {x:+.1f} %" for a, x in zip(acciones, v)))
 #>   2025-02-19: ECOPETROL -18.4 %  BOGOTA -10.2 %  GRUPOSURA -9.5 %  ISA -9.3 %
-#>   2025-02-20: ECOPETROL +22.8 %  BOGOTA +12.8 %  GRUPOSURA +22.5 %  ISA +16.2 %`,
+#>   2025-02-20: ECOPETROL +22.8 %  BOGOTA +12.8 %  GRUPOSURA +22.5 %  ISA +16.2 %
+
+# Y dos ruedas en que cae UN emisor y el indice no: dos escisiones que el cierre
+# ajustado registra como perdidas (capitulo 8). Pesan un 20 o un 25 % en el
+# portafolio y no salen entre las mayores brechas: se buscan emisor por emisor.
+for d, a in (("2022-03-31", "BOGOTA.CL"), ("2025-07-21", "GRUPOSURA.CL")):
+    i = r.index.get_loc(d)
+    print(f"  {d}: {a.split('.')[0]} {r[a].iloc[i]*100:+.2f} % log   portafolio {rp[i]*100:+.2f} %   indice {ix[i]*100:+.2f} %")
+#>   2022-03-31: BOGOTA -31.74 % log   portafolio -3.48 %   indice +1.46 %
+#>   2025-07-21: GRUPOSURA -21.50 % log   portafolio -5.13 %   indice -0.74 %
+x = r[acciones].copy()                            # con el emisor en cero esas dos ruedas
+x.loc["2022-03-31", "BOGOTA.CL"] = 0
+x.loc["2025-07-21", "GRUPOSURA.CL"] = 0
+rq = x.values @ w
+print("Sin las dos escisiones:")
+#> Sin las dos escisiones:
+for k in (len(rp), 500, 250):
+    print(f"  VaR 99 % hist, ultimas {k:4d}    : {-np.quantile(rp[-k:], 0.01)*100:.3f} % -> {-np.quantile(rq[-k:], 0.01)*100:.3f} %")
+#>   VaR 99 % hist, ultimas 1916    : 4.077 % -> 4.032 %
+#>   VaR 99 % hist, ultimas  500    : 3.176 % -> 2.745 %
+#>   VaR 99 % hist, ultimas  250    : 4.294 % -> 3.843 %
+o = np.argsort(rq)[19:21]
+print(f"  las dos ruedas que deciden el corte: {r.index[o[0]].date()} y {r.index[o[1]].date()}")
+#>   las dos ruedas que deciden el corte: 2020-03-11 y 2020-10-28
+j = r.index.get_loc("2025-07-21")
+print(f"  puesto de la de 2025 entre las peores: {(rp < rp[j]).sum() + 1} de {len(rp)} y {(rp[-250:] < rp[j]).sum() + 1} de las ultimas 250")
+#>   puesto de la de 2025 entre las peores: 7 de 1916 y 2 de las ultimas 250`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w <- c(0.30, 0.20, 0.25, 0.25)
@@ -3537,7 +3563,38 @@ for (d in c("2025-02-19", "2025-02-20")) {
               paste(sprintf("%s %+.1f %%", sub(".CL", "", acciones, fixed = TRUE), v), collapse = "  ")))
 }
 #>   2025-02-19: ECOPETROL -18.4 %  BOGOTA -10.2 %  GRUPOSURA -9.5 %  ISA -9.3 %
-#>   2025-02-20: ECOPETROL +22.8 %  BOGOTA +12.8 %  GRUPOSURA +22.5 %  ISA +16.2 %`,
+#>   2025-02-20: ECOPETROL +22.8 %  BOGOTA +12.8 %  GRUPOSURA +22.5 %  ISA +16.2 %
+
+# Y dos ruedas en que cae UN emisor y el indice no: dos escisiones que el cierre
+# ajustado registra como perdidas (capitulo 8). Pesan un 20 o un 25 % en el
+# portafolio y no salen entre las mayores brechas: se buscan emisor por emisor.
+for (e in list(c("2022-03-31", "BOGOTA.CL"), c("2025-07-21", "GRUPOSURA.CL"))) {
+  i <- which(fechas == e[1])
+  cat(sprintf("  %s: %s %+.2f %% log   portafolio %+.2f %%   indice %+.2f %%\\n", e[1],
+              sub(".CL", "", e[2], fixed = TRUE), r[i, e[2]] * 100, rp[i] * 100, ix[i] * 100))
+}
+#>   2022-03-31: BOGOTA -31.74 % log   portafolio -3.48 %   indice +1.46 %
+#>   2025-07-21: GRUPOSURA -21.50 % log   portafolio -5.13 %   indice -0.74 %
+x <- r[, acciones]                                # con el emisor en cero esas dos ruedas
+x[fechas == "2022-03-31", "BOGOTA.CL"] <- 0
+x[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0
+rq <- as.vector(x %*% w)
+cat("Sin las dos escisiones:\\n")
+#> Sin las dos escisiones:
+for (k in c(length(rp), 500, 250)) {
+  cat(sprintf("  VaR 99 %% hist, ultimas %4d    : %.3f %% -> %.3f %%\\n", k,
+              -quantile(tail(rp, k), 0.01, names = FALSE) * 100, -quantile(tail(rq, k), 0.01, names = FALSE) * 100))
+}
+#>   VaR 99 % hist, ultimas 1916    : 4.077 % -> 4.032 %
+#>   VaR 99 % hist, ultimas  500    : 3.176 % -> 2.745 %
+#>   VaR 99 % hist, ultimas  250    : 4.294 % -> 3.843 %
+o <- order(rq)[20:21]
+cat(sprintf("  las dos ruedas que deciden el corte: %s y %s\\n", fechas[o[1]], fechas[o[2]]))
+#>   las dos ruedas que deciden el corte: 2020-03-11 y 2020-10-28
+j <- which(fechas == "2025-07-21")
+cat(sprintf("  puesto de la de 2025 entre las peores: %d de %d y %d de las ultimas 250\\n",
+            sum(rp < rp[j]) + 1, length(rp), sum(tail(rp, 250) < rp[j]) + 1))
+#>   puesto de la de 2025 entre las peores: 7 de 1916 y 2 de las ultimas 250`,
         };
 
         const EJ_MONTECARLO = {
@@ -4279,7 +4336,7 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                             { simbolo: '\\(p=1-\\alpha\\)', que: 'La cola que se deja fuera.', vale: '0,01' },
                             { simbolo: '\\((n-1)p\\)', que: 'La posición exacta del corte dentro del orden, contando desde cero. Rara vez es un entero, y de ahí sale todo lo demás.', vale: '19,15' },
                             { simbolo: '\\(j,\\;g\\)', que: 'La parte entera y la fracción de esa posición: j dice entre qué dos datos cae el corte y g dice cuánto pesa cada uno.', vale: 'j = 20 · g = 0,15' },
-                            { simbolo: '\\(r_{(20)},\\;r_{(21)}\\)', que: 'Las dos ruedas que lo deciden. No hay una tercera: las otras 1 914 solo sirven para ponerlas en su sitio.', vale: '−4,0785 % (8/6/2022) y −4,0692 % (11/3/2020)' },
+                            { simbolo: '\\(r_{(20)},\\;r_{(21)}\\)', que: 'Las dos ruedas que lo deciden. No hay una tercera: las otras 1 914 solo sirven para ponerlas en su sitio.', vale: '−4,0785 % (8/6/2022) y −4,0692 % (11/3/2020); con la escisión de Grupo Sura (rueda del 21/07/2025), séptima peor rueda del panel, en cero, el orden se corre un puesto y son el 11/3/2020 y el 28/10/2020 (sección 3)' },
                             { simbolo: '\\(\\mathrm{VaR}_{0{,}99}\\)', que: '0,85 por la primera más 0,15 por la segunda, cambiado de signo.', vale: '4,0771 % · 32 617 millones' },
                         ]}
                         nota="Hay nueve definiciones de cuantil muestral en uso, y no dan lo mismo: quedarse con r₍₂₀₎ a secas da 4,0785 % y con r₍₂₁₎, 4,0692 %. Sobre 800 000 millones, la elección del método vale 74 millones de pesos — poco, pero es una decisión que nadie documenta."
@@ -4316,10 +4373,10 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                         observaciones de la cola. Eso lo hace robusto frente al centro de la
                         distribución y <strong>frágil frente a un dato malo</strong>. Antes de leer
                         cualquier cuantil hay que mirar de dónde salen los datos, y en este panel hay
-                        dos cosas que mirar.
+                        tres cosas que mirar.
                     </p>
 
-                    <CodeTabs titulo="Dos diagnósticos sobre el panel congelado" bloques={EJ_HIGIENE}
+                    <CodeTabs titulo="Tres diagnósticos sobre el panel congelado" bloques={EJ_HIGIENE}
                         nota="El contraste con el ETF ICOLCAP es el diagnóstico decisivo: si los cuatro emisores caen a la vez entre 9,3 % y 18,4 % y el índice que los replica sube 1,5 %, no fue el mercado." />
 
                     <CalloutPro tema="danger" titulo="El 19 y el 20 de febrero de 2025 no son días de mercado"
@@ -4343,6 +4400,26 @@ cat(sprintf("  con el factor exacto : %.3f %%  =  %s millones\\n", par1 * factor
                         </p>
                         <p>
                             El material conserva el panel tal como está y lo declara. Corregirlo en silencio enseñaría que los datos llegan limpios, que es una creencia cara.
+                        </p>
+                    </CalloutPro>
+
+                    <CalloutPro tema="warn" titulo="El 31 de marzo de 2022 y el 21 de julio de 2025 tampoco"
+                        subtitulo="Son dos escisiones que el cierre ajustado registra como pérdidas">
+                        <p>
+                            El Banco de Bogotá cae 31,74 % en logaritmos con el ETF arriba 1,46 %, y Grupo
+                            Sura 21,50 % con el ETF en −0,74 %. No son errores de cotización sino
+                            escisiones —la de BAC Holding International a favor de los accionistas del banco
+                            y la recíproca de Grupo Sura con Grupo Argos— que el capítulo 8 documenta. El contraste del
+                            portafolio con el ETF no las ve, porque cada emisor pesa un 20 o un 25 % y el
+                            portafolio solo cae 3,48 % y 5,13 %: se buscan emisor por emisor.
+                        </p>
+                        <p>
+                            Con el rendimiento de ese emisor en cero —una cota, porque supone que toda la
+                            caída fue escisión y nada mercado— el VaR histórico de la muestra completa pasa de
+                            4,077 % a 4,032 %, y el de las últimas 250 ruedas de 4,294 % a 3,843 %: otro 10 %,
+                            como el par. El corte de esa ventana se interpola entre la tercera y la cuarta
+                            peor rueda, y la de 2025 es la segunda: sacarla de la cola corre el corte un
+                            puesto.
                         </p>
                     </CalloutPro>
 

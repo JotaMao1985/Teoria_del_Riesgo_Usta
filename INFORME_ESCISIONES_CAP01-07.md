@@ -3,6 +3,12 @@
 **Fecha:** 2026-11-17 · **Alcance:** los bloques de Python de los capítulos 1 a 7 y las
 cifras que su prosa cita · **Ningún capítulo se editó.** Este informe mide y propone.
 
+> **Estado (2026-12-03): aplicado.** Los bloques de los siete capítulos imprimen ahora las lecturas con la
+> rueda de cada escisión en cero, y la prosa las cita. Dos diferencias con lo que aquí se propone: en el
+> capítulo 6 Kupiec saca las ruedas de la prueba, como ya hacía con el par (p = 0,0555, no 0,0559), y en el
+> 4 la escisión de 2025 no es una de las dos ruedas entre las que se interpola el VaR de 250 —son la
+> tercera y la cuarta peor— sino la segunda, que al salir corre el corte un puesto.
+
 ## Qué se midió
 
 El cierre ajustado de `datos/bvc_diario.csv` no recoge dos escisiones (declaradas en

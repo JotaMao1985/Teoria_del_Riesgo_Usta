@@ -3075,7 +3075,13 @@ for col in precios.columns:
 #> BOGOTA.CL        37,694 ->   38,591      +2.4 % en ocho anios
 #> GRUPOSURA.CL     31,477 ->   52,649     +67.3 % en ocho anios
 #> ISA.CL            9,192 ->   24,471    +166.2 % en ocho anios
-#> ICOLCAP.CL       10,561 ->   19,555     +85.2 % en ocho anios`,
+#> ICOLCAP.CL       10,561 ->   19,555     +85.2 % en ocho anios
+# La escision de BAC Holding del Banco de Bogota, el cierre ajustado la registra
+# como una caida del precio el 31/03/2022 (capitulo 8). Con esa rueda en cero:
+bog = precios["BOGOTA.CL"]
+caida = bog["2022-03-31"] / bog.shift(1)["2022-03-31"]
+print(f"BOGOTA.CL sin la escision      {100*(bog.iloc[-1]/bog.iloc[0]/caida - 1):+7.1f} % en ocho anios")
+#> BOGOTA.CL sin la escision        +40.6 % en ocho anios`,
             r: `precios <- read.csv("datos/bvc_diario.csv")
 series  <- names(precios)[-1]
 
@@ -3094,7 +3100,15 @@ for (col in series) {
 #> BOGOTA.CL        37,694 ->   38,591      +2.4 % en ocho anios
 #> GRUPOSURA.CL     31,477 ->   52,649     +67.3 % en ocho anios
 #> ISA.CL            9,192 ->   24,471    +166.2 % en ocho anios
-#> ICOLCAP.CL       10,561 ->   19,555     +85.2 % en ocho anios`,
+#> ICOLCAP.CL       10,561 ->   19,555     +85.2 % en ocho anios
+# La escision de BAC Holding del Banco de Bogota, el cierre ajustado la registra
+# como una caida del precio el 31/03/2022 (capitulo 8). Con esa rueda en cero:
+bog <- precios$BOGOTA.CL
+i <- which(precios$fecha == "2022-03-31")
+caida <- bog[i] / bog[i - 1]
+cat(sprintf("BOGOTA.CL sin la escision      %+7.1f %% en ocho anios\\n",
+            100 * (bog[length(bog)] / bog[1] / caida - 1)))
+#> BOGOTA.CL sin la escision        +40.6 % en ocho anios`,
         };
 
         const EJ_DEFINICIONES = {
@@ -3201,7 +3215,10 @@ print(f"Volatilidad diaria, aproximada  : {usado.std(ddof=1)*100:.4f} %")
 print(f"Cuantil 1 %, exacto             : {np.quantile(exacto, 0.01)*100:.4f} %")
 #> Cuantil 1 %, exacto             : -3.9553 %
 print(f"Cuantil 1 %, aproximado         : {np.quantile(usado, 0.01)*100:.4f} %")
-#> Cuantil 1 %, aproximado         : -4.0771 %`,
+#> Cuantil 1 %, aproximado         : -4.0771 %
+sin = np.abs(brecha[log_.index != "2022-03-31"]).max()   # sin la escision del Banco de Bogota
+print(f"Brecha maxima sin el 31/03/2022 : {sin:.2f} pb")
+#> Brecha maxima sin el 31/03/2022 : 89.53 pb`,
             r: `precios  <- read.csv("datos/bvc_diario.csv")
 acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
 w <- c(0.30, 0.20, 0.25, 0.25)                   # pesos del fondo, fijos todo el curso
@@ -3230,7 +3247,10 @@ cat(sprintf("Volatilidad diaria, aproximada  : %.4f %%\\n", sd(usado) * 100))
 cat(sprintf("Cuantil 1 %%, exacto             : %.4f %%\\n", quantile(exacto, 0.01, names = FALSE) * 100))
 #> Cuantil 1 %, exacto             : -3.9553 %
 cat(sprintf("Cuantil 1 %%, aproximado         : %.4f %%\\n", quantile(usado, 0.01, names = FALSE) * 100))
-#> Cuantil 1 %, aproximado         : -4.0771 %`,
+#> Cuantil 1 %, aproximado         : -4.0771 %
+sin <- max(abs(brecha[precios$fecha[-1] != "2022-03-31"]))   # sin la escision del Banco de Bogota
+cat(sprintf("Brecha maxima sin el 31/03/2022 : %.2f pb\\n", sin))
+#> Brecha maxima sin el 31/03/2022 : 89.53 pb`,
         };
 
         const EJ_MOMENTOS = {
@@ -3398,7 +3418,26 @@ for anio, f in resumen.iterrows():
 apr = (np.exp(tabla.conv.sum())   - 1) * 100
 exa = (np.exp(tabla.exacto.sum()) - 1) * 100
 print(f"Ocho anios juntos: la convencion acumula {apr:+.2f} % donde el fondo hizo {exa:+.2f} %.")
-#> Ocho anios juntos: la convencion acumula +79.44 % donde el fondo hizo +145.82 %.`,
+#> Ocho anios juntos: la convencion acumula +79.44 % donde el fondo hizo +145.82 %.
+# Dos ruedas del panel no son mercado (capitulo 8): las escisiones del Banco de Bogota
+# (31/03/2022) y de Grupo Sura (21/07/2025), que el cierre ajustado registra como caidas.
+# Con el rendimiento de ese emisor en cero en esas dos ruedas:
+antes = log_.loc["2022", "BOGOTA.CL"].sum()
+for dia, emisor in [("2022-03-31", "BOGOTA.CL"), ("2025-07-21", "GRUPOSURA.CL")]:
+    log_.loc[dia, emisor] = 0
+    arit.loc[dia, emisor] = 0
+tabla["conv"]   = log_.values @ w
+tabla["exacto"] = np.log(1 + arit.values @ w)
+for anio in [2022, 2025]:
+    x = tabla[tabla.anio == anio]
+    print(f"{anio} sin la escision: la convencion {(np.exp(x.conv.sum()) - 1) * 100:+.2f} %, el fondo {(np.exp(x.exacto.sum()) - 1) * 100:+.2f} %")
+#> 2022 sin la escision: la convencion +6.47 %, el fondo +16.35 %
+#> 2025 sin la escision: la convencion +51.90 %, el fondo +56.62 %
+print(f"Ocho anios sin las dos: la convencion {(np.exp(tabla.conv.sum()) - 1) * 100:+.2f} %, el fondo {(np.exp(tabla.exacto.sum()) - 1) * 100:+.2f} %")
+#> Ocho anios sin las dos: la convencion +101.76 %, el fondo +172.67 %
+despues = log_.loc["2022", "BOGOTA.CL"].sum()
+print(f"Banco de Bogota en 2022: {(np.exp(antes) - 1) * 100:+.1f} % de precio; sin la escision, {(np.exp(despues) - 1) * 100:+.1f} %")
+#> Banco de Bogota en 2022: -38.9 % de precio; sin la escision, -16.1 %`,
             r: `suppressPackageStartupMessages(library(dplyr))
 
 precios  <- read.csv("datos/bvc_diario.csv")
@@ -3443,7 +3482,32 @@ for (i in seq_len(nrow(resumen))) {
 apr <- (exp(sum(tabla$conv))   - 1) * 100
 exa <- (exp(sum(tabla$exacto)) - 1) * 100
 cat(sprintf("Ocho anios juntos: la convencion acumula %+.2f %% donde el fondo hizo %+.2f %%.\\n", apr, exa))
-#> Ocho anios juntos: la convencion acumula +79.44 % donde el fondo hizo +145.82 %.`,
+#> Ocho anios juntos: la convencion acumula +79.44 % donde el fondo hizo +145.82 %.
+# Dos ruedas del panel no son mercado (capitulo 8): las escisiones del Banco de Bogota
+# (31/03/2022) y de Grupo Sura (21/07/2025), que el cierre ajustado registra como caidas.
+# Con el rendimiento de ese emisor en cero en esas dos ruedas:
+antes <- sum(log_[tabla$anio == "2022", "BOGOTA.CL"])
+for (e in list(c("2022-03-31", "BOGOTA.CL"), c("2025-07-21", "GRUPOSURA.CL"))) {
+  i <- which(precios$fecha[-1] == e[1])
+  log_[i, e[2]] <- 0
+  arit[i, e[2]] <- 0
+}
+tabla$conv   <- as.vector(log_ %*% w)
+tabla$exacto <- log(1 + as.vector(arit %*% w))
+for (a in c("2022", "2025")) {
+  x <- tabla[tabla$anio == a, ]
+  cat(sprintf("%s sin la escision: la convencion %+.2f %%, el fondo %+.2f %%\\n", a,
+              (exp(sum(x$conv)) - 1) * 100, (exp(sum(x$exacto)) - 1) * 100))
+}
+#> 2022 sin la escision: la convencion +6.47 %, el fondo +16.35 %
+#> 2025 sin la escision: la convencion +51.90 %, el fondo +56.62 %
+cat(sprintf("Ocho anios sin las dos: la convencion %+.2f %%, el fondo %+.2f %%\\n",
+            (exp(sum(tabla$conv)) - 1) * 100, (exp(sum(tabla$exacto)) - 1) * 100))
+#> Ocho anios sin las dos: la convencion +101.76 %, el fondo +172.67 %
+despues <- sum(log_[tabla$anio == "2022", "BOGOTA.CL"])
+cat(sprintf("Banco de Bogota en 2022: %+.1f %% de precio; sin la escision, %+.1f %%\\n",
+            (exp(antes) - 1) * 100, (exp(despues) - 1) * 100))
+#> Banco de Bogota en 2022: -38.9 % de precio; sin la escision, -16.1 %`,
         };
 
         const EJ_HUELLA = {
@@ -3723,7 +3787,10 @@ for (nombre in names(declarado)) {
                         referencia de mercado. La columna de la derecha ya dice algo incómodo:{' '}
                         <strong>Banco de Bogotá acumuló 2,4 % en ocho años e ISA 166,2 %</strong>. Las
                         dos son acciones de la misma bolsa, en el mismo periodo, dentro del mismo
-                        portafolio.
+                        portafolio. Y el 2,4 % no cuenta lo que repartió una escisión: el 31 de marzo de 2022 el panel registra como una caída la
+                        escisión de BAC Holding International que el Banco de Bogotá había ejecutado a favor
+                        de sus accionistas (el capítulo 8 la documenta). Con esa rueda en cero —una cota, porque
+                        supone que lo distribuido valía toda la caída— el bloque da 40,6 %.
                     </p>
 
                     <ChartFrame id="cap1-indice" height="chart-h-420" fuente={{ propia: true, children: 'con los cierres ajustados del panel congelado del curso (datos/bvc_diario.csv)' }}
@@ -4055,7 +4122,7 @@ real      <- p[length(p)] / p[1] - 1`,
                     columnas={['Magnitud', 'Exacto', 'Con la convención', 'Diferencia']}
                     filas={[
                         { celdas: ['Brecha diaria media', '—', { v: '−1,643 pb', lee: 'Un punto básico es la centésima parte de un punto porcentual. La brecha media es negativa porque el logaritmo es cóncavo: la aproximación se queda sistemáticamente por debajo, y por tanto exagera las pérdidas. En pérdidas y cuantiles eso es conservador, y es una de las razones por las que la convención se tolera para medir riesgo; sobre los niveles no lo es, como muestra la sección 5.' }, 'sesgo sistemático'] },
-                        { celdas: ['Peor brecha de una rueda', '—', { v: '103,95 pb', lee: 'Un punto porcentual entero en una sola rueda, y no en un día de pánico: el 31 de marzo de 2022 el fondo se movió −2,41 %, pero el precio de Banco de Bogotá cayó 27,2 % y el de Grupo Sura subió 11,5 %. La brecha no crece con el movimiento del portafolio sino con la dispersión entre sus activos —es la desigualdad de Jensen de la sección 5—, y por eso la convención falla más en los días en que los cuatro emisores se separan.' }, '35 ruedas de 1 916 pasan de 10 pb'] },
+                        { celdas: ['Peor brecha de una rueda', '—', { v: '103,95 pb', lee: 'Un punto porcentual entero en una sola rueda, y no en un día de pánico: el 31 de marzo de 2022 el fondo se movió −2,41 %, pero el precio de Banco de Bogotá cayó 27,2 % y el de Grupo Sura subió 11,5 %. Esa caída no es mercado: es la escisión de BAC Holding International, que el cierre ajustado registra como pérdida (capítulo 8), y sin esa rueda la peor brecha es de 89,53 pb. La brecha no crece con el movimiento del portafolio sino con la dispersión entre sus activos —es la desigualdad de Jensen de la sección 5—, y por eso la convención falla más en los días en que los cuatro emisores se separan.' }, '35 ruedas de 1 916 pasan de 10 pb'] },
                         { celdas: ['Volatilidad diaria', '1,5739 %', { v: '1,5764 %', lee: 'Dos milésimas de punto porcentual de diferencia, un 0,16 % relativo. Cualquier otra decisión del capítulo 4 —la ventana, el método, el tratamiento de las anomalías— mueve la volatilidad más que esto.' }, '+0,16 % relativo'] },
                         { celdas: ['Cuantil al 1 %', '−3,9553 %', { v: '−4,0771 %', lee: 'Aquí sí se nota: doce centésimas de punto, un 3 % relativo. Sobre 800 000 millones de pesos son unos 975 millones de VaR de más. La convención cobra su factura en la cola, que es donde la aproximación es peor, y la cobra por el lado prudente.' }, '+3,1 % relativo'] },
                     ]}
@@ -4090,7 +4157,7 @@ real      <- p[length(p)] / p[1] - 1`,
                             },
                             {
                                 eq: <Eq>{'$$\\begin{gathered} \\text{31/3/2022:} \\\\ r_i = (1{,}67;\\ -31{,}74;\\ 10{,}88;\\ -1{,}39)\\,\\% \\\\[4pt] -\\tfrac{1}{2}\\, D_t = -110\\ \\text{pb} \\\\ \\text{brecha exacta: } -104\\ \\text{pb} \\end{gathered}$$'}</Eq>,
-                                porque: 'La peor brecha del panel. Ese día el fondo perdió 2,41 %, pero Banco de Bogotá cayó 31,7 % en logarítmicos y Grupo Sura subió 10,9 %. La aproximación del paso anterior da −110 pb contra los −104 exactos, y sobre las 1 916 ruedas reproduce la brecha diaria con una correlación de 0,9992.',
+                                porque: 'La peor brecha del panel. Ese día el fondo perdió 2,41 %, pero Banco de Bogotá cayó 31,7 % en logarítmicos y Grupo Sura subió 10,9 %. La aproximación del paso anterior da −110 pb contra los −104 exactos, y sobre las 1 916 ruedas reproduce la brecha diaria con una correlación de 0,9992. La caída del Banco de Bogotá de ese día es la escisión de BAC Holding International (capítulo 8): la desigualdad no distingue de dónde viene la dispersión.',
                             },
                         ]}
                         cierre="Los pasos 1 y 2 son exactos; el 3 es un desarrollo de Taylor de segundo orden. La sección 5 vuelve a esta desigualdad cuando la lee en pesos."
@@ -4563,9 +4630,9 @@ curtosis <- mean(z^4) - 3`,
                     y volver a correr el verificador con salidas.
                 </Box>
 
-                <h3>Las dos anomalías de este panel, que no se corrigen</h3>
+                <h3>Las anomalías de este panel, que no se corrigen</h3>
                 <p>
-                    El archivo con que trabajan los capítulos de acciones tiene dos defectos conocidos.
+                    El archivo con que trabajan los capítulos de acciones tiene tres defectos conocidos.
                     Están declarados en <span className="inline-code">datos/MANIFIESTO.md</span> y{' '}
                     <strong>no se corrigen</strong>. Conviene entender por qué antes de tropezar con
                     ellos en el capítulo 2.
@@ -4578,6 +4645,10 @@ curtosis <- mean(z^4) - 3`,
                     {
                         titulo: '2. El 19 y el 20 de febrero de 2025: una cotización defectuosa',
                         contenido: 'Los cuatro emisores caen entre 9 % y 18 % el 19 y suben entre 13 % y 23 % el 20, mientras el ETF que los replica sube 1,5 % y 2,0 %. Un desplome real habría arrastrado al ETF, y el contraste con el índice es el diagnóstico que lo demuestra; está implementado en la sección 3 del capítulo 4. Excluir el par mueve la volatilidad de 1,5764 % a 1,4963 % —un 5 %— y el VaR histórico al 99 % de la ventana de 250 ruedas un 10 %. Son las dos ruedas del ejercicio R1 de la sección 4 de este capítulo.',
+                    },
+                    {
+                        titulo: '3. El 31 de marzo de 2022 y el 21 de julio de 2025: dos escisiones',
+                        contenido: 'El Banco de Bogotá y Grupo Sura caen solos, sin que el ETF los acompañe: no es mercado sino la escisión de BAC Holding International y la recíproca de Grupo Sura con Grupo Argos, que el cierre ajustado registra como caídas. El capítulo 8 las documenta y el 4 las busca emisor por emisor, porque cuando cae uno solo el contraste del portafolio con el ETF no las ve. La sección 5 de este capítulo mide lo que la de 2022 le hace al acumulado de ese año.',
                     },
                     {
                         titulo: '¿Por qué no se limpian, entonces?',
@@ -4614,14 +4685,19 @@ curtosis <- mean(z^4) - 3`,
                     y sobre el <strong>cuantil al 1 %</strong> —un 3,1 %—: las dos son medidas de
                     dispersión, y en las dos la convención sale barata. Sobre un <strong>nivel</strong>{' '}
                     no sale barata, porque el sesgo de −1,643 pb por rueda no se promedia, se acumula.
-                    En 2022 la convención reporta <strong>−0,08 %</strong> para un año en que el fondo rebalanceado ganó <strong>10,21 %</strong> —el signo, no la cifra—, y en los ocho años juntos se
-                    deja <strong>66 puntos porcentuales</strong>. De aquí sale la regla que el curso aplica desde aquí: los logarítmicos del portafolio sirven para medir dispersión, y no para reportar cuánto se ganó. Donde un capítulo reporta un nivel con ellos, lo dice y pone la cifra exacta al lado.
+                    En 2022 la convención reporta <strong>−0,08 %</strong> para un año en que el fondo rebalanceado ganó <strong>10,21 %</strong>, y en los ocho años juntos se
+                    deja <strong>66 puntos porcentuales</strong>. El signo cambiado, eso sí, no es todo de la
+                    convención: lo pone la escisión del Banco de Bogotá (rueda del 31/03/2022), que el cierre ajustado
+                    registra como pérdida (capítulo 8). Con esa rueda en cero son <strong>+6,47 %</strong> contra{' '}
+                    <strong>+16,35 %</strong>; la brecha, que sí es de la convención, apenas pasa de 10,29 a 9,88 pp,
+                    y en los ocho años, sin las dos escisiones del panel, sube a 71 puntos (+101,76 % contra
+                    +172,67 %). De aquí sale la regla que el curso aplica desde aquí: los logarítmicos del portafolio sirven para medir dispersión, y no para reportar cuánto se ganó. Donde un capítulo reporta un nivel con ellos, lo dice y pone la cifra exacta al lado.
                 </p>
 
                 <p>
                     Que el peor año sea 2022 tampoco es casualidad. La brecha crece con lo que los
                     activos se <em>separan entre sí</em>: en 2022 Grupo Sura subió 43,0 % mientras el
-                    Banco de Bogotá caía 38,9 %, y la dispersión transversal media fue de 2,13 % diarios
+                    Banco de Bogotá caía 38,9 % —16,1 % sin la escisión—, y la dispersión transversal media fue de 2,13 % diarios
                     contra 1,34 % en 2025, cuando los cuatro subieron a la vez. Es la desigualdad de
                     Jensen leída en pesos, y explica por qué la convención es tolerable en un activo
                     solo y peligrosa en una canasta: cuanto más disienten los activos, más se equivoca

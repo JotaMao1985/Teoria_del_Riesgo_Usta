@@ -3405,7 +3405,24 @@ bc = np.mean((rp - c["mu"]) ** 2)
 otro = arch_model(rp, mean="Constant", vol="GARCH", p=1, q=1, dist="t").fit(disp="off", backcast=bc)
 po = otro.params["alpha[1]"] + otro.params["beta[1]"]
 print(f"  con el arranque de rugarch ({bc:.4f}): persistencia {po:.6f}   log-verosimilitud {otro.loglikelihood:.4f}")
-#>   con el arranque de rugarch (2.4841): persistencia 0.926398   log-verosimilitud -3150.4955`,
+#>   con el arranque de rugarch (2.4841): persistencia 0.926398   log-verosimilitud -3150.4955
+
+# Dos ruedas del panel no son mercado: las escisiones del Banco de Bogota (31/03/2022)
+# y de Grupo Sura (21/07/2025), que el cierre ajustado registra como caidas (capitulo 8).
+# El mismo ajuste con el rendimiento de ese emisor en cero:
+r = np.log(precios[acciones]).diff().dropna()
+variantes = {"la de 2022": [("2022-03-31", "BOGOTA.CL")],
+             "la de 2025": [("2025-07-21", "GRUPOSURA.CL")],
+             "las dos":    [("2022-03-31", "BOGOTA.CL"), ("2025-07-21", "GRUPOSURA.CL")]}
+for nombre, pares in variantes.items():
+    x = r.copy()
+    for dia, emisor in pares:
+        x.loc[dia, emisor] = 0
+    a = arch_model((x.values @ w) * 100, mean="Constant", vol="GARCH", p=1, q=1, dist="t").fit(disp="off").params
+    print(f"  sin {nombre:10s}: nu {a['nu']:.4f}   persistencia {a['alpha[1]'] + a['beta[1]']:.4f}")
+#>   sin la de 2022: nu 3.9993   persistencia 0.9246
+#>   sin la de 2025: nu 4.0259   persistencia 0.9250
+#>   sin las dos   : nu 4.0494   persistencia 0.9248`,
             r: `suppressPackageStartupMessages(library(rugarch))
 
 precios  <- read.csv("datos/bvc_diario.csv")
@@ -3446,7 +3463,25 @@ cat(sprintf("  vida media de un choque     %.1f ruedas\\n", log(0.5) / log(pers)
 s <- as.numeric(sigma(ajuste))
 cat(sprintf("  sigma condicional: ultima %.4f %%   minima %.4f %%   maxima %.4f %%\\n",
             s[length(s)], min(s), max(s)))
-#>   sigma condicional: ultima 1.2923 %   minima 0.9943 %   maxima 7.4302 %`,
+#>   sigma condicional: ultima 1.2923 %   minima 0.9943 %   maxima 7.4302 %
+
+# Dos ruedas del panel no son mercado: las escisiones del Banco de Bogota (31/03/2022)
+# y de Grupo Sura (21/07/2025), que el cierre ajustado registra como caidas (capitulo 8).
+# El mismo ajuste con el rendimiento de ese emisor en cero:
+r <- diff(log(as.matrix(precios[, acciones])))
+f <- precios$fecha[-1]
+variantes <- list("la de 2022" = list(c("2022-03-31", "BOGOTA.CL")),
+                  "la de 2025" = list(c("2025-07-21", "GRUPOSURA.CL")),
+                  "las dos"    = list(c("2022-03-31", "BOGOTA.CL"), c("2025-07-21", "GRUPOSURA.CL")))
+for (nombre in names(variantes)) {
+  x <- r
+  for (e in variantes[[nombre]]) x[f == e[1], e[2]] <- 0
+  a <- coef(ugarchfit(esp, as.vector(x %*% w) * 100, solver = "hybrid"))
+  cat(sprintf("  sin %-10s: nu %.4f   persistencia %.4f\\n", nombre, a[["shape"]], a[["alpha1"]] + a[["beta1"]]))
+}
+#>   sin la de 2022: nu 3.9973   persistencia 0.9261
+#>   sin la de 2025: nu 4.0237   persistencia 0.9266
+#>   sin las dos   : nu 4.0473   persistencia 0.9264`,
         };
 
         const EJ_DIAGNOSTICO = {
@@ -4369,7 +4404,7 @@ for (x in r) {
                     columnas={['Muestra', 'Ruedas', 'α', 'β', 'α + β', 'ν', 'σ∞ anual']}
                     filas={[
                         { celdas: ['Panel completo', '1 916', '0,1146', '0,8102', '0,9248', '3,98', '23,73 %'] },
-                        { celdas: ['Sin el par de febrero de 2025', '1 914', '0,0929', '0,8536', { v: '0,9465', lee: 'Dos ruedas de un error de cotización bajan α un 19 % y suben la persistencia 0,02: el ajuste de referencia lleva dentro el par que el capítulo 1 declaró, y ν pasa de 3,98 a 4,27, fuera del borde en que la curtosis de la t deja de existir.' }, '4,27', '23,03 %'] },
+                        { celdas: ['Sin el par de febrero de 2025', '1 914', '0,0929', '0,8536', { v: '0,9465', lee: 'Dos ruedas de un error de cotización bajan α un 19 % y suben la persistencia 0,02: el ajuste de referencia lleva dentro el par que el capítulo 1 declaró, y ν pasa de 3,98 a 4,27, fuera del borde en que la curtosis de la t deja de existir. Con el par dentro, neutralizar las dos escisiones del panel (capítulo 8) también lo saca: 4,05.' }, '4,27', '23,03 %'] },
                         { celdas: ['2018–2019', '471', '0,0221', '0,9132', '0,9353', '4,00', '17,59 %'] },
                         { celdas: ['2020–2021', '487', '0,1966', '0,7323', '0,9289', '3,64', '29,73 %'] },
                         { celdas: ['2022–2023', '481', '0,0885', '0,8722', '0,9607', '4,69', '27,41 %'] },
@@ -4541,7 +4576,11 @@ lp <- om / (1 - al - be)           # varianza de largo plazo`,
                         resto es exactamente lo que justifica haber pedido innovaciones t y no normales,
                         y ν ≈ 3,98 es la respuesta del modelo a esa misma pregunta. No es la de los
                         momentos: una curtosis de 5,95 pediría ν = 5,01, como imprime el bloque, y con ν
-                        por debajo de 4 la curtosis de la t ni siquiera existe. Las dos cifras miden la
+                        por debajo de 4 la curtosis de la t ni siquiera existe. Ese 3,98 está en el filo, y no
+                        lo pone solo el mercado: con la escisión del Banco de Bogotá de 2022 en cero sigue debajo
+                        (3,9993 en Python, 3,9973 en R), con la de Grupo Sura de 2025 pasa a 4,02–4,03 y sin las
+                        dos a 4,05 —lo imprime el
+                        bloque del ajuste—; sin el par de febrero, en 4,27. Las dos cifras miden la
                         cola de maneras distintas, y el capítulo 4 usa una tercera, 4,23.
                     </p>
 

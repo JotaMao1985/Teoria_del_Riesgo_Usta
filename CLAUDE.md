@@ -39,6 +39,26 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 
 | Mejora del capítulo 9 | 🟡 2026-12-02 · fases 0–6: **17 citas en «respalda» tras tres rondas** (Arango, Melo y Vásquez 2002 leído entero; la Resolución 1002 de 2026, art. 5, 6, 7 y 18; las fichas de SUAMECA, que **ya declaran la capitalización efectiva anual**), la prueba de la octava convención pasada al SEN congelado del 30/12/2025 (+6 pb contra +89, de −8 a +6 contra +76 a +89 con cualquier agregación), lo que se decía del Banco en presente atado a su ficha, el error de índices de la sección 5, la pendiente medida sobre el P&L del tramo (añade un punto de R²), la tasa del curso plegada (M15) y el mercado de TES en un plegable (M14); **las 329 afirmaciones de la línea base en estado final** (316 resueltas, 13 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_09_CONTENIDO.md` |
 
+| Escisiones en los capítulos 1 a 7 | 🟡 2026-12-03 · el informe `INFORME_ESCISIONES_CAP01-07.md` (cf6bde7) **aplicado**: los bloques del 1, 2, 3, 4, 5, 6 y 7 imprimen sus lecturas con la rueda de cada escisión en cero y la prosa dice qué parte es de la convención y qué parte de las escisiones; en el 7 se acortaron los separadores de comentario y los espacios de las mallas para caber en 420 KB (sin tocar un valor) · una auditoría de cifras con contexto limpio dejó doce hallazgos, todos corregidos (la fecha de la escisión de 2022 es el 25 de marzo y el 31 la rueda; el +0,0006 de la mínima varianza sin la de 2025 es ruido; «dos defectos del panel» pasó a tres) · **los talleres y los laboratorios no se midieron** · espera la revisión del docente |
+
+⚠️ **Lo que aplicar el informe de las escisiones a los capítulos 1 a 7 (2026-12-03) dejó dicho.**
+
+- **Cuatro lecturas del curso las hacía una escisión y no la convención ni el mercado**: el −0,08 % de 2022 del capítulo 1
+  (sin la de 2022, +6,47 contra +16,35 %; la brecha, que sí es de la convención, pasa de 10,29 a 9,88 pp), el «Grupo Sura
+  terminó donde un TES» del 7 (sin la de 2025, Sharpe +0,0675), el signo de la razón de la mínima varianza y el del
+  denominador de la fórmula cerrada (+0,1754 sin la de 2022; +0,0023 sin la de 2025) y los 0,77 pp que gana la CML de
+  verdad (0,06 sin la de 2022). Y en el 6, **Kupiec deja de rechazar sacando cualquiera de las tres anomalías** (0,0552 el
+  par, 0,0555 cada escisión): el par no es la única rueda que cruza el umbral. El ν = 3,98 del 2 sale del borde de 4 sin
+  la de 2025 (4,03), y el 8/6/2022 es una de las dos ruedas que deciden el VaR del 4 solo porque la de 2025 ocupa el
+  séptimo puesto.
+- **«Con la rueda en cero» es una cota**: supone que lo distribuido valía toda la caída. Es la variante de referencia
+  del informe porque no arrastra lo que hicieron los otros emisores ese día.
+- **El contraste del portafolio con el ETF no ve una escisión**, porque cae un solo emisor: el bloque de higiene del 4 la
+  busca emisor por emisor desde ese día. Y el informe se equivocó en una cosa al leerse contra el panel: la escisión de
+  2025 no es una de las dos ruedas entre las que se interpola el VaR de 250 (son la tercera y la cuarta peor); es la
+  segunda, y sacarla corre el corte un puesto.
+- **El 7 quedó a menos de 100 bytes del tope de 420 KB.** Lo que se escriba en él tendrá que ahorrar lo mismo que añada.
+
 ⚠️ **Lo que la mejora del capítulo 9 (2026-12-02) dejó dicho para los demás.**
 
 - **La ficha de SUAMECA ya dice en qué convención está la curva**: «Las tasas de los TES se representan en términos
@@ -84,7 +104,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
   de Bogotá cae 31,74 % en logaritmos (27,20 % de precio) tras siete ruedas quietas: es la escisión del 75 % de BAC
   Holding International, ejecutada el 25 de marzo, que el cierre ajustado de Yahoo registra como pérdida. El 21/07/2025
   Grupo Sura cae 21,5 % por la escisión recíproca con Grupo Argos. Están en `datos/MANIFIESTO.md` y en «Datos», abajo.
-  **Lo que mueven en los capítulos 1 a 7 no se ha medido**: la volatilidad del Banco de Bogotá baja de 33,15 a 31,09 %
+  **Lo que mueven en los capítulos 1 a 7 se midió el 2026-11-17 y se aplicó el 2026-12-03** (arriba): la volatilidad del Banco de Bogotá baja de 33,15 a 31,09 %
   sin la de 2022, su peso en la mínima varianza del 7 sube de 38,13 a 42,11 %, y su asimetría de −1,845 es casi entera esa
   rueda (sin ella, −0,037). Se buscan emisor por emisor: el diagnóstico del 4 mira el portafolio contra el ETF.
 - **El titular del 8 lo decidía esa escisión.** Al 99 % la mínima varianza tiene 187 millones más de cola que la
@@ -131,7 +151,8 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 - **El denominador negativo de la fórmula cerrada de la tangente es de la convención.** Tiene el signo de lo que la
   mínima varianza rinde sobre la tasa libre: con w′μ, 6,32 % contra 6,7659 % y −0,0784; con retornos simples, 12,98 % contra
   6,7668 % y **+1,0984**, y la fórmula da 36,73 · −41,22 · 28,64 · 75,85, con cortos pero sin «monstruo». La lección del R3
-  —una fórmula cerrada trae un supuesto que nadie comprueba— se sostiene; el supuesto depende de la convención.
+  —una fórmula cerrada trae un supuesto que nadie comprueba— se sostiene; el supuesto depende de la convención. ⚠️ Y de
+  las escisiones: con la de 2022 en cero el denominador es +0,1754 con w′μ, y sin la de 2025, +0,0023 (2026-12-03).
 - **El titular de la sección 6 lo hacía el par defectuoso de febrero de 2025.** Con 250 ruedas Ecopetrol quedaba en 0 % y
   el Banco de Bogotá en 65,70 %; sin esas dos ruedas, **11,90 · 52,20 · 12,44 · 23,46** y la correlación media pasa de 0,398
   a 0,136. Las cuatro celdas del laboratorio con Ecopetrol en cero lo contienen, el techo de 76,59 % del Banco de Bogotá
@@ -185,7 +206,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
   auditoría de cifras la tumbó: la zona y el capital no son lo mismo.
 - **El «Kupiec rechaza» del histórico (p = 0,0336) es por poco y depende de dos decisiones**: sin el par de febrero, p =
   0,0552; sobre el fondo rebalanceado y no la convención w′r, **25 excepciones y p = 0,0559**. El bloque de Kupiec imprime
-  las dos.
+  las dos. ⚠️ Y sacando cualquiera de las dos escisiones del panel, 0,0555 (2026-12-03).
 - **ν = 4,23 es la única pieza que mira el futuro.** El capítulo 4 lo saca de las 1 916 ruedas y el 6 lo deja fijo
   mientras reestima μ y σ; reestimado en cada ventana (ν = 6/κ̂ + 4) el t falla **23** veces y no 21 (p = 0,1399), con
   **12** ventanas sin t. Ningún veredicto cambia. Es una excepción declarada a la tercera convención, no un descuido.
@@ -267,7 +288,8 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
   σ cada rueda: es una decisión declarada y no un descuido, y lo que cuesta lo tendría que medir el 6.
 - **El VaR histórico son dos días y nada más.** Con n = 1 916 y p = 0,01, la posición (n−1)p = 19,15 cae entre
   las ruedas 20 y 21 del orden, y el corte de tipo 7 es 0,85 × (−4,0785 %, el 8/6/2022) + 0,15 × (−4,0692 %, el
-  11/3/2020). Las otras 1 914 ruedas solo sirven para ponerlas en su sitio. Elegir otra de las nueve definiciones
+  11/3/2020). Las otras 1 914 ruedas solo sirven para ponerlas en su sitio. ⚠️ Con la escisión de Grupo Sura del
+  21/07/2025 en cero son el 11/3/2020 y el 28/10/2020 (2026-12-03). Elegir otra de las nueve definiciones
   de cuantil muestral mueve la cifra **74 millones**, y nadie documenta cuál usa.
 - **El (1 − k/h) de la raíz del tiempo es un conteo, no un descuento por antigüedad**: en la cuadrícula de h × h
   covarianzas, la diagonal a distancia k tiene h − k celdas y hay dos. Sobre este panel el corchete vale 1,1541 y
@@ -1098,7 +1120,7 @@ declarada 7,69 % de retorno y **25,02 %** de volatilidad; mínima varianza **23,
 diezmilésimas de punto porcentual por debajo de la tasa del curso, o un 6,9996 % compuesto
 contra el 7,00 % del TES. Ojo con esa cifra — **las cuatro diezmilésimas son del RETORNO**;
 la razón de Sharpe vale −0,0000094, cien veces menos, y el capítulo llegó a atribuírselas a
-ella.
+ella. ⚠️ Y el empate lo hace la escisión de Grupo Sura del 21/07/2025: sin ella, +0,0675 (2026-12-03).
 
 ⚠️ **Y la séptima convención declarada del curso sale de aquí, que es la más incómoda:
 `w′μ` es la convención y NO es el retorno de ninguna cartera.** Los logarítmicos no agregan
@@ -1374,7 +1396,8 @@ que no es de forma sino de sentido: las catorce reglas pasaban y las salidas era
     99 %— y concluye que sale barata. Las dos son medidas de dispersión. Después la sección 5
     usaba esa misma serie para un **acumulado anual**, y allí el sesgo de −1,643 pb por rueda
     se multiplica por las ruedas del año: la tabla reportaba **−0,08 % en 2022, un año en que
-    el fondo ganó +10,21 %** —el signo, no la cifra—, y **+79,44 % contra +145,82 % en los
+    el fondo ganó +10,21 %** —el signo, no la cifra; ⚠️ el signo lo pone la escisión del Banco de Bogotá de 2022, y sin ella
+    son +6,47 contra +16,35 % (2026-12-03)—, y **+79,44 % contra +145,82 % en los
     ocho años**. La regla 9 no lo ve porque la salida declarada **era** la que el código
     produce; el código calculaba bien otra cosa. Y el capítulo ya traía escrita la regla que
     incumplía, al cierre de la sección 3: «¿Va a reportarle una rentabilidad a alguien que la
@@ -1946,8 +1969,9 @@ recíproca con Grupo Argos, con la acción suspendida del 21 al 25 de julio. Las
 de Bogotá baja de 33,15 a 31,09 %, su peso en la mínima varianza del capítulo 7 sube de 38,13 a
 42,11 %, y **la de 2022 decide el signo de la cola al 99 % del capítulo 8**. La caída de Grupo Sura
 del 7/6/2022 (−23,6 %) **no** es un evento corporativo: es mercado, en plena disputa de control.
-**Lo que mueven en los capítulos 1 a 7 no se ha medido.** El diagnóstico del capítulo 4 mira el
-portafolio contra el ETF; una caída de un solo emisor se busca emisor por emisor.
+**Lo que mueven en los capítulos 1 a 7 está medido** (`INFORME_ESCISIONES_CAP01-07.md`) **y aplicado desde el 2026-12-03.**
+El contraste del capítulo 4 mira el portafolio contra el ETF; una caída de un solo emisor se busca emisor por emisor, y
+el mismo bloque lo hace.
 
 **Los dos defectos no estropean lo mismo, y eso ya está medido.** Excluir el par de febrero
 de 2025 mueve el VaR histórico un 1 %, la volatilidad un **5 %**, el VaR de la ventana de
