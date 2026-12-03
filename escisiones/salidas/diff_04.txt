@@ -1,0 +1,413 @@
+
+## 00 EJ_CARGA
+   base | Sesiones: 1916  ·  2018-01-03 a 2025-12-30
+   Bq   | Sesiones: 1915  ·  2018-01-03 a 2025-12-30
+   Sq   | Sesiones: 1915  ·  2018-01-03 a 2025-12-30
+   Aq   | Sesiones: 1914  ·  2018-01-03 a 2025-12-30
+   base | Media diaria      : +0.0305 %
+   B0   | Media diaria      : +0.0338 %
+   Bq   | Media diaria      : +0.0323 %
+   S0   | Media diaria      : +0.0333 %
+   Sq   | Media diaria      : +0.0332 %
+   A0   | Media diaria      : +0.0366 %
+   Aq   | Media diaria      : +0.0350 %
+   base | Desviacion diaria : 1.5764 %
+   B0   | Desviacion diaria : 1.5757 %
+   Bq   | Desviacion diaria : 1.5748 %
+   S0   | Desviacion diaria : 1.5720 %
+   Sq   | Desviacion diaria : 1.5724 %
+   A0   | Desviacion diaria : 1.5713 %
+   Aq   | Desviacion diaria : 1.5707 %
+   base | VaR 99 % a un dia : 4.077 %  =  32,617 millones
+   Bq   | VaR 99 % a un dia : 4.077 %  =  32,618 millones
+   S0   | VaR 99 % a un dia : 4.032 %  =  32,257 millones
+   Sq   | VaR 99 % a un dia : 4.035 %  =  32,277 millones
+   A0   | VaR 99 % a un dia : 4.032 %  =  32,257 millones
+   Aq   | VaR 99 % a un dia : 4.037 %  =  32,297 millones
+   base |   serie exacta      : 3.955 %  =  31,025 millones
+   Bq   |   serie exacta      : 3.957 %  =  31,039 millones
+   S0   |   serie exacta      : 3.798 %  =  29,816 millones
+   Sq   |   serie exacta      : 3.798 %  =  29,816 millones
+   A0   |   serie exacta      : 3.798 %  =  29,816 millones
+   Aq   |   serie exacta      : 3.798 %  =  29,816 millones
+   base |   brecha con el acta: 1,592 millones
+   Bq   |   brecha con el acta: 1,578 millones
+   S0   |   brecha con el acta: 2,441 millones
+   Sq   |   brecha con el acta: 2,461 millones
+   A0   |   brecha con el acta: 2,441 millones
+   Aq   |   brecha con el acta: 2,480 millones
+
+## 01 EJ_PARAMETRICO
+   base | Curtosis de exceso : 25.77   ->   nu = 4.23
+   B0   | Curtosis de exceso : 25.82   ->   nu = 4.23
+   Bq   | Curtosis de exceso : 25.90   ->   nu = 4.23
+   S0   | Curtosis de exceso : 26.04   ->   nu = 4.23
+   Sq   | Curtosis de exceso : 26.02   ->   nu = 4.23
+   A0   | Curtosis de exceso : 26.09   ->   nu = 4.23
+   Aq   | Curtosis de exceso : 26.15   ->   nu = 4.23
+   base | mu 0.0305 %   sd 1.5764 %
+   B0   | mu 0.0338 %   sd 1.5757 %
+   Bq   | mu 0.0323 %   sd 1.5748 %
+   S0   | mu 0.0333 %   sd 1.5720 %
+   Sq   | mu 0.0332 %   sd 1.5724 %
+   A0   | mu 0.0366 %   sd 1.5713 %
+   Aq   | mu 0.0350 %   sd 1.5707 %
+   base | z 99 % -2.3263    t 99 % -3.6356 x 0.7263 = -2.6405
+   B0   | z 99 % -2.3263    t 99 % -3.6358 x 0.7263 = -2.6405
+   Bq   | z 99 % -2.3263    t 99 % -3.6361 x 0.7262 = -2.6406
+   S0   | z 99 % -2.3263    t 99 % -3.6367 x 0.7261 = -2.6406
+   Sq   | z 99 % -2.3263    t 99 % -3.6366 x 0.7261 = -2.6406
+   A0   | z 99 % -2.3263    t 99 % -3.6368 x 0.7261 = -2.6406
+   Aq   | z 99 % -2.3263    t 99 % -3.6371 x 0.7260 = -2.6406
+   base | alfa 95 %  normal 2.562 %   t 2.372 %   historico 2.192 %
+   B0   | alfa 95 %  normal 2.558 %   t 2.368 %   historico 2.186 %
+   Bq   | alfa 95 %  normal 2.558 %   t 2.368 %   historico 2.186 %
+   S0   | alfa 95 %  normal 2.552 %   t 2.362 %   historico 2.186 %
+   Sq   | alfa 95 %  normal 2.553 %   t 2.363 %   historico 2.186 %
+   A0   | alfa 95 %  normal 2.548 %   t 2.358 %   historico 2.184 %
+   Aq   | alfa 95 %  normal 2.549 %   t 2.359 %   historico 2.184 %
+   base | alfa 99 %  normal 3.637 %   t 4.132 %   historico 4.077 %
+   B0   | alfa 99 %  normal 3.632 %   t 4.127 %   historico 4.077 %
+   Bq   | alfa 99 %  normal 3.631 %   t 4.126 %   historico 4.077 %
+   S0   | alfa 99 %  normal 3.624 %   t 4.118 %   historico 4.032 %
+   Sq   | alfa 99 %  normal 3.625 %   t 4.119 %   historico 4.035 %
+   A0   | alfa 99 %  normal 3.619 %   t 4.112 %   historico 4.032 %
+   Aq   | alfa 99 %  normal 3.619 %   t 4.113 %   historico 4.037 %
+   base | peor rueda 2020-03-16 : -17.76 %  =  -11.29 desviaciones  ->  una vez cada 5.1e+26 anos
+   B0   | peor rueda 2020-03-16 : -17.76 %  =  -11.29 desviaciones  ->  una vez cada 5.6e+26 anos
+   Bq   | peor rueda 2020-03-16 : -17.76 %  =  -11.30 desviaciones  ->  una vez cada 5.9e+26 anos
+   S0   | peor rueda 2020-03-16 : -17.76 %  =  -11.32 desviaciones  ->  una vez cada 7.5e+26 anos
+   Sq   | peor rueda 2020-03-16 : -17.76 %  =  -11.32 desviaciones  ->  una vez cada 7.3e+26 anos
+   A0   | peor rueda 2020-03-16 : -17.76 %  =  -11.33 desviaciones  ->  una vez cada 8.2e+26 anos
+   Aq   | peor rueda 2020-03-16 : -17.76 %  =  -11.33 desviaciones  ->  una vez cada 8.4e+26 anos
+   base | mas alla de +-4 %  observadas  36   la normal espera 21.4236
+   B0   | mas alla de +-4 %  observadas  36   la normal espera 21.3609
+   Bq   | mas alla de +-4 %  observadas  36   la normal espera 21.2561
+   S0   | mas alla de +-4 %  observadas  35   la normal espera 20.9975
+   Sq   | mas alla de +-4 %  observadas  35   la normal espera 21.0255
+   A0   | mas alla de +-4 %  observadas  35   la normal espera 20.9354
+   Aq   | mas alla de +-4 %  observadas  35   la normal espera 20.8594
+   base | mas alla de +-6 %  observadas  11   la normal espera 0.2712
+   B0   | mas alla de +-6 %  observadas  11   la normal espera 0.2695
+   Bq   | mas alla de +-6 %  observadas  11   la normal espera 0.2669
+   S0   | mas alla de +-6 %  observadas  11   la normal espera 0.2599
+   Sq   | mas alla de +-6 %  observadas  11   la normal espera 0.2608
+   A0   | mas alla de +-6 %  observadas  11   la normal espera 0.2582
+   Aq   | mas alla de +-6 %  observadas  11   la normal espera 0.2566
+
+## 02 EJ_NU
+   base | panel entero  n 1916   curtosis  25.77   nu  4.23   VaR t 99 % 4.132 %
+   B0   | panel entero  n 1916   curtosis  25.82   nu  4.23   VaR t 99 % 4.127 %
+   Bq   | panel entero  n 1915   curtosis  25.90   nu  4.23   VaR t 99 % 4.126 %
+   S0   | panel entero  n 1916   curtosis  26.04   nu  4.23   VaR t 99 % 4.118 %
+   Sq   | panel entero  n 1915   curtosis  26.02   nu  4.23   VaR t 99 % 4.119 %
+   A0   | panel entero  n 1916   curtosis  26.09   nu  4.23   VaR t 99 % 4.112 %
+   Aq   | panel entero  n 1914   curtosis  26.15   nu  4.23   VaR t 99 % 4.113 %
+   base | ultimas 250   n  250   curtosis  39.60   nu  4.15   VaR t 99 % 4.732 %
+   S0   | ultimas 250   n  250   curtosis  42.18   nu  4.14   VaR t 99 % 4.630 %
+   Sq   | ultimas 250   n  250   curtosis  42.06   nu  4.14   VaR t 99 % 4.629 %
+   A0   | ultimas 250   n  250   curtosis  42.18   nu  4.14   VaR t 99 % 4.630 %
+   Aq   | ultimas 250   n  250   curtosis  42.06   nu  4.14   VaR t 99 % 4.629 %
+   base | ultimas 500   n  500   curtosis  46.51   nu  4.13   VaR t 99 % 3.874 %
+   S0   | ultimas 500   n  500   curtosis  48.64   nu  4.12   VaR t 99 % 3.815 %
+   Sq   | ultimas 500   n  500   curtosis  48.53   nu  4.12   VaR t 99 % 3.821 %
+   A0   | ultimas 500   n  500   curtosis  48.64   nu  4.12   VaR t 99 % 3.815 %
+   Aq   | ultimas 500   n  500   curtosis  48.53   nu  4.12   VaR t 99 % 3.821 %
+   base | ventanas rodantes de 250        : 1667
+   Bq   | ventanas rodantes de 250        : 1666
+   Sq   | ventanas rodantes de 250        : 1666
+   Aq   | ventanas rodantes de 250        : 1665
+   base | nu donde si se puede            : 4.12 a 2219.38, mediana 6.43
+   Bq   | nu donde si se puede            : 4.12 a 2219.38, mediana 6.42
+   Aq   | nu donde si se puede            : 4.12 a 2219.38, mediana 6.42
+## 03 EJ_VENTANA: Bq ERROR ['IndexError: index -1916 is out of bounds for axis 0 with size 1915']
+## 03 EJ_VENTANA: Sq ERROR ['IndexError: index -1916 is out of bounds for axis 0 with size 1915']
+## 03 EJ_VENTANA: Aq ERROR ['IndexError: index -1916 is out of bounds for axis 0 with size 1914']
+
+## 03 EJ_VENTANA
+   base | ventana  250 sesiones (desde 2024-12-20)  VaR 99 % = 4.294 %  ·  peor dia 13.17 %
+   Bq   | None
+   S0   | ventana  250 sesiones (desde 2024-12-20)  VaR 99 % = 3.843 %  ·  peor dia 13.17 %
+   Sq   | None
+   A0   | ventana  250 sesiones (desde 2024-12-20)  VaR 99 % = 3.843 %  ·  peor dia 13.17 %
+   Aq   | None
+   base | ventana  500 sesiones (desde 2023-11-21)  VaR 99 % = 3.176 %  ·  peor dia 13.17 %
+   Bq   | None
+   S0   | ventana  500 sesiones (desde 2023-11-21)  VaR 99 % = 2.745 %  ·  peor dia 13.17 %
+   Sq   | None
+   A0   | ventana  500 sesiones (desde 2023-11-21)  VaR 99 % = 2.745 %  ·  peor dia 13.17 %
+   Aq   | None
+   base | ventana 1000 sesiones (desde 2021-10-29)  VaR 99 % = 4.098 %  ·  peor dia 13.17 %
+   Bq   | None
+   S0   | ventana 1000 sesiones (desde 2021-10-29)  VaR 99 % = 4.079 %  ·  peor dia 13.17 %
+   Sq   | None
+   A0   | ventana 1000 sesiones (desde 2021-10-29)  VaR 99 % = 4.079 %  ·  peor dia 13.17 %
+   Aq   | None
+   base | ventana 1916 sesiones (desde 2018-01-03)  VaR 99 % = 4.077 %  ·  peor dia 17.76 %
+   Bq   | None
+   S0   | ventana 1916 sesiones (desde 2018-01-03)  VaR 99 % = 4.032 %  ·  peor dia 17.76 %
+   Sq   | None
+   A0   | ventana 1916 sesiones (desde 2018-01-03)  VaR 99 % = 4.032 %  ·  peor dia 17.76 %
+   Aq   | None
+   base | rueda  20 del orden : 2022-06-08   -4.0785 %
+   Bq   | None
+   S0   | rueda  20 del orden : 2020-03-11   -4.0692 %
+   Sq   | None
+   A0   | rueda  20 del orden : 2020-03-11   -4.0692 %
+   Aq   | None
+   base | rueda  21 del orden : 2020-03-11   -4.0692 %
+   Bq   | None
+   S0   | rueda  21 del orden : 2020-10-28   -3.8218 %
+   Sq   | None
+   A0   | rueda  21 del orden : 2020-10-28   -3.8218 %
+   Aq   | None
+   base | posicion (n-1)*p = 19.15  ->  j = 20, g = 0.15
+   Bq   | None
+   Sq   | None
+   Aq   | None
+   base | corte = 0.85 x r(20) + 0.15 x r(21) = 4.0771 %
+   Bq   | None
+   S0   | corte = 0.85 x r(20) + 0.15 x r(21) = 4.0321 %
+   Sq   | None
+   A0   | corte = 0.85 x r(20) + 0.15 x r(21) = 4.0321 %
+   Aq   | None
+   base | las siete peores de las ventanas de 250 y de 500 son las mismas: si
+   Bq   | None
+   Sq   | None
+   Aq   | None
+   base | 2021-03-19  VaR 99 % con las 250 ruedas hasta ese dia = 10.43 %   ·  acaba de salir 2020-03-06 (-2.99 %)
+   Bq   | None
+   Sq   | None
+   Aq   | None
+   base | 2021-03-23  VaR 99 % con las 250 ruedas hasta ese dia =  7.04 %   ·  acaba de salir 2020-03-09 (-12.77 %)
+   Bq   | None
+   Sq   | None
+   Aq   | None
+   base | 2021-03-26  VaR 99 % con las 250 ruedas hasta ese dia =  4.36 %   ·  acaba de salir 2020-03-12 (-9.59 %)
+   Bq   | None
+   Sq   | None
+   Aq   | None
+
+## 04 EJ_HIGIENE
+   base | Ruedas sin variacion en los cuatro emisores: 101 de 1916 (5.3 %)
+   Bq   | Ruedas sin variacion en los cuatro emisores: 101 de 1915 (5.3 %)
+   Sq   | Ruedas sin variacion en los cuatro emisores: 101 de 1915 (5.3 %)
+   Aq   | Ruedas sin variacion en los cuatro emisores: 101 de 1914 (5.3 %)
+   base |   volatilidad del portafolio: 1.5764 % con ellas, 1.6197 % sin ellas
+   B0   |   volatilidad del portafolio: 1.5757 % con ellas, 1.6189 % sin ellas
+   Bq   |   volatilidad del portafolio: 1.5748 % con ellas, 1.6180 % sin ellas
+   S0   |   volatilidad del portafolio: 1.5720 % con ellas, 1.6151 % sin ellas
+   Sq   |   volatilidad del portafolio: 1.5724 % con ellas, 1.6156 % sin ellas
+   A0   |   volatilidad del portafolio: 1.5713 % con ellas, 1.6144 % sin ellas
+   Aq   |   volatilidad del portafolio: 1.5707 % con ellas, 1.6139 % sin ellas
+   base |   sigma diaria                  : 1.5764 % -> 1.4963 %
+   B0   |   sigma diaria                  : 1.5757 % -> 1.4956 %
+   Bq   |   sigma diaria                  : 1.5748 % -> 1.4946 %
+   S0   |   sigma diaria                  : 1.5720 % -> 1.4917 %
+   Sq   |   sigma diaria                  : 1.5724 % -> 1.4920 %
+   A0   |   sigma diaria                  : 1.5713 % -> 1.4909 %
+   Aq   |   sigma diaria                  : 1.5707 % -> 1.4903 %
+   base |   VaR 99 % hist, muestra completa: 4.077 % -> 4.037 %
+   Bq   |   VaR 99 % hist, muestra completa: 4.077 % -> 4.040 %
+   S0   |   VaR 99 % hist, muestra completa: 4.032 % -> 3.822 %
+   Sq   |   VaR 99 % hist, muestra completa: 4.035 % -> 3.822 %
+   A0   |   VaR 99 % hist, muestra completa: 4.032 % -> 3.822 %
+   Aq   |   VaR 99 % hist, muestra completa: 4.037 % -> 3.822 %
+   base |   VaR 99 % hist, ultimas 250     : 4.294 % -> 3.858 %
+   S0   |   VaR 99 % hist, ultimas 250     : 3.843 % -> 3.321 %
+   Sq   |   VaR 99 % hist, ultimas 250     : 3.843 % -> 3.321 %
+   A0   |   VaR 99 % hist, ultimas 250     : 3.843 % -> 3.321 %
+   Aq   |   VaR 99 % hist, ultimas 250     : 3.843 % -> 3.321 %
+   base |   VaR 99 % normal, ultimas 250   : 4.146 % -> 2.730 %
+   S0   |   VaR 99 % normal, ultimas 250   : 4.053 % -> 2.600 %
+   Sq   |   VaR 99 % normal, ultimas 250   : 4.052 % -> 2.601 %
+   A0   |   VaR 99 % normal, ultimas 250   : 4.053 % -> 2.600 %
+   Aq   |   VaR 99 % normal, ultimas 250   : 4.052 % -> 2.601 %
+
+## 05 EJ_MONTECARLO
+   base | Montecarlo normal  VaR 99 % = 3.626 %   EE = 0.005 pp
+   B0   | Montecarlo normal  VaR 99 % = 3.620 %   EE = 0.005 pp
+   Bq   | Montecarlo normal  VaR 99 % = 3.619 %   EE = 0.005 pp
+   S0   | Montecarlo normal  VaR 99 % = 3.612 %   EE = 0.004 pp
+   Sq   | Montecarlo normal  VaR 99 % = 3.613 %   EE = 0.004 pp
+   A0   | Montecarlo normal  VaR 99 % = 3.607 %   EE = 0.005 pp
+   Aq   | Montecarlo normal  VaR 99 % = 3.608 %   EE = 0.005 pp
+   base | Montecarlo t       VaR 99 % = 4.111 %   EE = 0.013 pp
+   B0   | Montecarlo t       VaR 99 % = 4.107 %   EE = 0.013 pp
+   Bq   | Montecarlo t       VaR 99 % = 4.106 %   EE = 0.013 pp
+   S0   | Montecarlo t       VaR 99 % = 4.097 %   EE = 0.014 pp
+   Sq   | Montecarlo t       VaR 99 % = 4.098 %   EE = 0.014 pp
+   A0   | Montecarlo t       VaR 99 % = 4.092 %   EE = 0.014 pp
+   Aq   | Montecarlo t       VaR 99 % = 4.092 %   EE = 0.014 pp
+
+## 06 EJ_COMPONENTE
+   base | ECOPETROL.CL     30%        13,593        9,918       33.8%
+   B0   | ECOPETROL.CL     30%        13,593        9,941       33.9%
+   Bq   | ECOPETROL.CL     30%        13,595        9,944       33.9%
+   S0   | ECOPETROL.CL     30%        13,593        9,956       34.0%
+   Sq   | ECOPETROL.CL     30%        13,596        9,959       34.0%
+   A0   | ECOPETROL.CL     30%        13,593        9,980       34.1%
+   Aq   | ECOPETROL.CL     30%        13,598        9,985       34.2%
+   base | BOGOTA.CL        20%         7,773        3,936       13.4%
+   B0   | BOGOTA.CL        20%         7,289        3,801       13.0%
+   Bq   | BOGOTA.CL        20%         7,291        3,805       13.0%
+   S0   | BOGOTA.CL        20%         7,773        3,941       13.5%
+   Sq   | BOGOTA.CL        20%         7,775        3,943       13.5%
+   A0   | BOGOTA.CL        20%         7,289        3,805       13.0%
+   Aq   | BOGOTA.CL        20%         7,292        3,811       13.0%
+   base | GRUPOSURA.CL     25%        12,478        8,474       28.9%
+   B0   | GRUPOSURA.CL     25%        12,478        8,584       29.3%
+   Bq   | GRUPOSURA.CL     25%        12,427        8,546       29.2%
+   S0   | GRUPOSURA.CL     25%        12,266        8,326       28.5%
+   Sq   | GRUPOSURA.CL     25%        12,269        8,328       28.5%
+   A0   | GRUPOSURA.CL     25%        12,266        8,436       28.8%
+   Aq   | GRUPOSURA.CL     25%        12,218        8,400       28.7%
+   base | ISA.CL           25%        10,728        7,009       23.9%
+   B0   | ISA.CL           25%        10,728        6,998       23.9%
+   Bq   | ISA.CL           25%        10,729        7,012       23.9%
+   S0   | ISA.CL           25%        10,728        7,032       24.0%
+   Sq   | ISA.CL           25%        10,730        7,034       24.0%
+   A0   | ISA.CL           25%        10,728        7,021       24.0%
+   Aq   | ISA.CL           25%        10,732        7,037       24.1%
+   base | suma            100%        44,572       29,338      100.0%
+   B0   | suma            100%        44,087       29,325      100.0%
+   Bq   | suma            100%        44,043       29,307      100.0%
+   S0   | suma            100%        44,360       29,256      100.0%
+   Sq   | suma            100%        44,370       29,263      100.0%
+   A0   | suma            100%        43,876       29,242      100.0%
+   Aq   | suma            100%        43,840       29,233      100.0%
+   base | VaR del portafolio: 29,338 millones  ·  diversificacion: 15,234 millones
+   B0   | VaR del portafolio: 29,325 millones  ·  diversificacion: 14,763 millones
+   Bq   | VaR del portafolio: 29,307 millones  ·  diversificacion: 14,735 millones
+   S0   | VaR del portafolio: 29,256 millones  ·  diversificacion: 15,104 millones
+   Sq   | VaR del portafolio: 29,263 millones  ·  diversificacion: 15,107 millones
+   A0   | VaR del portafolio: 29,242 millones  ·  diversificacion: 14,633 millones
+   Aq   | VaR del portafolio: 29,233 millones  ·  diversificacion: 14,608 millones
+   base | ECOPETROL.CL   marginal    33,059   componente     9,918   incremental     7,808
+   B0   | ECOPETROL.CL   marginal    33,138   componente     9,941   incremental     7,838
+   Bq   | ECOPETROL.CL   marginal    33,146   componente     9,944   incremental     7,839
+   S0   | ECOPETROL.CL   marginal    33,188   componente     9,956   incremental     7,852
+   Sq   | ECOPETROL.CL   marginal    33,195   componente     9,959   incremental     7,854
+   A0   | ECOPETROL.CL   marginal    33,267   componente     9,980   incremental     7,883
+   Aq   | ECOPETROL.CL   marginal    33,283   componente     9,985   incremental     7,886
+   base | BOGOTA.CL      marginal    19,682   componente     3,936   incremental     3,067
+   B0   | BOGOTA.CL      marginal    19,004   componente     3,801   incremental     3,054
+   Bq   | BOGOTA.CL      marginal    19,025   componente     3,805   incremental     3,058
+   S0   | BOGOTA.CL      marginal    19,706   componente     3,941   incremental     3,070
+   Sq   | BOGOTA.CL      marginal    19,713   componente     3,943   incremental     3,071
+   A0   | BOGOTA.CL      marginal    19,025   componente     3,805   incremental     3,056
+   Aq   | BOGOTA.CL      marginal    19,053   componente     3,811   incremental     3,061
+   base | GRUPOSURA.CL   marginal    33,896   componente     8,474   incremental     6,552
+   B0   | GRUPOSURA.CL   marginal    34,336   componente     8,584   incremental     6,693
+   Bq   | GRUPOSURA.CL   marginal    34,184   componente     8,546   incremental     6,670
+   S0   | GRUPOSURA.CL   marginal    33,305   componente     8,326   incremental     6,470
+   Sq   | GRUPOSURA.CL   marginal    33,313   componente     8,328   incremental     6,472
+   A0   | GRUPOSURA.CL   marginal    33,745   componente     8,436   incremental     6,611
+   Aq   | GRUPOSURA.CL   marginal    33,601   componente     8,400   incremental     6,590
+   base | ISA.CL         marginal    28,037   componente     7,009   incremental     5,578
+   B0   | ISA.CL         marginal    27,994   componente     6,998   incremental     5,564
+   Bq   | ISA.CL         marginal    28,050   componente     7,012   incremental     5,580
+   S0   | ISA.CL         marginal    28,127   componente     7,032   incremental     5,601
+   Sq   | ISA.CL         marginal    28,134   componente     7,034   incremental     5,603
+   A0   | ISA.CL         marginal    28,083   componente     7,021   incremental     5,587
+   Aq   | ISA.CL         marginal    28,147   componente     7,037   incremental     5,604
+   base | Euler: suma de w_i * dsigma_p/dw_i = 0.0157638416   sigma_p = 0.0157638416
+   B0   | Euler: suma de w_i * dsigma_p/dw_i = 0.0157567941   sigma_p = 0.0157567941
+   Bq   | Euler: suma de w_i * dsigma_p/dw_i = 0.0157475505   sigma_p = 0.0157475505
+   S0   | Euler: suma de w_i * dsigma_p/dw_i = 0.0157197269   sigma_p = 0.0157197269
+   Sq   | Euler: suma de w_i * dsigma_p/dw_i = 0.0157237591   sigma_p = 0.0157237591
+   A0   | Euler: suma de w_i * dsigma_p/dw_i = 0.0157126004   sigma_p = 0.0157126004
+   Aq   | Euler: suma de w_i * dsigma_p/dw_i = 0.0157073654   sigma_p = 0.0157073654
+
+## 07 EJ_HORIZONTE
+   base | rho_1 .. rho_3 : -0.0024  +0.0754  +0.0113
+   B0   | rho_1 .. rho_3 : -0.0008  +0.0756  +0.0110
+   Bq   | rho_1 .. rho_3 : -0.0015  +0.0757  +0.0110
+   S0   | rho_1 .. rho_3 : -0.0023  +0.0773  +0.0108
+   Sq   | rho_1 .. rho_3 : -0.0024  +0.0771  +0.0107
+   A0   | rho_1 .. rho_3 : -0.0008  +0.0774  +0.0105
+   Aq   | rho_1 .. rho_3 : -0.0015  +0.0774  +0.0104
+   base | factor exacto : 3.3972   (sobre la raiz del tiempo: +7.4%)
+   B0   | factor exacto : 3.4077   (sobre la raiz del tiempo: +7.8%)
+   Bq   | factor exacto : 3.4039   (sobre la raiz del tiempo: +7.6%)
+   S0   | factor exacto : 3.4021   (sobre la raiz del tiempo: +7.6%)
+   Sq   | factor exacto : 3.4016   (sobre la raiz del tiempo: +7.6%)
+   A0   | factor exacto : 3.4126   (sobre la raiz del tiempo: +7.9%)
+   Aq   | factor exacto : 3.4082   (sobre la raiz del tiempo: +7.8%)
+   base | corchete 1.1541   su raiz 1.0743
+   B0   | corchete 1.1613   su raiz 1.0776
+   Bq   | corchete 1.1586   su raiz 1.0764
+   S0   | corchete 1.1575   su raiz 1.0759
+   Sq   | corchete 1.1571   su raiz 1.0757
+   A0   | corchete 1.1646   su raiz 1.0792
+   Aq   | corchete 1.1616   su raiz 1.0778
+   base |   rezago 2: 8 parejas de 10, rho +0.0754  ->  aporta +0.1207
+   B0   |   rezago 2: 8 parejas de 10, rho +0.0756  ->  aporta +0.1209
+   Bq   |   rezago 2: 8 parejas de 10, rho +0.0757  ->  aporta +0.1211
+   S0   |   rezago 2: 8 parejas de 10, rho +0.0773  ->  aporta +0.1237
+   Sq   |   rezago 2: 8 parejas de 10, rho +0.0771  ->  aporta +0.1234
+   A0   |   rezago 2: 8 parejas de 10, rho +0.0774  ->  aporta +0.1239
+   Aq   |   rezago 2: 8 parejas de 10, rho +0.0774  ->  aporta +0.1239
+   base |   rezago 4: 6 parejas de 10, rho +0.0592  ->  aporta +0.0711
+   B0   |   rezago 4: 6 parejas de 10, rho +0.0609  ->  aporta +0.0730
+   Bq   |   rezago 4: 6 parejas de 10, rho +0.0607  ->  aporta +0.0729
+   S0   |   rezago 4: 6 parejas de 10, rho +0.0598  ->  aporta +0.0718
+   Sq   |   rezago 4: 6 parejas de 10, rho +0.0597  ->  aporta +0.0717
+   A0   |   rezago 4: 6 parejas de 10, rho +0.0614  ->  aporta +0.0737
+   Aq   |   rezago 4: 6 parejas de 10, rho +0.0612  ->  aporta +0.0735
+   base |   rezago 6: 4 parejas de 10, rho -0.0457  ->  aporta -0.0366
+   B0   |   rezago 6: 4 parejas de 10, rho -0.0442  ->  aporta -0.0354
+   Bq   |   rezago 6: 4 parejas de 10, rho -0.0444  ->  aporta -0.0356
+   S0   |   rezago 6: 4 parejas de 10, rho -0.0467  ->  aporta -0.0374
+   Sq   |   rezago 6: 4 parejas de 10, rho -0.0465  ->  aporta -0.0372
+   A0   |   rezago 6: 4 parejas de 10, rho -0.0452  ->  aporta -0.0362
+   Aq   |   rezago 6: 4 parejas de 10, rho -0.0453  ->  aporta -0.0362
+   base |   los aportes negativos juntos restan 0.0734
+   B0   |   los aportes negativos juntos restan 0.0679
+   Bq   |   los aportes negativos juntos restan 0.0703
+   S0   |   los aportes negativos juntos restan 0.0732
+   Sq   |   los aportes negativos juntos restan 0.0736
+   A0   |   los aportes negativos juntos restan 0.0677
+   Aq   |   los aportes negativos juntos restan 0.0705
+   base | VaR 99 % a 1 dia          : 4.077 %
+   S0   | VaR 99 % a 1 dia          : 4.032 %
+   Sq   | VaR 99 % a 1 dia          : 4.035 %
+   A0   | VaR 99 % a 1 dia          : 4.032 %
+   Aq   | VaR 99 % a 1 dia          : 4.037 %
+   base |     escalado con raiz(10) : 12.893 %
+   S0   |     escalado con raiz(10) : 12.751 %
+   Sq   |     escalado con raiz(10) : 12.759 %
+   A0   |     escalado con raiz(10) : 12.751 %
+   Aq   |     escalado con raiz(10) : 12.766 %
+   base |     escalado con el factor: 13.851 %
+   B0   |     escalado con el factor: 13.894 %
+   Bq   |     escalado con el factor: 13.878 %
+   S0   |     escalado con el factor: 13.718 %
+   Sq   |     escalado con el factor: 13.724 %
+   A0   |     escalado con el factor: 13.760 %
+   Aq   |     escalado con el factor: 13.759 %
+   base |     medido a 10 dias      : 11.409 %
+   Bq   |     medido a 10 dias      : 11.413 %
+   Sq   |     medido a 10 dias      : 11.413 %
+   Aq   |     medido a 10 dias      : 11.417 %
+   base | parametrico 1 dia      : 3.667 %  =  29,338 millones
+   B0   | parametrico 1 dia      : 3.666 %  =  29,325 millones
+   Bq   | parametrico 1 dia      : 3.663 %  =  29,307 millones
+   S0   | parametrico 1 dia      : 3.657 %  =  29,256 millones
+   Sq   | parametrico 1 dia      : 3.658 %  =  29,263 millones
+   A0   | parametrico 1 dia      : 3.655 %  =  29,242 millones
+   Aq   | parametrico 1 dia      : 3.654 %  =  29,233 millones
+   base |   con raiz(10)         : 11.597 %  =  92,774 millones
+   B0   |   con raiz(10)         : 11.592 %  =  92,733 millones
+   Bq   |   con raiz(10)         : 11.585 %  =  92,678 millones
+   S0   |   con raiz(10)         : 11.564 %  =  92,514 millones
+   Sq   |   con raiz(10)         : 11.567 %  =  92,538 millones
+   A0   |   con raiz(10)         : 11.559 %  =  92,473 millones
+   Aq   |   con raiz(10)         : 11.555 %  =  92,442 millones
+   base |   con el factor exacto : 12.458 %  =  99,667 millones
+   B0   |   con el factor exacto : 12.491 %  =  99,931 millones
+   Bq   |   con el factor exacto : 12.470 %  =  99,758 millones
+   S0   |   con el factor exacto : 12.441 %  =  99,532 millones
+   Sq   |   con el factor exacto : 12.443 %  =  99,542 millones
+   A0   |   con el factor exacto : 12.474 %  =  99,793 millones
+   Aq   |   con el factor exacto : 12.454 %  =  99,632 millones

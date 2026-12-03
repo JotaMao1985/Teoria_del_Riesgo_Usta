@@ -1,0 +1,31 @@
+excepciones: 26
+  2019-08-05  pérdida  3.693 %  VaR  2.779 %  ETF  -2.70 %  
+  2019-08-15  pérdida  3.454 %  VaR  3.134 %  ETF  -0.07 %  
+  2020-02-27  pérdida  2.641 %  VaR  2.478 %  ETF  -0.30 %  
+  2020-03-06  pérdida  2.985 %  VaR  2.624 %  ETF  -2.48 %  
+  2020-03-09  pérdida 12.770 %  VaR  2.816 %  ETF  -9.29 %  
+  2020-03-11  pérdida  4.069 %  VaR  3.224 %  ETF  -4.22 %  
+  2020-03-12  pérdida  9.586 %  VaR  3.576 %  ETF  -9.62 %  
+  2020-03-16  pérdida 17.760 %  VaR  3.885 %  ETF -15.85 %  
+  2020-03-18  pérdida 11.237 %  VaR  6.883 %  ETF -10.65 %  
+  2021-07-19  pérdida  3.515 %  VaR  3.359 %  ETF  -1.80 %  
+  2022-03-31  pérdida  3.477 %  VaR  2.794 %  ETF  +1.46 %  escisión Banco de Bogotá
+  2022-04-25  pérdida  3.813 %  VaR  3.121 %  ETF  -1.35 %  
+  2022-05-09  pérdida  4.676 %  VaR  3.369 %  ETF  -4.38 %  
+  2022-06-07  pérdida  4.940 %  VaR  3.497 %  ETF  -1.36 %  
+  2022-06-08  pérdida  4.078 %  VaR  3.667 %  ETF  -1.44 %  
+  2022-06-09  pérdida  4.098 %  VaR  3.948 %  ETF  -2.13 %  
+  2022-06-15  pérdida  4.266 %  VaR  4.089 %  ETF  -0.95 %  
+  2022-09-23  pérdida  4.463 %  VaR  4.184 %  ETF  -3.49 %  
+  2023-08-31  pérdida  5.893 %  VaR  3.598 %  ETF  -1.53 %  
+  2025-02-19  pérdida 13.167 %  VaR  2.261 %  ETF  +1.54 %  par defectuoso
+  2025-03-03  pérdida  2.619 %  VaR  2.288 %  ETF  -0.57 %  
+  2025-04-04  pérdida  3.173 %  VaR  2.300 %  ETF  -2.42 %  
+  2025-04-08  pérdida  4.367 %  VaR  2.464 %  ETF  -3.50 %  
+  2025-04-10  pérdida  3.453 %  VaR  2.901 %  ETF  -2.35 %  
+  2025-07-21  pérdida  5.130 %  VaR  3.316 %  ETF  -0.74 %  escisión Grupo Sura
+  2025-12-03  pérdida  4.218 %  VaR  3.919 %  ETF  +0.22 %  
+2022-03-31 (escisión Banco de Bogotá): portafolio w′r -3.477 %   ETF +1.46 %   puesto entre las peores ruedas del panel: 30 de 1916
+2025-07-21 (escisión Grupo Sura): portafolio w′r -5.130 %   ETF -0.74 %   puesto entre las peores ruedas del panel: 7 de 1916
+2025-02-19 (par defectuoso): portafolio w′r -13.167 %   ETF +1.54 %   puesto entre las peores ruedas del panel: 2 de 1916
+2025-02-20 (par defectuoso): portafolio w′r +17.393 %   ETF +2.00 %   puesto entre las peores ruedas del panel: 1916 de 1916

@@ -1,0 +1,338 @@
+
+## 00 EJ_KUPIEC
+   base | Prueba sobre 1666 ruedas, de 2019-01-25 a 2025-12-30   excepciones esperadas al 99 %: 16.7
+   Bq   | Prueba sobre 1665 ruedas, de 2019-01-25 a 2025-12-30   excepciones esperadas al 99 %: 16.7
+   Sq   | Prueba sobre 1665 ruedas, de 2019-01-25 a 2025-12-30   excepciones esperadas al 99 %: 16.7
+   Aq   | Prueba sobre 1664 ruedas, de 2019-01-25 a 2025-12-30   excepciones esperadas al 99 %: 16.6
+   base | historico    26    1.56 %   4.5175   0.0336   RECHAZA
+   B0   | historico    25    1.50 %   3.6555   0.0559   no rechaza
+   Bq   | historico    25    1.50 %   3.6657   0.0555   no rechaza
+   S0   | historico    25    1.50 %   3.6555   0.0559   no rechaza
+   Sq   | historico    25    1.50 %   3.6657   0.0555   no rechaza
+   A0   | historico    24    1.44 %   2.8748   0.0900   no rechaza
+   Aq   | historico    24    1.44 %   2.8927   0.0890   no rechaza
+   base | normal       26    1.56 %   4.5175   0.0336   RECHAZA
+   Bq   | normal       26    1.56 %   4.5288   0.0333   RECHAZA
+   S0   | normal       25    1.50 %   3.6555   0.0559   no rechaza
+   Sq   | normal       25    1.50 %   3.6657   0.0555   no rechaza
+   A0   | normal       25    1.50 %   3.6555   0.0559   no rechaza
+   Aq   | normal       25    1.50 %   3.6758   0.0552   no rechaza
+   base | t 4.23       21    1.26 %   1.0549   0.3044   no rechaza
+   B0   | t 4.23       20    1.20 %   0.6356   0.4253   no rechaza
+   Bq   | t 4.23       20    1.20 %   0.6397   0.4238   no rechaza
+   S0   | t 4.23       20    1.20 %   0.6356   0.4253   no rechaza
+   Sq   | t 4.23       20    1.20 %   0.6397   0.4238   no rechaza
+   A0   | t 4.23       19    1.14 %   0.3176   0.5731   no rechaza
+   Aq   | t 4.23       19    1.14 %   0.3233   0.5696   no rechaza
+   base | EWMA 0.94    32    1.92 %  11.2375   0.0008   RECHAZA
+   B0   | EWMA 0.94    31    1.86 %   9.9456   0.0016   RECHAZA
+   Bq   | EWMA 0.94    31    1.86 %   9.9631   0.0016   RECHAZA
+   S0   | EWMA 0.94    31    1.86 %   9.9456   0.0016   RECHAZA
+   Sq   | EWMA 0.94    31    1.86 %   9.9631   0.0016   RECHAZA
+   A0   | EWMA 0.94    30    1.80 %   8.7194   0.0031   RECHAZA
+   Aq   | EWMA 0.94    30    1.80 %   8.7519   0.0031   RECHAZA
+   base | historico y normal fallan 23 ruedas en comun, 3 solo el primero y 3 solo el segundo
+   B0   | historico y normal fallan 22 ruedas en comun, 3 solo el primero y 4 solo el segundo
+   Bq   | historico y normal fallan 22 ruedas en comun, 3 solo el primero y 4 solo el segundo
+   S0   | historico y normal fallan 22 ruedas en comun, 3 solo el primero y 3 solo el segundo
+   Sq   | historico y normal fallan 22 ruedas en comun, 3 solo el primero y 3 solo el segundo
+   A0   | historico y normal fallan 21 ruedas en comun, 3 solo el primero y 4 solo el segundo
+   Aq   | historico y normal fallan 21 ruedas en comun, 3 solo el primero y 4 solo el segundo
+   base | t con nu reestimado en cada ventana: N = 23, LR_uc = 2.1786, p = 0.1399   (12 ventanas sin t)
+   B0   | t con nu reestimado en cada ventana: N = 22, LR_uc = 1.5707, p = 0.2101   (12 ventanas sin t)
+   Bq   | t con nu reestimado en cada ventana: N = 22, LR_uc = 1.5772, p = 0.2092   (12 ventanas sin t)
+   S0   | t con nu reestimado en cada ventana: N = 22, LR_uc = 1.5707, p = 0.2101   (12 ventanas sin t)
+   Sq   | t con nu reestimado en cada ventana: N = 22, LR_uc = 1.5772, p = 0.2092   (12 ventanas sin t)
+   A0   | t con nu reestimado en cada ventana: N = 21, LR_uc = 1.0549, p = 0.3044   (12 ventanas sin t)
+   Aq   | t con nu reestimado en cada ventana: N = 21, LR_uc = 1.0655, p = 0.3020   (12 ventanas sin t)
+   base | historico sobre el fondo rebalanceado: N = 25, LR_uc = 3.6555, p = 0.0559
+   Bq   | historico sobre el fondo rebalanceado: N = 25, LR_uc = 3.6657, p = 0.0555
+   S0   | historico sobre el fondo rebalanceado: N = 24, LR_uc = 2.8748, p = 0.0900
+   Sq   | historico sobre el fondo rebalanceado: N = 24, LR_uc = 2.8837, p = 0.0895
+   A0   | historico sobre el fondo rebalanceado: N = 24, LR_uc = 2.8748, p = 0.0900
+   Aq   | historico sobre el fondo rebalanceado: N = 24, LR_uc = 2.8927, p = 0.0890
+
+## 01 EJ_CHRISTOFFERSEN
+   base | historico    1618   21   21    5   1.28 %  19.23 %  17.6911  0.0000  22.2086  0.0000
+   B0   | historico    1620   20   20    5   1.22 %  20.00 %  18.5140  0.0000  22.1695  0.0000
+   Bq   | historico    1619   20   20    5   1.22 %  20.00 %  18.5083  0.0000  22.1739  0.0000
+   S0   | historico    1620   20   20    5   1.22 %  20.00 %  18.5140  0.0000  22.1695  0.0000
+   Sq   | historico    1619   20   20    5   1.22 %  20.00 %  18.5083  0.0000  22.1739  0.0000
+   A0   | historico    1622   19   19    5   1.16 %  20.83 %  19.3793  0.0000  22.2541  0.0000
+   Aq   | historico    1620   19   19    5   1.16 %  20.83 %  19.3678  0.0000  22.2605  0.0000
+   base | normal       1618   21   21    5   1.28 %  19.23 %  17.6911  0.0000  22.2086  0.0000
+   Bq   | normal       1617   21   21    5   1.28 %  19.23 %  17.6855  0.0000  22.2143  0.0000
+   S0   | normal       1620   20   20    5   1.22 %  20.00 %  18.5140  0.0000  22.1695  0.0000
+   Sq   | normal       1619   20   20    5   1.22 %  20.00 %  18.5083  0.0000  22.1739  0.0000
+   A0   | normal       1620   20   20    5   1.22 %  20.00 %  18.5140  0.0000  22.1695  0.0000
+   Aq   | normal       1618   20   20    5   1.22 %  20.00 %  18.5025  0.0000  22.1783  0.0000
+   base | t 4.23       1628   16   16    5   0.97 %  23.81 %  22.2724  0.0000  23.3273  0.0000
+   B0   | t 4.23       1630   15   15    5   0.91 %  25.00 %  23.3531  0.0000  23.9888  0.0000
+   Bq   | t 4.23       1629   15   15    5   0.91 %  25.00 %  23.3473  0.0000  23.9870  0.0000
+   S0   | t 4.23       1630   15   15    5   0.91 %  25.00 %  23.3531  0.0000  23.9888  0.0000
+   Sq   | t 4.23       1629   15   15    5   0.91 %  25.00 %  23.3473  0.0000  23.9870  0.0000
+   A0   | t 4.23       1632   14   14    5   0.85 %  26.32 %  24.5032  0.0000  24.8208  0.0000
+   Aq   | t 4.23       1630   14   14    5   0.85 %  26.32 %  24.4914  0.0000  24.8147  0.0000
+   base | EWMA 0.94    1604   29   29    3   1.78 %   9.38 %   5.1139  0.0237  16.3515  0.0003
+   B0   | EWMA 0.94    1606   28   28    3   1.71 %   9.68 %   5.4439  0.0196  15.3895  0.0005
+   Bq   | EWMA 0.94    1605   28   28    3   1.71 %   9.68 %   5.4409  0.0197  15.4039  0.0005
+   S0   | EWMA 0.94    1606   28   28    3   1.71 %   9.68 %   5.4439  0.0196  15.3895  0.0005
+   Sq   | EWMA 0.94    1605   28   28    3   1.71 %   9.68 %   5.4409  0.0197  15.4039  0.0005
+   A0   | EWMA 0.94    1608   27   27    3   1.65 %  10.00 %   5.7902  0.0161  14.5096  0.0007
+   Aq   | EWMA 0.94    1606   27   27    3   1.65 %  10.00 %   5.7841  0.0162  14.5360  0.0007
+   base | t 4.23: tras una excepcion la siguiente es 24.5 veces mas probable
+   B0   | t 4.23: tras una excepcion la siguiente es 27.4 veces mas probable
+   Bq   | t 4.23: tras una excepcion la siguiente es 27.4 veces mas probable
+   S0   | t 4.23: tras una excepcion la siguiente es 27.4 veces mas probable
+   Sq   | t 4.23: tras una excepcion la siguiente es 27.4 veces mas probable
+   A0   | t 4.23: tras una excepcion la siguiente es 30.9 veces mas probable
+   Aq   | t 4.23: tras una excepcion la siguiente es 30.9 veces mas probable
+   base | EWMA 0.94: tras una excepcion la siguiente es 5.3 veces mas probable
+   B0   | EWMA 0.94: tras una excepcion la siguiente es 5.6 veces mas probable
+   Bq   | EWMA 0.94: tras una excepcion la siguiente es 5.6 veces mas probable
+   S0   | EWMA 0.94: tras una excepcion la siguiente es 5.6 veces mas probable
+   Sq   | EWMA 0.94: tras una excepcion la siguiente es 5.6 veces mas probable
+   A0   | EWMA 0.94: tras una excepcion la siguiente es 6.1 veces mas probable
+   Aq   | EWMA 0.94: tras una excepcion la siguiente es 6.0 veces mas probable
+
+## 02 EJ_ACERBI
+   base | historico    26   +0.2487   +0.0515   +0.9487   +0.4217   RECHAZA
+   B0   | historico    25   +0.2592   +0.0515   +0.8896   +0.4217   RECHAZA
+   Bq   | historico    25   +0.2592   +0.0515   +0.8907   +0.4217   RECHAZA
+   S0   | historico    25   +0.2711   +0.0515   +0.9074   +0.4217   RECHAZA
+   Sq   | historico    25   +0.2711   +0.0515   +0.9085   +0.4217   RECHAZA
+   A0   | historico    24   +0.2830   +0.0515   +0.8482   +0.4217   RECHAZA
+   Aq   | historico    24   +0.2830   +0.0515   +0.8504   +0.4217   RECHAZA
+   base | normal       26   +0.6107   +0.0515   +1.5137   +0.4217   RECHAZA
+   B0   | normal       26   +0.6077   +0.0515   +1.5090   +0.4217   RECHAZA
+   Bq   | normal       26   +0.6083   +0.0515   +1.5115   +0.4217   RECHAZA
+   S0   | normal       25   +0.6324   +0.0515   +1.4496   +0.4217   RECHAZA
+   Sq   | normal       25   +0.6323   +0.0515   +1.4510   +0.4217   RECHAZA
+   A0   | normal       25   +0.6293   +0.0515   +1.4449   +0.4217   RECHAZA
+   Aq   | normal       25   +0.6299   +0.0515   +1.4487   +0.4217   RECHAZA
+   base | t 4.23       21   +0.2977   +0.0515   +0.6358   +0.4217   RECHAZA
+   B0   | t 4.23       20   +0.3271   +0.0515   +0.5931   +0.4217   RECHAZA
+   Bq   | t 4.23       20   +0.3278   +0.0515   +0.5950   +0.4217   RECHAZA
+   S0   | t 4.23       20   +0.3228   +0.0515   +0.5879   +0.4217   RECHAZA
+   Sq   | t 4.23       20   +0.3228   +0.0515   +0.5889   +0.4217   RECHAZA
+   A0   | t 4.23       19   +0.3550   +0.0515   +0.5453   +0.4217   RECHAZA
+   Aq   | t 4.23       19   +0.3557   +0.0515   +0.5480   +0.4217   RECHAZA
+   base | EWMA 0.94    32   +0.3377   +0.0515   +1.5694   +0.4217   RECHAZA
+   B0   | EWMA 0.94    31   +0.3433   +0.0515   +1.4996   +0.4217   RECHAZA
+   Bq   | EWMA 0.94    31   +0.3501   +0.0515   +1.5137   +0.4217   RECHAZA
+   S0   | EWMA 0.94    31   +0.3206   +0.0515   +1.4573   +0.4217   RECHAZA
+   Sq   | EWMA 0.94    31   +0.3206   +0.0515   +1.4588   +0.4217   RECHAZA
+   A0   | EWMA 0.94    30   +0.3259   +0.0515   +1.3875   +0.4217   RECHAZA
+   Aq   | EWMA 0.94    30   +0.3329   +0.0515   +1.4030   +0.4217   RECHAZA
+   base | historico Z1 = +0.2487 contra normal Z1 = +0.6107: el segundo se queda 2.5 veces mas corto en la cola
+   B0   | historico Z1 = +0.2592 contra normal Z1 = +0.6077: el segundo se queda 2.3 veces mas corto en la cola
+   Bq   | historico Z1 = +0.2592 contra normal Z1 = +0.6083: el segundo se queda 2.3 veces mas corto en la cola
+   S0   | historico Z1 = +0.2711 contra normal Z1 = +0.6324: el segundo se queda 2.3 veces mas corto en la cola
+   Sq   | historico Z1 = +0.2711 contra normal Z1 = +0.6323: el segundo se queda 2.3 veces mas corto en la cola
+   A0   | historico Z1 = +0.2830 contra normal Z1 = +0.6293: el segundo se queda 2.2 veces mas corto en la cola
+   Aq   | historico Z1 = +0.2830 contra normal Z1 = +0.6299: el segundo se queda 2.2 veces mas corto en la cola
+   base | t 4.23 con los criticos de la t: Z1 = +0.2977 contra +0.164, Z2 = +0.6358 contra +0.448
+   B0   | t 4.23 con los criticos de la t: Z1 = +0.3271 contra +0.164, Z2 = +0.5931 contra +0.448
+   Bq   | t 4.23 con los criticos de la t: Z1 = +0.3278 contra +0.164, Z2 = +0.5950 contra +0.448
+   S0   | t 4.23 con los criticos de la t: Z1 = +0.3228 contra +0.164, Z2 = +0.5879 contra +0.448
+   Sq   | t 4.23 con los criticos de la t: Z1 = +0.3228 contra +0.164, Z2 = +0.5889 contra +0.448
+   A0   | t 4.23 con los criticos de la t: Z1 = +0.3550 contra +0.164, Z2 = +0.5453 contra +0.448
+   Aq   | t 4.23 con los criticos de la t: Z1 = +0.3557 contra +0.164, Z2 = +0.5480 contra +0.448
+   base | ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.1981, Z2 = +0.8699
+   B0   | ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.2062, Z2 = +0.8100
+   Bq   | ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.2062, Z2 = +0.8111
+   S0   | ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.2210, Z2 = +0.8322
+   Sq   | ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.2210, Z2 = +0.8333
+   A0   | ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.2303, Z2 = +0.7724
+   Aq   | ruedas sobre el VaR en cada ventana: [3];  historico con el ES exacto: Z1 = +0.2303, Z2 = +0.7745
+
+## 03 EJ_SEMAFORO
+   base | Ventana regulatoria: las 250 ruedas de 2024-12-20 a 2025-12-30
+   Sq   | Ventana regulatoria: las 250 ruedas de 2024-12-19 a 2025-12-30
+   Aq   | Ventana regulatoria: las 250 ruedas de 2024-12-19 a 2025-12-30
+   base | historico    7   amarilla   3.65   4.0251 %     371,675      66,189
+   S0   | historico    6   amarilla   3.50   3.4650 %     306,806      43,829
+   Sq   | historico    6   amarilla   3.50   3.4650 %     306,806      43,829
+   A0   | historico    6   amarilla   3.50   3.4650 %     306,806      43,829
+   Aq   | historico    6   amarilla   3.50   3.4650 %     306,806      43,829
+   base | normal       4      verde   3.00   4.0827 %     309,852           0
+   S0   | normal       3      verde   3.00   3.9889 %     302,736           0
+   Sq   | normal       3      verde   3.00   3.9922 %     302,989           0
+   A0   | normal       3      verde   3.00   3.9889 %     302,736           0
+   Aq   | normal       3      verde   3.00   3.9922 %     302,989           0
+   base | t 4.23       2      verde   3.00   4.6519 %     353,058           0
+   S0   | t 4.23       1      verde   3.00   4.5484 %     345,200           0
+   Sq   | t 4.23       1      verde   3.00   4.5521 %     345,478           0
+   A0   | t 4.23       1      verde   3.00   4.5484 %     345,200           0
+   Aq   | t 4.23       1      verde   3.00   4.5521 %     345,478           0
+   base | EWMA 0.94    5   amarilla   3.40   2.6584 %     228,657      26,901
+   S0   | EWMA 0.94    4      verde   3.00   2.6324 %     199,789           0
+   Sq   | EWMA 0.94    4      verde   3.00   2.6334 %     199,864           0
+   A0   | EWMA 0.94    4      verde   3.00   2.6324 %     199,789           0
+   Aq   | EWMA 0.94    4      verde   3.00   2.6334 %     199,864           0
+   base |    historico  N = 7   1996: m = 3.65   vigente: m = 1.83
+   S0   |    historico  N = 6   1996: m = 3.50   vigente: m = 1.76
+   Sq   |    historico  N = 6   1996: m = 3.50   vigente: m = 1.76
+   A0   |    historico  N = 6   1996: m = 3.50   vigente: m = 1.76
+   Aq   |    historico  N = 6   1996: m = 3.50   vigente: m = 1.76
+   base |    normal     N = 4   1996: m = 3.00   vigente: m = 1.50
+   S0   |    normal     N = 3   1996: m = 3.00   vigente: m = 1.50
+   Sq   |    normal     N = 3   1996: m = 3.00   vigente: m = 1.50
+   A0   |    normal     N = 3   1996: m = 3.00   vigente: m = 1.50
+   Aq   |    normal     N = 3   1996: m = 3.00   vigente: m = 1.50
+   base |    t 4.23     N = 2   1996: m = 3.00   vigente: m = 1.50
+   S0   |    t 4.23     N = 1   1996: m = 3.00   vigente: m = 1.50
+   Sq   |    t 4.23     N = 1   1996: m = 3.00   vigente: m = 1.50
+   A0   |    t 4.23     N = 1   1996: m = 3.00   vigente: m = 1.50
+   Aq   |    t 4.23     N = 1   1996: m = 3.00   vigente: m = 1.50
+   base |    EWMA 0.94  N = 5   1996: m = 3.40   vigente: m = 1.70
+   S0   |    EWMA 0.94  N = 4   1996: m = 3.00   vigente: m = 1.50
+   Sq   |    EWMA 0.94  N = 4   1996: m = 3.00   vigente: m = 1.50
+   A0   |    EWMA 0.94  N = 4   1996: m = 3.00   vigente: m = 1.50
+   Aq   |    EWMA 0.94  N = 4   1996: m = 3.00   vigente: m = 1.50
+   base |    historico  N = 6   amarilla  m = 3.50   capital  306,806   sobrecosto  43,829
+   S0   |    historico  N = 5   amarilla  m = 3.40   capital  263,322   sobrecosto  30,979
+   Sq   |    historico  N = 5   amarilla  m = 3.40   capital  263,322   sobrecosto  30,979
+   A0   |    historico  N = 5   amarilla  m = 3.40   capital  263,322   sobrecosto  30,979
+   Aq   |    historico  N = 5   amarilla  m = 3.40   capital  263,322   sobrecosto  30,979
+   base |    normal     N = 7   amarilla  m = 3.65   capital  241,811   sobrecosto  43,062
+   S0   |    normal     N = 6   amarilla  m = 3.50   capital  220,044   sobrecosto  31,435
+   Sq   |    normal     N = 6   amarilla  m = 3.50   capital  220,425   sobrecosto  31,489
+   A0   |    normal     N = 6   amarilla  m = 3.50   capital  220,044   sobrecosto  31,435
+   Aq   |    normal     N = 6   amarilla  m = 3.50   capital  220,425   sobrecosto  31,489
+   base | historico, fondo rebalanceado: N = 7, m = 3.65, capital 360,089, sobrecosto 64,126
+   S0   | historico, fondo rebalanceado: N = 6, m = 3.50, capital 297,667, sobrecosto 42,524
+   Sq   | historico, fondo rebalanceado: N = 6, m = 3.50, capital 297,667, sobrecosto 42,524
+   A0   | historico, fondo rebalanceado: N = 6, m = 3.50, capital 297,667, sobrecosto 42,524
+   Aq   | historico, fondo rebalanceado: N = 6, m = 3.50, capital 297,667, sobrecosto 42,524
+## 04 EJ_INFORME: S0 cambia el número de líneas (13 → 12)
+## 04 EJ_INFORME: Sq cambia el número de líneas (13 → 12)
+## 04 EJ_INFORME: A0 cambia el número de líneas (13 → 12)
+## 04 EJ_INFORME: Aq cambia el número de líneas (13 → 12)
+
+## 04 EJ_INFORME
+   base | Anexo de excepciones · VaR historico 99 % · 2024-12-20 a 2025-12-30
+   Sq   | Anexo de excepciones · VaR historico 99 % · 2024-12-19 a 2025-12-30
+   Aq   | Anexo de excepciones · VaR historico 99 % · 2024-12-19 a 2025-12-30
+   base | 2025-07-21      5.130 %   3.316 %   +1.814   6.995 %   0.73   -0.74 %     14,513
+   S0   | 2025-12-03      4.218 %   3.316 %   +0.902   6.995 %   0.60   +0.22 %      7,217
+   Sq   | 2025-12-03      4.218 %   3.316 %   +0.902   6.995 %   0.60   +0.22 %      7,217
+   A0   | 2025-12-03      4.218 %   3.316 %   +0.902   6.995 %   0.60   +0.22 %      7,217
+   Aq   | 2025-12-03      4.218 %   3.316 %   +0.902   6.995 %   0.60   +0.22 %      7,217
+   base | 2025-12-03      4.218 %   3.919 %   +0.299   7.554 %   0.56   +0.22 %      2,390
+   S0   | excepciones 6 de 250   perdida agregada del exceso 123,724 millones
+   Sq   | excepciones 6 de 250   perdida agregada del exceso 123,724 millones
+   A0   | excepciones 6 de 250   perdida agregada del exceso 123,724 millones
+   Aq   | excepciones 6 de 250   perdida agregada del exceso 123,724 millones
+   base | excepciones 7 de 250   perdida agregada del exceso 133,410 millones
+   S0   | la rueda 2025-02-19: el portafolio pierde 13.17 % y el ETF que lo replica gana 1.54 %, asi que la caida no fue del mercado
+   Sq   | la rueda 2025-02-19: el portafolio pierde 13.17 % y el ETF que lo replica gana 1.54 %, asi que la caida no fue del mercado
+   A0   | la rueda 2025-02-19: el portafolio pierde 13.17 % y el ETF que lo replica gana 1.54 %, asi que la caida no fue del mercado
+   Aq   | la rueda 2025-02-19: el portafolio pierde 13.17 % y el ETF que lo replica gana 1.54 %, asi que la caida no fue del mercado
+   base | la rueda 2025-02-19: el portafolio pierde 13.17 % y el ETF que lo replica gana 1.54 %, asi que la caida no fue del mercado
+   S0   | Kupiec con todas las ruedas                     N = 25   LR_uc = 3.6555   p = 0.0559   no rechaza
+   Sq   | Kupiec con todas las ruedas                     N = 25   LR_uc = 3.6657   p = 0.0555   no rechaza
+   A0   | Kupiec con todas las ruedas                     N = 24   LR_uc = 2.8748   p = 0.0900   no rechaza
+   Aq   | Kupiec con todas las ruedas                     N = 24   LR_uc = 2.8927   p = 0.0890   no rechaza
+   base | Kupiec con todas las ruedas                     N = 26   LR_uc = 4.5175   p = 0.0336   RECHAZA
+   B0   | Kupiec con todas las ruedas                     N = 25   LR_uc = 3.6555   p = 0.0559   no rechaza
+   Bq   | Kupiec con todas las ruedas                     N = 25   LR_uc = 3.6657   p = 0.0555   no rechaza
+   S0   | Kupiec sin el par defectuoso de febrero de 2025 N = 24   LR_uc = 2.8927   p = 0.0890   no rechaza
+   Sq   | Kupiec sin el par defectuoso de febrero de 2025 N = 24   LR_uc = 2.9016   p = 0.0885   no rechaza
+   A0   | Kupiec sin el par defectuoso de febrero de 2025 N = 23   LR_uc = 2.1941   p = 0.1385   no rechaza
+   Aq   | Kupiec sin el par defectuoso de febrero de 2025 N = 23   LR_uc = 2.2096   p = 0.1372   no rechaza
+   base | Kupiec sin el par defectuoso de febrero de 2025 N = 25   LR_uc = 3.6758   p = 0.0552   no rechaza
+   B0   | Kupiec sin el par defectuoso de febrero de 2025 N = 24   LR_uc = 2.8927   p = 0.0890   no rechaza
+   Bq   | Kupiec sin el par defectuoso de febrero de 2025 N = 24   LR_uc = 2.9016   p = 0.0885   no rechaza
+   S0   | None
+   Sq   | None
+   A0   | None
+   Aq   | None
+
+## 05 EJ_REMEDIO
+   base | historico      26    0.0336    0.0000      0.0000  +0.2487  +0.0515   0 de 4
+   B0   | historico      25    0.0559    0.0000      0.0000  +0.2592  +0.0515   1 de 4
+   Bq   | historico      25    0.0555    0.0000      0.0000  +0.2592  +0.0515   1 de 4
+   S0   | historico      25    0.0559    0.0000      0.0000  +0.2711  +0.0515   1 de 4
+   Sq   | historico      25    0.0555    0.0000      0.0000  +0.2711  +0.0515   1 de 4
+   A0   | historico      24    0.0900    0.0000      0.0000  +0.2830  +0.0515   1 de 4
+   Aq   | historico      24    0.0890    0.0000      0.0000  +0.2830  +0.0515   1 de 4
+   base | t 4.23         21    0.3044    0.0000      0.0000  +0.2977  +0.0515   1 de 4
+   B0   | t 4.23         20    0.4253    0.0000      0.0000  +0.3271  +0.0515   1 de 4
+   Bq   | t 4.23         20    0.4238    0.0000      0.0000  +0.3278  +0.0515   1 de 4
+   S0   | t 4.23         20    0.4253    0.0000      0.0000  +0.3228  +0.0515   1 de 4
+   Sq   | t 4.23         20    0.4238    0.0000      0.0000  +0.3228  +0.0515   1 de 4
+   A0   | t 4.23         19    0.5731    0.0000      0.0000  +0.3550  +0.0515   1 de 4
+   Aq   | t 4.23         19    0.5696    0.0000      0.0000  +0.3557  +0.0515   1 de 4
+   base | EWMA 0.94      32    0.0008    0.0237      0.0003  +0.3377  +0.0515   0 de 4
+   B0   | EWMA 0.94      31    0.0016    0.0196      0.0005  +0.3433  +0.0515   0 de 4
+   Bq   | EWMA 0.94      31    0.0016    0.0197      0.0005  +0.3501  +0.0515   0 de 4
+   S0   | EWMA 0.94      31    0.0016    0.0196      0.0005  +0.3206  +0.0515   0 de 4
+   Sq   | EWMA 0.94      31    0.0016    0.0197      0.0005  +0.3206  +0.0515   0 de 4
+   A0   | EWMA 0.94      30    0.0031    0.0161      0.0007  +0.3259  +0.0515   0 de 4
+   Aq   | EWMA 0.94      30    0.0031    0.0162      0.0007  +0.3329  +0.0515   0 de 4
+   base | EWMA-t 4.23    23    0.1399    0.0392      0.0401  +0.0974  +0.0515   1 de 4
+   B0   | EWMA-t 4.23    22    0.2101    0.0325      0.0463  +0.1084  +0.0515   1 de 4
+   Bq   | EWMA-t 4.23    22    0.2092    0.0325      0.0462  +0.1154  +0.0515   1 de 4
+   S0   | EWMA-t 4.23    22    0.2101    0.0325      0.0463  +0.0848  +0.0515   1 de 4
+   Sq   | EWMA-t 4.23    22    0.2092    0.0325      0.0462  +0.0848  +0.0515   1 de 4
+   A0   | EWMA-t 4.23    21    0.3044    0.0266      0.0505  +0.0957  +0.0515   2 de 4
+   Aq   | EWMA-t 4.23    21    0.3020    0.0267      0.0503  +0.1031  +0.0515   2 de 4
+   base | el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.1399. Independencia p = 0.0392, conjunta p = 0.0401 y Z1 = +0.0974 siguen rechazando
+   B0   | el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.2101. Independencia p = 0.0325, conjunta p = 0.0463 y Z1 = +0.1084 siguen rechazando
+   Bq   | el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.2092. Independencia p = 0.0325, conjunta p = 0.0462 y Z1 = +0.1154 siguen rechazando
+   S0   | el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.2101. Independencia p = 0.0325, conjunta p = 0.0463 y Z1 = +0.0848 siguen rechazando
+   Sq   | el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.2092. Independencia p = 0.0325, conjunta p = 0.0462 y Z1 = +0.0848 siguen rechazando
+   A0   | el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.3044. Independencia p = 0.0266, conjunta p = 0.0505 y Z1 = +0.0957 siguen rechazando
+   Aq   | el mejor de los cuatro, EWMA-t: solo pasa Kupiec, p = 0.3020. Independencia p = 0.0267, conjunta p = 0.0503 y Z1 = +0.1031 siguen rechazando
+   base | su Z1 es 3.5 veces menor que el del EWMA normal, y sigue 1.9 veces por encima del critico
+   B0   | su Z1 es 3.2 veces menor que el del EWMA normal, y sigue 2.1 veces por encima del critico
+   Bq   | su Z1 es 3.0 veces menor que el del EWMA normal, y sigue 2.2 veces por encima del critico
+   S0   | su Z1 es 3.8 veces menor que el del EWMA normal, y sigue 1.6 veces por encima del critico
+   Sq   | su Z1 es 3.8 veces menor que el del EWMA normal, y sigue 1.6 veces por encima del critico
+   A0   | su Z1 es 3.4 veces menor que el del EWMA normal, y sigue 1.9 veces por encima del critico
+   Aq   | su Z1 es 3.2 veces menor que el del EWMA normal, y sigue 2.0 veces por encima del critico
+   base | EWMA-t: Z1 = +0.0974 contra el critico de la t, +0.164: pasa
+   B0   | EWMA-t: Z1 = +0.1084 contra el critico de la t, +0.164: pasa
+   Bq   | EWMA-t: Z1 = +0.1154 contra el critico de la t, +0.164: pasa
+   S0   | EWMA-t: Z1 = +0.0848 contra el critico de la t, +0.164: pasa
+   Sq   | EWMA-t: Z1 = +0.0848 contra el critico de la t, +0.164: pasa
+   A0   | EWMA-t: Z1 = +0.0957 contra el critico de la t, +0.164: pasa
+   Aq   | EWMA-t: Z1 = +0.1031 contra el critico de la t, +0.164: pasa
+   base |    lambda = 0.90: N = 25, p Kupiec 0.0559, p indep. 0.3888, p conjunta 0.1109, Z1 +0.0953
+   B0   |    lambda = 0.90: N = 24, p Kupiec 0.0900, p indep. 0.3561, p conjunta 0.1552, Z1 +0.0982
+   Bq   |    lambda = 0.90: N = 24, p Kupiec 0.0895, p indep. 0.3563, p conjunta 0.1545, Z1 +0.1068
+   S0   |    lambda = 0.90: N = 24, p Kupiec 0.0900, p indep. 0.3561, p conjunta 0.1552, Z1 +0.0842
+   Sq   |    lambda = 0.90: N = 24, p Kupiec 0.0895, p indep. 0.3563, p conjunta 0.1545, Z1 +0.0842
+   A0   |    lambda = 0.90: N = 23, p Kupiec 0.1399, p indep. 0.3246, p conjunta 0.2071, Z1 +0.0868
+   Aq   |    lambda = 0.90: N = 23, p Kupiec 0.1385, p indep. 0.3250, p conjunta 0.2057, Z1 +0.0958
+   base |    lambda = 0.92: N = 24, p Kupiec 0.0900, p indep. 0.3561, p conjunta 0.1552, Z1 +0.0966
+   B0   |    lambda = 0.92: N = 23, p Kupiec 0.1399, p indep. 0.3246, p conjunta 0.2071, Z1 +0.1032
+   Bq   |    lambda = 0.92: N = 23, p Kupiec 0.1392, p indep. 0.3248, p conjunta 0.2064, Z1 +0.1118
+   S0   |    lambda = 0.92: N = 23, p Kupiec 0.1399, p indep. 0.3246, p conjunta 0.2071, Z1 +0.0839
+   Sq   |    lambda = 0.92: N = 23, p Kupiec 0.1392, p indep. 0.3248, p conjunta 0.2064, Z1 +0.0839
+   A0   |    lambda = 0.92: N = 22, p Kupiec 0.2101, p indep. 0.2944, p conjunta 0.2631, Z1 +0.0902
+   Aq   |    lambda = 0.92: N = 22, p Kupiec 0.2082, p indep. 0.2948, p conjunta 0.2616, Z1 +0.0992
+   base |    lambda = 0.94: N = 23, p Kupiec 0.1399, p indep. 0.0392, p conjunta 0.0401, Z1 +0.0974
+   B0   |    lambda = 0.94: N = 22, p Kupiec 0.2101, p indep. 0.0325, p conjunta 0.0463, Z1 +0.1084
+   Bq   |    lambda = 0.94: N = 22, p Kupiec 0.2092, p indep. 0.0325, p conjunta 0.0462, Z1 +0.1154
+   S0   |    lambda = 0.94: N = 22, p Kupiec 0.2101, p indep. 0.0325, p conjunta 0.0463, Z1 +0.0848
+   Sq   |    lambda = 0.94: N = 22, p Kupiec 0.2092, p indep. 0.0325, p conjunta 0.0462, Z1 +0.0848
+   A0   |    lambda = 0.94: N = 21, p Kupiec 0.3044, p indep. 0.0266, p conjunta 0.0505, Z1 +0.0957
+   Aq   |    lambda = 0.94: N = 21, p Kupiec 0.3020, p indep. 0.0267, p conjunta 0.0503, Z1 +0.1031
+   base |    lambda = 0.96: N = 21, p Kupiec 0.3044, p indep. 0.0266, p conjunta 0.0505, Z1 +0.1207
+   B0   |    lambda = 0.96: N = 20, p Kupiec 0.4253, p indep. 0.0215, p conjunta 0.0519, Z1 +0.1382
+   Bq   |    lambda = 0.96: N = 20, p Kupiec 0.4238, p indep. 0.0216, p conjunta 0.0518, Z1 +0.1432
+   S0   |    lambda = 0.96: N = 20, p Kupiec 0.4253, p indep. 0.0215, p conjunta 0.0519, Z1 +0.1166
+   Sq   |    lambda = 0.96: N = 20, p Kupiec 0.4238, p indep. 0.0216, p conjunta 0.0518, Z1 +0.1165
+   A0   |    lambda = 0.96: N = 19, p Kupiec 0.5731, p indep. 0.0172, p conjunta 0.0500, Z1 +0.1347
+   Aq   |    lambda = 0.96: N = 19, p Kupiec 0.5696, p indep. 0.0173, p conjunta 0.0500, Z1 +0.1400
+
+## 06 EJ_FUGA
+   base | en muestra: 18 excepciones de 1916, esperadas 19.16; Kupiec p = 0.7879
+   B0   | en muestra: 17 excepciones de 1916, esperadas 19.16; Kupiec p = 0.6131
+   Bq   | en muestra: 17 excepciones de 1915, esperadas 19.15; Kupiec p = 0.6147
+   S0   | en muestra: 17 excepciones de 1916, esperadas 19.16; Kupiec p = 0.6131
+   Sq   | en muestra: 17 excepciones de 1915, esperadas 19.15; Kupiec p = 0.6147
+   A0   | en muestra: 16 excepciones de 1916, esperadas 19.16; Kupiec p = 0.4552
+   Aq   | en muestra: 16 excepciones de 1914, esperadas 19.14; Kupiec p = 0.4579
