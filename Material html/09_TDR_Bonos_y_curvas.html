@@ -3047,16 +3047,8 @@
             principal: 29.1221, totalC: 467800, difC: -14487,
         };
 
-        // Bloque 8 · la curva del 30/09/2025 contra las tasas del SEN de diez TES de verdad
-        // [vencimiento, cupón, SEN, TIR con la curva leída efectiva, error pb, leída continua, error pb]
-        const SEN = [
-            ['2026-08-26', 7.50, 8.90, 9.21, 31, 9.64, 74], ['2027-11-03', 5.75, 9.24, 9.90, 66, 10.40, 116],
-            ['2028-04-28', 6.00, 9.81, 10.12, 31, 10.65, 84], ['2030-09-18', 7.75, 10.88, 10.93, 5, 11.55, 67],
-            ['2031-03-26', 7.00, 11.14, 11.06, -8, 11.69, 55], ['2032-06-30', 7.00, 11.37, 11.31, -6, 11.97, 60],
-            ['2033-02-09', 13.25, 11.53, 11.30, -23, 11.96, 43], ['2034-10-18', 7.25, 11.41, 11.61, 20, 12.30, 89],
-            ['2036-07-09', 6.25, 11.34, 11.78, 44, 12.49, 115], ['2050-10-26', 7.25, 11.69, 12.07, 38, 12.79, 110],
-        ];
-        const B8 = { mediaE: 20, mediaC: 81, medioE: -8, medioC: 56 };
+        // Bloque 8 · la curva del 30/12/2025 contra la mediana de las TIR del SEN de ese día, 16 TES
+        const B8 = { mediaE: 6, mediaC: 89, sinE: -2, sinC: 82, rmseCorto: 50, rmseCortoSin: 31, rmseLargo: 19 };
 
         // Bloque 2 · la TIR, el cupón y la spot del vencimiento
         const B2 = {
@@ -3459,6 +3451,14 @@ for t in range(1, 11):
 #>  9   13.1279     13.2945
 #> 10   13.1300     13.1491
 
+# La forward instantanea de la derivacion, f(m) = r(m) + m r'(m) con r = ln(1 + s), en una malla
+m = np.arange(1, 1501) / 100                              # de 0,01 a 15 anios
+r = lambda x: np.log(1 + spot(b, x) / 100)
+f = (np.exp(r(m) + m * (r(m + 1e-6) - r(m - 1e-6)) / 2e-6) - 1) * 100
+print(f"forward instantanea: maxima {f.max():.2f} % a los {m[f.argmax()]:.2f} anios; "
+      f"la spot sube hasta los {m[spot(b, m).argmax()]:.2f}")
+#> forward instantanea: maxima 13.68 % a los 4.85 anios; la spot sube hasta los 9.62
+
 # La forward a un anio dentro de un anio, en cada corte, contra lo que de verdad paso
 f12 = ((1 + spot(B, 2) / 100) ** 2 / (1 + V[:, 0] / 100) - 1) * 100
 real = np.append(V[12:, 0], [np.nan] * 12)    # la tasa a un anio, doce meses despues
@@ -3477,6 +3477,9 @@ for a, z in [(2003, 2012), (2013, 2019), (2020, 2024)]:
 #>   2003-2012: error medio +2.4195   RMSE forward 3.4244   'se queda igual' 2.1852
 #>   2013-2019: error medio +0.8445   RMSE forward 1.3877   'se queda igual' 1.2845
 #>   2020-2024: error medio -0.3439   RMSE forward 2.6238   'se queda igual' 3.4496
+sin = (anio >= 2020) & (anio <= 2024) & (anio != 2021)      # los tramos van por el anio en que se toma
+print(f"  2020-2024 sin las forward tomadas en 2021: error medio {err[sin].mean():+.4f}")
+#>   2020-2024 sin las forward tomadas en 2021: error medio +0.7018
 
 # Cada error cubre doce meses y comparte once con el siguiente: los 264 pares no son
 # 264 datos. Tomando un mes del anio a la vez quedan 22 anios que no se solapan.
@@ -3522,6 +3525,14 @@ for (t in 1:10) {
 #>  9   13.1279     13.2945
 #> 10   13.1300     13.1491
 
+# La forward instantanea de la derivacion, f(m) = r(m) + m r'(m) con r = ln(1 + s), en una malla
+m <- (1:1500) / 100                                       # de 0,01 a 15 anios
+r <- function(x) log(1 + spot(b, x) / 100)
+f <- (exp(r(m) + m * (r(m + 1e-6) - r(m - 1e-6)) / 2e-6) - 1) * 100
+cat(sprintf("forward instantanea: maxima %.2f %% a los %.2f anios; la spot sube hasta los %.2f\\n",
+            max(f), m[which.max(f)], m[which.max(spot(b, m))]))
+#> forward instantanea: maxima 13.68 % a los 4.85 anios; la spot sube hasta los 9.62
+
 # La forward a un anio dentro de un anio, en cada corte, contra lo que de verdad paso
 f12 <- ((1 + spot(B, 2) / 100)^2 / (1 + V[, 1] / 100) - 1) * 100
 real <- c(V[-(1:12), 1], rep(NA, 12))          # la tasa a un anio, doce meses despues
@@ -3544,6 +3555,9 @@ for (p in list(c(2003, 2012), c(2013, 2019), c(2020, 2024))) {
 #>   2003-2012: error medio +2.4195   RMSE forward 3.4244   'se queda igual' 2.1852
 #>   2013-2019: error medio +0.8445   RMSE forward 1.3877   'se queda igual' 1.2845
 #>   2020-2024: error medio -0.3439   RMSE forward 2.6238   'se queda igual' 3.4496
+sin <- anio >= 2020 & anio <= 2024 & anio != 2021             # los tramos van por el anio en que se toma
+cat(sprintf("  2020-2024 sin las forward tomadas en 2021: error medio %+.4f\\n", mean(err[sin])))
+#>   2020-2024 sin las forward tomadas en 2021: error medio +0.7018
 
 # Cada error cubre doce meses y comparte once con el siguiente: los 264 pares no son
 # 264 datos. Tomando un mes del anio a la vez quedan 22 anios que no se solapan.
@@ -3578,7 +3592,7 @@ s_banco = beta @ cargas(t)
 df_banco = (1 + s_banco / 100) ** (-t.astype(float))
 
 # El mercado que esa curva implica: un bono por anio que cotiza a la par (precio 100).
-# Su cupon es la tasa par, y se cotiza con cuatro decimales.
+# Su cupon es la tasa par, redondeada a cuatro decimales como si se cotizara asi.
 cupon = np.round(100 * (1 - df_banco) / np.cumsum(df_banco), 4)
 precio = np.full(10, 100.0)
 
@@ -3651,7 +3665,7 @@ s_banco <- as.vector(beta %*% cargas(t))
 df_banco <- (1 + s_banco / 100)^(-t)
 
 # El mercado que esa curva implica: un bono por anio que cotiza a la par (precio 100).
-# Su cupon es la tasa par, y se cotiza con cuatro decimales.
+# Su cupon es la tasa par, redondeada a cuatro decimales como si se cotizara asi.
 cupon <- round(100 * (1 - df_banco) / cumsum(df_banco), 4)
 precio <- rep(100, 10)
 
@@ -3890,7 +3904,22 @@ for k, nombre in enumerate(["nivel", "pendiente", "curvatura"]):
     print(f"  {nombre:<14} {vec[0, k]:+7.3f} {vec[1, k]:+7.3f} {vec[2, k]:+7.3f}")
 #>   nivel           +0.474  +0.626  +0.619
 #>   pendiente       -0.854  +0.153  +0.498
-#>   curvatura       -0.217  +0.764  -0.607`,
+#>   curvatura       -0.217  +0.764  -0.607
+# Pero esas partes son de la varianza de los VERTICES. Lo que el fondo tiene es el tramo: su P&L
+# mensual desde 2018, con los tres bonos de hoy y la curva de cada mes, contra los componentes
+car = lambda m: np.array([1, (1 - np.exp(-m / 3.7)) / (m / 3.7), (1 - np.exp(-m / 3.7)) / (m / 3.7) - np.exp(-m / 3.7)])
+A = np.array([car(m) for m in (1, 5, 10)])
+def tramo(v):                              # millones, con los cupones del tramo
+    b = np.linalg.solve(A, v)
+    d = lambda t: (1 + car(t) @ b / 100) ** -t
+    return sum(2000 * (c * sum(d(t) for t in range(1, T + 1)) + 100 * d(T)) for T, c in [(2, 6.00), (5, 7.75), (10, 7.25)])
+V18 = V[curva["fecha"].dt.year.to_numpy() >= 2018]
+pyg = np.diff([tramo(v) for v in V18])
+z = (D - D.mean(axis=0)) @ vec                  # los tres componentes, mes a mes
+X = lambda k: np.column_stack([np.ones(len(z)), z[:, :k]])
+r2 = [1 - np.var(pyg - X(k) @ np.linalg.lstsq(X(k), pyg, rcond=None)[0]) / np.var(pyg) for k in (1, 2, 3)]
+print(f"P&L mensual del tramo, R2: nivel {r2[0]:.3f}; con la pendiente {r2[1]:.3f}; con los tres {r2[2]:.3f}")
+#> P&L mensual del tramo, R2: nivel 0.954; con la pendiente 0.965; con los tres 0.971`,
             r: `curva <- read.csv("datos/curva_tes.csv")
 V <- as.matrix(curva[, c("pesos_1a", "pesos_5a", "pesos_10a")])
 
@@ -3929,7 +3958,22 @@ nombres <- c("nivel", "pendiente", "curvatura")
 for (k in 1:3) cat(sprintf("  %-14s %+7.3f %+7.3f %+7.3f\\n", nombres[k], vec[1, k], vec[2, k], vec[3, k]))
 #>   nivel           +0.474  +0.626  +0.619
 #>   pendiente       -0.854  +0.153  +0.498
-#>   curvatura       -0.217  +0.764  -0.607`,
+#>   curvatura       -0.217  +0.764  -0.607
+# Pero esas partes son de la varianza de los VERTICES. Lo que el fondo tiene es el tramo: su P&L
+# mensual desde 2018, con los tres bonos de hoy y la curva de cada mes, contra los componentes
+car <- function(m) c(1, (1 - exp(-m / 3.7)) / (m / 3.7), (1 - exp(-m / 3.7)) / (m / 3.7) - exp(-m / 3.7))
+A <- t(sapply(c(1, 5, 10), car))
+tramo <- function(v) {                   # millones, con los cupones del tramo
+  b <- solve(A, v)
+  d <- function(t) (1 + sum(car(t) * b) / 100)^(-t)
+  sum(sapply(list(c(2, 6.00), c(5, 7.75), c(10, 7.25)), function(x)
+    2000 * (x[2] * sum(sapply(1:x[1], d)) + 100 * d(x[1]))))
+}
+pyg <- diff(apply(V[anio >= 2018, ], 1, tramo))
+z <- scale(D, scale = FALSE) %*% vec     # los tres componentes, mes a mes
+r2 <- sapply(1:3, function(k) summary(lm(pyg ~ z[, 1:k]))$r.squared)
+cat(sprintf("P&L mensual del tramo, R2: nivel %.3f; con la pendiente %.3f; con los tres %.3f\\n", r2[1], r2[2], r2[3]))
+#> P&L mensual del tramo, R2: nivel 0.954; con la pendiente 0.965; con los tres 0.971`,
         };
         const EJ_DD = {
             python: `import numpy as np
@@ -3945,11 +3989,11 @@ def cargas(m, tau=TAU):
     f = (1 - np.exp(-x)) / x
     return np.array([np.ones_like(x), f, f - np.exp(-x)])
 
-# 1. La tasa del curso (D-D, 7.00 % E.A.) contra la curva, donde el curso la usa como PROMEDIO.
+# 1. La tasa del curso (7.00 % E.A.) contra la curva, donde el curso la usa como PROMEDIO.
 #    Cada convencion se promedia en la suya: promediar y convertir no conmutan.
 v = curva[curva["fecha"].dt.year >= 2018]
-print(f"TES a un anio, promedio 2018-2025: {v['pesos_1a'].mean():.4f} % E.A.   D-D: 7.0000 % E.A.")
-#> TES a un anio, promedio 2018-2025: 6.7950 % E.A.   D-D: 7.0000 % E.A.
+print(f"TES a un anio, promedio 2018-2025: {v['pesos_1a'].mean():.4f} % E.A.   curso: 7.0000 % E.A.")
+#> TES a un anio, promedio 2018-2025: 6.7950 % E.A.   curso: 7.0000 % E.A.
 print(f"  en logaritmos, como lo usa el capitulo 7: {np.log(1 + v['pesos_1a'] / 100).mean() * 100:.4f} % "
       f"contra ln(1.07) = {np.log(1.07) * 100:.4f} %")
 #>   en logaritmos, como lo usa el capitulo 7: 6.5302 % contra ln(1.07) = 6.7659 %
@@ -3967,9 +4011,9 @@ def call(r):
     d1 = (np.log(S0 / K) + (r + sigma ** 2 / 2) * T) / (sigma * np.sqrt(T))
     return S0 * norm.cdf(d1) - K * np.exp(-r * T) * norm.cdf(d1 - sigma * np.sqrt(T))
 
-for nombre, r in [("D-D, ln(1.07)", np.log(1.07)), ("curva a 6 meses", r6())]:
+for nombre, r in [("curso, ln(1.07)", np.log(1.07)), ("curva a 6 meses", r6())]:
     print(f"{nombre:<16} r = {r * 100:7.4f} %   call {call(r):8.4f}   forward {S0 * np.exp(r * T):9.4f}")
-#> D-D, ln(1.07)    r =  6.7659 %   call 213.0648   forward 1843.3151
+#> curso, ln(1.07)  r =  6.7659 %   call 213.0648   forward 1843.3151
 #> curva a 6 meses  r = 10.3594 %   call 228.3498   forward 1876.7346
 sube = lambda r: (call(r) - call(np.log(1.07))) * ACC / 1e6
 print(f"la call sube {call(r6()) - call(np.log(1.07)):.4f} COP = {sube(r6()):,.0f} millones; "
@@ -3997,11 +4041,11 @@ cargas <- function(m, tau = TAU) {
   rbind(1, f, f - exp(-x))
 }
 
-# 1. La tasa del curso (D-D, 7.00 % E.A.) contra la curva, donde el curso la usa como PROMEDIO.
+# 1. La tasa del curso (7.00 % E.A.) contra la curva, donde el curso la usa como PROMEDIO.
 #    Cada convencion se promedia en la suya: promediar y convertir no conmutan.
 v <- curva[as.integer(substr(curva$fecha, 1, 4)) >= 2018, ]
-cat(sprintf("TES a un anio, promedio 2018-2025: %.4f %% E.A.   D-D: 7.0000 %% E.A.\\n", mean(v$pesos_1a)))
-#> TES a un anio, promedio 2018-2025: 6.7950 % E.A.   D-D: 7.0000 % E.A.
+cat(sprintf("TES a un anio, promedio 2018-2025: %.4f %% E.A.   curso: 7.0000 %% E.A.\\n", mean(v$pesos_1a)))
+#> TES a un anio, promedio 2018-2025: 6.7950 % E.A.   curso: 7.0000 % E.A.
 cat(sprintf("  en logaritmos, como lo usa el capitulo 7: %.4f %% contra ln(1.07) = %.4f %%\\n",
             mean(log(1 + v$pesos_1a / 100)) * 100, log(1.07) * 100))
 #>   en logaritmos, como lo usa el capitulo 7: 6.5302 % contra ln(1.07) = 6.7659 %
@@ -4022,12 +4066,12 @@ call <- function(r) {
   S0 * pnorm(d1) - K * exp(-r * T) * pnorm(d1 - sigma * sqrt(T))
 }
 
-for (caso in list(list("D-D, ln(1.07)", log(1.07)), list("curva a 6 meses", r6()))) {
+for (caso in list(list("curso, ln(1.07)", log(1.07)), list("curva a 6 meses", r6()))) {
   r <- caso[[2]]
   cat(sprintf("%-16s r = %7.4f %%   call %8.4f   forward %9.4f\\n",
               caso[[1]], r * 100, call(r), S0 * exp(r * T)))
 }
-#> D-D, ln(1.07)    r =  6.7659 %   call 213.0648   forward 1843.3151
+#> curso, ln(1.07)  r =  6.7659 %   call 213.0648   forward 1843.3151
 #> curva a 6 meses  r = 10.3594 %   call 228.3498   forward 1876.7346
 sube <- function(r) (call(r) - call(log(1.07))) * ACC / 1e6
 cat(sprintf("la call sube %.4f COP = %s millones; el forward %.4f = %s millones\\n",
@@ -4055,7 +4099,7 @@ from datetime import date
 from scipy.optimize import brentq
 
 curva = pd.read_csv("datos/curva_tes.csv")
-corte = curva[curva["fecha"] == "2025-09-30"].iloc[0]    # un dia con tasas del SEN publicadas
+corte = curva[curva["fecha"] == "2025-12-30"].iloc[0]    # el corte con que se valora el tramo
 TAU = corte["tau_pesos"]
 
 def cargas(m):
@@ -4066,13 +4110,15 @@ def cargas(m):
 vert = corte[["pesos_1a", "pesos_5a", "pesos_10a"]].to_numpy(dtype=float)
 beta = np.linalg.solve(cargas([1, 5, 10]).T, vert)
 
-# Diez TES tasa fija: vencimiento, cupon anual y tasa de cierre en el SEN ese dia
-# (informe MarTES del 30/09/2025, Banco de Bogota, con fuente Banco de la Republica)
-tes = [("2026-08-26", 7.50, 8.90), ("2027-11-03", 5.75, 9.24), ("2028-04-28", 6.00, 9.81),
-       ("2030-09-18", 7.75, 10.88), ("2031-03-26", 7.00, 11.14), ("2032-06-30", 7.00, 11.37),
-       ("2033-02-09", 13.25, 11.53), ("2034-10-18", 7.25, 11.41), ("2036-07-09", 6.25, 11.34),
-       ("2050-10-26", 7.25, 11.69)]
-hoy = date(2025, 9, 30)
+# Las operaciones de contado del SEN de ese mismo dia, congeladas en datos/. El cupon no viene
+# en el archivo y sale del contravalor (capitulo 10); el vencimiento, del nemotecnico:
+# TFIT16181034 vence el 18/10/2034
+dia = pd.read_csv("datos/sen_tes_dic2025.csv").query("fecha == '2025-12-30'")
+CUPON = {"TFIT15260826": 7.50, "TFIT08031127": 5.75, "TFIT16280428": 6.00, "TFIT05220829": 11.00,
+         "TFIT16180930": 7.75, "TFIT10260331": 7.00, "TFIT16300632": 7.00, "TFIT11090233": 13.25,
+         "TFIT16181034": 7.25, "TFIT11240135": 11.75, "TFIT16090736": 6.25, "TFIT16281140": 12.75,
+         "TFIT21280542": 9.25, "TFIT23250746": 11.50, "TFIT31261050": 7.25, "TFIT34130358": 12.00}
+hoy = date(2025, 12, 30)
 
 def nl365(desde, hasta):                  # NL/365: el 29 de febrero no cuenta
     bis = sum(1 for a in range(desde.year, hasta.year + 1)
@@ -4082,39 +4128,51 @@ def nl365(desde, hasta):                  # NL/365: el 29 de febrero no cuenta
 def tir(precio, t, flujos):               # la tasa E.A. que reproduce el precio
     return brentq(lambda y: flujos @ (1 + y) ** -t - precio, -0.5, 1.0, xtol=1e-14) * 100
 
-print("vencimiento  cupon    SEN    curva leida efectiva   curva leida continua")
-#> vencimiento  cupon    SEN    curva leida efectiva   curva leida continua
-err_e, err_c = [], []
-for venc, cupon, sen in tes:
-    v = date.fromisoformat(venc)
-    pagos = [date(a, v.month, v.day) for a in range(hoy.year, v.year + 1)]
-    pagos = [p for p in pagos if p > hoy]
+print("vence  ops   SEN (mediana)   curva leida efectiva   curva leida continua")
+#> vence  ops   SEN (mediana)   curva leida efectiva   curva leida continua
+filas = []
+for nemo, cupon in CUPON.items():
+    v = date(2000 + int(nemo[-2:]), int(nemo[-4:-2]), int(nemo[-6:-4]))
+    pagos = [p for p in (date(a, v.month, v.day) for a in range(hoy.year, v.year + 1)) if p > hoy]
     t = np.array([nl365(hoy, p) for p in pagos])           # hoy cae entre dos cupones
     flujos = np.full(len(t), cupon)
     flujos[-1] += 100
     s = beta @ cargas(t) / 100
     ye = tir(flujos @ (1 + s) ** -t, t, flujos)
     yc = tir(flujos @ np.exp(-s * t), t, flujos)
-    err_e.append((ye - sen) * 100)
-    err_c.append((yc - sen) * 100)
-    print(f"{venc}  {cupon:5.2f}  {sen:6.2f}   {ye:6.2f} ({err_e[-1]:+4.0f} pb)        {yc:6.2f} ({err_c[-1]:+4.0f} pb)")
-#> 2026-08-26   7.50    8.90     9.21 ( +31 pb)          9.64 ( +74 pb)
-#> 2027-11-03   5.75    9.24     9.90 ( +66 pb)         10.40 (+116 pb)
-#> 2028-04-28   6.00    9.81    10.12 ( +31 pb)         10.65 ( +84 pb)
-#> 2030-09-18   7.75   10.88    10.93 (  +5 pb)         11.55 ( +67 pb)
-#> 2031-03-26   7.00   11.14    11.06 (  -8 pb)         11.69 ( +55 pb)
-#> 2032-06-30   7.00   11.37    11.31 (  -6 pb)         11.97 ( +60 pb)
-#> 2033-02-09  13.25   11.53    11.30 ( -23 pb)         11.96 ( +43 pb)
-#> 2034-10-18   7.25   11.41    11.61 ( +20 pb)         12.30 ( +89 pb)
-#> 2036-07-09   6.25   11.34    11.78 ( +44 pb)         12.49 (+115 pb)
-#> 2050-10-26   7.25   11.69    12.07 ( +38 pb)         12.79 (+110 pb)
-e, c = np.array(err_e), np.array(err_c)
-print(f"error medio, los diez TES:       efectiva {e.mean():+4.0f} pb   continua {c.mean():+4.0f} pb")
-#> error medio, los diez TES:       efectiva  +20 pb   continua  +81 pb
-print(f"error medio, de 2030 a 2033:     efectiva {e[3:7].mean():+4.0f} pb   continua {c[3:7].mean():+4.0f} pb")
-#> error medio, de 2030 a 2033:     efectiva   -8 pb   continua  +56 pb`,
+    ops = dia.loc[dia["instrumento"] == nemo, "tir"]
+    sen = ops.median()                     # la TIR del dia: la mediana de sus operaciones
+    filas.append((len(ops), t[-1], (ye - sen) * 100, (yc - sen) * 100))
+    print(f"{v.year}  {len(ops):3d}   {sen:9.3f}      {ye:9.3f} ({filas[-1][2]:+4.0f} pb)   "
+          f"{yc:9.3f} ({filas[-1][3]:+4.0f} pb)")
+#> 2026    1       9.739         11.041 (+130 pb)      11.673 (+193 pb)
+#> 2027    2      11.418         11.805 ( +39 pb)      12.530 (+111 pb)
+#> 2028   25      12.517         12.029 ( -49 pb)      12.783 ( +27 pb)
+#> 2029   55      12.879         12.443 ( -44 pb)      13.249 ( +37 pb)
+#> 2030   14      12.999         12.692 ( -31 pb)      13.531 ( +53 pb)
+#> 2031    9      13.012         12.778 ( -23 pb)      13.628 ( +62 pb)
+#> 2032    4      12.905         12.905 (  -0 pb)      13.771 ( +87 pb)
+#> 2033    6      12.811         12.883 (  +7 pb)      13.745 ( +93 pb)
+#> 2034    3      12.661         12.995 ( +33 pb)      13.872 (+121 pb)
+#> 2035   27      12.970         12.957 (  -1 pb)      13.828 ( +86 pb)
+#> 2036    4      12.666         13.012 ( +35 pb)      13.890 (+122 pb)
+#> 2040   11      12.979         12.936 (  -4 pb)      13.803 ( +82 pb)
+#> 2042    8      12.660         12.925 ( +26 pb)      13.790 (+113 pb)
+#> 2046    3      12.930         12.887 (  -4 pb)      13.749 ( +82 pb)
+#> 2050   11      12.841         12.856 (  +1 pb)      13.717 ( +88 pb)
+#> 2058    2      12.979         12.846 ( -13 pb)      13.708 ( +73 pb)
+n, plazo, e, c = map(np.array, zip(*filas))
+uno = n > 1                                 # el de 2026 tuvo una sola operacion ese dia
+print(f"error medio, los 16 TES:          efectiva {e.mean():+4.0f} pb   continua {c.mean():+4.0f} pb")
+#> error medio, los 16 TES:          efectiva   +6 pb   continua  +89 pb
+print(f"sin el de 2026:                   efectiva {e[uno].mean():+4.0f} pb   continua {c[uno].mean():+4.0f} pb")
+#> sin el de 2026:                   efectiva   -2 pb   continua  +82 pb
+rmse = lambda x: np.sqrt((x ** 2).mean())
+print(f"raiz del error cuadratico medio, en efectiva: hasta diez anios {rmse(e[plazo <= 10]):.0f} pb "
+      f"({rmse(e[(plazo <= 10) & uno]):.0f} sin el de 2026), mas alla {rmse(e[plazo > 10]):.0f} pb")
+#> raiz del error cuadratico medio, en efectiva: hasta diez anios 50 pb (31 sin el de 2026), mas alla 19 pb`,
             r: `curva <- read.csv("datos/curva_tes.csv")
-corte <- curva[curva$fecha == "2025-09-30", ]       # un dia con tasas del SEN publicadas
+corte <- curva[curva$fecha == "2025-12-30", ]       # el corte con que se valora el tramo
 TAU <- corte$tau_pesos
 
 cargas <- function(m) {
@@ -4126,14 +4184,15 @@ cargas <- function(m) {
 vert <- c(corte$pesos_1a, corte$pesos_5a, corte$pesos_10a)
 beta <- solve(t(cargas(c(1, 5, 10))), vert)
 
-# Diez TES tasa fija: vencimiento, cupon anual y tasa de cierre en el SEN ese dia
-# (informe MarTES del 30/09/2025, Banco de Bogota, con fuente Banco de la Republica)
-tes <- data.frame(
-  venc  = c("2026-08-26", "2027-11-03", "2028-04-28", "2030-09-18", "2031-03-26",
-            "2032-06-30", "2033-02-09", "2034-10-18", "2036-07-09", "2050-10-26"),
-  cupon = c(7.50, 5.75, 6.00, 7.75, 7.00, 7.00, 13.25, 7.25, 6.25, 7.25),
-  sen   = c(8.90, 9.24, 9.81, 10.88, 11.14, 11.37, 11.53, 11.41, 11.34, 11.69))
-hoy <- as.Date("2025-09-30")
+# Las operaciones de contado del SEN de ese mismo dia, congeladas en datos/. El cupon no viene
+# en el archivo y sale del contravalor (capitulo 10); el vencimiento, del nemotecnico:
+# TFIT16181034 vence el 18/10/2034
+dia <- subset(read.csv("datos/sen_tes_dic2025.csv"), fecha == "2025-12-30")
+CUPON <- c(TFIT15260826 = 7.50, TFIT08031127 = 5.75, TFIT16280428 = 6.00, TFIT05220829 = 11.00,
+           TFIT16180930 = 7.75, TFIT10260331 = 7.00, TFIT16300632 = 7.00, TFIT11090233 = 13.25,
+           TFIT16181034 = 7.25, TFIT11240135 = 11.75, TFIT16090736 = 6.25, TFIT16281140 = 12.75,
+           TFIT21280542 = 9.25, TFIT23250746 = 11.50, TFIT31261050 = 7.25, TFIT34130358 = 12.00)
+hoy <- as.Date("2025-12-30")
 
 nl365 <- function(desde, hasta) {        # NL/365: el 29 de febrero no cuenta
   a <- as.integer(format(desde, "%Y")):as.integer(format(max(hasta), "%Y"))
@@ -4146,41 +4205,53 @@ tir <- function(precio, t, flujos) {     # la tasa E.A. que reproduce el precio
   uniroot(function(y) sum(flujos * (1 + y)^(-t)) - precio, c(-0.5, 1), tol = 1e-14)$root * 100
 }
 
-cat("vencimiento  cupon    SEN    curva leida efectiva   curva leida continua\\n")
-#> vencimiento  cupon    SEN    curva leida efectiva   curva leida continua
-err_e <- err_c <- numeric(nrow(tes))
-for (k in seq_len(nrow(tes))) {
-  v <- as.Date(tes$venc[k])
+cat("vence  ops   SEN (mediana)   curva leida efectiva   curva leida continua\\n")
+#> vence  ops   SEN (mediana)   curva leida efectiva   curva leida continua
+n <- plazo <- e <- c_ <- numeric(length(CUPON))
+for (k in seq_along(CUPON)) {
+  nemo <- names(CUPON)[k]
+  v <- as.Date(paste0("20", substr(nemo, 11, 12), "-", substr(nemo, 9, 10), "-", substr(nemo, 7, 8)))
   anios <- as.integer(format(hoy, "%Y")):as.integer(format(v, "%Y"))
   pagos <- as.Date(paste0(anios, format(v, "-%m-%d")))
   pagos <- pagos[pagos > hoy]
   t <- nl365(hoy, pagos)                              # hoy cae entre dos cupones
-  flujos <- rep(tes$cupon[k], length(t))
+  flujos <- rep(CUPON[k], length(t))
   flujos[length(t)] <- flujos[length(t)] + 100
   s <- as.vector(beta %*% cargas(t)) / 100
   ye <- tir(sum(flujos * (1 + s)^(-t)), t, flujos)
   yc <- tir(sum(flujos * exp(-s * t)), t, flujos)
-  err_e[k] <- (ye - tes$sen[k]) * 100
-  err_c[k] <- (yc - tes$sen[k]) * 100
-  cat(sprintf("%s  %5.2f  %6.2f   %6.2f (%+4.0f pb)        %6.2f (%+4.0f pb)\\n",
-              tes$venc[k], tes$cupon[k], tes$sen[k], ye, err_e[k], yc, err_c[k]))
+  ops <- dia$tir[dia$instrumento == nemo]
+  sen <- median(ops)                     # la TIR del dia: la mediana de sus operaciones
+  n[k] <- length(ops); plazo[k] <- t[length(t)]
+  e[k] <- (ye - sen) * 100; c_[k] <- (yc - sen) * 100
+  cat(sprintf("%s  %3d   %9.3f      %9.3f (%+4.0f pb)   %9.3f (%+4.0f pb)\\n",
+              format(v, "%Y"), n[k], sen, ye, e[k], yc, c_[k]))
 }
-#> 2026-08-26   7.50    8.90     9.21 ( +31 pb)          9.64 ( +74 pb)
-#> 2027-11-03   5.75    9.24     9.90 ( +66 pb)         10.40 (+116 pb)
-#> 2028-04-28   6.00    9.81    10.12 ( +31 pb)         10.65 ( +84 pb)
-#> 2030-09-18   7.75   10.88    10.93 (  +5 pb)         11.55 ( +67 pb)
-#> 2031-03-26   7.00   11.14    11.06 (  -8 pb)         11.69 ( +55 pb)
-#> 2032-06-30   7.00   11.37    11.31 (  -6 pb)         11.97 ( +60 pb)
-#> 2033-02-09  13.25   11.53    11.30 ( -23 pb)         11.96 ( +43 pb)
-#> 2034-10-18   7.25   11.41    11.61 ( +20 pb)         12.30 ( +89 pb)
-#> 2036-07-09   6.25   11.34    11.78 ( +44 pb)         12.49 (+115 pb)
-#> 2050-10-26   7.25   11.69    12.07 ( +38 pb)         12.79 (+110 pb)
-cat(sprintf("error medio, los diez TES:       efectiva %+4.0f pb   continua %+4.0f pb\\n",
-            mean(err_e), mean(err_c)))
-#> error medio, los diez TES:       efectiva  +20 pb   continua  +81 pb
-cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.0f pb\\n",
-            mean(err_e[4:7]), mean(err_c[4:7])))
-#> error medio, de 2030 a 2033:     efectiva   -8 pb   continua  +56 pb`,
+#> 2026    1       9.739         11.041 (+130 pb)      11.673 (+193 pb)
+#> 2027    2      11.418         11.805 ( +39 pb)      12.530 (+111 pb)
+#> 2028   25      12.517         12.029 ( -49 pb)      12.783 ( +27 pb)
+#> 2029   55      12.879         12.443 ( -44 pb)      13.249 ( +37 pb)
+#> 2030   14      12.999         12.692 ( -31 pb)      13.531 ( +53 pb)
+#> 2031    9      13.012         12.778 ( -23 pb)      13.628 ( +62 pb)
+#> 2032    4      12.905         12.905 (  -0 pb)      13.771 ( +87 pb)
+#> 2033    6      12.811         12.883 (  +7 pb)      13.745 ( +93 pb)
+#> 2034    3      12.661         12.995 ( +33 pb)      13.872 (+121 pb)
+#> 2035   27      12.970         12.957 (  -1 pb)      13.828 ( +86 pb)
+#> 2036    4      12.666         13.012 ( +35 pb)      13.890 (+122 pb)
+#> 2040   11      12.979         12.936 (  -4 pb)      13.803 ( +82 pb)
+#> 2042    8      12.660         12.925 ( +26 pb)      13.790 (+113 pb)
+#> 2046    3      12.930         12.887 (  -4 pb)      13.749 ( +82 pb)
+#> 2050   11      12.841         12.856 (  +1 pb)      13.717 ( +88 pb)
+#> 2058    2      12.979         12.846 ( -13 pb)      13.708 ( +73 pb)
+uno <- n > 1                             # el de 2026 tuvo una sola operacion ese dia
+cat(sprintf("error medio, los 16 TES:          efectiva %+4.0f pb   continua %+4.0f pb\\n", mean(e), mean(c_)))
+#> error medio, los 16 TES:          efectiva   +6 pb   continua  +89 pb
+cat(sprintf("sin el de 2026:                   efectiva %+4.0f pb   continua %+4.0f pb\\n", mean(e[uno]), mean(c_[uno])))
+#> sin el de 2026:                   efectiva   -2 pb   continua  +82 pb
+rmse <- function(x) sqrt(mean(x^2))
+cat(sprintf("raiz del error cuadratico medio, en efectiva: hasta diez anios %.0f pb (%.0f sin el de 2026), mas alla %.0f pb\\n",
+            rmse(e[plazo <= 10]), rmse(e[plazo <= 10 & uno]), rmse(e[plazo > 10])))
+#> raiz del error cuadratico medio, en efectiva: hasta diez anios 50 pb (31 sin el de 2026), mas alla 19 pb`,
         };
 
         /* `TIPOS_ERROR_RIESGO` e `IDX_ERROR` los define TR-CORE: son la
@@ -4280,7 +4351,7 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
         const PortadaSection = () => (
             <>
                 <Motivacion icon="fa-landmark"
-                    gancho="El comité aprobó sumar al fondo un tramo de TES: 600 000 millones nominales en tres bonos. La primera pregunta fue cuánto valen, y la respuesta tomó un día, porque el Banco de la República publica tres tasas y el tramo necesita diez. La segunda pregunta fue de dónde salían las otras siete.">
+                    gancho="El comité aprobó sumar al fondo un tramo de TES: 600 000 millones nominales en tres bonos. La primera pregunta fue cuánto valen, y la respuesta tomó un día, porque el Banco publica tres tasas y el tramo necesita diez. La segunda pregunta fue de dónde salían las otras siete.">
                     Un bono es una lista de pagos con fecha, y valorarlo es traer cada pago a hoy con la
                     tasa de su plazo. Todo el capítulo gira alrededor de esa frase: qué tasa, de qué plazo,
                     en qué convención, y quién decide las que nadie observa.
@@ -4295,11 +4366,11 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         Al terminar sabrá valorar un bono —aquí, los TES, títulos de tesorería con que se
                         endeuda el Gobierno colombiano— como la cartera de ceros que es, y por qué la TIR, la
                         tasa cupón y la tasa cero cupón del mismo plazo son tres números distintos; sabrá
-                        decir en qué convención está una curva mirando los precios y no la ficha; sabrá sacar
+                        decir en qué convención está una curva mirando los precios y no solo la ficha; sabrá sacar
                         una tasa <em>forward</em> (tasa a plazo) de dos tasas <em>spot</em> (de contado: las
-                        cero cupón) y explicar por qué <strong>no es un pronóstico</strong>, con veintidós años
+                        cero cupón) y explicar por qué <strong>no es un pronóstico insesgado</strong>, con veintidós años
                         de historia que lo muestran; sabrá construir una curva por <em>bootstrapping</em>
-                        (construcción secuencial) y reconocer lo que hace con un precio que llega mal; y sabrá
+                        {' '}(construcción secuencial) y reconocer lo que hace con un precio que llega mal; y sabrá
                         leer los parámetros de Nelson-Siegel que publica el Banco —incluido por qué casi nunca
                         reproducen sus propias tasas— y distinguir lo que tres vértices determinan de lo que
                         decide quien fija τ.
@@ -4311,41 +4382,39 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         <strong>La curva es la del Banco de la República al 30/12/2025, reconstruida desde
                         sus tres vértices con su propio modelo.</strong> El Banco publica la tasa cero cupón a
                         1, 5 y 10 años —{dec(VERT[0])} %, {dec(VERT[1])} % y {dec(VERT[2])} %— y la calcula con
-                        Nelson-Siegel, un modelo de tres parámetros y una escala, τ, que fija en 3,7 años. Con τ
+                        Nelson-Siegel{' '}<Cita k="banrep-curva-tes" loc="ficha de la serie 15272, definición, consultada el 2/12/2026" />, un modelo de tres parámetros y una escala, τ, que
+                        en la serie vale siempre 3,7 años. Con τ
                         fijo, esos tres números determinan la curva entera, y eso es lo que usan los bloques.
-                        El Banco advierte que sus tasas TES son informativas y no están pensadas para valorar
-                        portafolios: el curso las usa como curva de referencia declarada, no como precio
-                        oficial.
+                        El Banco advierte que sus tasas TES son informativas y que su fin no es valorar
+                        portafolios{' '}<Cita k="banrep-curva-tes" loc="ficha de la serie 15272, notas aclaratorias, consultada el 2/12/2026" />: el curso las usa como curva de referencia
+                        declarada, no como precio oficial.
                     </p>
                     <p style={{ margin: '0 0 0.6rem' }}>
-                        <strong>La capitalización es efectiva anual, y no se supuso: se comprobó.</strong> La
-                        ficha del Banco dice «porcentaje» y nada más, y el documento con que el Banco fundó su
-                        metodología en 2002 descontaba en continua. Pero la serie de hoy se comporta como
-                        efectiva: valorados con la curva leída así, los cuatro TES de verdad del tramo de 2030 a
-                        2033 salen con un error medio de {num(B8.medioE, 0)} pb frente a sus tasas del SEN —el
-                        sistema electrónico del Banco donde se negocian—, y leída en continua, con +{B8.medioC}.
-                        Sobre los diez TES del contraste, +{B8.mediaE} pb contra +{B8.mediaC}. El bloque que lo
-                        mide está en la sección 1. La TIR
-                        también se reporta efectiva anual, que es como la cotiza el mercado colombiano, así
-                        que spot y TIR quedan en la misma convención.
+                        <strong>La capitalización es efectiva anual: lo dice la ficha y lo confirman los
+                        precios.</strong> La ficha de la serie dice que las tasas se representan «en términos
+                        efectivos anuales»{' '}<Cita k="banrep-curva-tes" loc="ficha de la serie 15272, definición, consultada el 2/12/2026" />, y el capítulo no se quedó en el
+                        documento: valorados con la curva leída así, los dieciséis TES tasa fija que se
+                        negociaron el 30/12/2025 en el SEN —el sistema electrónico del Banco— salen con un error
+                        medio de +{B8.mediaE} pb —puntos básicos, centésimas de punto porcentual— frente a sus
+                        tasas de ese día, y leída en continua, con
+                        +{B8.mediaC}. El bloque que lo mide está en la sección 1. La TIR
+                        también se reporta efectiva anual, que es la tasa con que la norma de los TES calcula
+                        su precio{' '}<Cita k="mhcp2026res1002" loc="art. 5, num. 11, pp. 12–13" />, así que
+                        spot y TIR quedan en la misma convención.
                     </p>
                     <p style={{ margin: '0 0 0.6rem' }}>
                         <strong>El tramo de TES del fondo es una decisión declarada.</strong> Tres bonos de
                         estudio con la estructura de un TES tasa fija —cupón anual y principal al
                         vencimiento— a 2, 5 y 10 años desde el 30/12/2025, con cupones de 6,00 %, 7,75 % y
-                        7,25 %, los de los TES de 2028, 2030 y 2034, que se emitieron cuando las tasas eran
-                        más bajas, y 200 000 millones nominales de cada uno. Sus precios no son cotizaciones
+                        7,25 %, los de los TES de 2028, 2030 y 2034, por debajo de las tasas de hoy, y 200 000
+                        millones nominales de cada uno. Sus precios no son cotizaciones
                         del SEN: son los que implica la curva. El capítulo 10 los hereda.
                     </p>
                     <p style={{ margin: 0 }}>
                         <strong>La tasa libre de riesgo del curso sigue siendo 7,00 % efectivo anual.</strong>{' '}
-                        Es la decisión D-D, que el curso tomó antes de tener la curva de los TES y que usan los
-                        capítulos 3 y 7; este capítulo la revisa con ella. La sección 6 mide la brecha en los
-                        dos usos que el curso le da: como promedio de 2018 a 2025, la curva a un año queda{' '}
-                        {dec(7 - B7.mediaEA, 2)} pp por debajo, las dos en efectiva anual; como tasa de un día
-                        —el 30/12/2025, la que usarán las opciones de los capítulos 11 y 12—, la curva a seis
-                        meses queda {dec(B7.r6C - B7.lnDD, 2)} pp por encima, las dos en continua. La decisión
-                        se mantiene y la brecha se declara.
+                        Es una decisión que el curso tomó antes de tener la curva de los TES, y la usan los
+                        capítulos 3, 7, 11 y 12. La sección 6 la mide contra la curva, en un plegable aparte, y
+                        la mantiene declarando la brecha.
                     </p>
                 </Box>
             </>
@@ -4420,21 +4489,21 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                             },
                             {
                                 eq: <Eq>{'$$d(t) = \\big(1 + s(t)\\big)^{-t}$$'}</Eq>,
-                                porque: 'La curva no entrega factores de descuento sino tasas, y hay que decir en qué convención. La del Banco es la efectiva anual, y no por declaración: el último bloque de esta sección lo comprueba contra el mercado. Un peso invertido hoy a la tasa s(t) se convierte en (1 + s(t))^t al final de t años, y al revés, un peso de t vale hoy (1 + s(t))^(−t). Con la curva del 30/12/2025, d(10) = 0,291221: cien pesos de 2035 valen hoy 29,12.',
+                                porque: 'La curva no entrega factores de descuento sino tasas, y hay que decir en qué convención. La del Banco es la efectiva anual: lo dice la ficha de la serie, y el último bloque de esta sección lo comprueba contra el mercado. Un peso invertido hoy a la tasa s(t) se convierte en (1 + s(t))^t al final de t años, y al revés, un peso de t vale hoy (1 + s(t))^(−t). Con la curva del 30/12/2025, d(10) = 0,291221: cien pesos de 2035 valen hoy 29,12.',
                             },
                             {
                                 eq: <Eq>{'$$P = \\sum_{t=1}^{T} \\frac{c}{\\big(1+s(t)\\big)^{t}} + \\frac{100}{\\big(1+s(T)\\big)^{T}}$$'}</Eq>,
-                                porque: 'Juntando las dos. Para un TES los flujos son el cupón c cada año y el principal de 100 al final. El detalle que casi nunca se escribe y que decide la sección: cada término lleva SU tasa, s(t), y no la del vencimiento. En una curva plana daría igual; el 30/12/2025 la curva va de 11,30 % a un año a 13,13 % a diez, y no da igual.',
+                                porque: 'Juntando las dos. Para un TES los flujos son el cupón c cada año y el principal de 100 al final. El detalle que decide la sección: cada término lleva SU tasa, s(t), y no la del vencimiento. En una curva plana daría igual; el 30/12/2025 la curva va de 11,30 % a un año a 13,13 % a diez, y no da igual.',
                             },
                         ]}
-                        cierre="Es la ecuación A.1.2.2 del documento con que el Banco de la República fundó su metodología (Arango, Melo y Vásquez, 2002). Ese documento descontaba en continua, con el e^(−s·m) de su ecuación A.1.2.3; la serie que el Banco publica hoy se comporta como efectiva, y por eso el curso descuenta así. El Banco usa la fórmula al revés: parte de los precios de los TES que se negocian en el SEN y en el MEC (Mercado Electrónico Colombiano) y busca la curva que mejor los reproduce."
+                        cierre={<>Es la ecuación A.1.2.2 del documento en que tres investigadores del Banco de la República estimaron en 2002 la curva colombiana con Nelson-Siegel <Cita k="arango2002" loc="anexo 1, ec. (A.1.2.2), p. 26" />. El método de estimación de ese documento descontaba en continua, con el e^(−s·m) de su ecuación A.1.2.3 <Cita k="arango2002" loc="anexo 1, ec. (A.1.2.3), p. 26" />; la serie que el Banco publica hoy está en efectiva, y por eso el curso descuenta así. El Banco usa la fórmula al revés: parte de las operaciones de los TES negociadas en el SEN y en el MEC (Mercado Electrónico de Colombia) y saca de esas operaciones la curva <Cita k="banrep-curva-tes" loc="ficha de la serie 15272, definición, consultada el 2/12/2026" />.</>}
                     />
 
                     <Anatomia
                         eq={<Eq>{'$$P = \\sum_{t=1}^{T} \\frac{c}{\\big(1+s(t)\\big)^{t}} + \\frac{100}{\\big(1+s(T)\\big)^{T}}$$'}</Eq>}
                         piezas={[
-                            { simbolo: '\\(P\\)', que: 'El precio, por cada 100 de nominal. Es lo único que se negocia; todo lo demás se deduce de él o lo produce.', vale: `${dec(B1.precios[2], 4)} para el de 10 años` },
-                            { simbolo: '\\(c\\)', que: 'El cupón: lo que el bono paga cada año por cada 100. Lo fija el emisor al colocar el bono y no cambia en toda su vida.', vale: '7,25' },
+                            { simbolo: '\\(P\\)', que: 'El precio, por cada 100 de nominal: lo que se paga. La TIR se deduce de él, y la curva lo produce.', vale: `${dec(B1.precios[2], 4)} para el de 10 años` },
+                            { simbolo: '\\(c\\)', que: 'El cupón: lo que el bono paga cada año por cada 100. Lo fija el emisor antes de colocar la emisión y no cambia en toda su vida.', vale: '7,25' },
                             { simbolo: '\\(s(t)\\)', que: 'La tasa cero cupón del plazo de cada pago, en efectiva anual. Hay diez distintas, una por pago.', vale: `de ${dec(SPOT[0], 2)} % a ${dec(SPOT[9], 2)} %` },
                             { simbolo: '\\((1+s(t))^{-t}\\)', que: 'El factor de descuento: lo que vale hoy un peso de la fecha t. Cae con el plazo porque esperar cuesta.', vale: `de ${dec(DESC[0], 6)} a ${dec(DESC[9], 6)}` },
                             { simbolo: '\\(T\\)', que: 'El vencimiento, en años desde el 30/12/2025. Los tres bonos del tramo vencen en un aniversario exacto, así que t recorre enteros.', vale: '2, 5 y 10' },
@@ -4448,7 +4517,7 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         eq={<Eq>{'$$1 + y = \\Big(1 + \\frac{y_n}{2}\\Big)^{2} = e^{r}$$'}</Eq>}
                         piezas={[
                             { simbolo: '\\(y\\)', que: 'Efectiva anual: lo que crece un peso en un año, con los intereses cobrados una vez. Es como publica el Banco y como se cotiza un TES.', vale: '13,13 %' },
-                            { simbolo: '\\(y_n\\)', que: 'Nominal compuesta semestralmente: la mitad se cobra a los seis meses y se reinvierte. Es la de los bonos del Tesoro de Estados Unidos, que pagan cupón dos veces al año.', vale: '12,7252 %' },
+                            { simbolo: '\\(y_n\\)', que: 'Nominal compuesta semestralmente: la mitad se cobra a los seis meses y se reinvierte. Es la que corresponde a un bono que pagara cupón dos veces al año.', vale: '12,7252 %' },
                             { simbolo: '\\(r\\)', que: 'Continua: la tasa que, cobrada sin parar, deja el mismo peso al final del año. Es r = ln(1 + y), y en ella las tasas se suman y se restan; en las otras dos, se componen.', vale: '12,3367 %' },
                             { simbolo: '\\(e^{0{,}1313} - 1\\)', que: 'Lo que pasa al leerla al revés: tomar 13,13 % como si fuera continua equivale a una efectiva 0,90 pp más alta. Es la lectura que el último bloque de esta sección pone a prueba.', vale: '14,03 %' },
                         ]}
@@ -4458,7 +4527,7 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                     <CodeTabs titulo="La curva del Banco al 30/12/2025 y el precio del tramo de TES del fondo" bloques={EJ_CURVA}
                         nota="Quitando importaciones y funciones, tres líneas son la curva: el τ fijo, los tres vértices publicados y el sistema de tres ecuaciones. La sección 5 cuenta por qué eso basta. Lo demás es la fórmula de la derivación aplicada a los tres bonos, y al final lo que costaría leer la curva en la otra convención." />
 
-                    <ChartFrame id="cap9-flujos" height="chart-h-360"
+                    <ChartFrame id="cap9-flujos" height="chart-h-360" fuente={{ propia: true, children: 'con la curva del 30/12/2025 de los datos congelados del curso (datos/curva_tes.csv)' }}
                         caption={`Los diez pagos del bono de diez años del fondo, por cada 100 de nominal. Los puntos son lo que paga cada cupón, 7,25; las barras, lo que ese pago vale hoy con la curva del 30/12/2025: el cupón del primer año, ${dec(7.25 * DESC[0], 2)}, y el del décimo, ${dec(7.25 * DESC[9], 2)}. El principal de 100 llega con el último cupón y vale hoy ${dec(100 * DESC[9], 2)}. Sumadas, las barras dan el precio, ${dec(B1.precios[2], 4)}: ${dec(B1.precios[2] - B1.principal, 2)} los diez cupones y ${dec(B1.principal, 2)} el principal, así que casi tres quintas partes las ponen los cupones.`} />
 
                     <h3>Lo que imprime el bloque, leído</h3>
@@ -4467,47 +4536,84 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         entero, {dec(B1.precios[2], 4)}. La diferencia, {dec(B1.precios[2] - B1.principal, 4)},
                         la ponen los diez cupones: cada uno es pequeño, pero nueve de ellos llegan antes que el
                         principal y se descuentan menos. Sumados los tres bonos, los <strong>600 000 millones
-                        nominales del tramo valen {miles(B1.total)} millones</strong>. Los tres cotizan{' '}
-                        <em>bajo la par</em> —por debajo de 100, en la jerga— por la misma razón: sus cupones
-                        se fijaron cuando el mercado pedía menos de lo que pide hoy.
+                        nominales del tramo valen {miles(B1.total)} millones</strong>. Los tres valen menos de
+                        100 —<em>bajo la par</em>, en la jerga— por la misma razón: sus cupones, de 6,00 % a
+                        7,75 %, están por debajo de las tasas de la curva de hoy, de 11,30 % a 13,13 %.
                     </p>
 
                     <Box type="warn" label="Lo que cuesta la convención, medido">
                         La última línea del bloque lee la misma curva como si fuera continua, con{' '}
                         e<sup>−s·t</sup> en vez de (1 + s)<sup>−t</sup>. El tramo pasa a valer{' '}
                         {miles(B1.totalC)} millones: <strong>{miles(Math.abs(B1.difC))} millones menos</strong>,
-                        sin que haya cambiado ni una tasa ni un flujo. El Banco publica «porcentaje» y nada más,
-                        así que el número no dice en qué capitalización está. Lo dicen los precios, y el bloque
-                        siguiente los consulta.
+                        sin que haya cambiado ni una tasa ni un flujo. El número solo no dice en qué
+                        capitalización está: lo dice la ficha de la serie, y lo confirman los precios, que el
+                        bloque siguiente consulta.
                     </Box>
 
-                    <h3>Cómo se sabe en qué convención publica el Banco</h3>
+                    <Accordion items={[{
+                        titulo: 'El mercado de TES en una página',
+                        contenido: <>
+                            <p>
+                                Los TES clase B son deuda interna de la Nación, y los emite el Gobierno Nacional por
+                                medio del Ministerio de Hacienda y Crédito Público{' '}<Cita k="mhcp2026res1002" loc="art. 5, num. 1, p. 11" />. Los de
+                                más de un año —los del tramo— tienen el principal al final del plazo y cupones
+                                anuales{' '}<Cita k="mhcp2026res1002" loc="art. 5, num. 3, p. 11" />; su precio es el valor presente de esos pagos
+                                descontado a una tasa efectiva anual, con exponente n/365{' '}<Cita k="mhcp2026res1002" loc="art. 5, num. 11, pp. 12–13" />,
+                                y los intereses se cuentan en base 365, con febrero de 28 días también en año
+                                bisiesto{' '}<Cita k="mhcp2026res1002" loc="art. 5, num. 10, p. 12" />. El cupón lo fija
+                                el Ministerio antes de colocar cada emisión{' '}<Cita k="mhcp2026res1002" loc="art. 7, num. 1.1.3, p. 19" />.
+                            </p>
+                            <p>
+                                En el mercado primario, una de las formas de colocación es la subasta{' '}
+                                <Cita k="mhcp2026res1002" loc="art. 6, num. 1.1, p. 17" />: el Ministerio convoca a los
+                                Creadores de Mercado —bancos, corporaciones financieras y comisionistas de bolsa que
+                                participan en su programa—, que ofrecen tasas, y adjudica en una subasta «holandesa»,
+                                todas a la tasa de corte{' '}<Cita k="mhcp2026res1002" loc="art. 7, nums. 1.1.1, 1.1.2 y 1.1.7, pp. 19–22" />. Los
+                                títulos se expiden y administran en el Depósito Central de Valores del Banco de la
+                                República, que no los garantiza{' '}<Cita k="mhcp2026res1002" loc="art. 5, num. 15, pp. 16–17" />.
+                            </p>
+                            <p>
+                                En el mercado secundario se negocian en el SEN, del Banco de la República, y en el MEC,
+                                de la Bolsa de Valores de Colombia, y con esas operaciones calcula el Banco su curva{' '}
+                                <Cita k="banrep-curva-tes" loc="ficha de la serie 15272, definición, consultada el 2/12/2026" />. Quien tiene que valorar un portafolio no debería quedarse con esa curva: el
+                                propio Banco aconseja ir a los proveedores de precios{' '}<Cita k="banrep-curva-tes" loc="ficha de la serie 15272, notas aclaratorias, consultada el 2/12/2026" />.
+                            </p>
+                            <p>
+                                Por qué se mueven las tasas pide datos que este capítulo no congeló: la sección 6 mide cómo se
+                                mueve la curva, no por qué. Y la norma se cita por artículo y numeral porque su número
+                                cambia: la 1002 de 2026 derogó a la 0946, de nueve días antes{' '}<Cita k="mhcp2026res1002" loc="art. 18, p. 61" />.
+                            </p>
+                        </>,
+                    }]} />
+
+                    <h3>Cómo se comprueba en qué convención publica el Banco</h3>
                     <p>
-                        La ficha del Banco no lo dice, y el documento metodológico de 2002 descontaba en
-                        continua. Pero una curva que el Banco construye para reproducir los precios de los TES
-                        que se negocian cada día se puede poner a prueba: si está bien leída, valorar con ella
-                        un TES de verdad tiene que devolver, más o menos, la tasa a la que ese TES se negocia.
-                        El bloque lo hace con el corte del 30/09/2025 y con los diez TES tasa fija cuyas tasas
-                        de cierre en el SEN publicó ese día un informe del Banco de Bogotá, con fuente en el
-                        Banco de la República.
+                        La ficha lo dice, y aun así conviene comprobarlo, porque la convención de una tasa se
+                        decide contra precios y no contra un documento: la primera versión de este capítulo se
+                        fió del de 2002, cuyo método de estimación descontaba en continua, y se equivocó. El Banco calcula la curva
+                        con los precios de mercado de los TES{' '}<Cita k="banrep-curva-tes" loc="ficha de la serie 15272, notas aclaratorias, consultada el 2/12/2026" />, así que se puede poner
+                        a prueba: si está bien leída, valorar con ella un TES de verdad tiene que devolver, más
+                        o menos, la tasa a la que ese TES se negoció. El bloque lo hace con el corte del
+                        30/12/2025 y con los dieciséis TES tasa fija que se negociaron ese día en el SEN, cuyas
+                        operaciones están congeladas en el repositorio.
                     </p>
 
-                    <CodeTabs titulo="La curva del 30/09/2025 contra las tasas del SEN de diez TES de verdad" bloques={EJ_SEN}
-                        nota="Cada TES se valora el día del corte, que cae entre dos fechas de cupón: los plazos se cuentan en NL/365 —días de calendario sin los 29 de febrero, sobre 365— y el precio que sale es el sucio. La TIR se despeja de ese precio en efectiva anual, que es como se cotizan los TES. Las tasas del SEN van literales en el código, con su fuente; la curva sale del archivo congelado." />
+                    <CodeTabs titulo="La curva del 30/12/2025 contra las tasas del SEN de dieciséis TES de verdad" bloques={EJ_SEN}
+                        nota="Cada TES se valora el día del corte, que cae entre dos fechas de cupón: los plazos se cuentan en NL/365 —días de calendario sin los 29 de febrero, sobre 365— y el precio que sale es el sucio. La TIR se despeja de ese precio en efectiva anual, que es como se cotizan los TES. La tasa del SEN de cada TES es la mediana de sus operaciones de ese día, y su cupón sale del contravalor, como muestra el capítulo 10." />
 
                     <p>
-                        Leída en efectiva, la curva acierta el tramo medio: de 2030 a 2033 el error medio es de{' '}
-                        <strong>{num(B8.medioE, 0)} pb</strong>, donde la lectura continua da +{B8.medioC}. En
-                        continua, además, sobrestima las diez tasas —<strong>+{B8.mediaC} pb</strong> de media
-                        contra +{B8.mediaE} en efectiva— y ninguna por menos de 43. No es un redondeo: es la
-                        distancia entre las dos convenciones, porque a estos niveles e<sup>s</sup> − 1 y s se
-                        separan unos 70 pb. Los extremos fallan también en efectiva —+66 pb el TES de 2027, +38
-                        el de 2050—, y eso ya no es de la lectura: la curva del Banco es una forma suave ajustada
-                        a todos los TES a la vez, y no pasa por cada uno. Dónde falla cambia de un día a otro.
-                        Con los dieciséis TES negociados en el SEN el 30/12/2025 —las operaciones que congela el
-                        capítulo 10—, la lectura efectiva sale aún más firme, +6 pb de media contra +89 en
-                        continua, y la curva yerra más en los cortos que en los largos: 50 pb de raíz del error
-                        cuadrático medio hasta diez años y 19 más allá.
+                        Leída en efectiva, la curva acierta en promedio: <strong>+{B8.mediaE} pb</strong> de
+                        error medio, donde la lectura continua da +{B8.mediaC}. En continua, además, sobrestima
+                        las dieciséis tasas, y en efectiva los errores van en los dos sentidos. No es un
+                        redondeo: la distancia entre las dos lecturas, de 63 a 88 pb según el TES, es la que
+                        separa e<sup>s</sup> − 1 de s a estos niveles de tasa. Lo que queda en efectiva ya no
+                        es de la lectura: la curva del Banco es una forma suave que sale de los precios de
+                        muchos TES a la vez, y no pasa por cada uno —al de 2028 le pone 49 pb de menos y al de 2036, 35 de
+                        más—. Yerra más en los cortos que en los largos: {B8.rmseCorto} pb de raíz del error
+                        cuadrático medio hasta diez años y {B8.rmseLargo} más allá. Ojo con esas dos cifras: el
+                        TES de 2026 se negoció una sola vez ese día y sale con +130 pb; sin él, el error medio
+                        queda en {num(B8.sinE, 0)} pb contra +{B8.sinC} en continua, y la raíz hasta diez años
+                        baja a {B8.rmseCortoSin}.
                     </p>
                     <p>
                         El bloque deja de paso las convenciones con que se negocia un TES de verdad, que el resto
@@ -4534,21 +4640,19 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         <Reto titulo="R7 · La nota que acompaña la cifra del tramo"
                             solucion={<>
                                 <p>
-                                    Una nota defendible cabe en cuatro frases: las tres cosas que pide el
-                                    enunciado y una cuarta que conviene añadir.{' '}
+                                    Una nota defendible lleva cuatro cosas: las tres que pide el enunciado y
+                                    una cuarta que conviene añadir.{' '}
                                     <strong>De dónde sale la curva</strong>: de los tres vértices que el Banco de
                                     la República publicó el 30/12/2025 —{dec(VERT[0])} %, {dec(VERT[1])} % y{' '}
                                     {dec(VERT[2])} %— con el τ = 3,7 de su propio modelo. El Banco advierte que
-                                    esas tasas son informativas y no sirven para valorar portafolios: una entidad
-                                    vigilada valora con los precios de un proveedor de precios —en Colombia, Precia
-                                    o PiP Colombia—, como exige la Circular Básica Financiera en su parte 3, capítulo 4
-                                    —hasta mayo de 2026, el capítulo I-1 de la Circular Básica Contable y Financiera—.
+                                    esas tasas son informativas, que su fin no es valorar portafolios y que para
+                                    eso hay que ir a un proveedor de precios{' '}<Cita k="banrep-curva-tes" loc="ficha de la serie 15272, notas aclaratorias, consultada el 2/12/2026" />.
                                 </p>
                                 <p>
-                                    <strong>En qué convención está</strong>: efectiva anual, comprobada y no
-                                    supuesta. Con esa lectura, los cuatro TES del SEN del tramo de 2030 a 2033
-                                    salen con {num(B8.medioE, 0)} pb de error medio, y con +{B8.medioC} leída en
-                                    continua; en continua, además, el tramo valdría {miles(B1.totalC)} millones,{' '}
+                                    <strong>En qué convención está</strong>: efectiva anual, como dice la ficha
+                                    y confirman los precios. Con esa lectura, los dieciséis TES del SEN del
+                                    30/12/2025 salen con +{B8.mediaE} pb de error medio, y con +{B8.mediaC} leída
+                                    en continua; en continua, además, el tramo valdría {miles(B1.totalC)} millones,{' '}
                                     {miles(Math.abs(B1.difC))} menos.{' '}
                                     <strong>Qué es decisión del curso</strong>: los tres bonos son de estudio
                                     —cupones de TES reales, vencimientos en aniversarios exactos, nada causado— y
@@ -4621,9 +4725,9 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
             return (
                 <>
                     <Motivacion icon="fa-scale-balanced"
-                        gancho="Un corredor ofrece el TES de diez años del fondo «a 13,01 %». En el comité alguien lo compara con la curva del Banco, que a diez años marca 13,13 %, y concluye que el bono está caro: rinde 12 puntos básicos menos que la curva. La resta no tiene sentido: una cifra promedia diez tasas y la otra es la de un solo plazo.">
-                        Precio, cupón y TIR aparecen juntos en toda cotización de un bono, y se leen como si
-                        fueran tres maneras de decir lo mismo. No lo son, y confundirlas es la forma más barata
+                        gancho="Un corredor ofrece el TES de diez años del fondo «a 13,01 %». En el comité alguien lo compara con la curva del Banco, que a diez años marca 13,13 %, y concluye que el bono está caro: rinde 12 puntos básicos menos que la curva. La resta mezcla dos cosas distintas: una cifra promedia diez tasas y la otra es la de un solo plazo.">
+                        Precio, cupón y TIR aparecen juntos al cotizar un bono, y se leen como si fueran tres
+                        maneras de decir lo mismo. No lo son, y confundirlas es la forma más barata
                         de equivocarse en renta fija.
                     </Motivacion>
 
@@ -4642,8 +4746,8 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                     <Eq>{'$$P = \\sum_{t=1}^{T} \\frac{F_t}{(1+y)^{t}}$$'}</Eq>
 
                     <p>
-                        La tasa cupón es otra cosa: no la fija el mercado sino el emisor, el día de la
-                        colocación, y no se mueve nunca. La relación entre las tres es de una sola línea.{' '}
+                        La tasa cupón es otra cosa: no la fija el mercado sino el emisor, antes de colocar la
+                        emisión, y no se mueve en toda la vida del título. La relación entre las tres es de una sola línea.{' '}
                         <strong>Si la TIR supera al cupón, el bono cotiza bajo la par</strong>: el precio baja
                         hasta que la ganancia de comprar barato compensa el cupón que falta. Si queda por
                         debajo, sobre la par. Si coinciden, en 100. Los tres bonos del tramo están en el primer
@@ -4672,7 +4776,7 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                     <CodeTabs titulo="La TIR de los tres bonos del tramo, y tres bonos de diez años sobre la misma curva" bloques={EJ_TIR}
                         nota="La TIR sale de resolver una ecuación con un método numérico —brentq en Python, uniroot en R— con una tolerancia muy estrecha, y por eso los dos lenguajes coinciden en el cuarto decimal. La spot y la TIR ya están en la misma convención, efectiva anual, así que se ponen una al lado de la otra sin convertir nada." />
 
-                    <ChartFrame id="cap9-cupon-tir" height="chart-h-400"
+                    <ChartFrame id="cap9-cupon-tir" height="chart-h-400" fuente={{ propia: true, children: 'con la curva del 30/12/2025 de los datos congelados del curso (datos/curva_tes.csv)' }}
                         caption={`La TIR de un bono a diez años sobre la curva del 30/12/2025, según su cupón. La línea la recalcula el navegador con la fórmula; los rombos son los tres bonos del bloque. Sin cupón, la TIR es la spot a diez años, ${dec(SPOT[9], 2)} %; con el 7,25 % del fondo baja a ${dec(B2.tir[2], 4)} %, y sigue bajando cuanto más alto es el cupón, sin que cambie ninguna tasa de la curva: es el efecto cupón. La línea vertical marca la tasa par, ${dec(PAR[9], 2)} %: con ese cupón el bono cotiza en 100; con menos, su TIR supera al cupón y cotiza bajo la par; con más, sobre ella.`} />
 
                     <h3>Lo que imprime el bloque, leído</h3>
@@ -4697,14 +4801,16 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         La segunda tabla es el <strong>efecto cupón</strong>. Tres bonos que vencen el mismo día
                         y se valoran con la misma curva tienen tres TIR: {dec(B2.cupones[0][2], 4)} % el cero,{' '}
                         {dec(B2.cupones[1][2], 4)} % el de 7,25 % y {dec(B2.cupones[2][2], 4)} % el de 13,25 %.
-                        Si alguien ordenara bonos por TIR para escoger «el que más rinde», estaría escogiendo en
-                        buena parte por el cupón y no por el precio. La TIR de un cero, en cambio, coincide con
+                        Si alguien ordenara bonos por TIR para escoger «el que más rinde», con una curva que sube
+                        preferiría el de menor cupón aunque los tres estén valorados con la misma curva: entre el
+                        cero y el de 13,25 % hay {dec((B2.cupones[0][2] - B2.cupones[2][2]) * 100, 0)} pb de TIR, y
+                        los pone solo el cupón. La TIR de un cero, en cambio, coincide con
                         su spot: con un solo pago no hay nada que promediar.
                     </p>
 
                     <Ejercicio tipo="R2">
                         <MCQ
-                            pregunta="El bono de diez años del fondo paga un cupón de 7,25 % y cotiza a 68,7718 por cada 100. ¿Qué dice esa distancia a la par?"
+                            pregunta="El bono de diez años del fondo paga un cupón de 7,25 % y vale 68,7718 por cada 100 con la curva. ¿Qué dice esa distancia a la par?"
                             opciones={[
                                 { texto: 'Que el emisor tiene un riesgo alto de impago, porque un TES que cotiza tan lejos de la par solo se explica por la duda de que pague.', correcta: false },
                                 { texto: 'Que el bono está barato frente a la curva, y comprarlo hoy deja una ganancia asegurada cuando vuelva a la par al vencer.', correcta: false },
@@ -4719,7 +4825,7 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                             pregunta="Con la misma curva, un bono a diez años cuyo cupón fuera igual a la TIR del bono del fondo, 13,0065 %, ¿dónde cotizaría?"
                             opciones={[
                                 { texto: 'Exactamente en 100, porque un bono cuyo cupón es igual a su TIR cotiza a la par, y esa es la TIR de la curva a diez años.', correcta: false },
-                                { texto: 'Un poco sobre la par, porque con un cupón más alto su TIR baja por el efecto cupón y queda debajo de su propio cupón.', correcta: true, justificacion: `El bono que cotiza a la par es el que tiene como cupón la tasa par, ${dec(PAR[9], 4)} %, y no la TIR de otro bono. Con un cupón de ${dec(B2.tir[2], 4)} % su precio es 100,2536 y su TIR 12,9598 %: más cupón adelanta pagos, los pagos tempranos llevan tasas más bajas y la TIR baja hasta quedar por debajo del cupón. Sobre 200 000 millones nominales son 507 millones sobre la par. En la gráfica de esta sección es un punto apenas a la derecha de la línea vertical.` },
+                                { texto: 'Un poco sobre la par, porque con un cupón más alto su TIR baja por el efecto cupón y queda debajo de su propio cupón.', correcta: true, justificacion: `El bono que cotiza a la par es el que tiene como cupón la tasa par, ${dec(PAR[9], 4)} %, y no la TIR de otro bono. Con un cupón de ${dec(B2.tir[2], 4)} % su precio es 100,2536 y su TIR 12,9598 %: más cupón adelanta pagos, los pagos tempranos llevan tasas más bajas y la TIR baja hasta quedar por debajo del cupón. Sobre 200 000 millones nominales son 507 millones sobre la par. En la gráfica de esta sección quedaría sobre la línea, apenas a la derecha de la vertical, sin rombo propio.` },
                                 { texto: 'Bajo la par, como el bono del fondo, y la razón es que los dos vencen el mismo día y se descuentan con la misma curva.', correcta: false },
                                 { texto: 'Muy por encima de la par, cerca de 115, ya que su cupón supera en casi seis puntos al del bono del fondo.', correcta: false },
                             ]}
@@ -4733,8 +4839,8 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         lineaCorrecta={{ python: 11, r: 6 }}
                         tipos={TIPOS_ERROR_RIESGO}
                         tipoCorrecto={IDX_ERROR.convencion}
-                        explicacion="La línea que define la ecuación descuenta con (1 + y/2) elevado a −2t: capitalización semestral, la convención de los bonos del Tesoro de Estados Unidos, que pagan cupón cada seis meses. Un TES paga una vez al año y el mercado colombiano cotiza su TIR efectiva anual, así que el número que sale es una tasa nominal compuesta semestralmente rotulada como efectiva. Las dos se relacionan con (1 + yₙ/2)² = 1 + y, con yₙ la nominal semestral e y la efectiva anual. Ojo con clasificarlo como confusión de medida: la etiqueta dice lo que el código pretendía calcular, y el defecto está en la periodicidad de la línea de descuento. Si se corrige esa línea, la etiqueta queda cierta; si solo se cambia la etiqueta por «nominal semestral», el número queda bien rotulado pero sigue sin ser la TIR con que cotiza un TES."
-                        impacto="La TIR sale 0,40 pp por debajo: 12,6091 % donde la efectiva es 13,0065 %. Quien la ponga al lado de la TIR de mercado de un TES de diez años, que se cotiza efectiva, concluirá que el bono rinde menos de lo que rinde. Y quien la use al revés, para descontar los flujos como si fuera efectiva, llega a un precio de 70,4603 en vez de 68,7718: 3 377 millones de más sobre los 200 000 millones nominales. La comprobación barata cabe en una línea: con un cero a un año, que cotiza 89,8473, la TIR efectiva se saca a mano —100/P − 1 = 11,30 %, el vértice del Banco— y el código devolvería 10,9976 %."
+                        explicacion="La línea que define la ecuación descuenta con (1 + y/2) elevado a −2t: capitalización semestral, la que corresponde a un bono que paga cupón cada seis meses. Un TES paga una vez al año y el mercado colombiano cotiza su TIR efectiva anual, así que el número que sale es una tasa nominal compuesta semestralmente rotulada como efectiva. Las dos se relacionan con (1 + yₙ/2)² = 1 + y, con yₙ la nominal semestral e y la efectiva anual. Ojo con clasificarlo como confusión de medida: la etiqueta dice lo que el código pretendía calcular, y el defecto está en la periodicidad de la línea de descuento. Si se corrige esa línea, la etiqueta queda cierta; si solo se cambia la etiqueta por «nominal semestral», el número queda bien rotulado pero sigue sin ser la TIR con que cotiza un TES."
+                        impacto="La TIR sale 0,40 pp por debajo: 12,6091 % donde la efectiva es 13,0065 %. Quien la ponga al lado de la TIR de mercado de un TES de diez años, que se cotiza efectiva, concluirá que el bono rinde menos de lo que rinde. Y quien la use al revés, para descontar los flujos como si fuera efectiva, llega a un precio de 70,4603 en vez de 68,7718: 3 377 millones de más sobre los 200 000 millones nominales. La comprobación barata cabe en una línea: con un cero a un año, que vale 89,8473 con la curva, la TIR efectiva se saca a mano —100/P − 1 = 11,30 %, el vértice del Banco— y el código devolvería 10,9976 %."
                     />
                 </>
             );
@@ -4847,13 +4953,13 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                                 porque: 'Cuando los dos plazos se juntan, el cociente de la fórmula anterior se vuelve una derivada, y la forward de un intervalo pasa a ser la forward instantánea del plazo m, el mismo plazo en años que la sección 1 llamó t. Sale más limpia con la tasa continua equivalente r, y en efectiva vale e^f − 1. La fórmula dice cuándo la forward queda por encima de la spot: cuando la curva sube, r′(m) > 0. El 30/12/2025 la spot sube hasta los 9,6 años, y la forward va por encima de ella en todo ese tramo.',
                             },
                         ]}
-                        cierre="Es la relación entre las ecuaciones A.1.2.4 y A.1.2.6 del documento del Banco: Nelson-Siegel se definió sobre la forward instantánea, y la spot como su promedio. La sección 5 cuenta por qué eso solo vale en continua y qué cambia con una curva que se publica en efectiva."
+                        cierre={<>Es la relación entre las ecuaciones A.1.2.4 y A.1.2.6 del documento de 2002: Nelson-Siegel se escribe sobre la forward instantánea, y la spot es su promedio <Cita k="arango2002" loc="anexo 1, ecs. (A.1.2.4) y (A.1.2.6), p. 27" />. La sección 5 cuenta por qué eso solo vale en continua y qué cambia con una curva que se publica en efectiva.</>}
                     />
 
                     <CodeTabs titulo="Spot y forward el 30/12/2025, y la forward contra lo que pasó en 22 años" bloques={EJ_FORWARD}
                         nota="Antes de la tabla de hoy, el bloque recupera de una vez los tres β de cada uno de los 276 meses: como τ no cambia, la matriz 3×3 es la misma todos los meses y basta resolver una vez con todas las columnas. La segunda mitad saca de cada mes la forward a un año dentro de un año y la compara con la tasa a un año que rigió doce meses después; la última parte la vuelve a contar por años que no se solapan." />
 
-                    <ChartFrame id="cap9-spot-fwd" height="chart-h-400"
+                    <ChartFrame id="cap9-spot-fwd" height="chart-h-400" fuente={{ propia: true, children: 'con la curva del 30/12/2025 de los datos congelados del curso (datos/curva_tes.csv)' }}
                         caption={`La curva del 30/12/2025 en efectiva anual. La spot pasa por los tres vértices del Banco; la forward instantánea arranca en ${dec(BETA[0] + BETA[1], 2)} %, sube hasta 13,68 % cerca de los cinco años y vuelve a bajar, y queda por encima de la spot mientras la spot sube. Los cuadros son las forward anuales que imprime el bloque, puestas en el centro de su año. La zona gris es lo que la curva dice más allá de su último vértice publicado: para quien solo tiene los tres vértices, ahí manda τ, y la sección 5 mide cuánto.`} />
 
                     <h3>Una forward no es un pronóstico insesgado, y la historia lo mide</h3>
@@ -4884,17 +4990,18 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         {dec(Math.max(...HIST_1.slice(60, 72)), 2)} % entre 2005 y 2008 en medio, que la gráfica
                         de la sección 6 deja ver—, la forward se pasó en {dec(B3.tramos[0][2], 2)} pp de media;
                         entre 2013 y 2019, en {dec(B3.tramos[1][2], 2)}. En 2020–2024 se quedó corta, en{' '}
-                        {dec(Math.abs(B3.tramos[2][2]), 2)} pp de media, porque en 2021 ninguna forward
-                        anticipaba la subida de 2022, y ahí sí le ganó a «no cambia», que fue peor todavía. Un
-                        sesgo sistemático hacia arriba es lo que se espera si quien presta a plazo largo cobra
-                        una{' '}
-                        <Termino def="Compensación que se exige por prestar a un plazo largo en vez de renovar préstamos cortos: cubre el riesgo de que las tasas suban en el camino. Hace que la forward quede, en promedio, por encima de la tasa que después se observa.">prima por plazo</Termino>:
-                        la forward mezcla la expectativa con esa prima, y con la curva sola no se pueden
-                        separar. Hace falta un modelo o una encuesta de expectativas, y el Banco publica las dos.
+                        {dec(Math.abs(B3.tramos[2][2]), 2)} pp de media, y ese signo lo pone un solo año: las
+                        forward tomadas en 2021 no anticiparon la subida de 2022, y sin ellas el tramo también
+                        queda arriba. En ese tramo la forward sí le ganó a «no cambia», que fue peor todavía. Los tramos se cuentan
+                        por el año en que se tomó la forward. Un
+                        sesgo hacia arriba es compatible con que quien presta a plazo largo cobre una{' '}
+                        <Termino def="Compensación que se exige por prestar a un plazo largo en vez de renovar préstamos cortos. Si es positiva, la forward queda, en promedio, por encima de la tasa que después se observa.">prima por plazo</Termino>:
+                        si existe, la forward mezcla la expectativa con esa prima, y con la curva sola no se
+                        pueden separar: hace falta un modelo o una encuesta de expectativas.
                     </p>
 
-                    <ChartFrame id="cap9-fwd-real" height="chart-h-360"
-                        caption="Cada mes desde 2004: en fucsia, la tasa a un año que la curva permitía asegurar doce meses antes; en morado, la que de verdad rigió. El navegador recupera los β de cada mes con el mismo sistema 3×3 del bloque. La fucsia va por encima en 154 de los 192 meses de 2004 a 2019, y en 2022 la morada la rebasa los doce meses y por varios puntos: en 2021 ninguna forward anticipaba la subida de 2022." />
+                    <ChartFrame id="cap9-fwd-real" height="chart-h-360" fuente={{ propia: true, children: 'con los cortes mensuales de 2003 a 2025 de los datos congelados del curso (datos/curva_tes.csv)' }}
+                        caption="Cada mes desde 2004: en fucsia, la tasa a un año que la curva permitía asegurar doce meses antes; en morado, la que de verdad rigió. El navegador recupera los β de cada mes con el mismo sistema 3×3 del bloque. La fucsia va por encima en la mayoría de los meses de 2004 a 2019, y en 2022 la morada la rebasa los doce meses y por varios puntos: las forward tomadas en 2021 no anticiparon la subida de 2022." />
 
                     <Ejercicio tipo="R2">
                         <MCQ
@@ -4943,8 +5050,8 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                 <>
                     <Motivacion icon="fa-stairs"
                         gancho="El Banco publica tasas ya despejadas; el mercado solo da precios. Una mesa que solo tiene los precios de diez bonos con cupón tiene que despejar la curva plazo por plazo, empezando por el más corto, porque cada plazo necesita todos los anteriores. Y si uno de los diez precios llega mal, el error no se queda donde cayó.">
-                        El método se llama bootstrapping y es el primero que se enseña, porque no necesita
-                        ningún modelo: una ecuación por bono y una incógnita por ecuación. Lo interesante no es
+                        El método se llama bootstrapping y no necesita ningún modelo, siempre que haya un bono
+                        por plazo: una ecuación por bono y una incógnita por ecuación. Lo interesante no es
                         la aritmética sino lo que hace con un precio defectuoso.
                     </Motivacion>
 
@@ -4963,9 +5070,9 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                         año, del 1 al 10, que cotiza <em>a la par</em>, en 100— y le pasa sus diez precios al
                         bootstrapping. El cupón de un bono a la par es la{' '}
                         <Termino def="El cupón con el que un bono de ese plazo cotizaría exactamente en 100. Es la TIR de un bono a la par, y el conjunto de las diez es la curva par.">tasa par</Termino>{' '}
-                        de su plazo, y se cotiza con cuatro decimales. Si el método devuelve la curva de la
-                        que salieron los precios, está bien escrito: esa ida y vuelta es la prueba que se le
-                        hace a cualquier bootstrapping antes de confiarle cotizaciones de verdad.
+                        de su plazo, y aquí se redondea a cuatro decimales, como si se cotizara así. Si el método devuelve la curva de la
+                        que salieron los precios, está bien escrito: esa ida y vuelta es la prueba natural
+                        antes de confiarle cotizaciones de verdad: valida el código, no las cotizaciones.
                     </p>
 
                     <Derivacion
@@ -4984,7 +5091,7 @@ cat(sprintf("error medio, de 2030 a 2033:     efectiva %+4.0f pb   continua %+4.
                                 porque: 'Y de vuelta a tasa, en efectiva anual. Con el bono de un año: d(1) = 100/111,30 = 0,898473 y s(1) = 11,30 %, el vértice del Banco. Que la tasa par de un año sea justamente esa spot no es casualidad: un bono a la par de un año es un cero, y en efectiva su cupón es su tasa.',
                             },
                         ]}
-                        cierre="El orden no es una preferencia de estilo: el bono de cinco años no se puede procesar antes que el de cuatro porque su ecuación tiene dos incógnitas hasta que el de cuatro la reduce a una. Es un algoritmo secuencial, la sustitución hacia adelante de un sistema triangular. Con TES reales no hay un bono por año ni cupones alineados, y hay que interpolar: es una de las razones por las que el Banco y los proveedores de precios ajustan un modelo. El R5 de esta sección pide ordenar el flujo completo con que se valida un bootstrapping antes de creerle."
+                        cierre="El orden no es una preferencia de estilo: el bono de cinco años no se puede procesar antes que el de cuatro porque su ecuación tiene dos incógnitas hasta que el de cuatro la reduce a una. Es un algoritmo secuencial, la sustitución hacia adelante de un sistema triangular. Con TES reales no hay un bono por año ni cupones alineados, y hay que interpolar: por eso se ajusta un modelo, como el de la sección 5. El R5 de esta sección pide ordenar el flujo completo con que se valida un bootstrapping antes de creerle."
                     />
 
                     <TablaTraza
@@ -5044,7 +5151,7 @@ spot <- (df^(-1 / seq_along(df)) - 1) * 100`,
                         ningún error.
                     </p>
 
-                    <ChartFrame id="cap9-boot" height="chart-h-360"
+                    <ChartFrame id="cap9-boot" height="chart-h-360" fuente={{ propia: true, children: 'con la curva del 30/12/2025 de los datos congelados del curso (datos/curva_tes.csv)' }}
                         caption={`Lo que le pasa a cada forward anual cuando el precio del bono de cuatro años llega 0,50 por debajo, en puntos básicos. El bootstrapping deja las tres primeras intactas y concentra casi todo en dos años seguidos, uno arriba y otro abajo. Nelson-Siegel no hace zigzag, pero ninguna forward queda en cero: el error se reparte hasta la de 2035, que baja ${dec(Math.abs(B4.dFwdNS[9]), 2)} pb sin que el bono de diez años tuviera ningún error.`} />
 
                     <OrdenaPasos
@@ -5105,7 +5212,7 @@ suave <- as.vector(L %*% beta)`,
 
                     <Emparejamiento
                         titulo="R6 · Cinco tasas a siete años, cinco números"
-                        enunciado="El Banco no publica ningún vértice a siete años, y la prosa del capítulo tampoco imprime estas cinco tasas: salen de las tablas de los bloques o de una cuenta de una línea. Empareje cada una con su valor el 30/12/2025 razonando qué tiene que quedar por encima de qué con lo que el capítulo dijo de la forma de la curva. Hágalo sin volver a los bloques, y después compruébelo en ellos."
+                        enunciado="El Banco no publica ningún vértice a siete años, y la prosa del capítulo tampoco imprime estas cinco tasas: salen de las tablas de los bloques o de una cuenta de una línea. Empareje cada una con su valor el 30/12/2025 razonando qué tiene que quedar por encima de qué con lo que el capítulo dijo de la forma de la curva. Hágalo sin volver a los bloques, y después compruébelo en ellos: la continua sale de la cero cupón con los cuatro decimales que imprime el bloque."
                         etiquetaIzq="La tasa"
                         etiquetaDer="Lo que vale el 30/12/2025"
                         izquierda={[
@@ -5168,16 +5275,15 @@ suave <- as.vector(L %*% beta)`,
 
                     <h3>Tres formas y un parámetro que nadie estima</h3>
                     <p>
-                        El modelo de Nelson y Siegel (1987) describe toda la curva con tres formas y un
-                        parámetro de escala. Una constante, que es el <strong>nivel</strong> al que tiende la
+                        El modelo de Nelson y Siegel (1987), el que el Banco dice usar para su curva{' '}
+                        <Cita k="banrep-curva-tes" loc="ficha de la serie 15272, definición, consultada el 2/12/2026" />, describe toda la curva con tres formas y un parámetro de escala. Una constante, que es el <strong>nivel</strong> al que tiende la
                         curva en los plazos largos. Una forma que empieza en 1 y se apaga, que mueve el{' '}
                         <strong>corto plazo</strong> contra el largo. Y una joroba que empieza en cero, sube y
-                        vuelve a cero, que da la <strong>curvatura</strong>. El parámetro de escala, τ, dice a
-                        qué plazo ocurre todo eso. El Banco no lo estima: lo fija en 3,7 años para pesos y 2,3
-                        para UVR —la otra familia de TES, que paga en una unidad que se ajusta por inflación y
-                        a la que vuelve la sección 6—, y no lo ha movido en los 276 meses del archivo. El
-                        documento con que fundó su metodología en 2002 pedía estimar los cuatro parámetros
-                        cada día; la serie de hoy trae τ fijo.
+                        vuelve a cero, que da la <strong>curvatura</strong>. El parámetro de escala, τ, fija los
+                        plazos: dónde se apaga la segunda forma y dónde cae la joroba. En los 276 meses del
+                        archivo el Banco lo publica siempre igual, 3,7 años para pesos y 2,3 para UVR —la otra
+                        familia de TES, a la que vuelve la sección 6—. El documento de 2002 pedía estimar los cuatro parámetros, τ incluido, cada
+                        día{' '}<Cita k="arango2002" loc="anexo 1, A.1.2, p. 27" />; la serie de hoy trae τ quieto.
                     </p>
 
                     <Derivacion
@@ -5185,18 +5291,18 @@ suave <- as.vector(L %*% beta)`,
                         pasos={[
                             {
                                 eq: <Eq>{'$$\\begin{aligned} s(m) = \\beta_0 &+ \\beta_1\\,\\frac{1-e^{-m/\\tau}}{m/\\tau} \\\\ &+ \\beta_2\\Big(\\frac{1-e^{-m/\\tau}}{m/\\tau} - e^{-m/\\tau}\\Big) \\end{aligned}$$'}</Eq>,
-                                porque: 'Es la ecuación A.1.2.7 del documento del Banco, escrita con las cargas separadas: una constante, una carga que vale 1 en el plazo cero y se apaga, y una joroba que empieza en cero, sube y vuelve a cero. En m = 0 la spot vale β₀ + β₁; cuando m crece, tiende a β₀.',
+                                porque: <>Es la ecuación A.1.2.7 del documento de 2002 <Cita k="arango2002" loc="anexo 1, ec. (A.1.2.7), p. 27" />, escrita con las cargas separadas: una constante, una carga que vale 1 en el plazo cero y se apaga, y una joroba que empieza en cero, sube y vuelve a cero. En m = 0 la spot vale β₀ + β₁; cuando m crece, tiende a β₀.</>,
                             },
                             {
                                 eq: <Eq>{'$$\\begin{gathered} f(m) = \\beta_0 + \\beta_1\\, e^{-m/\\tau} + \\beta_2\\, \\tfrac{m}{\\tau}\\, e^{-m/\\tau} \\\\ s(m) = \\frac{1}{m}\\int_0^m f(u)\\,du \\end{gathered}$$'}</Eq>,
-                                porque: 'El documento la deduce de esta forward instantánea, su A.1.2.4, de la que la spot es el promedio, su A.1.2.6. Esa identidad es la de la capitalización continua: un peso crece a lo largo del camino como e^(∫f), y eso es e^(s·m) justo cuando s es el promedio de las f. En efectiva el mismo peso crece como (1 + s)^m, y el promedio de las forward da ln(1 + s), no s. Como la serie que el Banco publica hoy se comporta como efectiva —el contraste con el SEN de la sección 1—, la fórmula de arriba se usa como lo que es: una forma flexible para la spot, de la que la forward se saca como en la sección 3.',
+                                porque: <>El documento la deduce de esta forward instantánea, su A.1.2.4, de la que la spot es el promedio, su A.1.2.6 <Cita k="arango2002" loc="anexo 1, ecs. (A.1.2.4) y (A.1.2.6), p. 27" />. Esa identidad es la de la capitalización continua: un peso crece a lo largo del camino como e^(∫f), y eso es e^(s·m) justo cuando s es el promedio de las f. En efectiva el mismo peso crece como (1 + s)^m, y el promedio de las forward da ln(1 + s), no s. Como la serie que el Banco publica hoy está en efectiva —lo dice su ficha, y lo confirma el contraste con el SEN de la sección 1—, la fórmula de arriba se usa como lo que es: una forma flexible para la spot, de la que la forward se saca como en la sección 3.</>,
                             },
                             {
                                 eq: <Eq>{'$$\\begin{pmatrix} s(1) \\\\ s(5) \\\\ s(10) \\end{pmatrix} = A_\\tau \\begin{pmatrix} \\beta_0 \\\\ \\beta_1 \\\\ \\beta_2 \\end{pmatrix}$$'}</Eq>,
-                                porque: 'El detalle decisivo es que, con τ fijo, s(m) es lineal en los tres β: los tres vértices dan tres ecuaciones lineales con tres incógnitas, la matriz de las cargas tiene inversa y el sistema tiene una sola solución. Eso es lo que hacen los bloques desde la sección 1.',
+                                porque: 'A_τ es la matriz 3 × 3 de las tres cargas evaluadas a 1, 5 y 10 años, y solo depende de τ. El detalle decisivo es que, con τ fijo, s(m) es lineal en los tres β: los tres vértices dan tres ecuaciones lineales con tres incógnitas, la matriz de las cargas tiene inversa y el sistema tiene una sola solución. Eso es lo que hacen los bloques desde la sección 1.',
                             },
                         ]}
-                        cierre="La consecuencia, que vale para quien reconstruye la curva desde los tres vértices publicados y no para el Banco —que ajusta sobre los precios de todos los TES negociados—: con τ fijo y tres vértices, «ajustar» Nelson-Siegel no es ajustar nada. La curva pasa exacta por los tres puntos y su error es cero por construcción, así que ese error no dice nada sobre si la curva es buena entre los vértices o fuera de ellos."
+                        cierre={<>La consecuencia, que vale para quien reconstruye la curva desde los tres vértices publicados y no para el Banco, que calcula la curva con los precios de mercado de los TES <Cita k="banrep-curva-tes" loc="ficha de la serie 15272, notas aclaratorias, consultada el 2/12/2026" />: con τ fijo y tres vértices, «ajustar» Nelson-Siegel no es ajustar nada. La curva pasa exacta por los tres puntos y su error es cero por construcción, así que ese error no dice nada sobre si la curva es buena entre los vértices o fuera de ellos.</>}
                     />
 
                     <Anatomia
@@ -5206,7 +5312,7 @@ suave <- as.vector(L %*% beta)`,
                             { simbolo: '\\(\\beta_0\\)', que: 'El nivel: a donde tiende la curva en los plazos largos.', vale: '12,1974 %' },
                             { simbolo: '\\(\\beta_1\\)', que: 'El corto plazo contra el largo. La tasa de plazo cero es β₀ + β₁; negativo quiere decir que la curva arranca abajo y sube.', vale: '−1,7346 pp → s(0) = 10,4628 %' },
                             { simbolo: '\\(\\beta_2\\)', que: 'La curvatura. Positivo pone una joroba en los plazos intermedios, que es la que hace que la forward alcance 13,68 % cerca de los cinco años.', vale: '5,5050 pp' },
-                            { simbolo: '\\(\\tau\\)', que: 'La escala: el plazo alrededor del cual ocurren la caída de la segunda forma y la joroba de la tercera. No sale de los datos. Lo fija el Banco.', vale: '3,7 años, fijo' },
+                            { simbolo: '\\(\\tau\\)', que: 'La escala: fija en qué plazos se apaga la segunda forma y dónde queda la joroba de la tercera. No sale de los tres vértices; el Banco lo publica siempre igual.', vale: '3,7 años' },
                             { simbolo: '\\(\\frac{1-e^{-m/\\tau}}{m/\\tau}\\)', que: 'La carga del corto plazo: vale 1 en m = 0 y se apaga con el plazo. A diez años ya solo pesa 0,35.', vale: 'de 1 a 0,35' },
                         ]}
                     />
@@ -5214,7 +5320,7 @@ suave <- as.vector(L %*% beta)`,
                     <CodeTabs titulo="Los parámetros que publica el Banco contra sus vértices, y la familia de curvas que pasan por los tres" bloques={EJ_NS}
                         nota="Los β de pesos se publican en fracción y con dos decimales, o sea con un punto porcentual de resolución, y esa es la trampa; el bloque los pasa a porcentaje antes de usarlos. La segunda tabla resuelve el mismo sistema 3×3 con seis τ distintos: seis curvas que pasan exactas por los tres vértices." />
 
-                    <ChartFrame id="cap9-betas" height="chart-h-400"
+                    <ChartFrame id="cap9-betas" height="chart-h-400" fuente={{ propia: true, children: 'con los vértices y los β publicados el 30/12/2025, de los datos congelados del curso (datos/curva_tes.csv)' }}
                         caption="La curva del 30/12/2025 de dos maneras. En morado, con los β que se recuperan de los tres vértices publicados: pasa por los tres rombos. En ámbar, con los β que el Banco publica ese mismo día: queda casi medio punto por debajo en los tres, y por debajo en toda la curva. Las dos usan la misma fórmula y el mismo τ; lo único distinto es la resolución de los parámetros." />
 
                     <h3>Lo que imprime el bloque, leído</h3>
@@ -5238,9 +5344,9 @@ suave <- as.vector(L %*% beta)`,
                         reproducen los vértices y los publicados no se separan más de{' '}
                         {dec(Math.max(...B5.desde), 2)} pp, que es lo que cabe en los dos redondeos juntos. Antes
                         llegan a <strong>{dec(B5.antes[2], 2)} pp en β₂</strong>, y eso no lo explica ningún
-                        redondeo: en la historia vieja los parámetros y los vértices publicados no salen del
-                        mismo cálculo, y el archivo no permite saber por qué. El 30/12/2025 está del lado
-                        limpio de la ruptura.
+                        redondeo: antes de la ruptura los parámetros y los vértices publicados no son
+                        consistentes entre sí, y el archivo no permite saber por qué. El 30/12/2025 está del
+                        lado limpio.
                     </p>
                     <p>
                         La salida no es buscar mejores parámetros sino no necesitarlos. Con τ = 3,7 fijo, los
@@ -5249,18 +5355,20 @@ suave <- as.vector(L %*% beta)`,
                         exactos. Es la regla que este material aplica a cualquier dato publicado: lo que no
                         cuadra no se esconde, se declara y se mide, como hizo el capítulo 4 con las ruedas
                         defectuosas del panel, que conservó y diagnosticó. Aquí se puede dar un paso más,
-                        porque entre dos cifras del mismo emisor hay una que se puede comprobar: se usa esa y
-                        se dice por qué.
+                        porque entre dos cifras del mismo emisor hay una que reproduce a la otra y no al revés:
+                        los vértices determinan la curva que la sección 1 contrastó con el SEN, y los β
+                        publicados no reproducen ni los vértices. Se usa la que se puede comprobar y se dice
+                        por qué.
                     </p>
 
                     <h3>Tres vértices, cuatro parámetros</h3>
                     <p>
                         La segunda tabla del bloque es la lección de fondo. Con seis τ entre 1 y 15 salen seis
                         curvas distintas, y <strong>las seis pasan exactas por los tres vértices</strong>. Entre
-                        ellos casi no se separan: la tasa a dos años va de {dec(B5.familia[5][6], 4)} % a{' '}
-                        {dec(B5.familia[0][6], 4)} %. Antes del primero ya se abren más: la de seis meses —la
-                        que la sección 6 compara con la tasa del curso— va de {dec(B5.familia[0][5], 4)} % a{' '}
-                        {dec(B5.familia[5][5], 4)} %. El tramo del fondo, que vive entre uno y diez años, cambia
+                        ellos se separan poco: la tasa a dos años va de {dec(B5.familia[5][5], 4)} % a{' '}
+                        {dec(B5.familia[0][5], 4)} %, {dec((B5.familia[0][5] - B5.familia[5][5]) * 100, 0)} pb. Antes del primero, algo más: la de seis meses —la
+                        que la sección 6 compara con la tasa del curso— va de {dec(B5.familia[0][4], 4)} % a{' '}
+                        {dec(B5.familia[5][4], 4)} %, {dec((B5.familia[5][4] - B5.familia[0][4]) * 100, 0)} pb. El tramo del fondo, que vive entre uno y diez años, cambia
                         de {miles(B5.familia[0][8])} a {miles(B5.familia[5][8])} millones. Pero fuera del último
                         vértice las curvas se abren: <strong>la tasa a treinta años va de{' '}
                         {dec(B5.familia[0][7], 2)} % a {dec(B5.familia[5][7], 2)} %</strong>. Y los β pierden
@@ -5269,13 +5377,13 @@ suave <- as.vector(L %*% beta)`,
                     <p>
                         Lo que decide τ, entonces, es la curva de quien solo tiene los tres vértices: más allá
                         de diez años, cualquier τ es compatible con ellos. El Banco no está en esa situación,
-                        porque ajusta su curva a los precios de todos los TES que se negocian, y los hay hasta
-                        2058. Por eso conservar τ = 3,7 no es un supuesto más entre seis: es lo que hace que la
-                        reconstrucción sea la curva del Banco, la que sí vio los TES largos, y cambiarlo es
-                        reemplazar ese ajuste por un supuesto propio. Lo que el archivo no permite es comprobar
+                        porque calcula su curva con los precios de mercado de los TES{' '}
+                        <Cita k="banrep-curva-tes" loc="ficha de la serie 15272, notas aclaratorias, consultada el 2/12/2026" />, y en el SEN se negocian hasta el de 2058. Por eso conservar τ = 3,7 no es un supuesto más entre seis: es lo que hace que la
+                        reconstrucción sea la curva del Banco, calculada con precios de mercado, y cambiarlo es
+                        reemplazar ese cálculo por un supuesto propio. Lo que el archivo no permite es comprobar
                         la curva; los precios del SEN sí. El 30/12/2025 la curva del Banco le acierta más a los
                         TES de más de diez años —19 pb de raíz del error cuadrático medio— que a los de menos,
-                        con 50. Un fondo con pasivos a treinta años que descuente con esta reconstrucción usa
+                        con 50, o 31 sin el TES de 2026, que se negoció una sola vez ese día. Un fondo con pasivos a treinta años que descuente con esta reconstrucción usa
                         una tasa con mercado detrás, pero no la puede auditar con el archivo: tiene que
                         contrastarla con los TES largos o con la curva de un proveedor de precios.
                     </p>
@@ -5394,7 +5502,7 @@ suave <- as.vector(L %*% beta)`,
                     legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom' },
                     shapes: [{ type: 'line', x0: '2019-03', x1: '2019-03', y0: 0, y1: 1, yref: 'paper', line: { color: COL.gris, width: 1.4, dash: 'dash' } }],
                     annotations: [
-                        { x: '2019-03', y: 17, showarrow: false, xanchor: 'right', font: { size: 10, color: COL.gris }, text: 'cambio de método ' },
+                        { x: '2019-03', y: 17, showarrow: false, xanchor: 'right', font: { size: 10, color: COL.gris }, text: 'ajuste metodológico ' },
                         { x: '2023-06', y: 10.42, ax: -45, ay: 45, showarrow: true, arrowhead: 3, arrowcolor: COL.mal, bgcolor: 'rgba(255,255,255,0.85)', font: { size: 10, color: COL.mal }, text: 'invertida: jun. y dic. de 2023' },
                     ],
                 }), []);
@@ -5412,15 +5520,14 @@ suave <- as.vector(L %*% beta)`,
                     <CodeTabs titulo="La pendiente de la curva y lo que la mueve, de 2003 a 2025" bloques={EJ_HISTORIA}
                         nota="Los componentes principales se sacan de los cambios mensuales de los tres vértices, no de sus niveles: lo que importa para el riesgo del tramo es cómo se mueve la curva, no dónde está. El signo de cada componente es arbitrario, y el bloque lo fija con una regla escrita para que Python y R impriman lo mismo." />
 
-                    <ChartFrame id="cap9-historia" height="chart-h-400"
-                        caption={`Los tres vértices del Banco al cierre de cada mes, de enero de 2003 a diciembre de 2025. Las tres líneas suben y bajan juntas en los grandes ciclos; mes a mes, solo en ${B6.juntos} de ${B6.cambios} cambios, dos de cada tres, pero los movimientos comunes son los grandes: la primera componente del bloque se lleva el ${dec(B6.pca03[0], 0)} % de la varianza desde 2003 y el ${dec(B6.pca18[0], 0)} % desde 2018. La distancia entre la de un año y la de diez es la pendiente, que casi nunca se vuelve negativa: solo en junio y en diciembre de 2023. La línea punteada marca marzo de 2019, desde donde el Banco recalculó la serie de pesos con otro método.`} />
+                    <ChartFrame id="cap9-historia" height="chart-h-400" fuente={{ propia: true, children: 'con los cortes mensuales de 2003 a 2025 de los datos congelados del curso (datos/curva_tes.csv)' }}
+                        caption={`Los tres vértices del Banco al cierre de cada mes, de enero de 2003 a diciembre de 2025. Las tres líneas suben y bajan juntas en los grandes ciclos; mes a mes, solo en ${B6.juntos} de ${B6.cambios} cambios, dos de cada tres, pero los movimientos comunes son los grandes: la primera componente del bloque se lleva el ${dec(B6.pca03[0], 0)} % de la varianza desde 2003 y el ${dec(B6.pca18[0], 0)} % desde 2018. La distancia entre la de un año y la de diez es la pendiente, que casi nunca se vuelve negativa: solo en junio y en diciembre de 2023. La línea punteada marca marzo de 2019, desde donde el Banco actualizó la serie de pesos tras un ajuste metodológico.`} />
 
                     <p>
                         La pendiente entre diez años y un año promedió {dec(B6.pendMedia, 2)} pp; llegó a{' '}
                         {dec(B6.pendMax, 2)} en {fechaTexto(B6.pendMaxFecha)} y a {num(B6.pendMin, 2)} en{' '}
                         {fechaTexto(B6.pendMinFecha)}. <strong>Solo {B6.invertidos} de los 276 meses tuvieron la curva
-                        invertida</strong>, los dos en 2023, cuando la tasa de política llevaba la de un año por
-                        encima de la de diez. El 30/12/2025 la pendiente es de {dec(B6.pendHoy, 2)} pp: una
+                        invertida</strong>, los dos en 2023. El 30/12/2025 la pendiente es de {dec(B6.pendHoy, 2)} pp: una
                         curva que sube, pero menos que su promedio histórico.
                     </p>
 
@@ -5430,78 +5537,87 @@ suave <- as.vector(L %*% beta)`,
                         columnas={['Componente', 'Desde 2003', 'Desde 2018', 'Cargas 1a · 5a · 10a']}
                         filas={[
                             { celdas: ['Nivel', '78,43 %', { v: '86,05 %', lee: 'Casi nueve de cada diez unidades de varianza de los cambios mensuales de la curva son un movimiento en que los tres vértices suben o bajan juntos, aunque no exactamente lo mismo: las cargas van de 0,47 a un año a 0,63 a cinco. Para el tramo del fondo eso quiere decir que una sola cifra —cuánto pierde, en proporción, con un desplazamiento casi paralelo— resume casi todo su riesgo de tasa, y es la cifra con la que arranca el capítulo 10: la duración.' }, '+0,474 · +0,626 · +0,619'] },
-                            { celdas: ['Pendiente', '16,18 %', { v: '12,63 %', lee: 'El corto contra el largo: el vértice de un año va en contra de los otros dos. Es el movimiento que deja más expuesto a quien se cubre solo contra el nivel, porque un tramo con bonos de plazos distintos gana en unos y pierde en otros. Pesa menos desde 2018 que en la ventana larga.' }, '−0,854 · +0,153 · +0,498'] },
-                            { celdas: ['Curvatura', '5,38 %', { v: '1,32 %', lee: 'El vértice de cinco años contra los extremos. Desde 2018 casi no aparece: 1,32 % de la varianza, contra 5,38 % en la ventana larga. La consecuencia práctica es que casi todo el riesgo de tasa del tramo se describe con las dos primeras componentes. El capítulo 10 lo cubre con un solo bono, contra el nivel, y mide lo que esa cobertura deja abierto.' }, '−0,217 · +0,764 · −0,607'] },
+                            { celdas: ['Pendiente', '16,18 %', { v: '12,63 %', lee: 'El corto contra el largo: el vértice de un año va en contra de los otros dos. Es el 12,63 % de la varianza de los vértices, no del tramo: el bloque regresa el P&L mensual del tramo sobre las componentes, y la pendiente le añade un punto de R², de 0,954 a 0,965. Pesa en una cartera con posiciones de sentido contrario a lo largo de la curva; en este tramo, que solo tiene bonos comprados, casi no.' }, '−0,854 · +0,153 · +0,498'] },
+                            { celdas: ['Curvatura', '5,38 %', { v: '1,32 %', lee: 'El vértice de cinco años contra los extremos. Desde 2018 casi no aparece: 1,32 % de la varianza, contra 5,38 % en la ventana larga. La consecuencia práctica es que el riesgo de tasa del tramo lo describe casi entero la primera, y por eso el capítulo 10 lo cubre con un solo bono, contra el nivel, y mide lo que esa cobertura deja abierto.' }, '−0,217 · +0,764 · −0,607'] },
                         ]}
-                        nota="Con tres vértices hay exactamente tres componentes, así que la tabla no descubre formas: las nombra y dice cuánto pesa cada una. La lectura es la clásica de Litterman y Scheinkman para la curva del Tesoro estadounidense, y sobrevive en la colombiana: el nivel manda."
+                        nota="Con tres vértices hay exactamente tres componentes, así que la tabla no descubre formas: las nombra y dice cuánto pesa cada una. Las partes son de la varianza de los vértices; lo que pesan sobre el tramo lo imprime la última línea del bloque, y ahí el nivel manda más todavía."
                     />
 
                     <Box type="warn" label="La serie no es homogénea, y la ventana del curso cruza la ruptura">
-                        Según una nota aclaratoria del Banco, un ajuste metodológico de mayo de 2021 recalculó
-                        la historia de la tasa cero cupón de pesos <strong>desde el 4 de marzo de 2019</strong>,
-                        y no la anterior. En los cortes mensuales no se ve un salto, pero la curva de 2018 y la
-                        de 2025 no las calculó el mismo método. Es el mismo tipo de advertencia que el
+                        Según una nota aclaratoria del Banco, un ajuste metodológico de mayo de 2021 actualizó
+                        la historia de la tasa cero cupón de pesos <strong>desde el 4 de marzo de 2019</strong>{' '}
+                        <Cita k="banrep-curva-tes" loc="ficha de la serie 15272, notas aclaratorias, consultada el 2/12/2026" />. La nota no dice que se recalculara lo anterior, así que lo prudente es suponer que la
+                        curva de 2018 y la de 2025 no salieron del mismo método, aunque en los cortes mensuales
+                        no se vea un salto. Es el mismo tipo de advertencia que el
                         capítulo 4 hizo sobre las ruedas defectuosas del panel de acciones: no se corrige, se
                         declara, y quien compare los dos lados de la ruptura tiene que decirlo.
                     </Box>
 
-                    <h3>La tasa del curso, contra la curva</h3>
                     <p>
-                        La decisión D-D fijó la tasa libre de riesgo del curso en 7,00 % efectivo anual antes de
-                        tener la curva, como una cifra del orden de la tasa de política promediada entre 2018 y
-                        2025. La curva ya está, y el bloque la mide en los dos usos que el curso le da, que no
-                        son el mismo.
+                        Lo que sigue es una cuenta interna del curso: la tasa libre de riesgo que usan otros
+                        capítulos, medida contra la curva. Va plegada porque no cambia nada de lo anterior.
                     </p>
+                    <Accordion items={[{
+                        titulo: 'La tasa del curso, 7,00 %, contra la curva',
+                        contenido: <>
+                            <p>
+                                El curso fijó su tasa libre de riesgo en 7,00 % efectivo anual antes de
+                                tener la curva, como una decisión declarada y no como una estimación. La curva ya está, y el bloque la mide en los dos usos que el curso le da, que no
+                                son el mismo.
+                            </p>
 
-                    <CodeTabs titulo="D-D contra la curva: como promedio y como tasa de un día" bloques={EJ_DD}
-                        nota="La σ de Ecopetrol se mide del panel congelado, como lo harán los capítulos 11 y 12, para que la primera fila reproduzca dígito a dígito la call del capítulo 12 y el forward del capítulo 11. La segunda fila solo cambia la tasa: la curva a seis meses, pasada a continua, que es la convención de esas fórmulas." />
+                            <CodeTabs titulo="La tasa del curso contra la curva: como promedio y como tasa de un día" bloques={EJ_DD}
+                                nota="La σ de Ecopetrol se mide del panel congelado, como lo harán los capítulos 11 y 12, para que la primera fila reproduzca dígito a dígito la call del capítulo 12 y el forward del capítulo 11. La segunda fila solo cambia la tasa: la curva a seis meses, pasada a continua, que es la convención de esas fórmulas." />
 
-                    <p>
-                        <strong>Como promedio, D-D se sostiene.</strong> Los capítulos 3 y 7 usan la tasa sobre
-                        toda la ventana 2018–2025, y la curva a un año promedió en ella{' '}
-                        {dec(B7.mediaEA, 4)} % efectivo anual: {dec(7 - B7.mediaEA, 2)} pp por debajo del
-                        7,00 %. En logaritmos, que es como la usa el capítulo 7, {dec(B7.mediaLn, 4)} % contra{' '}
-                        {dec(B7.lnDD, 4)} %, {dec(B7.lnDD - B7.mediaLn, 2)} pp por debajo. Cada convención se
-                        promedia en la suya, porque promediar y convertir no conmutan. Las conclusiones de fondo
-                        de esos capítulos no se mueven por eso; las que dependen de la cuarta cifra, sí: la razón de Sharpe de Grupo Sura, que en el capítulo 7 es cero, con esta tasa en logaritmos sale positiva.
-                    </p>
-                    <p>
-                        <strong>Como tasa de un día, no.</strong> Los capítulos 11 y 12 valorarán una opción y
-                        un forward el 30/12/2025, y una candidata natural para esa tasa es la curva de ese día
-                        al plazo de la opción: {dec(B7.r6EA, 4)} % efectivo a seis meses, que en continua —la
-                        convención de esas fórmulas— son {dec(B7.r6C, 4)} %, {dec(B7.r6C - B7.lnDD, 2)} pp más
-                        que ln(1,07). Con ella la call pasaría de {dec(B7.callDD, 4)} a {dec(B7.callCurva, 4)}{' '}
-                        —<strong>{miles(B7.dCallMill)} millones</strong> sobre la posición en Ecopetrol— y el
-                        forward de {dec(B7.fwdDD, 4)} a {dec(B7.fwdCurva, 4)}, {miles(B7.dFwdMill)} millones.
-                    </p>
-                    <p>
-                        Tres advertencias van pegadas a esa cifra. Seis meses queda antes del primer vértice, así
-                        que esa tasa la pone τ: con τ entre 1 y 15 la call sube entre {miles(B7.callTau1)} y{' '}
-                        {miles(B7.callTau15)} millones. Y la curva de los TES no es la única candidata, ni es
-                        libre de riesgo en sentido estricto: lleva la prima del emisor soberano y la de
-                        liquidez, y los derivados en pesos se descuentan en la práctica con la curva IBR
-                        (Indicador Bancario de Referencia). Y el plazo corto es justo donde la curva más se aleja
-                        del mercado: el único TES de menos de un año, el de agosto de 2026, se negoció el
-                        30/12/2025 a 9,739 % —en una sola operación— donde la curva marca 11,04 %, y con esa tasa
-                        la brecha sobre ln(1,07) baja a 2,53 pp y la call sube 1 440 millones. Una operación es un
-                        dato débil, pero basta para ver que la incertidumbre de esa tasa no cabe en el rango de
-                        τ. La escala, en cambio, no depende de esos detalles: en el capítulo 12, elegir la σ de 2019
-                        o la de 2020 moverá esa misma call 19 653 millones, y todo el error numérico del
-                        capítulo cabrá en 47. La tasa queda en medio: unas diez veces menos que la volatilidad,
-                        unas cuarenta veces más que el método.
-                    </p>
-                    <p>
-                        La decisión del curso es mantener D-D y declarar la brecha, que es lo que hace este
-                        párrafo y lo que repiten, al usarla, las portadas de los capítulos 11 y 12. Es la misma regla con que el capítulo
-                        1 conservó su convención de rendimientos y le añadió la columna exacta.
-                    </p>
+                            <p>
+                                <strong>Como promedio, el 7,00 % se sostiene.</strong> Los capítulos 3 y 7 usan la tasa sobre
+                                toda la ventana 2018–2025, y la curva a un año promedió en ella{' '}
+                                {dec(B7.mediaEA, 4)} % efectivo anual: {dec(7 - B7.mediaEA, 2)} pp por debajo del
+                                7,00 %. En logaritmos, que es como la usa el capítulo 7, {dec(B7.mediaLn, 4)} % contra{' '}
+                                {dec(B7.lnDD, 4)} %, {dec(B7.lnDD - B7.mediaLn, 2)} pp por debajo. Cada convención se
+                                promedia en la suya, porque promediar y convertir no conmutan. Las conclusiones de fondo
+                                de esos capítulos no se mueven por eso; las que dependen de la cuarta cifra, sí: la razón de Sharpe de Grupo Sura, que en el capítulo 7 es cero, con esta tasa en logaritmos sale positiva.
+                            </p>
+                            <p>
+                                <strong>Como tasa de un día, no.</strong> Los capítulos 11 y 12 valorarán una opción y
+                                un forward el 30/12/2025, y una candidata natural para esa tasa es la curva de ese día
+                                al plazo de la opción: {dec(B7.r6EA, 4)} % efectivo a seis meses, que en continua —la
+                                convención de esas fórmulas— son {dec(B7.r6C, 4)} %, {dec(B7.r6C - B7.lnDD, 2)} pp más
+                                que ln(1,07). Con ella la call pasaría de {dec(B7.callDD, 4)} a {dec(B7.callCurva, 4)}{' '}
+                                —<strong>{miles(B7.dCallMill)} millones</strong> sobre la posición en Ecopetrol— y el
+                                forward de {dec(B7.fwdDD, 4)} a {dec(B7.fwdCurva, 4)}, {miles(B7.dFwdMill)} millones.
+                            </p>
+                            <p>
+                                Tres advertencias van pegadas a esa cifra. Seis meses queda antes del primer vértice, así
+                                que esa tasa la pone τ: con τ entre 1 y 15 la call sube entre {miles(B7.callTau1)} y{' '}
+                                {miles(B7.callTau15)} millones. Y la curva de los TES no es la única candidata, ni es
+                                libre de riesgo en sentido estricto: lleva la prima del emisor soberano y la de
+                                liquidez, y otra candidata, que el curso no congeló, es la curva IBR (Indicador
+                                Bancario de Referencia). Y el plazo corto es justo donde la curva más se aleja
+                                del mercado: el único de los dieciséis TES tasa fija del SEN con menos de un año, el de agosto de 2026, se negoció el
+                                30/12/2025 a 9,739 % —en una sola operación— donde la curva marca 11,04 %, y con esa tasa
+                                la brecha sobre ln(1,07) baja a 2,53 pp y la call sube 1 440 millones. Una operación es un
+                                dato débil, pero basta para ver que la incertidumbre de esa tasa no cabe en el rango de
+                                τ. La escala, en cambio, no depende de esos detalles: en el capítulo 12, elegir la σ de 2019
+                                o la de 2020 moverá esa misma call 19 653 millones, y todo el error numérico del
+                                capítulo cabrá en 47. La tasa queda en medio: unas diez veces menos que la volatilidad,
+                                unas cuarenta veces más que el método.
+                            </p>
+                            <p>
+                                La decisión del curso es mantener el 7,00 % y declarar la brecha, que es lo que hace este
+                                párrafo y lo que repiten, al usarla, las portadas de los capítulos 11 y 12. Es la misma regla con que el capítulo
+                                1 conservó su convención de rendimientos y le añadió la columna exacta.
+                            </p>
+                        </>,
+                    }]} />
 
                     <h3>La inflación que descuentan los TES</h3>
                     <p>
                         La última parte del bloque compara la curva UVR con la de pesos. Un TES UVR paga en
                         unidades que se ajustan por inflación, así que su tasa es real; la de pesos es nominal,
-                        y en efectiva anual la comparación es un cociente, con la curva UVR leída en la misma
-                        convención que la de pesos: (1 + nominal)/(1 + real) − 1 es la{' '}
+                        y en efectiva anual —la convención de las dos, según sus fichas{' '}
+                        <Cita k="banrep-curva-tes" loc="ficha de la serie 15275, definición, consultada el 2/12/2026" />— la
+                        comparación es un cociente: (1 + nominal)/(1 + real) − 1 es la{' '}
                         <Termino def="Inflación que iguala el rendimiento de un TES en pesos con el de un TES UVR del mismo plazo. Mezcla la inflación esperada, una prima por el riesgo de que sea otra y la diferencia de liquidez entre los dos mercados.">inflación implícita</Termino>{' '}
                         (<em>breakeven inflation</em>). El 30/12/2025 vale {dec(B7.inflacion[0][3], 2)} % a un
                         año, {dec(B7.inflacion[1][3], 2)} % a cinco y {dec(B7.inflacion[2][3], 2)} % a diez; la
@@ -5509,8 +5625,7 @@ suave <- as.vector(L %*% beta)`,
                         {dec(B7.inflacion[2][4], 2)} pp, entre 30 y 40 pb de más. No es un pronóstico de
                         inflación por la misma razón por la que la forward no es un pronóstico de tasas: mezcla
                         la inflación esperada con una prima por el riesgo de que sea otra y con la diferencia de
-                        liquidez entre los dos mercados. Con la curva sola no se separan; el Banco las separa con
-                        un modelo y publica la descomposición.
+                        liquidez entre los dos mercados. Con la curva sola no se separan.
                     </p>
 
                     <Laboratorio
@@ -5552,10 +5667,10 @@ suave <- as.vector(L %*% beta)`,
 
                     <Ejercicio tipo="R7">
                         <MCQ
-                            pregunta="Con la curva ya disponible, alguien propone rehacer los capítulos 3 y 7 porque el curso usó 7,00 % sin mirar el TES. ¿Qué responde la medición de esta sección?"
+                            pregunta="El comité midió la razón de Sharpe del fondo de 2018 a 2025 con 7,00 %, y un miembro objeta que el 30/12/2025 la curva a un año marcaba 11,30 %. ¿Qué responde la medición de esta sección?"
                             opciones={[
-                                { texto: 'Que hay que rehacerlos, porque el 30/12/2025 la curva a un año marcaba 11,30 % y las razones de Sharpe medidas con 7,00 % salen sesgadas.', correcta: false },
-                                { texto: 'Que no hace falta, porque esos capítulos usan la tasa como promedio de 2018 a 2025 y ese promedio queda a menos de un cuarto de punto.', correcta: true, justificacion: 'El capítulo 3 estima el CAPM y el 7 la razón de Sharpe sobre toda la ventana, así que la tasa que les toca es la media de la ventana y no la de un día. El bloque la mide: la curva a un año promedió 6,7950 % efectivo anual, 0,21 pp por debajo de D-D, y en logaritmos la brecha es casi la misma, 0,24 pp. Donde el curso sí usará la tasa de un día —los capítulos 11 y 12 valorarán el 30/12/2025— la brecha es de 3,59 pp a seis meses, las dos tasas en continua, y le sube 2 059 millones a la call. Eso se declara y D-D se queda, que es la decisión del curso.' },
+                                { texto: 'Que la objeción tiene razón, porque con la curva a 11,30 % la razón medida con 7,00 % sale sesgada y hay que repetirla con la tasa de hoy.', correcta: false },
+                                { texto: 'Que una razón de ocho años pide la tasa media de esos años, y ese promedio de la curva queda a menos de un cuarto de punto del 7,00 %.', correcta: true, justificacion: 'La razón de Sharpe de una ventana resta la tasa de toda la ventana, así que la que le toca es la media de esos años y no la de un día. El bloque la mide: la curva a un año promedió 6,7950 % efectivo anual, 0,21 pp por debajo del 7,00 %, y en logaritmos la brecha es casi la misma, 0,24 pp. La tasa de un día le sirve a quien valora algo ese día —una opción el 30/12/2025, como los capítulos 11 y 12, y ahí la brecha es de 3,59 pp a seis meses, las dos tasas en continua—, no a quien mide ocho años de rendimientos.' },
                                 { texto: 'Que no hace falta mirar nada, y una tasa libre de riesgo declarada es una convención que no se contrasta con ningún dato.', correcta: false },
                                 { texto: 'Que hay que cambiar el 7,00 % por el 6,7659 % logarítmico, que es la versión correcta, y eso corrige el sesgo en los dos capítulos.', correcta: false },
                             ]}
@@ -5580,18 +5695,18 @@ suave <- as.vector(L %*% beta)`,
 
                 <Quiz titulo="Cuestionario integrador del capítulo 9" preguntas={[
                     {
-                        pregunta: 'Leída en continua, la curva del Banco pone a diez TES de verdad 81 pb por encima de sus tasas del SEN, en promedio; leída en efectiva, 20. ¿Qué se concluye?',
-                        justificacion: 'Las dos lecturas parten de la misma columna de tasas y del mismo modelo, y lo único que cambia es cómo se capitaliza: a estos niveles eso son unos 60 pb, la distancia entre 81 y 20. Lo que queda en efectiva es del modelo: en el tramo de 2030 a 2033 la media es de −8 pb, contra +56 en continua, y los extremos fallan en las dos lecturas. Con los dieciséis TES del 30/12/2025 la decisión sale más firme, +6 contra +89. Leerla mal le habría restado al tramo 14 487 millones, y el capítulo 10 hereda esta lectura.',
+                        pregunta: 'Leída en continua, la curva del Banco pone a dieciséis TES de verdad 89 pb por encima de sus tasas del SEN del 30/12/2025, en promedio; leída en efectiva, 6. ¿Qué se concluye?',
+                        justificacion: 'Las dos lecturas parten de la misma columna de tasas y del mismo modelo, y lo único que cambia es cómo se capitaliza: a estos niveles eso son unos 80 pb, la distancia entre 89 y 6. Lo que queda en efectiva es del modelo y va en los dos sentidos, de −49 pb el TES de 2028 a +130 el de 2026, que se negoció una sola vez ese día; sin él, −2 contra +82. Es lo que la ficha de la serie dice, «términos efectivos anuales». Leerla mal le habría restado al tramo 14 487 millones, y el capítulo 10 hereda esta lectura.',
                         opciones: [
-                            { texto: 'Que hay que leerla en continua, como el documento de 2002, porque un modelo del Banco no puede fallar por 20 pb en las tasas que él mismo usa.', correcta: false },
-                            { texto: 'Que la curva está mal calculada, y una curva bien construida reproduciría las diez tasas del SEN con un error de cero puntos básicos.', correcta: false },
-                            { texto: 'Que el Banco publica en efectiva aunque su ficha no lo diga, y que lo que sobra en esa lectura es error del modelo y no de la convención.', correcta: true },
-                            { texto: 'Que la convención importa poco frente al modelo, porque las dos lecturas quedan a menos de un punto porcentual de las tasas del SEN.', correcta: false },
+                            { texto: 'Que hay que leerla en continua, como el documento de 2002, porque un modelo del Banco no puede fallar por 130 pb en un TES negociado ese día.', correcta: false },
+                            { texto: 'Que la curva está mal calculada, y una curva bien construida reproduciría las dieciséis tasas del SEN con un error de cero puntos básicos.', correcta: false },
+                            { texto: 'Que el Banco publica en efectiva, como dice su ficha, y que lo que sobra en esa lectura es error del modelo y no de la convención.', correcta: true },
+                            { texto: 'Que la convención importa poco frente al modelo, porque las dos lecturas fallan en los dos sentidos y en promedio se confunden.', correcta: false },
                         ],
                     },
                     {
                         pregunta: 'Leer la curva del Banco en continua en vez de efectiva le resta al tramo 14 487 millones. ¿De dónde sale esa diferencia?',
-                        justificacion: 'Con 13,13 % a diez años, 1,1313^(−10) = 0,2912 y e^(−0,1313·10) = 0,2690: el mismo número da dos factores de descuento. Leído en continua, 13,13 % equivale a 14,03 % efectivo, así que tomarlo como continuo es descontar con una tasa 0,90 pp más alta, y la brecha crece con el plazo. El Banco publica una sola columna y no dice la convención; el curso la decidió contrastando la curva con las tasas del SEN, que la lectura efectiva reproduce en el tramo medio y la continua sobrestima en 81 pb de media.',
+                        justificacion: 'Con 13,13 % a diez años, 1,1313^(−10) = 0,2912 y e^(−0,1313·10) = 0,2690: el mismo número da dos factores de descuento. Leído en continua, 13,13 % equivale a 14,03 % efectivo, así que tomarlo como continuo es descontar con una tasa 0,90 pp más alta, y la brecha crece con el plazo. El Banco publica una sola columna y su ficha dice que es efectiva; el curso lo comprobó contra las tasas del SEN del 30/12/2025, que la lectura efectiva reproduce con +6 pb de media y la continua sobrestima en 89.',
                         opciones: [
                             { texto: 'De que en continua los cupones se reinvierten a la TIR y en efectiva a la spot, lo que cambia los flujos que el bono paga cada año.', correcta: false },
                             { texto: 'De que el Banco publica dos curvas distintas, una efectiva y otra continua, y el capítulo escogió la que da el valor más alto del tramo.', correcta: false },
@@ -5601,7 +5716,7 @@ suave <- as.vector(L %*% beta)`,
                     },
                     {
                         pregunta: 'La TIR efectiva del bono de diez años del fondo es 13,0065 % y la spot a diez años, 13,1300 %. ¿Por qué la TIR queda por debajo?',
-                        justificacion: 'Es la derivación de la sección 2: la TIR es, casi exactamente, el promedio de las diez spot pesadas por plazo y valor presente —13,0065 % contra 13,0048 %—. Con la curva hacia arriba ese promedio queda bajo la tasa del vencimiento; con una curva que bajara en todos los plazos quedaría encima, esté el bono bajo la par o sobre ella. Lo que cuenta es la forma de la curva entre los pagos y no la resta entre diez años y uno: en junio de 2023 la curva estaba invertida en esa resta —10,42 % a un año, 10,15 % a diez— pero en U, y la TIR del bono de diez años siguió bajo la spot del vencimiento, 10,1165 % contra 10,1500 %.',
+                        justificacion: 'Es la derivación de la sección 2: la TIR es, casi exactamente, el promedio de las diez spot pesadas por plazo y valor presente —13,0065 % contra 13,0048 %—. Con la curva hacia arriba ese promedio queda bajo la tasa del vencimiento; con una curva que bajara en todos los plazos quedaría encima, esté el bono bajo la par o sobre ella. Lo que cuenta es la forma de la curva entre los pagos y no la resta entre diez años y uno: en junio de 2023 la curva estaba invertida en esa resta —10,42 % a un año, 10,15 % a diez— pero en U, y la TIR del bono de diez años siguió bajo la spot del vencimiento.',
                         opciones: [
                             { texto: 'Porque la spot de diez años lleva la prima por plazo más alta de toda la curva, y la TIR no paga prima por plazo porque es una tasa de mercado.', correcta: false },
                             { texto: 'Porque el bono cotiza bajo la par, y un bono bajo la par tiene por definición una TIR menor que la tasa cero cupón de su vencimiento.', correcta: false },
@@ -5621,7 +5736,7 @@ suave <- as.vector(L %*% beta)`,
                     },
                     {
                         pregunta: 'En 264 meses, la forward a un año dentro de un año quedó por encima de la tasa que después rigió el 75,4 % de las veces. ¿Qué conclusión sostiene el dato?',
-                        justificacion: 'La forward sale de no arbitraje y no promete nada sobre el futuro. Que quede arriba tres de cada cuatro meses, con un error medio de +1,2903 pp, es lo que se espera si quien presta a plazo largo cobra una prima. Y el solapamiento no lo explica: contado por años que no se solapan, queda arriba entre 15 y 19 de 22 años, según el mes, y aun 15 de 22 tendría probabilidad 0,0669 sin sesgo. Que la causa sea la prima es compatible con el dato, no demostrado por él: con la curva sola no se separa de la expectativa. Ojo con el argumento de la tendencia: explica parte del sesgo de 2003–2012, pero entre 2013 y 2019 la forward también se pasó en 0,84 pp de media, y en 2020–2024 se quedó corta sin que eso la volviera un pronóstico.',
+                        justificacion: 'La forward sale de no arbitraje y no promete nada sobre el futuro. Que quede arriba tres de cada cuatro meses, con un error medio de +1,2903 pp, es lo que se espera si quien presta a plazo largo cobra una prima. Y el solapamiento no basta para explicarlo: contado por años que no se solapan, queda arriba entre 15 y 19 de 22 años, según el mes, aunque en la fase más floja, 15 de 22, la probabilidad sin sesgo es 0,0669 y el dato queda en el borde. Que la causa sea la prima es compatible con el dato, no demostrado por él: con la curva sola no se separa de la expectativa. Ojo con el argumento de la tendencia: explica parte del sesgo de 2003–2012, pero entre 2013 y 2019 la forward también se pasó en 0,84 pp de media, y en 2020–2024 se quedó corta sin que eso la volviera un pronóstico.',
                         opciones: [
                             { texto: 'Que el mercado de TES es ineficiente, porque en un mercado eficiente la forward sería un pronóstico insesgado de la tasa spot que va a regir a ese plazo.', correcta: false },
                             { texto: 'Que usar la forward como pronóstico ha dado un sesgo hacia arriba, compatible con una prima que cobra quien presta a plazo largo.', correcta: true },
@@ -5631,7 +5746,7 @@ suave <- as.vector(L %*% beta)`,
                     },
                     {
                         pregunta: 'El 30/12/2025 la tasa cero cupón a diez años es 13,13 % en pesos y 6,34 % en UVR, las dos en efectiva anual. ¿Cómo hay que leer la inflación implícita de 6,39 % que sale de ellas?',
-                        justificacion: 'En efectiva anual, (1 + 13,13 %)/(1 + 6,34 %) − 1 = 6,39 %: es la inflación con la que los dos bonos rinden lo mismo. La resta simple, 6,79 pp, la exagera en 40 pb, porque solo en continua las tasas se restan. Y no es un pronóstico, por la misma razón por la que la forward no lo es: mezcla la inflación esperada con una prima por el riesgo de que sea otra y con la diferencia de liquidez entre los dos mercados. El Banco las separa con un modelo; la curva sola no puede.',
+                        justificacion: 'En efectiva anual, (1 + 13,13 %)/(1 + 6,34 %) − 1 = 6,39 %: es la inflación con la que los dos bonos rinden lo mismo. La resta simple, 6,79 pp, la exagera en 40 pb, porque solo en continua las tasas se restan. Y no es un pronóstico, por la misma razón por la que la forward no lo es: mezcla la inflación esperada con una prima por el riesgo de que sea otra y con la diferencia de liquidez entre los dos mercados. Con la curva sola no se separan.',
                         opciones: [
                             { texto: 'Como la inflación que iguala a los dos bonos, que mezcla la que el mercado espera con primas por riesgo y por liquidez.', correcta: true },
                             { texto: 'Como el pronóstico de inflación del mercado a diez años, porque es justo lo que cobra de más quien compra el bono en pesos.', correcta: false },
@@ -5641,9 +5756,9 @@ suave <- as.vector(L %*% beta)`,
                     },
                     {
                         pregunta: 'La ida y vuelta del bootstrapping devuelve la curva del Banco con una diferencia máxima de 0,0085 pb. ¿Qué se concluye?',
-                        justificacion: 'La prueba vale justamente porque se conoce la respuesta. Un algoritmo con un índice corrido no daría centésimas de punto básico sino puntos enteros; el redondeo de los cupones a cuatro decimales solo alcanza para el cuarto decimal de la tasa en tres de los diez plazos. Y la prueba tiene un límite: el bootstrapping reprecia exacto también un precio malo, así que valida el código y no las cotizaciones. Es la comprobación que el RA6 pide en el capítulo 10.',
+                        justificacion: 'La prueba vale justamente porque se conoce la respuesta. Un algoritmo con un índice corrido no daría centésimas de punto básico sino decenas o cientos; el redondeo de los cupones a cuatro decimales solo alcanza para el cuarto decimal de la tasa en tres de los diez plazos. Y la prueba tiene un límite: el bootstrapping reprecia exacto también un precio malo, así que valida el código y no las cotizaciones. Es la comprobación que el RA6 pide en el capítulo 10.',
                         opciones: [
-                            { texto: 'Que el bootstrapping y Nelson-Siegel son equivalentes, porque los dos dan la misma curva en los diez plazos cuando los precios son correctos.', correcta: false },
+                            { texto: 'Que el bootstrapping corregiría también un precio mal cotizado, porque devuelve la curva de la que salieron los precios aunque uno llegue mal.', correcta: false },
                             { texto: 'Que la curva del Banco tiene un error de menos de un centésimo de punto básico, y el bootstrapping lo corrige al trabajar con los precios.', correcta: false },
                             { texto: 'Que la prueba no sirve, porque si los precios salen de la misma curva el resultado tiene que ser cero exacto con cualquier algoritmo.', correcta: false },
                             { texto: 'Que el código está bien escrito, y la diferencia no viene del algoritmo sino del redondeo de los cupones a la par a cuatro decimales.', correcta: true },
@@ -5671,12 +5786,12 @@ suave <- as.vector(L %*% beta)`,
                     },
                     {
                         pregunta: 'Desde 2018, el primer componente de los cambios mensuales de la curva explica el 86,05 % de su varianza. ¿Qué implica para el tramo de TES del fondo?',
-                        justificacion: 'Cuando casi todo lo que mueve la curva es un desplazamiento en bloque, basta una cifra para describir la exposición del tramo: con 100 pb de nivel, el laboratorio de la sección 6 muestra que pierde 17 093 millones. Eso no vuelve intercambiables a los bonos —el de diez años pierde 7 964 y el de dos 3 082— ni compensa nada, porque los tres pierden a la vez. Y la pendiente no es ignorable: 12,63 % desde 2018 y 16,18 % desde 2003, y es justo lo que deja abierto una cobertura solo contra el nivel. El capítulo 10 convertirá esas pérdidas en duración y convexidad.',
+                        justificacion: 'Cuando casi todo lo que mueve la curva es un desplazamiento en bloque, basta una cifra para describir la exposición del tramo: con 100 pb de nivel, el laboratorio de la sección 6 muestra que pierde 17 093 millones. Eso no vuelve intercambiables a los bonos —el de diez años pierde 7 964 y el de dos 3 082— ni compensa nada, porque los tres pierden a la vez. La pendiente, el 12,63 % de la varianza de los vértices, le añade al P&L del tramo un punto de R², de 0,954 a 0,965: pesa en una cartera con posiciones de sentido contrario a lo largo de la curva, no en esta. El capítulo 10 convertirá esas pérdidas en duración y convexidad.',
                         opciones: [
                             { texto: 'Que los tres bonos del tramo son intercambiables, porque si todos los plazos se mueven juntos da igual en cuál de los tres se invierta.', correcta: false },
                             { texto: 'Que medir cuánto pierde cuando toda la curva sube o baja en bloque describe la mayor parte de su riesgo de tasa.', correcta: true },
                             { texto: 'Que el riesgo de tasa del tramo es bajo, y un factor dominante hace que las pérdidas de un bono se compensen con las de otro.', correcta: false },
-                            { texto: 'Que la pendiente y la curvatura se pueden ignorar, porque juntas no explican en ninguna ventana más del 14 % de la varianza.', correcta: false },
+                            { texto: 'Que la pendiente y la curvatura no importan en ninguna cartera, porque juntas no explican en ninguna ventana más del 14 % de la varianza.', correcta: false },
                         ],
                     },
                 ]} />
@@ -5689,6 +5804,7 @@ suave <- as.vector(L %*% beta)`,
                     manda: es el que se ejecuta en cada auditoría del material, en Python y en R, y su salida
                     se compara con la que aquí está escrita.
                 </Box>
+                <Referencias />
             </>
         );
 
@@ -5909,6 +6025,44 @@ suave <- as.vector(L %*% beta)`,
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
+    <!-- === TR-REFS INICIO — no editar a mano: se genera con estampar_referencias.py === -->
+    <script type="application/json" id="tr-referencias">
+{
+  "v": 2,
+  "huella": "0a6aa63a046e66307ef7fc20a23dfb6c3e8a81d67eb828b0da09970616f0bc5e",
+  "sello": "be55affd8343dbc676e063f01a689609dc37275eedc283a48d498655fe240d35",
+  "orden": [
+    "arango2002",
+    "banrep-curva-tes",
+    "mhcp2026res1002"
+  ],
+  "entradas": {
+    "arango2002": {
+      "autor": "Arango et al.",
+      "anio": "2002",
+      "html": "Arango, L. E., Melo, L. F., y Vásquez, D. M. (2002). \u003cem>Estimación de la estructura a plazo de las tasas de interés en Colombia\u003c/em> (No. 196; Borradores de Economía). Banco de la República. \u003ca href=\"https://doi.org/10.32468/be.196\">https://doi.org/10.32468/be.196\u003c/a>",
+      "plano": "Arango, L. E., Melo, L. F., y Vásquez, D. M. (2002). Estimación de la estructura a plazo de las tasas de interés en Colombia (No. 196; Borradores de Economía). Banco de la República. https://doi.org/10.32468/be.196"
+    },
+    "banrep-curva-tes": {
+      "autor": "Banco de la República",
+      "anio": "2026",
+      "html": "Banco de la República. (2026). \u003cem>Tasas cero cupón de los TES y parámetros de Nelson-Siegel (series 15272–15285)\u003c/em> [Dataset]. Banco de la República, SUAMECA. \u003ca href=\"https://suameca.banrep.gov.co/\">https://suameca.banrep.gov.co/\u003c/a>",
+      "plano": "Banco de la República. (2026). Tasas cero cupón de los TES y parámetros de Nelson-Siegel (series 15272–15285) [Dataset]. Banco de la República, SUAMECA. https://suameca.banrep.gov.co/"
+    },
+    "mhcp2026res1002": {
+      "autor": "Ministerio de Hacienda y Crédito Público",
+      "anio": "2026",
+      "html": "Ministerio de Hacienda y Crédito Público. (2026). \u003cem>Resolución 1002 de 2026\u003c/em>. \u003ca href=\"https://www.banrep.gov.co/sites/default/files/reglamentacion/archivos/resolucion_1002_mayo_14_2026.pdf\">https://www.banrep.gov.co/sites/default/files/reglamentacion/archivos/resolucion_1002_mayo_14_2026.pdf\u003c/a>",
+      "plano": "Ministerio de Hacienda y Crédito Público. (2026). Resolución 1002 de 2026. https://www.banrep.gov.co/sites/default/files/reglamentacion/archivos/resolucion_1002_mayo_14_2026.pdf"
+    }
+  },
+  "profundizar": {
+    "orden": [],
+    "entradas": {}
+  }
+}
+    </script>
+    <!-- === TR-REFS FIN === -->
 </body>
 
 </html>

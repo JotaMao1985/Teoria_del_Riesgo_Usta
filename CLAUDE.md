@@ -37,6 +37,47 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 
 | Mejora del capítulo 8 | 🟡 2026-11-17 · fases 0–6: **20 citas en «respalda» tras nueve rondas** (Rockafellar y Uryasev en sus versiones de trabajo de 1999 y 2001 —la de 2002 y `lpSolve` entraron a Zotero en la tanda 08—, Acerbi y Tasche, MAR33, la CBF 1.1.2.91 a. y dos avisos 6-K de Grupo Aval, tanda 08b), la rueda del 31/03/2022 que decide la cola al 99 % identificada como la **escisión de BAC Holding International** que el cierre ajustado no recoge —y la de Grupo Sura del 21/07/2025—, declaradas en el manifiesto; la ganancia de optimizar la cola descompuesta (casi toda se consigue cambiando de w′μ: 7 millones a igual w′μ), la equivalencia con la normal dicha a igual retorno, el CVaR definido como promedio de los VaR y el desempeño fuera de muestra en el bloque; **las 315 afirmaciones de la línea base en estado final** y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_08_CONTENIDO.md` |
 
+| Mejora del capítulo 9 | 🟡 2026-12-02 · fases 0–6: **17 citas en «respalda» tras tres rondas** (Arango, Melo y Vásquez 2002 leído entero; la Resolución 1002 de 2026, art. 5, 6, 7 y 18; las fichas de SUAMECA, que **ya declaran la capitalización efectiva anual**), la prueba de la octava convención pasada al SEN congelado del 30/12/2025 (+6 pb contra +89, de −8 a +6 contra +76 a +89 con cualquier agregación), lo que se decía del Banco en presente atado a su ficha, el error de índices de la sección 5, la pendiente medida sobre el P&L del tramo (añade un punto de R²), la tasa del curso plegada (M15) y el mercado de TES en un plegable (M14); **las 329 afirmaciones de la línea base en estado final** (316 resueltas, 13 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_09_CONTENIDO.md` |
+
+⚠️ **Lo que la mejora del capítulo 9 (2026-12-02) dejó dicho para los demás.**
+
+- **La ficha de SUAMECA ya dice en qué convención está la curva**: «Las tasas de los TES se representan en términos
+  efectivos anuales» (campo `definicion` de las series 15272 a 15285, consultadas el 2026-12-02; el campo de unidad
+  sigue diciendo solo «Porcentaje»). El capítulo, el manifiesto y este archivo decían que la ficha no lo decía, y no se
+  sabe desde cuándo lo dice. **Una fuente que se dio por muda se vuelve a leer en cada mejora.** La comprobación contra
+  precios se queda: es la que decide, y la ficha la confirma.
+- **La prueba de la octava convención ya no usa datos sin fuente.** Las diez tasas del 30/09/2025 venían de un informe
+  MarTES del Banco de Bogotá que nunca entró a Zotero; `EJ_SEN` lee ahora las operaciones congeladas del 30/12/2025:
+  **+6 pb leída efectiva contra +89 continua**, con la mediana de las TIR del día. Con la última operación o ponderando
+  por nominal, de −8 a +6 contra +76 a +89: la convención resiste cualquier agregación, la cifra suelta no. El «+6» y los
+  50 pb de RMSE hasta diez años los hace el TES de 2026, que se negoció **una sola vez** (+130 pb); sin él, −2 y 31. **El
+  taller 9 sigue pidiendo el contraste de septiembre.**
+- **Arango, Melo y Vásquez (2002) no es «el documento con que el Banco fundó su metodología».** Es un *Borrador de
+  Economía* cuyas opiniones son «de responsabilidad exclusiva de los autores». Su **método de estimación** descuenta en
+  continua (A.1.2.3, p. 26), pero su sección 2 escribe la spot de un cero «compuesta anualmente», y estima los cuatro
+  parámetros, τ incluido, «diariamente» (p. 27). La ficha del Banco no dice que τ sea fijo: la serie lo publica siempre
+  igual. Y la nota del ajuste de mayo de 2021 dice que se **actualizó** la serie desde el 4/03/2019, no que lo anterior
+  quedara sin recalcular.
+- **Un arreglo con un comentario de columnas mal leído pinta cifras que existen.** La sección 5 leía `B5.familia[k][6]`
+  —s(20)— como «la tasa a dos años»: el navegador escribía «va de 10,7085 % a 13,2743 %» en una frase que decía que las
+  curvas casi no se separan. Ninguna regla lo ve, porque el JSX interpola un número válido. Se caza leyendo la cifra
+  pintada contra el bloque.
+- **La parte de la varianza de un factor no es el riesgo de la cartera.** La pendiente es el 12,63 % de la varianza de los
+  cambios de los tres vértices desde 2018, pero sobre el P&L mensual del tramo sube el R² de 0,954 a 0,965: pesa en una
+  cartera con posiciones de sentido contrario a lo largo de la curva, no en tres bonos comprados. `EJ_HISTORIA` lo
+  imprime.
+- **Un promedio por tramos puede ser un año.** El «se quedó corta en 2020–2024» de la forward lo decide 2021 (−4,53 pp):
+  sin las forward tomadas ese año el tramo queda arriba (+0,70). `EJ_FORWARD` lo imprime.
+- **M14 y M15 de la segunda revisión quedaron cerrados así**: el mercado de TES en un plegable de la sección 1, citado
+  con la Resolución 1002 (emisor, subasta holandesa con Creadores de Mercado, DCV) y la ficha (SEN y MEC); la tasa del
+  curso plegada en la sección 6 y el R7 reescrito para el comité. **El ajuste real de Nelson-Siegel sobre los 16 TES no
+  entró, por peso**: queda propuesto para el taller 9.
+- **El 9 se pasó del presupuesto de peso** (12 KB, gastó unos 15): el bloque del SEN con dieciséis TES y la isla de
+  referencias. Queda en unos 407 de 420 KB.
+- **Las herramientas de la sesión maestra viven en el scratchpad y se pierden con él** (`blk.py`, `gen_salidas.py`,
+  `editar.py`, `notas_citas.py`): para el 9 hubo que sacarlas de la transcripción anterior. Hoy hay copia en
+  `Vault/Capítulos/Cap 09 - línea base/herramientas/`.
+
 ⚠️ **Lo que la mejora del capítulo 8 (2026-11-17) dejó dicho para los demás.**
 
 - **El panel tiene dos defectos que nadie había visto, y no son de cotización sino de ajuste.** El 31/03/2022 el Banco
@@ -381,11 +422,13 @@ tasas del SEN en el tramo 2030–2033 si se lee efectiva, y con +56 pb si se lee
 los diez; en ocho fechas de 2025, +1 contra +71 en el tramo medio). El documento de 2002 ya no
 describe la serie: pedía estimar los cuatro parámetros a diario y hoy τ viene fijo. El usuario
 decidió el cambio ese día. Leerla en continua **le resta al tramo 14 487 millones**, y un cero a
-diez años pasa de 29,12 a 26,90 por cada 100. Lo mide el bloque `EJ_SEN` de la sección 1, con las
-tasas del SEN del 30/09/2025 literales en el código y su fuente.
+diez años pasa de 29,12 a 26,90 por cada 100. Lo mide el bloque `EJ_SEN` de la sección 1, que desde el
+2026-12-02 usa las operaciones del SEN del 30/12/2025 congeladas en `datos/` (+6 pb contra +89); el contraste
+original, del 30/09/2025, usaba diez tasas copiadas de un informe sin fuente y salió del capítulo.
 
 ⚠️ **La lección vale para todo el curso: la convención de un dato se comprueba contra precios, no
-contra un documento.** Una ficha que dice «porcentaje» y un paper de 2002 eran evidencia débil, y
+contra un documento.** Una ficha que dice «porcentaje» y un paper de 2002 eran evidencia débil —y hoy la
+ficha de SUAMECA sí dice «términos efectivos anuales»: ver la mejora del 9—, y
 valorar tres bonos reales contra su tasa de mercado costaba diez minutos. Quien lea otra serie de
 tasas —el capítulo 10, o una curva IBR— hace ese contraste antes de declarar nada. Con la lectura
 efectiva, Nelson-Siegel queda como lo que es: una forma flexible para la spot, de la que la
@@ -928,7 +971,7 @@ después de desplazarse muestra el chip del símbolo VACÍO.** Parece un defecto
 lo es — el DOM ya trae el `mjx-container` con su ancho—. Espere a que pinte antes de juzgar, o
 compruébelo por el DOM y no por la imagen.
 
-**Ya está en el 7, en el 12 y en el 9 —que nació con ella: 17 fórmulas, cinco derivaciones y dos
+**Ya está en el 7, en el 12 y en el 9 —que nació con ella: 17 fórmulas, cinco derivaciones y tres
 anatomías—, y queda pendiente en los otros siete** —del 1 al 6 y el 11—. El 7 lo
 recibió el mismo día que el 8 (seis derivaciones y dos anatomías). El **12** pasó de **cinco
 fórmulas y una derivación a 27 fórmulas**: tres de sección donde no había ninguna, el paso de p\*
@@ -1941,8 +1984,8 @@ punto, 0,5, y el de los vértices a centésimas, que mueve los β recuperados ha
 lleva su propia fecha (`fecha_uvr`) porque en 32 meses cae antes que el de pesos. Las ocho
 advertencias están en `datos/MANIFIESTO.md`.
 
-⚠️ **Las tasas están en efectiva anual**, aunque el archivo no lo diga: es lo que dicen los
-precios del SEN (ver el capítulo 9 arriba). La advertencia del manifiesto se corrigió el
+⚠️ **Las tasas están en efectiva anual**, aunque el archivo no lo diga: lo dice la ficha de la serie
+(consultada el 2026-12-02) y lo dicen los precios del SEN (ver el capítulo 9 arriba). La advertencia del manifiesto se corrigió el
 2026-09-30 a mano y a la vez en la plantilla de `descargar.py`, sin volver a descargar: regenerar
 el manifiesto exige bajar otra vez la curva.
 

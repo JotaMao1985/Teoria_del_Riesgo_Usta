@@ -240,3 +240,48 @@ medido al cerrar cada fase.
 - Los R3 respondidos en pantalla en los dos lenguajes, el R5 en orden y el R6 emparejado.
 - El cuestionario: 10/10 con la respuesta, y 3 o 4 de 10 marcando la más corta y la de dos puntos.
 - 375 px sin fórmulas fuera.
+
+## Registro de ejecución (2026-12-02)
+
+Aprobado tal cual el 2026-12-02. Todo en el commit que sigue a este plan.
+
+**Fase 0.** Se descargaron, con su SHA-256 en el vault (`Capítulos/Cap 09 - línea base/fuentes/`), el PDF de Arango,
+Melo y Vásquez (2002) y la Resolución 1002 de 2026, y se guardaron las fichas de SUAMECA de las series 15272, 15275,
+15278 y 15281. **No hizo falta ninguna fuente nueva en Zotero**: el plegable del mercado se cita entero con la
+resolución y la ficha. `<Referencias />` al final de la evaluación.
+
+**Fase 1.** Un lector con contexto limpio copió los pasajes (70 afirmaciones, 16 temas). Lo que cambió el plan: **la
+ficha de SUAMECA ya declara la capitalización** («términos efectivos anuales»), así que C9-A pasó de «probar» a
+«confirmar» y **C9-F dejó de ser un supuesto**: la ficha de la UVR dice lo mismo, y se cita. 17 pares cita–pasaje en
+«respalda» tras tres rondas de un verificador independiente (22 de 27 en la primera; los cinco parciales y dos matices
+de exactitud volvieron).
+
+**Fase 2.** `EJ_SEN` lee el SEN del 30/12/2025 (C9-A); el Banco en presente se ata a su ficha y Arango se dice en
+pasado (C9-B); los índices de `B5.familia`; `EJ_HISTORIA` imprime el R² del P&L del tramo (C9-C); `EJ_FORWARD` imprime
+la forward instantánea máxima y el 2020–2024 sin 2021; las preguntas 1, 2, 3, 5, 6, 7 y 10; las siete gráficas con su
+fuente; la portada.
+
+**Fase 3.** A_τ definida donde se usa. **No se renombró f(m)**: la de la sección 3 y la de Nelson-Siegel son la misma
+forward instantánea continua.
+
+**Fase 4.** El plegable «El mercado de TES en una página» (C9-D) y la tasa del curso plegada, con el R7 de la sección 6
+reescrito para el comité (C9-E). El ajuste real de Nelson-Siegel, no.
+
+**Fase 5.** La tarjeta del capítulo 3; `datos/MANIFIESTO.md` y su plantilla en `descargar.py` (la ficha que «no lo
+dice», el contraste de septiembre, el ajuste de 2021); `CLAUDE.md`. **El taller 9 queda para una sesión aparte.**
+
+**Fase 6.** 24 reglas con `--con-salidas` en los doce capítulos; en pantalla, las ocho secciones sin errores de
+consola, el plegable y la lista de referencias, 10/10 en el cuestionario (la más corta acierta 2 de 10) y ninguna
+fórmula fuera de su caja a 375 px. La auditoría de cifras (34 recálculos) no encontró ningún error numérico y dejó cinco
+redacciones; las dos de estados, 25 frases de la línea base y 5 nuevas por reescribir, y se reescribieron. **Las 329
+afirmaciones en estado final** (316 resueltas, 13 eliminadas): 34 citadas cubiertas por las citas nuevas —el registro
+`09.yaml` tiene 51 filas— y 27 reclasificadas como derivadas.
+
+**Desviaciones.**
+- Peso: 392 → 407 KB contra un presupuesto de 12 KB; se gastaron unos 15.
+- C9-F: cita en lugar de supuesto declarado (arriba).
+- Precia y PiP Colombia salieron sin reemplazo, y la Circular Básica Financiera ya no se cita en el R7: no hizo falta
+  abrir el visor.
+- La auditoría de cifras se hizo sobre el diff anterior a las reescrituras de las auditorías de estados; esas
+  reescrituras no traen cifras nuevas salvo los 24 y 34 pb de la sección 5 (diferencias de cifras que el capítulo
+  imprime) y el +0,70 que imprime `EJ_FORWARD`.
