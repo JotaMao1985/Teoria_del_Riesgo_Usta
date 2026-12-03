@@ -4,8 +4,8 @@ salida: ../08_TDR_Optimizacion_CVaR_sesion1.html
 agenda: si
 etiqueta: Sesión 1 de 2 · 90 min
 asignatura: Teoría del Riesgo
-subtitulo: Del problema al programa — por qué la mínima varianza no protege la cola, y cómo un cuantil se vuelve un programa lineal
-objetivo: Al salir, usted sabrá por qué la cartera de mínima varianza no protege la cola de este fondo, por qué el mínimo de la función de Rockafellar-Uryasev es el CVaR y cómo ese mínimo se escribe como un programa lineal que cualquier solucionador resuelve.
+subtitulo: Del problema al programa — por qué minimizar la varianza no garantiza proteger la cola, y cómo un cuantil se vuelve un programa lineal
+objetivo: Al salir, usted sabrá por qué minimizar la varianza no garantiza proteger la cola, qué decide el resultado al 99 % sobre este fondo, por qué el mínimo de la función de Rockafellar-Uryasev es el CVaR y cómo ese mínimo se escribe como un programa lineal.
 ---
 
 <!--
@@ -26,16 +26,16 @@ Arrancar recordando el cierre del capítulo 7: la cartera de mínima varianza, 2
 
 ## La mínima varianza pierde más que el comité en el 1 % de los peores días {.idea}
 
-Al 99 %, la cartera del capítulo 7 tiene más CVaR que los pesos puestos a ojo: **187 millones** en la convención w′μ y **76** medidos sobre lo que el fondo cobra. Con las dos varas, el signo es el mismo.
+Al 99 %, la cartera del capítulo 7 tiene más CVaR que los pesos que declaró el comité: **187 millones** en la convención w′μ y **76** medidos sobre lo que el fondo cobra. Y el signo de esa diferencia lo decide **una sola rueda** de las 1 916.
 
 ???
-Preguntar antes de seguir: ¿cómo puede la cartera de mínimo riesgo perder más? Dejar la pregunta abierta: la sección 1 la responde. No es una paradoja: es lo que pasa cuando se optimiza una medida que trata igual las dos colas. Es el gancho de la portada del material.
+Preguntar antes de seguir: ¿cómo puede la cartera de mínimo riesgo perder más? ¿Y qué rueda creen que decide? Recoger dos o tres respuestas —suelen apostar por marzo de 2020— y dejarlas abiertas: la sección 1 dice cuál es, y no es esa. Es el gancho de la portada del material.
 
 ## Tres convenciones se declaran antes de calcular
 
 ::: tarjetas
 ### El nivel es el 97,5 %
-El de Basilea III y el del capítulo 5. Donde el capítulo compara niveles, lo dice.
+El que Basilea fija para el ES de los modelos internos de los bancos, y el del capítulo 5. Donde el capítulo compara niveles, lo dice.
 ### El CVaR es el exacto
 No el promedio simple del capítulo 5: la función de Rockafellar-Uryasev **es** el exacto, con su rueda fraccionaria.
 ### Los escenarios son w′μ
@@ -43,7 +43,7 @@ Una cifra suya en millones **no es dinero de nadie**: la cola de la declarada so
 :::
 
 ???
-La segunda es una excepción declarada a una convención del curso, como la ν fija del capítulo 6; la brecha es de 30 millones al 97,5 % y de 884 al 99 %, la misma que midió el capítulo 5. La tercera es la séptima convención del curso (capítulo 7): los logarítmicos no agregan entre activos. El capítulo la conserva porque es lo que el programa lineal minimiza, e imprime la columna exacta en la sección 3. La sesión 2 abre con ella.
+La segunda es una excepción declarada a una convención del curso, como la ν fija del capítulo 6; la brecha es de 30 millones al 97,5 % y de 884 al 99 %, la misma que midió el capítulo 5. La tercera es la séptima convención del curso (capítulo 7): los logarítmicos no agregan entre activos. El capítulo la conserva, como el resto del curso, e imprime la columna exacta en la sección 3; la pérdida exacta también es lineal en w, así que el mismo programa la puede minimizar, y la sesión 2 lo hace.
 
 # Por qué la cola y no la varianza {seccion=sec1}
 
@@ -80,37 +80,35 @@ Las cinco piezas bajo la fórmula se abren con un clic, y un clic fuera las cier
 - **r̄ₚ**: el retorno medio de la cartera, la referencia de cada desviación. Anualizado, 7,69 % la declarada.
 - **El cuadrado**: un día 5 puntos arriba del promedio y otro 5 abajo aportan lo mismo, 25.
 
-La fórmula está escrita sobre los escenarios y no sobre Σ a propósito, para compararla de tú a tú con la siguiente. Con una distribución simétrica no importaría, porque las dos colas son la misma; con la curtosis de exceso de 25,77 que midió el capítulo 5, importa bastante.
+La fórmula está escrita sobre los escenarios y no sobre Σ a propósito, para compararla de tú a tú con la siguiente. Con una distribución simétrica no importaría, porque las dos colas son la misma; de este fondo no se sabe que lo sea, y una medida de un solo lado no necesita suponerlo.
 
 ## El CVaR mira un solo lado, y solo el peor
 
-$$ \mathrm{CVaR}_\alpha(w) = \mathbb{E}\left[\,L(w) \;\middle|\; L(w) \geq \mathrm{VaR}_\alpha(w)\right], \qquad L(w) = -w^\top r $$
+$$ \mathrm{CVaR}_\alpha(w) = \frac{1}{1-\alpha}\int_{\alpha}^{1} \mathrm{VaR}_u(w)\,du, \qquad L(w) = -w^\top r $$
 
 ::: html
 <div class="mt-1 flex flex-wrap items-center justify-center gap-4">
-<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(\mathrm{CVaR}_\alpha(w)\)<span class="hidden group-focus-within:block absolute top-full left-0 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">Lo que el capítulo va a minimizar:</strong> el promedio de las pérdidas de la cola, para los pesos w. Al 97,5 %, la cartera declarada da <strong>4,731 %</strong> y la de mínima varianza <strong>4,607 %</strong>.</span></span>
-<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(\mathbb{E}\left[\,\cdot\;\middle|\;\cdot\,\right]\)<span class="hidden group-focus-within:block absolute top-full left-1/2 -translate-x-1/2 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">Un promedio condicionado.</strong> La barra se lee «dado que»: se promedian las pérdidas de los días que cumplen la condición de la derecha, y solo esas. El nivel pide <strong>47,9</strong> ruedas y el panel tiene 48: esa décima de rueda vale 30 millones.</span></span>
-<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(L(w) \geq \mathrm{VaR}_\alpha(w)\)<span class="hidden group-focus-within:block absolute top-full left-1/2 -translate-x-1/2 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">La condición: quién entra en la cola.</strong> Solo los días en que la pérdida llega al corte o lo pasa. En la declarada son <strong>48</strong> de las 1 916 ruedas, el 2,5 %; los días buenos y los malos corrientes no cuentan.</span></span>
-<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(\mathrm{VaR}_\alpha(w)\)<span class="hidden group-focus-within:block absolute top-full left-1/2 -translate-x-1/2 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">El corte que separa la cola del resto,</strong> al nivel α = 97,5 %. En la declarada vale <strong>2,958 %</strong> y en la de mínima varianza <strong>2,643 %</strong>: depende de w. Anótelo, porque es el problema de la sección 2.</span></span>
-<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(L(w) = -w^\top r\)<span class="hidden group-focus-within:block absolute top-full right-0 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">La pérdida: el retorno con el signo cambiado.</strong> Así la cola mala queda a la derecha. El 16/03/2020 la cartera rindió −17,760 %, y aquí entra como una pérdida de <strong>17,760 %</strong>, la mayor de las 1 916.</span></span>
+<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(\mathrm{CVaR}_\alpha(w)\)<span class="hidden group-focus-within:block absolute top-full left-0 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">Lo que el capítulo va a minimizar:</strong> la pérdida media en la peor fracción (1 − α) de los casos, para los pesos w. Al 97,5 %, la cartera declarada da <strong>4,731 %</strong> y la de mínima varianza <strong>4,607 %</strong>.</span></span>
+<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(\frac{1}{1-\alpha}\int_{\alpha}^{1}\)<span class="hidden group-focus-within:block absolute top-full left-1/2 -translate-x-1/2 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">Un promedio sobre los niveles más exigentes que α.</strong> Se recorren todos los u entre α y 1, y se divide entre el ancho del tramo, 1 − α = 2,5 %. En escenarios, ese 2,5 % son <strong>47,9</strong> ruedas, y el panel las da de a una.</span></span>
+<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(\mathrm{VaR}_u(w)\)<span class="hidden group-focus-within:block absolute top-full left-1/2 -translate-x-1/2 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">El VaR de cada uno de esos niveles.</strong> El primero, en u = α = 97,5 %, es el corte de la cola: <strong>2,958 %</strong> en la declarada y <strong>2,643 %</strong> en la de mínima varianza. Depende de w: anótelo, porque es el problema de la sección 2.</span></span>
+<span tabindex="0" role="button" class="group relative cursor-pointer rounded-xl border-2 border-solid border-primary/20 bg-surface px-5 py-2 text-[26px] text-primary shadow-sm outline-none focus-within:border-secondary focus-within:ring-4 focus-within:ring-secondary/20">\(L(w) = -w^\top r\)<span class="hidden group-focus-within:block absolute top-full right-0 z-30 mt-3 w-[26rem] rounded-xl border-0 border-l-4 border-solid border-secondary bg-surface px-5 py-4 text-left text-[19px] font-normal leading-snug text-navy shadow-2xl"><strong class="!text-primary">La pérdida: el retorno con el signo cambiado.</strong> Así la cola mala queda a la derecha. El 16/03/2020 la cartera rindió −17,760 %, y aquí entra como una pérdida de <strong>17,760 %</strong>, la mayor de las 1 916.</span></span>
 </div>
 <p class="mt-3 mb-1 text-center text-[17px] italic opacity-70">Pulse cada pieza: qué es y cuánto vale en este fondo</p>
 :::
 
 - El VaR responde: ¿hasta cuánto se pierde el 97,5 % de los días?
 - El CVaR responde: ¿cuánto se pierde **cuando** se pierde?
-- El cambio de signo deja la cola mala **a la derecha**, que es donde la mira todo el capítulo
+- E[L | L ≥ VaR] da la misma cifra solo si no hay un salto en el VaR; con escenarios lo hay, y queda **por debajo** y no es coherente
 
 ???
-Las cinco piezas bajo la fórmula se abren con un clic, y un clic fuera las cierra. En la vista del presentador y en el PDF no se ven, así que aquí van las mismas explicaciones:
+Las cuatro piezas bajo la fórmula se abren con un clic, y un clic fuera las cierra. En la vista del presentador y en el PDF no se ven, así que aquí van las mismas explicaciones:
 
-- **CVaR(w)**: lo que el capítulo va a minimizar, el promedio de las pérdidas de la cola. Al 97,5 %, 4,731 % la declarada y 4,607 % la de mínima varianza.
-- **𝔼[· | ·]**: un promedio condicionado; la barra se lee «dado que». El nivel pide 47,9 ruedas y el panel tiene 48, y esa décima de rueda vale 30 millones.
-- **L(w) ≥ VaR(w)**: la condición, quién entra en la cola. En la declarada, 48 de las 1 916 ruedas.
-- **VaR(w)**: el corte al nivel α. Vale 2,958 % en la declarada y 2,643 % en la de mínima varianza.
+- **CVaR(w)**: lo que el capítulo va a minimizar, la pérdida media en la peor fracción (1 − α). Al 97,5 %, 4,731 % la declarada y 4,607 % la de mínima varianza.
+- **1/(1 − α) · ∫**: el promedio sobre todos los niveles más exigentes que α; en escenarios, 47,9 ruedas.
+- **VaR_u(w)**: el VaR de cada nivel u. En u = α es el corte: 2,958 % en la declarada y 2,643 % en la de mínima varianza.
 - **L(w) = −w⊤r**: la pérdida, el retorno con el signo cambiado. El 16/03/2020, que rindió −17,760 %, entra como una pérdida de 17,760 %.
 
-*Conditional Value at Risk* (valor en riesgo condicional): el *Expected Shortfall* del capítulo 5, que aquí se usa por primera vez como función objetivo y no como medida. Para la transición: la fórmula necesita un VaR, y ese VaR depende de w. Pedir que lo anoten, porque es el problema de la sección 2. E insistir en que estas letras —w, rₛ, L, α, VaR— no cambian de significado en ninguna de las cinco secciones.
+*Conditional Value at Risk* (valor en riesgo condicional): el *Expected Shortfall* del capítulo 5, que aquí se usa por primera vez como función objetivo y no como medida. La definición es la de Acerbi y Tasche, el promedio de los VaR. La forma de manual, E[L | L ≥ VaR], es la misma cifra si la distribución no tiene un salto en el VaR; con escenarios lo tiene, y esa media condicionada queda por debajo del CVaR y no es coherente: es la que el capítulo 5 vio romperse con sus dos bonos. Para la transición: el CVaR necesita un VaR, y ese VaR depende de w. Insistir en que estas letras —w, rₛ, L, α, VaR— no cambian de significado en ninguna de las cinco secciones.
 
 ## Dos promedios de la misma cola: el divisor es 48 o 47,9
 
@@ -125,18 +123,19 @@ $$ \mathrm{CVaR}_\alpha = \mathrm{VaR}_\alpha + \frac{1}{(1-\alpha)S}\sum_{s=1}^
 La brecha: **30 millones** al 97,5 % y **884** al 99 %.
 
 ???
-Por qué no se puede usar aquí la convención del capítulo 5: un promedio sobre un conjunto que cambia de tamaño a saltos no es una función continua de los pesos, y un optimizador no sabe qué hacer con eso. Es la primera excepción declarada a una convención del curso.
+Optimizar la convención del capítulo 5 también se podría: el promedio de las 48 peores ruedas es el mismo programa lineal de la sección 3 con divisor 48. Pero respondería a otro nivel, 1 − 48/1 916, y no al declarado. El exacto se prefiere porque es el que corresponde al 97,5 % y el que tiene la garantía de coherencia. Es una excepción declarada a una convención del curso, como la ν fija del capítulo 6.
 
 ## El bloque calcula las dos versiones con la misma función {columnas=3:2}
 
-```python medidas() · sección 1 {resaltar=5-7}
+```python medidas() · sección 1 {resaltar=5-8}
 def medidas(w, alfa, RR=R):
     L = perdidas(w, RR)
     var  = np.quantile(L, alfa)
     cola = L[L > var]
     simple = cola.mean()
-    exacto = (L[L > var].sum() / S
-              + var * ((1 - alfa) - len(cola) / S)) / (1 - alfa)
+    exacto = (cola.sum() / len(L)
+              + var * ((1 - alfa) - len(cola) / len(L))
+              ) / (1 - alfa)
     return var, simple, exacto, len(cola)
 ```
 
@@ -157,7 +156,7 @@ Se quitaron los comentarios y la línea de `exacto` se partió en dos para que q
 ???
 Fijarse en la segunda barra: el 19 de febrero de 2025, la segunda peor rueda del panel. Es la mitad del par de cotizaciones defectuosas que diagnosticó el capítulo 4, que el manifiesto declara y no corrige. La sesión 2 mide cuánto mueve la cola: 3 777 millones al 99 %.
 
-## La mínima varianza protege mejor el hombro y peor el extremo
+## La mínima varianza protege mejor el hombro; al 99 %, peor
 
 | Nivel | Declarada | Mínima varianza |
 |---|---|---|
@@ -168,7 +167,7 @@ Fijarse en la segunda barra: el 19 de febrero de 2025, la segunda peor rueda del
 CVaR exacto de cada cartera. Al 99 % la mínima varianza pierde **187 millones** más en la convención y **76** sobre lo que el fondo cobra.
 
 ???
-Minimizar la dispersión mejoró el centro y el hombro de la distribución y no hizo nada por el extremo. En el extremo no manda la covarianza: mandan cuatro días de marzo de 2020 en que los cuatro emisores cayeron a la vez, y contra eso no hay diversificación que valga. Las cifras salen del cuantil interpolado de la sección 1.
+Minimizar la dispersión mejoró el hombro de la distribución, y al 99 % la cartera queda peor que la declarada. No sacar todavía la conclusión de que la varianza no protege el extremo: al 99 % el número lo deciden 19,16 ruedas, y el R2 de dentro de dos diapositivas muestra qué pasa con tan pocas. Las cifras salen del cuantil interpolado de la sección 1; con el estadístico de orden de las secciones 3 a 5 la brecha es de 188 y 86.
 
 ## ¿Cuánto vale la brecha al 99 %? {.pregunta etiqueta="R1 · Traza de cálculo"}
 
@@ -190,18 +189,28 @@ Dar tres minutos con calculadora. Fijarse en el signo: el exacto es MAYOR, porqu
 La mínima varianza tiene menos CVaR que la declarada al 95 % y al 97,5 %, y más al 99 %. ¿Qué explica el cambio?
 
 ::: respuesta
-En el extremo mandan unos pocos días en que los cuatro emisores cayeron juntos —ocho de las veinte peores son de 2020, cuando la correlación media subió de 0,227 a 0,513—, y sobre ese puñado de ruedas la covarianza media de ocho años no informa de nada.
+Que al 99 % el orden lo deciden muy pocas ruedas, y **una sola** alcanza para invertirlo: la del **31/03/2022**, cuando cae el Banco de Bogotá, el emisor al que la mínima varianza le da más peso.
 :::
 
 ???
-Los distractores del material: «tiene menos retorno esperado», «con 19,16 ruedas el orden es un empate estadístico» y «es un sesgo de la convención del capítulo 5». El segundo es el más tentador, y el material lo da por falso: la pregunta es por el mecanismo, y la fragilidad del estimador se discute en la sección 5, que se ve en la sesión 2.
+Los distractores del material: «rinde menos en promedio», «su CVaR se estima con menos ruedas» y «es un sesgo de la convención del capítulo 5». Contrastar con lo que el grupo apostó al principio: los cuatro días de marzo de 2020 no explican el cambio, porque en ellos la mínima varianza pierde menos; las notas de la diapositiva siguiente traen las cifras. Es el R2 de la sección 1.
+
+## Sin el 31/03/2022, la mínima varianza tiene esos millones menos de cola al 99 % {.dato cifra="−2 572"}
+
+- El Banco de Bogotá cae **31,74 %** tras siete ruedas quietas: es la **escisión** de BAC Holding International, que el panel no ajusta
+- A la mínima varianza le cuesta **10,370 %**, su quinta peor rueda; a la declarada, 3,477 %, fuera de su cola
+
+<small>Fuente: Grupo Aval, avisos 6-K del 16 y del 25 de marzo de 2022 (SEC EDGAR); bloque de la sección 1.</small>
+
+???
+Millones de cola al 99 % en la convención, con los mismos pesos; sobre lo que el fondo cobra, 1 960. La caída es en logaritmos: un 27,20 % del precio. La mínima varianza tiene el 38,13 % en ese emisor. La escisión, del 75 % de BAC Holding International, se ejecutó el 25 de marzo, con la suspensión de la acción en la BVC pedida del 22 al 29; el panel no la ajusta y el manifiesto la declara como anomalía, igual que la de Grupo Sura del 21/07/2025. Y los cuatro días de marzo de 2020, sumados, le cuestan a la mínima varianza 46,73 % y a la declarada 51,35 %: ahí la mínima varianza pierde menos. Es el capítulo 4, el 6 y el 7 otra vez: al 99 % la cola de una cartera la decide una rueda. La sección 5 mide cuánto pesa eso. Transición: queda el problema de cómo se optimiza un promedio de cola.
 
 # La formulación de Rockafellar-Uryasev {seccion=sec2}
 
-> El CVaR esconde un cuantil, y un cuantil es una función de los pesos llena de quiebres. En 2000, dos autores lo volvieron convexo añadiendo una sola variable.
+> El CVaR depende de un cuantil, y el cuantil es una función de los pesos de mal comportamiento. En 2000, dos autores mostraron que el CVaR se minimiza sin calcular antes ese cuantil, añadiendo una sola variable.
 
 ???
-Un cuantil no es convexo ni derivable en w: optimizarlo directamente es un problema combinatorio.
+Calculado con escenarios, el VaR como función de los pesos puede no ser convexo y tener varios extremos locales, según los trabajos que Rockafellar y Uryasev citan. El CVaR ya era convexo: lo que aportaron fue la manera de minimizarlo sin pasar por ese cuantil.
 
 ## Para saber qué hay en la cola hace falta el VaR, y el VaR depende de los pesos {.idea}
 
@@ -216,10 +225,10 @@ $$ F_\alpha(w,\zeta) = \zeta + \frac{1}{(1-\alpha)S}\sum_{s=1}^{S}\max\left(0,\,
 
 - **ζ** es un corte propuesto; el segundo término suma los excesos sobre él y los reparte entre las (1 − α)S ruedas que pide el nivel
 - Si ζ se queda corto, los excesos se disparan; si se pasa, el primer término crece sin que el segundo lo compense
-- En medio hay un mínimo: cae **exactamente** en el VaR y vale **exactamente** el CVaR
+- En medio hay un mínimo: **vale exactamente** el CVaR y **se alcanza en** el VaR
 
 ???
-Rockafellar y Uryasev, «Optimization of conditional value-at-risk», Journal of Risk, 2000. Lo que hizo época no fue la medida, que ya existía, sino esta función auxiliar, que la volvió optimizable.
+Rockafellar y Uryasev, «Optimization of conditional value-at-risk», Journal of Risk, 2000. El VaR es el extremo izquierdo del tramo de minimizadores, que con escenarios se reduce a ese solo punto salvo cuando la cola pide un número entero de ellos. Medidas vecinas circulaban con otros nombres; lo que hizo época fue esta función auxiliar, que volvió optimizable el CVaR.
 
 ## Cada término de F hace un trabajo distinto
 
@@ -251,7 +260,7 @@ $$ \frac{\partial F}{\partial \zeta} = 1 - \frac{\#\{s: L_s > \zeta\}}{(1-\alpha
 - Dejar (1 − α)S ruedas por encima **es la definición del VaR**
 
 ???
-Son los pasos 1 a 3 de la derivación de la sección 2. La convexidad también es conjunta en w y ζ, y eso es lo que permite optimizar las dos cosas a la vez. Con datos, la derivada salta de negativa a positiva sin pasar por cero, porque 47,9 no es entero: el mínimo cae en un escenario concreto.
+Son los pasos 1 a 3 de la derivación de la sección 2. Lo que garantiza que el mínimo exista no es la convexidad sino la pendiente, que va de −α/(1 − α) por la izquierda a 1 por la derecha. La convexidad también es conjunta en w y ζ, y eso es lo que permite optimizar las dos cosas a la vez. Con datos, la derivada salta de negativa a positiva sin pasar por cero, porque 47,9 no es entero: el mínimo cae en un escenario concreto.
 
 ## Al sustituir el VaR, F devuelve el promedio de la cola
 
@@ -260,11 +269,11 @@ $$ F_\alpha(w,\zeta^*) = \mathrm{VaR}_\alpha + \frac{1}{(1-\alpha)S}\sum_{L_s > 
 El VaR más el promedio de los excesos sobre el VaR es el promedio de las pérdidas de la cola, **con la rueda fraccionaria incluida**: el CVaR exacto, no el simple.
 
 ::: tip Lo que no pide
-Ni normalidad, ni simetría, ni una fórmula cerrada. Solo escenarios equiprobables, que pueden venir de la historia, de una simulación o de un panel de estrés.
+Ni normalidad, ni simetría, ni una fórmula cerrada. Pide escenarios con sus probabilidades —aquí, la historia— y, para volverse un programa lineal, pérdidas y restricciones lineales en los pesos.
 :::
 
 ???
-Es el paso 4 de la derivación, y con él se cierra el círculo: el corte deja de estimarse antes y pasa a resolverse dentro. Guardar «de una simulación» para la sesión 2: el R3 de la sección 5 muestra qué pasa cuando la simulación sale de una normal.
+Es el paso 4 de la derivación, y con él se cierra el círculo: el corte deja de estimarse antes y pasa a resolverse dentro. Los escenarios podrían salir también de una simulación o de un panel de estrés. Guardar «de una simulación» para la sesión 2: el R3 de la sección 5 muestra qué pasa cuando la simulación sale de una normal.
 
 ## Con datos, el mínimo cae en un escenario: 2,9601 % y no 2,9577 % {columnas=3:2}
 
@@ -284,7 +293,7 @@ z48 = np.sort(L)[::-1][47]
 
 - `np.quantile` interpola entre el 49 y el 48: **2,9577 %**, donde F todavía baja
 - El mínimo es el escenario 48: **2,9601 %**, con F = **4,7311 %**
-- La diferencia es de cinco millonésimas de punto, y lo que no admite descuento es la palabra *exactamente*
+- En F, la diferencia es de menos de una diezmilésima de punto; lo que no admite descuento es la palabra *exactamente*
 
 ???
 Se quitaron los comentarios y se dejaron solo cuatro de los trece cortes que imprime el bloque, los que rodean el mínimo; la tabla completa está en la sección 2. La columna de la derecha cuenta los escenarios que superan el corte: el mínimo cae donde esa cuenta cruza las 47,9. Es el patrón de siempre en el curso: la convención se queda y al lado se imprime lo que cuesta.
@@ -335,33 +344,33 @@ $$ \min_{w,\,\zeta}\;\min_{u}\;(\cdot) = \min_{w,\,\zeta,\,u}\;(\cdot) $$
 
 - Cada máximo se cambia por su mínimo, uno por escenario
 - Minimizar por partes o todo a la vez da el mismo valor, porque el conjunto es el mismo
-- Y una sola minimización es lo único que aceptan `cvxpy` y `lpSolve`
+- Y una sola minimización es lo que acepta un solucionador lineal
 
 ???
-Son los pasos 2 y 3 de la derivación. Ningún solucionador acepta un mínimo dentro del objetivo; aplanar es lo que lo vuelve un problema estándar.
+Son los pasos 2 y 3 de la derivación. A `lpSolve` no se le puede escribir un mínimo dentro del objetivo; aplanar es lo que lo vuelve un programa lineal.
 
 ## El cambio es exacto porque cada u entra con coeficiente positivo y se minimiza
 
 $$ \frac{\partial}{\partial u_s}\left[\tfrac{1}{(1-\alpha)S}\textstyle\sum_s u_s\right] = \frac{1}{(1-\alpha)S} > 0 \quad\Longrightarrow\quad u_s^{*} = \max(0,\,L_s - \zeta) $$
 
 - El óptimo empuja cada u contra su cota inferior, **y ni un poco más arriba**
-- Con coeficiente negativo, o maximizando, u quedaría suelta y el programa devolvería otra cosa
+- Con coeficiente negativo, o maximizando, u quedaría suelta y el programa quedaría **no acotado**
 
 ::: warn
-Es la comprobación que hay que hacer siempre que se linealiza un máximo, y la que casi nunca se escribe.
+Es la comprobación que hay que hacer siempre que se linealiza un máximo.
 :::
 
 ???
-Es el paso 4. La maniobra se llama reformulación epigráfica, y el mismo paso convierte en programa lineal la regresión en valor absoluto y la minimización del error máximo. Lo que aportaron Rockafellar y Uryasev fue darse cuenta de que el CVaR admite una F a la que se le puede aplicar.
+Es el paso 4. La maniobra consiste en optimizar sobre el epígrafo de la función en vez de sobre la función, y no es propia del CVaR: Rockafellar y Uryasev la emparentan con los programas lineales de la desviación absoluta media y de la desviación máxima en carteras. Lo suyo es la fórmula de minimización del CVaR: la F a la que se le puede aplicar.
 
 ## El programa entero no tiene un solo término cuadrático
 
 $$ \begin{aligned} \min_{w,\,\zeta,\,u} \;\; & \zeta + \frac{1}{(1-\alpha)S}\sum_{s} u_s \\[4pt] \text{sujeto a} \;\; & u_s \geq -w^\top r_s - \zeta, \quad u_s \geq 0, \\ & \mathbf{1}^\top w = 1, \quad w \geq 0 \end{aligned} $$
 
-El objetivo, las restricciones y las cotas son lineales. Un programa lineal escala a **decenas de miles** de escenarios, y el tope del 30 % por emisor sería una fila más.
+El objetivo, las restricciones y las cotas son lineales: crece una variable, una fila y una cota por escenario. El tope del 30 % por emisor serían **cuatro cotas** más.
 
 ???
-Esto lo separa del capítulo 7 en algo más que la forma. Fijarse en lo que falta: no hay restricción de retorno. Este programa busca la cola más pequeña sin preguntar cuánto rinde la cartera; la restricción de retorno llega en la sección 4.
+Esto lo separa del capítulo 7 en algo más que la forma. Rockafellar y Uryasev ya lo resolvían en 1999 con 20 000 escenarios simulados; que el solucionador aguante ese tamaño es otra cosa, y la sección 5 muestra uno que no. Fijarse en lo que falta: no hay restricción de retorno. Este programa busca la cola más pequeña sin fijar cuánto rinde la cartera, y por eso puede bajar la cola moviéndose a una cartera de otro w′μ: la sesión 2 abre con eso.
 
 ## Tiene 1 921 variables, y 1 916 son andamio
 
@@ -392,7 +401,7 @@ cp.Problem(cp.Minimize(objetivo),
 Una restricción por línea de la fórmula: `u >= -(R @ w) - zeta` y `u >= 0` son, juntas, el máximo.
 
 ???
-Se quitaron los dos comentarios de las restricciones; el bloque entero, con la tabla de las tres carteras y la columna exacta, está en la sección 3. HiGHS es el solucionador lineal que trae cvxpy. Resuelve las 1 921 variables en menos de un segundo.
+Se quitaron los dos comentarios de las restricciones; el bloque entero, con la tabla de las tres carteras y la columna exacta, está en la sección 3. HiGHS es el solucionador lineal que el bloque le pide a cvxpy, y resuelve las 1 921 variables en menos de un segundo.
 
 ## lpSolve no admite variables libres, así que ζ se parte en dos
 
@@ -408,7 +417,7 @@ zeta <- sol$solution[5] - sol$solution[6]
 $$ \zeta = \zeta^{+} - \zeta^{-}, \qquad \zeta^{+} \geq 0, \quad \zeta^{-} \geq 0 $$
 
 ???
-Esta es la única diapositiva de la sesión con R, y está por una razón: el `1, -1` de la primera línea y la resta de la última son el truco estándar para meter una variable libre en un solucionador que solo admite variables no negativas. Aquí no cambia nada, porque el corte sale positivo y ζ⁻ se queda en cero. Se quitaron los comentarios; el bloque entero está en la sección 3. Dos solucionadores que no comparten una línea de código devuelven los mismos pesos con dos decimales.
+Esta es la única diapositiva de la sesión con R, y está por una razón: el `1, -1` de la primera línea y la resta de la última son la manera de meter una variable libre en un solucionador que solo admite variables no negativas. Aquí no cambia nada, porque el corte sale positivo y ζ⁻ se queda en cero. Se quitaron los comentarios; el bloque entero está en la sección 3. Dos solucionadores que no comparten una línea de código devuelven los mismos pesos con dos decimales.
 
 ## La mínima CVaR se parece más a la mínima varianza que a la declarada {columnas=3:2}
 
@@ -416,16 +425,16 @@ Esta es la única diapositiva de la sesión con R, y está por una razón: el `1
 
 |||
 
-| Cartera | CVaR 97,5 % | Volatilidad |
-|---|---|---|
-| Declarada | 4,7311 % | 25,02 % |
-| Mínima varianza | 4,6067 % | 23,93 % |
-| **Mínima CVaR** | **4,5815 %** | 24,00 % |
+| Cartera | CVaR 97,5 % | Volatilidad | w′μ |
+|---|---|---|---|
+| Declarada | 4,7311 % | 25,02 % | 7,69 % |
+| Mínima varianza | 4,6067 % | 23,93 % | 6,32 % |
+| **Mínima CVaR** | **4,5815 %** | 24,00 % | 6,78 % |
 
 Con ζ* = 2,7215 %.
 
 ???
-Los pesos son 19,36 · 34,61 · 16,43 · 29,60: baja el Banco de Bogotá del 38,13 % al 34,61 % y sube ISA del 25,14 % al 29,60 %. Ganó cola y pagó 0,07 pp de volatilidad. Lo que vale esa mejora en pesos se deja para la sesión 2, con su columna exacta. Estos CVaR salen del estadístico de orden de la sección 3; a cuatro decimales, el de la declarada coincide con el de la sección 1.
+Los pesos son 19,36 · 34,61 · 16,43 · 29,60: baja el Banco de Bogotá del 38,13 % al 34,61 % y sube ISA del 25,14 % al 29,60 %. Ganó cola, pagó 0,07 pp de volatilidad y tiene más w′μ que la de mínima varianza: 6,78 % contra 6,32 %. Fijarse en esa columna, porque la sesión 2 abre con ella: lo que vale esa mejora en pesos, y cuánto de ella se consigue cambiando de w′μ. Estos CVaR salen del estadístico de orden de la sección 3; a cuatro decimales, el de la declarada coincide con el de la sección 1.
 
 ## ¿Qué hace mal este código? {.pregunta etiqueta="R3 · Audita a la IA"}
 
@@ -460,11 +469,11 @@ Si el tiempo no alcanza, esta se salta. Sirve de puente a la sesión 2: el R3 de
 
 ## Lo que se llevan hoy {.cierre}
 
-- La varianza borra el signo: la mínima varianza protege el hombro de la distribución y **no** el extremo
+- La varianza borra el signo: la mínima varianza protege mejor el hombro, y al 99 % el orden lo decide **una rueda**, la escisión del Banco de Bogotá
 - El CVaR exacto divide entre las ruedas que el nivel **pide**, 47,9, no entre las que hay
-- ζ rompe el círculo: el mínimo de F cae en el VaR y **vale** el CVaR
+- ζ rompe el círculo: el mínimo de F se alcanza en el VaR y **vale** el CVaR
 - Un máximo es el mínimo de un conjunto, y el cambio es exacto porque se minimiza con coeficiente positivo
 - El programa tiene 1 921 variables lineales y devuelve 19,36 · 34,61 · 16,43 · 29,60
 
 ???
-Para la próxima sesión: leer las secciones 4 y 5 del material y mover el laboratorio del nivel α, el R9 de la sección 4. La sesión 2 abre con lo que vale en pesos esta cartera, y con una advertencia sobre esa cifra.
+Volver a la pregunta del principio: la cartera de mínimo riesgo pierde más al 99 % porque ahí deciden 19,16 ruedas, y una escisión que el panel no ajusta basta para ordenar dos carteras. Para la próxima sesión: leer las secciones 4 y 5 del material y mover el laboratorio del nivel α, el R9 de la sección 4. La sesión 2 abre con lo que vale en pesos esta cartera, y con una advertencia sobre esa cifra.
