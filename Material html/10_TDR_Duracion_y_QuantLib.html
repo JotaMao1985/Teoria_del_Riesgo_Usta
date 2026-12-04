@@ -3989,7 +3989,8 @@ CUPON <- c(TFIT15260826 = 7.50, TFIT08031127 = 5.75, TFIT16280428 = 6.00, TFIT05
            TFIT16181034 = 7.25, TFIT11240135 = 11.75, TFIT16090736 = 6.25, TFIT16281140 = 12.75,
            TFIT21280542 = 9.25, TFIT23250746 = 11.50, TFIT31261050 = 7.25, TFIT34130358 = 12.00)
 
-# QuantLib no trae el calendario de Colombia: fines de semana y los festivos de la Ley 51 de 1983
+# QuantLib no trae el calendario de Colombia: fines de semana, los festivos de la Ley 51 de 1983
+# y, desde 2026, el 9 de julio de la Ley 2578 de 2026, que se traslada como los de la Ley 51
 pascua <- function(a) {                   # el domingo de Pascua, algoritmo de Meeus
   b <- a %/% 100; c <- a %% 100
   h <- (19 * (a %% 19) + b - b %/% 4 - (b - (b + 8) %/% 25 + 1) %/% 3 + 15) %% 30
@@ -4405,15 +4406,15 @@ for (te in list(c("TFIT16280428", 6.00), c("TFIT16180930", 7.75), c("TFIT1618103
             ],
         };
 
-        // R3 de la sección 5: el tramo con una base de conteo que no es la del TES
+        // R3 de la sección 5: el tramo con las tasas cero de la curva usadas como TIR
         const IA_CONTEO = {
             python: [
                 'import QuantLib as ql',
                 '',
                 'hoy = ql.Date(30, 12, 2025)',
                 'ql.Settings.instance().evaluationDate = hoy',
-                'conteo = ql.Actual360()',
-                'tir = {2: 0.118851, 5: 0.127414, 10: 0.130065}      # las del capitulo 9, efectivas anuales',
+                'conteo = ql.Actual365Fixed(ql.Actual365Fixed.NoLeap)',
+                'tir = {2: 0.119038, 5: 0.1284, 10: 0.1313}      # tasas cero de la curva del Banco a 2, 5 y 10 anios',
                 '',
                 'total = 0.0',
                 'for T, cupon in [(2, 6.00), (5, 7.75), (10, 7.25)]:',
@@ -4429,8 +4430,8 @@ for (te in list(c("TFIT16280428", 6.00), c("TFIT16180930", 7.75), c("TFIT1618103
                 '',
                 'hoy <- as.Date("2025-12-30")',
                 'invisible(setEvaluationDate(hoy))',
-                'conteo <- "Actual360"',
-                'tir <- c(0.118851, 0.127414, 0.130065)              # las del capitulo 9, efectivas anuales',
+                'conteo <- "Actual365NoLeap"',
+                'tir <- c(0.119038, 0.1284, 0.1313)              # tasas cero de la curva del Banco a 2, 5 y 10 anios',
                 '',
                 'total <- 0',
                 'for (i in 1:3) {',
@@ -4456,10 +4457,10 @@ for (te in list(c("TFIT16280428", 6.00), c("TFIT16180930", 7.75), c("TFIT1618103
         const PortadaSection = () => (
             <>
                 <Motivacion icon="fa-landmark"
-                    gancho="El tramo de TES del fondo vale 482 287 millones, y el comité no pregunta cuánto vale sino cuánto deja de valer. La mesa contesta con una sola cifra, 3,67; la tesorería la pide en pesos; y el área de riesgo pregunta con qué programa se calculó, porque con los valores por omisión de una librería muy usada una posición de 200 000 millones en un TES sale 2 266 millones más cara de lo que pagó el mercado.">
-                    Todo el mundo sabe que un bono pierde valor cuando suben las tasas. Casi nadie dice
-                    cuánto, ni con qué cuenta salió la cifra, y buena parte de los errores de valoración no
-                    son de matemática sino de convención.
+                    gancho="El tramo de TES del fondo vale 482 287 millones, y el comité no pregunta cuánto vale sino cuánto deja de valer. La mesa contesta con una sola cifra, 3,67; la tesorería la pide en pesos; y el área de riesgo pregunta con qué programa se calculó, porque con los valores por omisión de una librería de código abierto una posición de 200 000 millones en un TES sale 2 266 millones más cara que a la TIR que se negoció.">
+                    Todo el mundo sabe que un bono pierde valor cuando suben las tasas. Decir cuánto exige
+                    decir con qué cuenta salió la cifra, y este capítulo muestra que un error de valoración
+                    puede no ser de matemática sino de convención.
                 </Motivacion>
 
                 <NivelIA nivel={CONFIG.nivelIA}
@@ -4593,14 +4594,14 @@ for (te in list(c("TFIT16280428", 6.00), c("TFIT16180930", 7.75), c("TFIT1618103
                             },
                             {
                                 eq: <Eq>{'$$\\begin{aligned} w_t &= \\frac{F_t\\,(1+y)^{-t}}{P} \\\\ -\\frac{1}{P}\\frac{dP}{dy} &= \\frac{1}{1+y}\\sum_{t=1}^{T} t\\,w_t \\\\ &= \\frac{D_{mac}}{1+y} = D_{mod} \\end{aligned}$$'}</Eq>,
-                                porque: 'Dividir entre el precio convierte la pendiente en un porcentaje. wₜ es la parte del precio que pone el pago t —las wₜ son positivas y suman uno—, así que la suma de t por wₜ es un promedio de los plazos: la duración de Macaulay. La sensibilidad porcentual es ese promedio dividido entre 1 + y. El divisor es 1 + y porque la TIR es efectiva anual; con una TIR nominal capitalizable cada semestre sería 1 + y/2, y mezclar las dos es uno de los valores por omisión que mide la sección 5.',
+                                porque: 'Dividir entre el precio convierte la pendiente en un porcentaje. wₜ es la parte del precio que pone el pago t —las wₜ son positivas y suman uno—, así que la suma de t por wₜ es un promedio de los plazos: la duración de Macaulay. La sensibilidad porcentual es ese promedio dividido entre 1 + y. El divisor es 1 + y porque la TIR es efectiva anual; con una TIR nominal capitalizable cada semestre sería 1 + y/2, que es la que usaría quien dejara el cupón semestral que RQuantLib pone por omisión.',
                             },
                             {
                                 eq: <Eq>{'$$\\frac{\\Delta P}{P} \\approx -D_{mod}\\,\\Delta y$$'}</Eq>,
                                 porque: 'Para un cambio pequeño de la TIR, la pérdida porcentual es la duración modificada por el cambio. Es la recta tangente a la curva precio-TIR en el punto de hoy, y como toda tangente se equivoca más cuanto más lejos se use: la sección 2 mide cuánto.',
                             },
                         ]}
-                        cierre={<>Frederick Macaulay propuso la duración en 1938 como el plazo promedio de los pagos de un bono, cada uno ponderado por su valor presente{' '}<Cita k="macaulay1938" loc="cap. II, pp. 44–48" />; que la modificada sea también la semielasticidad del precio —el cambio porcentual por unidad de TIR— es lo que muestran los pasos 2 y 3. Un fondo de pensiones la usa para inmunizar: si los activos y los pasivos valen lo mismo y tienen la misma duración, un movimiento pequeño de tasas les cambia el valor en el mismo monto. Se parece a la cobertura de la sección 3, que iguala el DV01 en pesos con un instrumento aparte.</>}
+                        cierre={<>Frederick Macaulay propuso la duración en 1938 como el plazo promedio de los pagos de un bono, cada uno ponderado por su valor presente{' '}<Cita k="macaulay1938" loc="cap. II, pp. 44–48" />; que la modificada sea también la semielasticidad del precio —el cambio porcentual por unidad de TIR— es lo que muestran los pasos 2 y 3. Un fondo de pensiones puede usarla para inmunizar: si los activos y los pasivos valen lo mismo y tienen la misma duración, un movimiento pequeño de tasas les cambia el valor en el mismo monto. Se parece a la cobertura de la sección 3, que iguala el DV01 en pesos con un instrumento aparte.</>}
                     />
 
                     <Anatomia
@@ -4753,7 +4754,7 @@ dmod <- dmac / (1 + y)`,
                                 porque: 'Dividiendo entre el precio, como con la duración. C se mide en años al cuadrado y crece con el cuadrado del plazo de los pagos: por eso la del bono de diez años, 51,46, es once veces la del de dos, 4,60, aunque su duración es apenas tres veces y media la de aquel.',
                             },
                         ]}
-                        cierre="El término ½ C (Δy)² tiene el mismo signo suba o baje la tasa: siempre suma. Por eso, a igual duración, un bono más convexo pierde menos en las subidas y gana más en las bajadas. Si el emisor pudiera rescatar el bono a un precio fijo, el precio no subiría mucho por encima de ese precio cuando las tasas caen: la curva se aplanaría y podría doblarse hacia abajo, y ahí la duración dejaría de ser pesimista. Un TES tasa fija no la tiene: es un principal al final del plazo y cupones anuales."
+                        cierre="El término ½ C (Δy)² tiene el mismo signo suba o baje la tasa: siempre suma. Por eso, a igual duración, un bono más convexo pierde menos en las subidas y gana más en las bajadas. Si el emisor pudiera rescatar el bono a un precio fijo, el precio no subiría mucho por encima de ese precio cuando las tasas caen: la curva se aplanaría y podría doblarse hacia abajo, y ahí la duración dejaría de ser pesimista. Un TES tasa fija es un principal al final del plazo y cupones anuales, como dice la resolución de la sección 5: su curva no se dobla así."
                     />
 
                     <Anatomia
@@ -4796,7 +4797,7 @@ dmod <- dmac / (1 + y)`,
 
                     <Comparador
                         titulo="R4 · La duración sola contra la duración con convexidad"
-                        enunciado="El comité pide la pérdida del tramo en un escenario de estrés: la TIR de los tres bonos sube 300 pb. Las dos versiones usan las duraciones, convexidades y valores de los tres bonos del bloque, guardados en tres vectores —dmod, conv y valor—; A anticipa la pérdida con la duración sola y B le suma la convexidad. Léalas con la pregunta puesta: no cuál es más elegante, sino qué hace cada una con un choque grande."
+                        enunciado="El comité pide la pérdida del tramo en un escenario de estrés: la TIR de los tres bonos sube 300 pb. Las dos versiones usan las duraciones, convexidades y valores de los tres bonos del bloque, que el código guarda en tres vectores, dmod, conv y valor; A anticipa la pérdida con la duración sola y B le suma la convexidad. Léalas con la pregunta puesta: no cuál es más elegante, sino qué hace cada una con un choque grande."
                         a={{
                             etiqueta: 'A · primer orden',
                             codigo: {
@@ -4821,7 +4822,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         pregunta="Con +300 pb, ¿qué hace cada versión con la pérdida del tramo?"
                         opciones={[
                             { texto: 'Las dos dan casi lo mismo, porque con +300 pb el término de convexidad mueve la pérdida menos de 400 millones y se puede despreciar.', correcta: false },
-                            { texto: 'A la exagera en unos 4 580 millones y B la deja a menos de 400 de la exacta, porque la curvatura recoge casi toda la diferencia.', correcta: true, justificacion: 'El bloque lo mide: con +300 pb el tramo pierde 48 492 millones revalorado, la duración sola anticipa 53 072 y la versión con convexidad, 48 107. A se equivoca en un 9 % y B en un 0,8 %. Para el DV01 diario —choques de pocos puntos básicos— A basta: con ±50 pb su error no llega al 1 %; para un escenario de estrés, la recta exagera la pérdida y la convexidad hace casi todo el trabajo. Lo que queda, 385 millones, ya es de tercer orden.' },
+                            { texto: 'A la exagera en unos 4 580 millones y B la deja a menos de 400 de la exacta, porque la curvatura recoge casi toda la diferencia.', correcta: true, justificacion: 'El bloque lo mide: con +300 pb el tramo pierde 48 492 millones revalorado, la duración sola anticipa 53 072 y la versión con convexidad, 48 107. A se equivoca en un 9 % y B en un 0,8 %. Para el DV01 diario —choques de pocos puntos básicos— A basta: con ±50 pb su error no llega al 2 %; para un escenario de estrés, la recta exagera la pérdida y la convexidad hace casi todo el trabajo. Lo que queda, 385 millones, ya es de tercer orden.' },
                             { texto: 'B la exagera más que A, porque al sumar la convexidad el término cuadrático aumenta la pérdida cuando la tasa sube con fuerza.', correcta: false },
                             { texto: 'A es la correcta en un estrés y B solo sirve para bajadas de tasas, porque la convexidad favorece al tenedor solo cuando el precio sube.', correcta: false },
                         ]}
@@ -4940,7 +4941,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         piezas={[
                             { simbolo: '\\(D_{mod}\\)', que: 'La duración modificada del bono: cuánto cae su precio, en porcentaje, por cada punto que sube su TIR.', vale: '1,7343 · 3,7734 · 6,0736' },
                             { simbolo: '\\(V\\)', que: 'El valor de la posición: el precio por cada 100 por el nominal entre 100. Los bloques lo llevan en millones.', vale: '180 078 · 164 665 · 137 544 millones' },
-                            { simbolo: '\\(10\\,000\\)', que: 'Los puntos básicos que caben en una unidad de tasa: pasa el cambio por punto entero a un cambio por punto básico.', vale: '1 pb = 0,0001' },
+                            { simbolo: '\\(10\\,000\\)', que: 'Los puntos básicos que caben en una unidad de tasa —el 100 %—: pasa el cambio por unidad de TIR a un cambio por punto básico.', vale: '1 pb = 0,0001' },
                             { simbolo: '\\(\\text{DV01}_{\\text{TIR}}\\)', que: 'Lo que pierde la posición si sube un punto básico la TIR de cada bono. Está en pesos, y por eso se suma entre bonos.', vale: '31,23 + 62,14 + 83,54 = 176,91' },
                         ]}
                         nota="Es el DV01 por la TIR. El de la curva, 176,21, no sale de esta fórmula: sale de revalorar con la curva un punto básico más arriba, y es el que usa la cobertura."
@@ -4956,7 +4957,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     </p>
 
                     <CodeTabs titulo="El DV01 de cada bono y del tramo, por la TIR y por vértice de la curva" bloques={EJ_DV01}
-                        nota="La primera columna es la duración de la sección 1 pasada a pesos. Las tres siguientes revaloran con la curva que pasa por los vértices del Banco, uno de ellos un punto básico más arriba: es la misma función de la sección 1 del capítulo 9, llamada con otros vértices." />
+                        nota="La primera columna es la duración de la sección 1 pasada a pesos. Las tres siguientes revaloran con la curva que pasa por los vértices del Banco, uno de ellos un punto básico más arriba: es el mismo cálculo de la sección 1 del capítulo 9, hecho con otros vértices." />
 
                     <h3>Dos DV01 y un vértice que pesa más</h3>
                     <p>
@@ -5004,7 +5005,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                             },
                             {
                                 eq: <Eq>{'$$N = \\frac{\\Delta V_{\\text{tramo}}}{\\Delta p_{\\text{par}}} = \\frac{\\text{DV01}_{\\text{tramo}}}{\\text{DV01}_{\\text{par}}}$$'}</Eq>,
-                                porque: 'Se despeja N. Los dos cambios son negativos —con tasas más altas los dos bonos valen menos—, así que el cociente es el de los dos DV01 en valor absoluto, el de la cobertura medido por cada peso de nominal. Los dos tienen que ser del mismo experimento: por la curva, con el bono a la par de diez años, da 326 781 millones nominales; por la TIR en las dos patas, 325 499. El bloque imprime los dos, y mezclarlos daría un tercer número que no cubre nada.',
+                                porque: 'Se despeja N. Los dos cambios son negativos —con tasas más altas los dos bonos valen menos—, así que el cociente es el de los dos DV01 en valor absoluto, el de la cobertura medido por cada peso de nominal. Los dos tienen que ser del mismo experimento: por la curva, con el bono a la par de diez años, da 326 781 millones nominales; por la TIR en las dos patas, 325 499. El bloque imprime los dos, y mezclar uno de cada experimento da otro número, que no corresponde a ninguno.',
                             },
                             {
                                 eq: <Eq>{'$$S\\,n = \\delta$$'}</Eq>,
@@ -5050,17 +5051,17 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         {dec(COB.desde18.quita[1], 1)} %, y en el peor mes —septiembre de 2023— la pérdida pasa de{' '}
                         {miles(-COB.desde18.peor)} millones a {miles(-COB.desde18.peorCub)}. Ninguna de las dos
                         ventanas decide cuál bono vender: desde 2003 quitan casi lo mismo, desde 2018 gana el de
-                        cinco, y el de cinco pide un 53 % más de nominal. Esa decisión es la del R7.
+                        cinco, y el de cinco pide un 53 % más de nominal.
                     </p>
                     <p>
                         Las tres ventas a la vez, una por vértice, quitan el 100 % de la varianza y dejan una
                         desviación de {COB.desde03.de[3]} millones al mes. <strong>Ese resultado es del modelo,
                         no del mercado.</strong> La curva del capítulo tiene tres grados de libertad —tres
                         vértices con τ fijo— y tres instrumentos los cubren todos; lo que sobra es convexidad.
-                        Un TES de verdad se mueve además por lo que la curva no recoge —su propia oferta y su
+                        Un TES de verdad se mueve además por lo que la curva no recoge —quizá su oferta o su
                         liquidez, que el capítulo no mide— y por su distancia a la curva, que la sección 5 mide en
-                        decenas de puntos básicos un mismo día. Lo que la tabla sí dice
-                        es cuánto del riesgo del tramo es nivel: por lo menos lo que quita una sola venta, más del 94 %.
+                        decenas de puntos básicos un mismo día. Lo que la tabla sí sugiere es
+                        que en este panel casi todo el riesgo del tramo es nivel: una sola venta ya quita más del 94 %.
                     </p>
                     <p>
                         Y deja una cifra que el tramo todavía no tenía: el VaR histórico mensual del tramo sin
@@ -5152,7 +5153,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     </p>
 
                     <Pipeline steps={[
-                        { num: 1, title: 'Fecha y calendario', desc: 'La fecha de evaluación —el 30/12/2025— y qué días se trabaja. Sin la fecha, QuantLib valora al día en que corre el programa.' },
+                        { num: 1, title: 'Fecha y calendario', desc: 'La fecha de evaluación —el 30/12/2025— y qué días se trabaja: los bloques la fijan a mano.' },
                         { num: 2, title: 'Cronograma', desc: 'Schedule: las fechas de pago, generadas hacia atrás desde el vencimiento, y si se mueven o no cuando caen en festivo.' },
                         { num: 3, title: 'Bono', desc: 'FixedRateBond: el cupón, el nominal, los días de liquidación y la base con que se cuentan los intereses.' },
                         { num: 4, title: 'Curva y motor', desc: 'ZeroCurve con su capitalización y su base, y un motor que descuenta los pagos del bono con ella.' },
@@ -5208,12 +5209,12 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         una prueba sobre el tramo no las distinguiría.
                     </p>
 
-                    <Eq>{'$$\\begin{gathered} \\tau_{\\text{Act/360}} = \\frac{\\text{días}}{360} \\qquad \\tau_{\\text{Act/365}} = \\frac{\\text{días}}{365} \\\\[6pt] \\tau_{30/360} = \\frac{360\\,\\Delta a + 30\\,\\Delta m + \\Delta d}{360} \\qquad \\tau_{\\text{NL/365}} = \\frac{\\text{días} - n_{29f}}{365} \\end{gathered}$$'}</Eq>
+                    <Eq>{'$$\\begin{gathered} \\tau_{\\text{Act/360}} = \\frac{\\text{días}}{360} \\qquad \\tau_{\\text{Act/365}} = \\frac{\\text{días}}{365} \\\\[6pt] \\tau_{30/360} = \\frac{360\\,\\Delta a + 30\\,\\Delta m + \\Delta d}{360} \\\\[6pt] \\tau_{\\text{NL/365}} = \\frac{\\text{días} - n_{29f}}{365} \\end{gathered}$$'}</Eq>
 
                     <h3>Lo que dicen los precios del SEN</h3>
                     <p>
                         La convención de un dato se comprueba contra precios, que es la lección del capítulo 9.
-                        El Banco de la República publica los cierres del SEN, y el curso congeló los de
+                        El Banco de la República publica los cierres del SEN{' '}<Cita k="banrep-sen-2025" loc="cierres puntuales del SEN, diciembre de 2025" />, y el curso congeló los de
                         diciembre de 2025: {miles(SEN_N)} operaciones de contado de dieciséis TES tasa fija, con
                         su precio limpio, su TIR, el nominal y el contravalor, que es lo que de verdad se pagó.
                         Cada operación dice dos cosas a la vez, el precio y la TIR, con tres decimales. Con la
@@ -5237,13 +5238,13 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         separa del pagado una milésima de mediana: el tamaño del redondeo. Con Actual/365 cuadran{' '}
                         {SEN[1][1]}, y son todas de los dos TES que vencen antes del 29 de febrero de 2028, donde
                         las dos bases cuentan igual; en cuanto un pago cae después, Actual/365 cobra el día de más
-                        y se separa tres centésimas de mediana. Con 30/360 cuadra el{' '}
+                        y el sucio de las 6 199 se separa tres centésimas de mediana. Con 30/360 cuadra el{' '}
                         {dec(100 * SEN[2][1] / SEN_N, 1)} %. Con Actual/360, ninguna: se separa{' '}
                         {dec(SEN[3][2], 2)} por cada 100. Y con los pagos movidos al día hábil siguiente cuadra el{' '}
                         {dec(100 * SEN[4][1] / SEN_N, 1)} % —con el festivo del 9 de julio que sumó la Ley 2578 de
                         2026; con el calendario de antes, el 29,7 %—: <strong>el precio de un TES usa las fechas del
                         título, caigan en domingo o en festivo</strong>. Las tres últimas líneas prueban la otra
-                        mitad: liquidando un día hábil antes o después de la rueda no cuadra ninguna operación, así
+                        mitad: liquidando un día hábil antes de la rueda, o uno o dos después, no cuadra ninguna operación, así
                         que se liquida el mismo día, T+0. Esa es la novena convención del curso, y la portada la
                         declara.
                     </p>
@@ -5260,9 +5261,9 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     <Box type="info" label="El calendario no entra en el precio, pero sí en la fecha en que se liquida">
                         <p style={{ margin: '0 0 0.6rem' }}>
                             Colombia tiene diecinueve festivos al año desde 2026: seis fijos, ocho que la Ley 51 de
-                            1983 corre al lunes siguiente{' '}<Cita k="ley51-1983" loc="art. 1" /> —el octavo, el 9 de julio, lo sumó la Ley 2578 de 2026{' '}<Cita k="ley2578-2026" loc="arts. 6 y 7, contrastada el 3/12/2026" />— y
+                            1983 corre al lunes siguiente{' '}<Cita k="ley51-1983" loc="art. 1, contrastada el 11/11/2026" /> —el octavo, el 9 de julio, lo sumó la Ley 2578 de 2026{' '}<Cita k="ley2578-2026" loc="arts. 6 y 7, contrastada el 3/12/2026" />— y
                             cinco que dependen de la Pascua —jueves y viernes santos y tres más que también van al
-                            lunes—; algunos años dos caen en el mismo lunes. QuantLib no trae el calendario de Colombia, y el bloque
+                            lunes—; algunos años dos caen en el mismo lunes. QuantLib no trae el calendario de Colombia{' '}<Cita k="quantlib" loc="versión 1.43, directorio ql/time/calendars" />, y el bloque
                             lo arma sobre <span className="inline-code">WeekendsOnly</span>. Ojo con lo que eso
                             hace: añadirle festivos lo cambia para toda la sesión, en las dos librerías, porque todas
                             sus instancias comparten una sola implementación{' '}<Cita k="quantlib" loc="versión 1.43, ql/time/calendars/weekendsonly.cpp y ql/time/calendar.cpp" />{' '}<Cita k="eddelbuettel-rquantlib" loc="versión 0.4.28, src/calendars.cpp" />. En R es la
@@ -5271,7 +5272,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         <p style={{ margin: 0 }}>
                             El archivo lo confirma: el lunes 8 de diciembre de 2025 no hubo rueda, y el calendario
                             de Estados Unidos lo da por hábil. Y el 31, que no es festivo de ley, tampoco la hubo:
-                            en el archivo no hay rueda del SEN ese día, y ningún calendario de festivos lo trae. El calendario del mercado no es solo el de la ley. Lo que el calendario decide es cuándo
+                            en el archivo no hay rueda del SEN ese día, y ni el calendario de los festivos de ley ni el de Estados Unidos lo traen. El calendario del mercado no es solo el de la ley. Lo que el calendario decide es cuándo
                             se puede liquidar una operación y cuándo llega el dinero, y ahí un error no cuesta
                             centésimas sino una liquidación que no se cumple. Es el R3 de esta sección.
                         </p>
@@ -5293,7 +5294,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                             pregunta="Valorar el tramo del fondo con 30/360 da exactamente lo mismo que con NL/365. ¿Por qué el bloque del SEN, en cambio, rechaza 30/360 en casi nueve de cada diez operaciones?"
                             opciones={[
                                 { texto: 'Porque 30/360 es una base de bonos semestrales, y los TES pagan cupón anual, así que el bloque la aplica con meses equivocados para un TES.', correcta: false },
-                                { texto: 'Porque el tramo se valora en aniversarios exactos, donde las dos bases cuentan años enteros, y las operaciones caen entre dos pagos.', correcta: true, justificacion: 'Del 30/12/2025 al 30/12/2030 hay cinco años exactos para las dos bases. Una operación entre dos pagos cuenta distinto: del 15/12/2025 al 18/10/2026, primer pago del TES de 2034, hay 307 días sobre 365 en NL/365 y 303 sobre 360 en 30/360, 0,8411 contra 0,8417 años, y la diferencia se repite en cada pago. Según el bono y la fecha, eso mueve el sucio más o menos que la holgura de una milésima en el precio y en la TIR, y solo en el 10,1 % de las operaciones cabe en ella. La lección es de método: una convención se valida contra muchos precios y no contra el ejemplo propio, que puede ser justo el caso en que no se nota.' },
+                                { texto: 'Porque el tramo se valora en aniversarios exactos, donde las dos bases cuentan años enteros, y las operaciones caen entre dos pagos.', correcta: true, justificacion: 'Del 30/12/2025 al 30/12/2030 hay cinco años exactos para las dos bases. Una operación entre dos pagos cuenta distinto: del 15/12/2025 al 18/10/2026, siguiente pago del TES de 2034, hay 307 días sobre 365 en NL/365 y 303 sobre 360 en 30/360, 0,8411 contra 0,8417 años, y la diferencia se repite en cada pago. Según el bono y la fecha, esa diferencia mueve el sucio unas veces menos y otras más que la holgura de una milésima en el precio y en la TIR, y solo en el 10,1 % de las operaciones cabe en ella. La lección es de método: una convención se valida contra muchos precios y no contra el ejemplo propio, que puede ser justo el caso en que no se nota.' },
                                 { texto: 'Porque el SEN publica la TIR truncada y no redondeada, y 30/360 es la única base que no tolera una milésima de holgura en la TIR.', correcta: false },
                                 { texto: 'Porque los bonos del tramo son de estudio y no tienen intereses causados, y 30/360 solo se separa de NL/365 en el cupón causado.', correcta: false },
                             ]}
@@ -5329,7 +5330,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
             return (
                 <>
                     <Motivacion icon="fa-magnifying-glass-chart"
-                        gancho="El cierre del SEN registra una operación de 5 000 millones nominales del TES de 2034 por 3 680 650 000 pesos, a las 10:51 del 30/12/2025. El mismo bono en RQuantLib, con sus valores por omisión, dice 3 737 325 000. Ningún código lanzó un error, ninguna cifra es absurda, y la diferencia son casi 57 millones en una sola operación. ¿Cómo se sabe cuál está bien?">
+                        gancho="El cierre del SEN registra una operación de 5 000 millones nominales del TES de 2034 por 3 680 650 000 pesos, a las 10:51 del 30/12/2025. El mismo bono con las convenciones que RQuantLib pone si no se le dicen da 3 737 325 000. Ningún código lanzó un error, ninguna cifra es absurda, y la diferencia son casi 57 millones en una sola operación. ¿Cómo se sabe cuál está bien?">
                         El RA6 lo pide con todas las letras: valorar renta fija verificando el código y los
                         supuestos de la curva. La sección convierte esa frase en un procedimiento y le pone
                         precio a cada cosa que se deja sin verificar.
@@ -5360,11 +5361,12 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         QuantLib, configurado como el SEN, reproduce la operación de las 10:51:{' '}
                         {dec(OMISION.qlLimpio, 4)} contra el {dec(OMISION.limpio, 3)} publicado y{' '}
                         {dec(OMISION.qlSucio, 4)} contra {dec(OMISION.sucio, 3)}; el SEN publica tres decimales.
-                        Con el cupón semestral que RQuantLib pone si no se le dice, la misma TIR da{' '}
+                        Con el cupón semestral que RQuantLib pone si no se le dice{' '}<Cita k="eddelbuettel-rquantlib" loc="versión 0.4.28, ayuda de FixedRateBond (argumentos bond, schedule y calc) y R/bond.R" />, la misma TIR da{' '}
                         {miles(OMISION.filas[0][2])} millones más: partir el cupón en dos adelanta medio año la
                         mitad de cada pago, y medio año antes vale más. Con Actual/360 da {miles(-OMISION.filas[1][2])}{' '}
-                        menos; con los pagos movidos al día hábil, {miles(-OMISION.filas[5][2])} menos, porque el
-                        periodo de intereses arranca el lunes 20 de octubre y no el sábado 18; con la liquidación
+                        menos; con los pagos movidos al día hábil, {miles(-OMISION.filas[5][2])} menos, porque los
+                        periodos de intereses dejan de medir un año: el primero arranca el lunes 20 de octubre y no
+                        el sábado 18; con la liquidación
                         al día siguiente, {miles(OMISION.filas[6][2])} más. Todo lo de RQuantLib a la vez,{' '}
                         <strong>{miles(OMISION.filas[8][2])} millones de más</strong>.
                     </p>
@@ -5382,18 +5384,18 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         a cada 18 de octubre siguiente pasa lo mismo, 292/365 y 288/360. Esta operación es
                         justo el caso en que 30/360 no se nota, y el bloque del SEN la rechaza en casi nueve de
                         cada diez operaciones del mes. <strong>Una sola operación no valida una
-                        convención</strong>: la valida un mes de operaciones.
+                        convención</strong>: la contrasta un mes de operaciones.
                     </p>
 
                     <DetectaError
                         titulo="R3 · Audita a la IA · el tramo en QuantLib"
-                        enunciado="Se le pidió a un modelo de lenguaje que valorara el tramo del fondo con QuantLib a partir de las TIR del capítulo 9. Devuelve 481 077 millones, a un 0,25 % de la cifra del capítulo. Señale la línea defectuosa y clasifique el error."
+                        enunciado="Se le pidió a un modelo de lenguaje que valorara el tramo del fondo con QuantLib y con la curva del Banco del capítulo 9. Devuelve 480 591 millones, a un 0,35 % de la cifra del capítulo. Señale la línea defectuosa y clasifique el error."
                         lineas={IA_CONTEO}
-                        lineaCorrecta={{ python: 5, r: 5 }}
+                        lineaCorrecta={{ python: 6, r: 6 }}
                         tipos={TIPOS_ERROR_RIESGO}
-                        tipoCorrecto={IDX_ERROR.convencion}
-                        explicacion="La línea que fija la base de conteo usa Actual/360, la del mercado monetario en muchas monedas, donde el TES cuenta en NL/365: lo midió el bloque del SEN, con el que no cuadra ni una de las 6 199 operaciones. La misma variable entra en dos sitios y en los dos hace daño: en el cupón, que pasa a pagar 7,25 × 365/360, y en los plazos de descuento, que se alargan en la misma proporción. Ojo con señalar la línea del bono o la de la TIR: están bien escritas y solo heredan la base. Y no es un supuesto no verificado ni una confusión de medida: es una convención con nombre propio, que la taxonomía pone en la cuarta categoría."
-                        impacto="El tramo sale en 481 077 millones, 1 210 menos que los 482 287 del capítulo: 263 millones en el bono de dos años, 420 en el de cinco y 528 en el de diez. El error crece con el plazo porque cada fracción de año se alarga lo mismo y se acumula. Si la línea hubiera dicho 30/360, este código no lo habría delatado: sobre el tramo, que paga en aniversarios exactos, 30/360 cuenta lo mismo que NL/365. La comprobación barata es la del bloque de arriba: valorar con el mismo código una operación del SEN y ver si devuelve su precio."
+                        tipoCorrecto={IDX_ERROR.supuesto}
+                        explicacion="La línea de las tasas le pone a cada bono la tasa cero de la curva a su vencimiento —11,9038 · 12,84 · 13,13 %— y el código la usa como su TIR. Eso supone que un bono con cupones se descuenta entero a la tasa de su último pago, y esa condición solo se cumple con la curva plana o en un bono sin cupones: con una curva que sube, cada cupón se descuenta a una tasa más baja que la del vencimiento, y la TIR queda debajo de la spot —11,8851 · 12,7414 · 13,0065 %, como explica la sección 3—. Ojo con señalar la línea de la base o la del bono: NL/365 es la del TES, y el bono solo hereda la tasa. Y no es una confusión de medida: la tasa cero a cada plazo es la que corresponde al pago de ese plazo, y el código la tiene bien; lo que falla es descontar con ella todos los pagos del bono, como si fuera su TIR, sin comprobar que la curva fuera plana."
+                        impacto="El tramo sale en 480 591 millones, 1 696 menos que los 482 287 del capítulo: 58 millones en el bono de dos años, 611 en el de cinco y 1 026 en el de diez. El error crece con el plazo, porque la distancia entre la spot y la TIR pasa de 1,9 puntos básicos en el de dos años a 9,9 en el de cinco y 12,3 en el de diez, y cada punto básico pesa más cuanto más larga es la duración. La comprobación barata es la de la sección 3: valorar cada bono con la curva, pago por pago, y ver si la tasa que se le pasó devuelve ese precio."
                     />
 
                     <OrdenaPasos
@@ -5463,7 +5465,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         después se buscó el texto. Y el texto se reexpide a menudo: la primera versión de esta
                         sección citaba una resolución de 2022, y la propia 1002 deroga la 0946, de nueve días
                         antes{' '}<Cita k="mhcp2026res1002" loc="art. 18, p. 61" />. Las tres convenciones
-                        están hoy en la 1002; el número de la resolución cambia cada pocos meses. El precio del SEN de ayer es más
+                        están hoy en la 1002, y el número de la resolución ya cambió. El precio del SEN de ayer es más
                         fácil de comprobar que la vigencia de una resolución.
                     </Box>
 
@@ -5535,9 +5537,9 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     mercado tenso cuesta.
                 </p>
                 <p>
-                    Esta sección trata la de financiación. La de mercado tiene cifra en la parte 4 del taller
-                    del capítulo, con las mismas operaciones del SEN: sin pasar del 20 % de lo que se negoció en
-                    cada rueda, en todo diciembre de 2025 el fondo habría colocado 172 500 de sus 200 000
+                    Esta sección trata la de financiación. La de mercado la mide la parte 4 del taller del
+                    capítulo con las mismas operaciones del SEN y un límite que el taller declara, el 20 % de lo
+                    que se negoció en cada rueda: en todo diciembre de 2025 el fondo habría colocado 172 500 de sus 200 000
                     millones nominales en el TES de 2034. No se vende en un mes: es lo que el capítulo 5 llamó
                     horizonte de liquidez.
                 </p>
@@ -5556,7 +5558,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     referencia="Basilea III: The Liquidity Coverage Ratio and liquidity risk monitoring tools, enero de 2013"
                     k="bcbs2013lcr" loc="párrs. 6, 16–17, 49–50 y 69, pp. 2, 4, 12 y 20"
                     exige="Que un banco con actividad internacional mantenga activos líquidos de alta calidad —HQLA, por sus siglas en inglés— por lo menos iguales a sus salidas netas de efectivo de los 30 días siguientes en un escenario de estrés: HQLA sobre salidas netas, al menos 100 %. Las entradas que se restan de las salidas tienen un tope del 75 % de estas, así que los activos líquidos tienen que cubrir al menos una cuarta parte. Los bonos soberanos que cumplen las condiciones del estándar son activos de nivel 1, sin descuento ni tope, y cuentan por un monto que no pasa de su valor de mercado; la deuda en moneda local del soberano del país donde el banco asume el riesgo lo es aunque su ponderación de riesgo no sea cero, y el supervisor puede exigirle un descuento por su sensibilidad a las tasas, su riesgo de crédito y su liquidez."
-                    enElCapitulo={`El DV01 de la sección 3: un colchón de TES vale a precio de mercado, y cada punto básico que suben las tasas le quita al tramo ${dec(-DV01.tramo[0], 2)} millones. Con 100 pb más vale ${miles(-APROX[5][1])} millones menos, un 3,6 % del colchón; si el estrés que trae las salidas es también el que sube las tasas, el colchón se encoge justo cuando se usa.`}
+                    enElCapitulo={`El DV01 de la sección 3: un colchón de TES vale a precio de mercado, y cada punto básico que sube la TIR de los tres bonos le quita al tramo ${dec(-DV01.tramo[0], 2)} millones. Con 100 pb más vale ${miles(-APROX[5][1])} millones menos, un 3,6 % del colchón; si el estrés que trae las salidas es también el que sube las tasas, el colchón se encoge justo cuando se usa.`}
                     enlace="https://www.bis.org/publ/bcbs238.htm"
                 />
 
@@ -5573,7 +5575,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                 <FichaNorma
                     norma="Indicador de Riesgo de Liquidez (IRL) y Coeficiente de Fondeo Estable Neto (CFEN)"
                     emisor="Superintendencia Financiera de Colombia"
-                    referencia="Circular Básica Financiera, parte 1, capítulo 1, sección 3 —el IRL en el párrafo 1.1.3.155 y su anexo 9; el CFEN en el 1.1.3.158 y su anexo 12—, contrastada el 3 de diciembre de 2026. El IRL nació en la Circular Externa 016 de 2008 y el CFEN en la 019 de 2019, y ninguna de las dos es ya el texto que rige."
+                    referencia="Circular Básica Financiera, parte 1, capítulo 1, sección 3 —el IRL en el párrafo 1.1.3.155 y su anexo 9; el CFEN en el 1.1.3.158 y su anexo 12—, contrastada el 3 de diciembre de 2026."
                     k="sfc2026cbf" loc="parte 1, cap. 1, 1.1.3.152, 1.1.3.155–1.1.3.158 y 1.1.3.163–1.1.3.166, contrastado el 3/12/2026"
                     exige="El IRL es la regla colombiana de corto plazo para los establecimientos de crédito, los organismos cooperativos de grado superior, Bancóldex, Findeter y Finagro: a 7 y a 30 días, en monto mayor o igual a cero y en razón mayor o igual al 100 %, y con activos líquidos de alta calidad por al menos el 70 % de los activos líquidos totales. El CFEN mira un año: al menos 100 % para el primer grupo, 80 % para el segundo y solo informativo para el tercero. Cómo cuentan los TES lo dicen los anexos 9 y 12, que este capítulo no leyó."
                     enElCapitulo="Las dos piezas que un indicador así necesita de cada TES son su valor y cuánto se mueve: la sección 4 calcula el valor con las convenciones del SEN, y la sección 3, el DV01. Un título de más duración pierde más con la misma subida de tasas, y de ese riesgo habla el descuento que Basilea deja imponer a los activos de nivel 1."
@@ -5597,11 +5599,11 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     y el texto de la circular fue sustituido el 1 de junio de 2026 por la Circular Básica
                     Financiera (Circular Externa 004 de 2026), que ordena su contenido por temas: toda referencia
                     que las instrucciones de la Superintendencia hagan a la circular vieja se entiende hecha a la
-                    nueva, en el tema que corresponda{' '}<Cita k="sfc2026cbf" loc="Circular Externa 004 de 2026, instrucciones primera, tercera, cuarta y sexta" />. El capítulo 1 de su parte 1 va en cinco secciones, y las dos que
-                    importan aquí son la segunda, que dice cómo se administra cada riesgo, y la tercera, donde
+                    nueva, en el tema que corresponda{' '}<Cita k="sfc2026cbf" loc="Circular Externa 004 de 2026, instrucciones primera, tercera, cuarta y sexta" />. Las dos secciones que
+                    importan aquí son la segunda del capítulo 1 de su parte 1, que trata la gestión de cada riesgo, y la tercera, donde
                     están las mediciones y los reportes estándar: ahí viven hoy el IRL y el CFEN. Las fichas
-                    citan cada norma por el lugar donde vive hoy, con el párrafo, y nombran aparte la circular
-                    que la creó, que ya no es el texto que rige. Los párrafos se contrastaron contra el texto
+                    citan cada norma por el lugar donde vive hoy, con el párrafo, y cuando hace falta nombran
+                    aparte la circular que la creó, que ya no es el texto que rige. Los párrafos se contrastaron contra el texto
                     vigente el 3 de diciembre de 2026. Antes de usar una referencia de este material en un
                     documento que salga del aula, vuelva a contrastarla en la página de la Superintendencia:
                     verificar la fuente es la misma lección de la sección 5, aplicada a una norma.
@@ -5609,7 +5611,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
 
                 <Emparejamiento
                     titulo="R6 · Seis reglas de liquidez, seis exigencias"
-                    enunciado="Empareje cada regla con lo que exige. Dos parejas se parecen a propósito —cada norma de Basilea tiene su versión colombiana— y se distinguen por el horizonte, el límite y a quién obligan, no por el nombre."
+                    enunciado="Empareje cada regla con lo que exige. Dos parejas se parecen a propósito —cada norma de Basilea tiene una colombiana del mismo tipo— y se distinguen por el horizonte, el límite y a quién obligan, no por el nombre."
                     etiquetaIzq="La regla"
                     etiquetaDer="Lo que exige"
                     izquierda={[
@@ -5622,11 +5624,11 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     ]}
                     derecha={[
                         'Fondeo estable disponible sobre requerido a un año, de forma permanente, para bancos con actividad internacional',
-                        'Modelos internos de liquidez, sin indicador estándar ni límite fijado por el supervisor',
-                        'Activos líquidos ajustados menos requerimiento neto, a 7 y a 30 días, en monto y en razón',
+                        'Modelos internos de liquidez, con sus resultados y límites a disposición de la Superintendencia',
+                        'Un indicador a 7 y a 30 días, en monto mayor o igual a cero y en razón de al menos el 100 %',
                         'Activos líquidos de alta calidad sobre las salidas netas de 30 días en estrés, con tope a las entradas',
-                        'Una lista cerrada de inversiones admisibles y repos pasivos solo para retiros o gastos, sin ningún coeficiente de liquidez',
-                        'Fondeo estable neto a un año: 100 % para los bancos más grandes y 80 % para el grupo siguiente',
+                        'Repos y simultáneas pasivas solo para retiros o gastos, hasta el 1 % del fondo, sin ningún coeficiente de liquidez',
+                        'Fondeo estable a un año: al menos 100 % para el primer grupo de entidades y 80 % para el segundo',
                     ]}
                     solucion={[3, 0, 2, 5, 1, 4]}
                 />
@@ -5636,7 +5638,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                         pregunta="El área de riesgo propone medir la liquidez del fondo con el LCR de Basilea, contando el tramo de TES como activo de nivel 1 a su valor del 30/12/2025. ¿Cuál es la objeción más sólida?"
                         opciones={[
                             { texto: 'Que el LCR no admite como activo de nivel 1 la deuda soberana en moneda local si la calificación del país no le da ponderación de riesgo cero.', correcta: false },
-                            { texto: 'Que el colchón se cuenta a precio de mercado, y el mes que trae los retiros puede ser el mismo en que suben las tasas y el tramo pierde valor.', correcta: true, justificacion: 'Ninguna norma obliga al fondo a calcular un LCR —es una regla para bancos, el SIAR pide modelos internos de liquidez para los fondos voluntarios, de cesantías y de retiro programado, y Basilea admite usar el LCR en otras entidades—, así que usarlo como modelo propio es legítimo. Y la deuda en moneda local del propio soberano sí es de nivel 1 aunque su ponderación no sea cero; el tope del 75 % es a las entradas. Lo que no se sostiene es contar el tramo a su valor de hoy: con 100 pb más vale 17 154 millones menos, y el VaR histórico mensual del tramo sin cubrir es de 14 031 millones al 95 %. Por eso Basilea deja que el supervisor exija descuentos a los activos de nivel 1 según su sensibilidad a las tasas, y el IRL colombiano ajusta sus activos líquidos por liquidez de mercado.' },
+                            { texto: 'Que el colchón se cuenta a precio de mercado, y el mes que trae los retiros puede ser el mismo en que suben las tasas y el tramo pierde valor.', correcta: true, justificacion: 'Ninguna norma obliga al fondo a calcular un LCR —es una regla para bancos, y el SIAR pide modelos internos de liquidez para los fondos voluntarios, de cesantías y de retiro programado—, así que usarlo como modelo propio es una decisión del fondo. Y la deuda en moneda local del propio soberano sí es de nivel 1 aunque su ponderación no sea cero; el tope del 75 % es a las entradas. Lo que no se sostiene es contar el tramo a su valor de hoy: con 100 pb más vale 17 154 millones menos, y el VaR histórico mensual del tramo sin cubrir es de 14 031 millones al 95 %. Por eso Basilea deja que el supervisor exija descuentos a los activos de nivel 1 según su sensibilidad a las tasas.' },
                             { texto: 'Que el LCR pone un tope del 75 % a los activos de nivel 1, y el tramo de TES pasaría de ese tope dentro del colchón del fondo.', correcta: false },
                             { texto: 'Que treinta días es un horizonte demasiado corto para un fondo de pensiones, cuyos afiliados solo retiran su dinero al pensionarse.', correcta: false },
                         ]}
@@ -5651,11 +5653,11 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
         const EvaluacionSection = () => (
             <>
                 <Motivacion icon="fa-clipboard-check"
-                    gancho="Diez preguntas sobre un capítulo cuyo resultado central es que el riesgo de tasa del tramo cabe en tres números —3,6681 de duración, 176,91 millones por punto básico, una convexidad que le ahorra al fondo 537 millones en una subida de 100 pb—, y cuyo resultado incómodo es que esos números solo valen si se calculan con las convenciones del mercado, que ninguna librería trae por omisión.">
+                    gancho="Diez preguntas sobre un capítulo cuyo resultado central es que el riesgo de tasa del tramo cabe en tres números —3,6681 de duración, 176,91 millones por punto básico de TIR, una convexidad que le ahorra al fondo 537 millones en una subida de 100 pb—, y cuyo resultado incómodo es que esos números solo valen si se calculan con las convenciones del mercado, que ni QuantLib ni RQuantLib traen por omisión.">
                     Todo lo que se pregunta abajo salió de un bloque ejecutado de este capítulo, de una de sus
                     gráficas o de una consecuencia directa de ellos. Si una respuesta le parece discutible,
-                    vuelva a la sección y mueva el deslizador: aquí casi siempre la discusión se cierra con un
-                    barrido.
+                    vuelva a la sección y a su bloque —o mueva el deslizador del laboratorio de la sección 2—: aquí
+                    casi siempre la discusión se cierra con una cuenta o un barrido.
                 </Motivacion>
 
                 <Quiz titulo="Cuestionario integrador del capítulo 10" preguntas={[
@@ -5691,7 +5693,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     },
                     {
                         pregunta: 'Según la duración, subir un punto básico la TIR de los tres bonos le quita al tramo 176,91 millones; subir un punto básico toda la curva, 176,21. ¿De dónde sale casi toda la diferencia?',
-                        justificacion: 'Casi toda, 0,64 de 0,70, es que no se trata del mismo experimento. La TIR de un bono es un promedio de las tasas cero con los pesos de sus pagos, y como la curva sube, subirlas todas un punto básico mueve la TIR del bono de diez años 0,9940 pb. Con una curva plana coincidirían, en efectiva o en continua. El resto, 0,06, es de método: 176,91 sale de la duración, que es una recta, y revalorando con la TIR un punto básico arriba el tramo pierde 176,85. El capítulo usa la TIR para la duración y la curva para la cobertura.',
+                        justificacion: 'Casi toda, 0,64 de 0,70, es que no se trata del mismo experimento. La TIR de un bono es casi un promedio de las tasas cero, pesadas por lo que cada pago aporta a su duración, y como la curva sube, subirlas todas un punto básico mueve la TIR del bono de diez años 0,9940 pb. Con una curva plana coincidirían, en efectiva o en continua. El resto, 0,06, es de método: 176,91 sale de la duración, que es una recta, y revalorando con la TIR un punto básico arriba el tramo pierde 176,85. El capítulo usa la TIR para la duración y la curva para la cobertura.',
                         opciones: [
                             { texto: 'De que la curva sube, y subir sus tasas cero un punto básico mueve la TIR de cada bono un poco menos de un punto básico.', correcta: true },
                             { texto: 'De un error de redondeo de siete décimas en uno de los dos cálculos, que se acumula al sumar los tres bonos del tramo.', correcta: false },
@@ -5731,7 +5733,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     },
                     {
                         pregunta: 'En el SEN de diciembre de 2025, Actual/365 cuadra con 346 operaciones de 6 199, y todas son de los dos TES más cortos, los que vencen en 2026 y en 2027. ¿Qué prueba ese detalle?',
-                        justificacion: 'Actual/365 y NL/365 cuentan igual mientras ningún plazo cruce un 29 de febrero, y los dos TES de 2026 y 2027 no cruzan ninguno. En cuanto un pago cae después, Actual/365 cuenta un día de más y el sucio se separa tres centésimas de mediana. Que el desacuerdo aparezca justo donde las dos bases difieren, y en ningún otro sitio, es la mejor prueba de que la diferencia es el 29 de febrero, que es lo único que NL/365 cambia. Coincide con la resolución del Ministerio de Hacienda que reglamenta los TES: febrero de 28 días, inclusive en años bisiestos.',
+                        justificacion: 'Actual/365 y NL/365 cuentan igual mientras ningún plazo cruce un 29 de febrero, y los dos TES de 2026 y 2027 no cruzan ninguno. En cuanto un pago cae después, Actual/365 cuenta un día de más y el sucio de las 6 199 se separa tres centésimas de mediana. Que el desacuerdo aparezca justo donde las dos bases difieren, y en ningún otro sitio, es la mejor prueba de que la diferencia es el 29 de febrero, que es lo único que NL/365 cambia. Coincide con la resolución del Ministerio de Hacienda que reglamenta los TES: febrero de 28 días, inclusive en años bisiestos.',
                         opciones: [
                             { texto: 'Que los TES que vencen antes del 29 de febrero de 2028 se negocian en Actual/365 y los demás en NL/365, cada plazo con la suya.', correcta: false },
                             { texto: 'Que el mercado no tiene una convención fija, y cada operador escoge la base de conteo que prefiere para su cotización.', correcta: false },
@@ -5995,9 +5997,10 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
     <script type="application/json" id="tr-referencias">
 {
   "v": 2,
-  "huella": "acce074672a944937da77f4d47122a9f3b812e1349f5dae56176f545dab43d60",
-  "sello": "fdf08da44c85245c5108d9f945731fdbf958f9ec9785560e5fca15d4aec37e96",
+  "huella": "b9996a6f935eb25b3b472a70e0add8aec029b501b5bde49f67710e915b7790cb",
+  "sello": "4a9f861fcc8a5f30bb3ed4a457c85ec6403ee22877fae4a8f8cd5befb23925dc",
   "orden": [
+    "banrep-sen-2025",
     "banrep-curva-tes",
     "bcbs2013lcr",
     "bcbs2014nsfr",
@@ -6013,11 +6016,17 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
     "quantlib"
   ],
   "entradas": {
+    "banrep-sen-2025": {
+      "autor": "Banco de la República",
+      "anio": "2026a",
+      "html": "Banco de la República. (2026a). \u003cem>Cierres puntuales del Sistema Electrónico de Negociación (SEN), diciembre de 2025\u003c/em> [Dataset]. Banco de la República. \u003ca href=\"https://www.banrep.gov.co/sites/default/files/CierrespuntualesDiciembre2025.zip\">https://www.banrep.gov.co/sites/default/files/CierrespuntualesDiciembre2025.zip\u003c/a>",
+      "plano": "Banco de la República. (2026a). Cierres puntuales del Sistema Electrónico de Negociación (SEN), diciembre de 2025 [Dataset]. Banco de la República. https://www.banrep.gov.co/sites/default/files/CierrespuntualesDiciembre2025.zip"
+    },
     "banrep-curva-tes": {
       "autor": "Banco de la República",
-      "anio": "2026",
-      "html": "Banco de la República. (2026). \u003cem>Tasas cero cupón de los TES y parámetros de Nelson-Siegel (series 15272–15285)\u003c/em> [Dataset]. Banco de la República, SUAMECA. \u003ca href=\"https://suameca.banrep.gov.co/\">https://suameca.banrep.gov.co/\u003c/a>",
-      "plano": "Banco de la República. (2026). Tasas cero cupón de los TES y parámetros de Nelson-Siegel (series 15272–15285) [Dataset]. Banco de la República, SUAMECA. https://suameca.banrep.gov.co/"
+      "anio": "2026b",
+      "html": "Banco de la República. (2026b). \u003cem>Tasas cero cupón de los TES y parámetros de Nelson-Siegel (series 15272–15285)\u003c/em> [Dataset]. Banco de la República, SUAMECA. \u003ca href=\"https://suameca.banrep.gov.co/\">https://suameca.banrep.gov.co/\u003c/a>",
+      "plano": "Banco de la República. (2026b). Tasas cero cupón de los TES y parámetros de Nelson-Siegel (series 15272–15285) [Dataset]. Banco de la República, SUAMECA. https://suameca.banrep.gov.co/"
     },
     "bcbs2013lcr": {
       "autor": "Basel Committee on Banking Supervision",

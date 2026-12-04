@@ -2739,7 +2739,7 @@ sin el 29 de febrero, sobre 365—, sobre las fechas del título sin ajustar y c
 Se midió con las 6 199 operaciones de contado de TES tasa fija del SEN de diciembre de 2025, que
 el usuario decidió congelar en `datos/`: con una milésima de holgura en la TIR y en el sucio del
 contravalor, NL/365 explica las 6 199, Actual/365 346, 30/360 el 10,1 %, Actual/360 ninguna, y los
-pagos movidos al día hábil el 29,7 %. Es la **novena convención declarada del curso**. El tramo no
+pagos movidos al día hábil el 26,1 % (29,7 % antes de la Ley 2578 de 2026). Es la **novena convención declarada del curso**. El tramo no
 lo habría delatado: en aniversarios exactos 30/360 cuenta lo mismo que NL/365. La resolución 3609
 de 2022 del Ministerio de Hacienda dice lo mismo, y se buscó después de medir.
 

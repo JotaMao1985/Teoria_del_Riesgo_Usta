@@ -285,3 +285,55 @@ medido al cerrar cada fase. El capítulo 9 se pasó del suyo por la isla de refe
 - Recorrido en el navegador (arriba).
 - Las citas, en «respalda»; las 331 afirmaciones, en estado final en el vault.
 - La auditoría de cifras sobre el diff del commit, no sobre un parche anterior.
+
+## Registro de ejecución (2026-12-03)
+
+Aprobado tal cual el 2026-12-03. Las fases 0 a 5 están en `dd168fd`; el cierre, en el commit que sigue a este registro.
+
+**Fase 0.** Se bajaron, con su SHA-256 en el vault (`Capítulos/Cap 10 - línea base/fuentes/`), el LCR (BCBS 238), el
+NSFR (BCBS d295), el capítulo II de Macaulay (1938) en el NBER, la Ley 2578 de 2026 y la Resolución 1002, y se guardó
+la ficha de SUAMECA de la serie 15272. **La tanda 10 a Zotero trajo una sola fuente, la Ley 2578**: lo demás ya estaba.
+Los anexos 9 y 12 de la CBF **no** se bajaron. `<Referencias />` al final de la evaluación.
+
+**Fase 1.** Tres lectores con contexto limpio (normas, software y el resto) copiaron los pasajes. Un verificador
+independiente dejó **29 pares cita–pasaje en «respalda» tras cinco rondas**; la quinta juzgó los diez cuyo párrafo
+cambió en el cierre y cuatro citas nuevas (los cierres del SEN, la Ley 51 con su fecha de contraste, el directorio de
+calendarios de QuantLib y la ayuda de `FixedRateBond`). Las cuatro `FichaNorma` llevan `k` y `loc` con la fecha de
+contraste.
+
+**Fase 2.** C10-A (los dos DV01 nombrados, y `EJ_COBERTURA` imprime los 325 499 de la TIR al lado de los 326 781);
+C10-B (la Ley 2578, del 1 de junio de 2026, rige desde su promulgación —Diario Oficial del 2 de junio—: el calendario del bloque la incluye y `EJ_SEN` imprime el día
+hábil con ella, 26,1 %, y sin ella, 29,7 %); T+0 probado con T−1, T+1 y T+2 (ninguna operación cuadra); C10-E (las
+versiones en `EJ_QUANTLIB`); C10-D (la sección 6 rehecha sobre el LCR y el NSFR leídos, con el R6 y el R7 alineados con
+las fichas); C10-F (Macaulay citado con página; Redington ya no se nombra); la lista cerrada de la portada y las
+secciones 1 a 5. **C10-C se hizo en el cierre**: el segundo R3 usa las tasas cero de la curva como TIR —480 591
+millones, 1 696 menos— y su tipo es «supuesto no verificado».
+
+**Fase 3.** La `Anatomia` del DV01 por la TIR, la duración modificada del tramo, las cuatro bases de conteo y la
+conversión de RQuantLib como `Derivacion`; la `d` del sistema de tres bonos pasó a δ. El capítulo tiene hoy cuatro
+derivaciones y tres anatomías.
+
+**Fase 4.** `fuente` en las cinco gráficas; el pie de la de omisiones con cifras preformateadas; los «sabrá», los
+encabezados repetidos y los distractores de la pregunta 3 y del R2. El reparto de letras quedó en a:6 · b:3 · c:2 · d:4
+y las reglas 13 a 17 pasan.
+
+**Fase 5.** `CLAUDE.md` (la fila del estado, lo que el 10 deja dicho, el reparto de letras y las tres capas) y el
+26,1 % en el plan maestro. **El taller 10 queda para una sesión aparte.**
+
+**Fase 6.** 24 reglas con `--con-salidas` en los doce capítulos. En pantalla: las ocho secciones sin errores de
+consola; los dos R3 en Python y en R apuntan a la línea defectuosa y dan «¡Diagnóstico correcto!»; el laboratorio de
+la sección 2 barrido en los cuatro bonos de −400 a +400 pb sin un `NaN`, con −17 154, −17 691 y −17 139 a +100 pb;
+10/10 en el cuestionario; y ninguna fórmula escondida a 375 ni a 360 px tras partir la de las cuatro bases. La
+auditoría de cifras de `dd168fd` dejó 9 hallazgos y se corrigieron los 9. Las dos de estados dejaron 15 y 32 frases en
+«revisar», que se reescribieron o se ataron a una cita en los lotes 23 a 25. **Las 331 afirmaciones de la línea base
+están en estado final** (324 resueltas, 7 eliminadas) y las 29 citadas, en `verificada`. La auditoría de cifras del
+diff de cierre (48 cifras) encontró dos redondeos en el R3 nuevo —la spot a dos años es 11,9038 %, con lo que el
+tramo da 480 591, y la distancia a diez años es 12,3 pb—, corregidos; está en el vault (`auditoria/`).
+
+**Desviaciones.**
+- Peso: 384 → 410 KB contra un presupuesto de 15; se gastaron unos 26.
+- C10-C se hizo al cerrar y no en la fase 2: la primera pasada lo dejó sin hacer.
+- Tres afirmaciones sobre lo que devuelve RQuantLib (la convexidad que no devuelve, la ayuda que no menciona la base de
+  la curva) quedan resueltas por la lectura del código y la ayuda instaladas, sin `<Cita>` en su frase.
+- «El IRL ajusta sus activos líquidos por liquidez de mercado» salió del R7 en vez de citarse, porque el anexo 9 no se
+  bajó.

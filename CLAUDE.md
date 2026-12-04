@@ -39,7 +39,41 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 
 | Mejora del capítulo 9 | 🟡 2026-12-02 · fases 0–6: **17 citas en «respalda» tras tres rondas** (Arango, Melo y Vásquez 2002 leído entero; la Resolución 1002 de 2026, art. 5, 6, 7 y 18; las fichas de SUAMECA, que **ya declaran la capitalización efectiva anual**), la prueba de la octava convención pasada al SEN congelado del 30/12/2025 (+6 pb contra +89, de −8 a +6 contra +76 a +89 con cualquier agregación), lo que se decía del Banco en presente atado a su ficha, el error de índices de la sección 5, la pendiente medida sobre el P&L del tramo (añade un punto de R²), la tasa del curso plegada (M15) y el mercado de TES en un plegable (M14); **las 329 afirmaciones de la línea base en estado final** (316 resueltas, 13 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_09_CONTENIDO.md` |
 
+| Mejora del capítulo 10 | 🟡 2026-12-03 · fases 0–6: **29 citas en «respalda» tras cinco rondas** (QuantLib 1.43 y RQuantLib 0.4.28 en su código y su ayuda, la ficha de SUAMECA, Macaulay 1938 en el NBER, la Resolución 1002, la Ley 51, la **Ley 2578 de 2026** —entró a Zotero en la tanda 10—, el Decreto 2555, la CBF, la CE 016 de 2008, la CE 018 de 2021, y el LCR y el NSFR de Basilea leídos enteros), **los dos DV01 nombrados** (176,91 por la TIR y 176,21 por la curva, con 325 499 y 326 781 de nominal), el 9 de julio en el calendario del bloque, T+0 probado contra T−1, T+1 y T+2, las versiones impresas, la sección 6 rehecha sobre los textos leídos y el segundo R3 cambiado de tipo (C10-C); **las 331 afirmaciones de la línea base en estado final** (324 resueltas, 7 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_10_CONTENIDO.md` |
+
 | Escisiones en los capítulos 1 a 7 | 🟡 2026-12-03 · el informe `INFORME_ESCISIONES_CAP01-07.md` (cf6bde7) **aplicado**: los bloques del 1, 2, 3, 4, 5, 6 y 7 imprimen sus lecturas con la rueda de cada escisión en cero y la prosa dice qué parte es de la convención y qué parte de las escisiones; en el 7 se acortaron los separadores de comentario y los espacios de las mallas para caber en 420 KB (sin tocar un valor) · una auditoría de cifras con contexto limpio dejó doce hallazgos, todos corregidos (la fecha de la escisión de 2022 es el 25 de marzo y el 31 la rueda; el +0,0006 de la mínima varianza sin la de 2025 es ruido; «dos defectos del panel» pasó a tres) · **los talleres y los laboratorios no se midieron** · espera la revisión del docente |
+
+⚠️ **Lo que la mejora del capítulo 10 (2026-12-03) dejó dicho para los demás.**
+
+- **«DV01» eran dos números con un nombre.** Contra la TIR de los tres bonos son **176,91** millones por punto básico
+  (es la duración); contra la curva, **176,21**. El nominal a vender sale de la curva, **326 781**; con la TIR en las
+  dos patas serían **325 499**, y mezclar un DV01 de cada experimento da **328 071**, que no cubre nada. El capítulo los
+  llama ahora «DV01 por la TIR» y «DV01 por la curva», y `EJ_COBERTURA` imprime los dos. **Todo DV01 que cite el curso
+  —el taller 10, el T2, el T3— dice contra qué se movió.**
+- **La Ley 2578 de 2026 añadió un festivo, el 9 de julio, que se corre al lunes como los de la Ley 51**: desde 2026 son
+  diecinueve al año. Con él, los pagos movidos al día hábil cuadran el **26,1 %** de las operaciones del SEN y no el
+  29,7 %, y las 218 de diferencia son todas del TES de 2036, que paga cupón el 9 de julio. **Todo calendario de Colombia
+  escrito a mano en el curso —el del taller 10, el del T2, el del T3— hay que revisarlo**: QuantLib no trae uno.
+- **T+0 quedó probado y no supuesto**: liquidando un día hábil antes, uno después o dos después no cuadra ninguna de las
+  6 199 operaciones. Y el bloque de QuantLib imprime sus versiones (QuantLib 1.43, RQuantLib 0.4.28 sobre la misma).
+- **Un universal sobre software se barre, no se razona.** «Ningún calendario de festivos trae el 31 de diciembre» era
+  falso: el de Alemania (Eurex) de QuantLib 1.43 lo declara no hábil. Lo que el capítulo midió eran dos calendarios, y
+  eso dice ahora. Lo mismo con lo que hace una librería por omisión: se cita su código o su ayuda, o lo imprime un
+  bloque. **La ayuda de `FixedRateBond` y `R/bond.R` dicen que el cupón semestral es el valor por omisión**; y el «sin
+  la fecha, QuantLib valora al día en que corre el programa» salió, porque nada del capítulo lo mostraba.
+- **Las fichas de Basilea del 10 no se habían leído, y tres cosas no estaban en los textos**: el NSFR pondera cada
+  activo por su clase y su **vencimiento residual**, no por su duración; «Basilea admite usar el LCR en otras
+  entidades» no lo dice ninguno de los dos; y el R6 emparejaba opciones que las fichas ya no decían. Las cuatro fichas
+  llevan hoy su `k` y su `loc` con la fecha de contraste, y el R6 dice lo de las fichas. **El IRL no ajusta sus activos
+  «por liquidez de mercado» según nada que el capítulo haya leído** (el anexo 9 de la CBF no se bajó).
+- **Un R3 que se resuelve leyendo el nombre de una variable no audita nada.** `conteo = ql.Actual360()` delataba el
+  tipo («convención equivocada») sin entender el código. El segundo R3 usa ahora las tasas cero de la curva a 2, 5 y 10
+  años como si fueran las TIR: el tramo sale en **480 591** millones, 1 696 menos, y el error es un **supuesto no
+  verificado** —descontar un bono con cupones a la tasa de su último pago solo vale con la curva plana—.
+- **Macaulay (1938) se leyó en el NBER** (cap. II, pp. 44–48). **Redington (1952) no**: el capítulo ya no lo nombra.
+- **El 10 se pasó del presupuesto de peso** (15 KB, gastó unos 26): la isla de referencias, las fichas citadas y las
+  líneas nuevas de tres bloques. Queda en unos **410 de 420 KB**.
+- **El taller 10 no se alineó** (C10-H): va en una sesión aparte, con los dos DV01 y el calendario con la Ley 2578.
 
 ⚠️ **Lo que aplicar el informe de las escisiones a los capítulos 1 a 7 (2026-12-03) dejó dicho.**
 
@@ -520,7 +554,7 @@ del contravalor, lo que de verdad se pagó—, NL/365 explica **las 6 199** —y
 ese mes no tiene ningún periodo de cupón con 29 de febrero, y ahí las dos cuentan igual, así que entre
 ellas decide la resolución y no el barrido—, Actual/365 **346** (las de
 los dos TES que vencen antes del 29/02/2028), 30/360 el **10,1 %**, Actual/360 **ninguna**, y NL/365
-con los pagos movidos al día hábil siguiente, el **29,7 %**: el precio no usa el calendario. ⚠️ **El
+con los pagos movidos al día hábil siguiente, el **26,1 %** —29,7 % sin el festivo del 9 de julio de la Ley 2578 de 2026—: el precio no usa el calendario. ⚠️ **El
 plan decía en un R3 «la convención del papel es 30/360», y era falso** —se cambió por NL/365—. Sobre
 el tramo no se habría notado nunca: en aniversarios exactos 30/360 cuenta lo mismo que NL/365, y en
 la operación real que la sección 5 reproduce, también (73/365 = 72/360 = 0,2). La resolución del
@@ -994,7 +1028,8 @@ lo es — el DOM ya trae el `mjx-container` con su ancho—. Espere a que pinte 
 compruébelo por el DOM y no por la imagen.
 
 **Ya está en el 7, en el 12 y en el 9 —que nació con ella: 17 fórmulas, cinco derivaciones y tres
-anatomías—, y queda pendiente en los otros siete** —del 1 al 6 y el 11—. El 7 lo
+anatomías—, en el 10 —cuatro derivaciones y tres anatomías, la del DV01 desde su mejora del 2026-12-03—, y
+queda pendiente en los otros siete** —del 1 al 6 y el 11—. El 7 lo
 recibió el mismo día que el 8 (seis derivaciones y dos anatomías). El **12** pasó de **cinco
 fórmulas y una derivación a 27 fórmulas**: tres de sección donde no había ninguna, el paso de p\*
 que le faltaba a la derivación de la sección 1, cuatro derivaciones nuevas —por qué N(d₂) cuenta
@@ -1299,7 +1334,7 @@ leer entera la justificación antes de ampliarla.
 Medidos el 2026-09-13 sobre las 15 preguntas de cada capítulo: **c1 a:3 · b:5 · c:4 · d:3**,
 **c2 a:4 · b:5 · c:3 · d:3**, **c3 a:3 · b:5 · c:4 · d:3**, **c4 a:1 · b:6 · c:3 · d:5**,
 **c5 a:3 · b:3 · c:2 · d:7**, **c6 a:4 · b:4 · c:4 · d:3**, **c7 a:5 · b:3 · c:3 · d:4**,
-**c8 a:4 · b:3 · c:3 · d:5**, **c9 a:4 · b:4 · c:4 · d:3**, **c10 a:4 · b:4 · c:2 · d:5**,
+**c8 a:4 · b:3 · c:3 · d:5**, **c9 a:4 · b:4 · c:4 · d:3**, **c10 a:6 · b:3 · c:2 · d:4**,
 **c11 a:4 · b:4 · c:4 · d:3** y **c12 a:3 · b:4 · c:4 · d:4**.
 Los doce pasan. El del 5 es el margen más estrecho —7 de 15 es el 46,7 % contra un techo del
 50 %— y el 4 deja la (a) con una sola aparición. Reescribir las opciones no mueve ninguna
