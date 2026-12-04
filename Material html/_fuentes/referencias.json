@@ -1613,6 +1613,36 @@
     "language": "en"
   },
   {
+    "id": "ley2578-2026",
+    "type": "report",
+    "author": [
+      {
+        "literal": "Congreso de Colombia"
+      }
+    ],
+    "title": "Ley 2578 de 2026",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          6,
+          1
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2578_2026.html",
+    "language": "es"
+  },
+  {
     "id": "ley51-1983",
     "type": "report",
     "author": [
