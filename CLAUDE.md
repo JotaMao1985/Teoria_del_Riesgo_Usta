@@ -41,7 +41,45 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 
 | Mejora del capítulo 10 | 🟡 2026-12-03 · fases 0–6: **29 citas en «respalda» tras cinco rondas** (QuantLib 1.43 y RQuantLib 0.4.28 en su código y su ayuda, la ficha de SUAMECA, Macaulay 1938 en el NBER, la Resolución 1002, la Ley 51, la **Ley 2578 de 2026** —entró a Zotero en la tanda 10—, el Decreto 2555, la CBF, la CE 016 de 2008, la CE 018 de 2021, y el LCR y el NSFR de Basilea leídos enteros), **los dos DV01 nombrados** (176,91 por la TIR y 176,21 por la curva, con 325 499 y 326 781 de nominal), el 9 de julio en el calendario del bloque, T+0 probado contra T−1, T+1 y T+2, las versiones impresas, la sección 6 rehecha sobre los textos leídos y el segundo R3 cambiado de tipo (C10-C); **las 331 afirmaciones de la línea base en estado final** (324 resueltas, 7 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_10_CONTENIDO.md` |
 
+| Mejora del capítulo 11 | 🟡 2026-12-07 · fases 0–6: **3 citas en «respalda» tras dos rondas** (Merton en su documento de trabajo 574-71 del MIT de 1971, y el Decreto 2555 vigente leído el 7/12/2026 en dos sitios: la cámara de riesgo central, 2.13.1.1.7 y 2.13.1.1.9, y el régimen de derivados de las AFP, 2.6.12.1.2, subnumeral 3.5 —el Decreto 1013 de 2026 no toca esos pasajes—), **el par de febrero de 2025 decide la ventana** (sin él la de 250 ruedas sale 2 624 millones más barata y no 3 560 más cara), la deriva del precio separada de la media de los logaritmos (el error del R3 son 6 598 millones, no 1 520), la frontera y el cruce impresos, cuatro derivaciones y dos anatomías, los dos R3 reescritos para que no se resuelvan leyendo un nombre; **las 226 afirmaciones de la línea base en estado final** (223 resueltas, 3 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_11_CONTENIDO.md` |
+
 | Escisiones en los capítulos 1 a 7 | 🟡 2026-12-03 · el informe `INFORME_ESCISIONES_CAP01-07.md` (cf6bde7) **aplicado**: los bloques del 1, 2, 3, 4, 5, 6 y 7 imprimen sus lecturas con la rueda de cada escisión en cero y la prosa dice qué parte es de la convención y qué parte de las escisiones; en el 7 se acortaron los separadores de comentario y los espacios de las mallas para caber en 420 KB (sin tocar un valor) · una auditoría de cifras con contexto limpio dejó doce hallazgos, todos corregidos (la fecha de la escisión de 2022 es el 25 de marzo y el 31 la rueda; el +0,0006 de la mínima varianza sin la de 2025 es ruido; «dos defectos del panel» pasó a tres) · **los talleres y los laboratorios no se midieron** · espera la revisión del docente |
+
+⚠️ **Lo que la mejora del capítulo 11 (2026-12-07) dejó dicho para los demás.**
+
+- **Las cuatro ventanas de σ del 11 contienen el par defectuoso de febrero de 2025, y el par decide la comparación.**
+  Con el par, la ventana de 250 ruedas encarece la put 3 560 millones; sin él la abarata **2 624** contra el panel sin el
+  par (33,2533 % contra 37,2235 %), y la de 500 queda más baja todavía. Sobre el panel entero el par sube la call y la put
+  6,9924 COP, **942 millones cada una**. El bloque de la sección 2 imprime las dos tablas; ninguna cifra se cambió. Es el
+  4, el 7, el 8 y el 12 otra vez: **una ventana corta se lee con el par y sin él**.
+- **«La deriva real» eran dos números.** 9,0576 % es la media anual de los logaritmos; la deriva del precio, la que va en
+  la probabilidad real de un árbol, es esa más σ²/2: **16,5264 %**. Con ella la p real es 0,587756, la call mal valorada
+  307,9965 y el error del R3 **6 598 millones**, no 1 520. Y 16,5264 % es lo que el panel estima, no lo que el precio hizo
+  (de 895 a 1 782 son 9,0576 % continuo). Todo capítulo que hable de «la deriva» dice cuál de las dos.
+- **El 11 no decía si el fondo puede vender el forward.** El Decreto 2555, art. 2.6.12.1.2, subnumeral 3.5, separa los
+  derivados de cobertura —con documentación y efectividad— de los de inversión, que pasan por una cámara y no admiten
+  posiciones netas vendedoras. Vender el forward o comprar la put sobre acciones que el fondo tiene son coberturas por su
+  propósito; **vender una call es el caso dudoso**, y el capítulo dice que la definición de la Superintendencia no la leyó.
+- **El teorema de la call americana pide tasas positivas, hoy y en el futuro**, además de que no haya dividendo (Merton,
+  1971, ec. 9 y teoremas I y II). El capítulo lo decía solo con q = 0.
+- **La tasa del 30/12/2025 en el 11**: 10,92 % efectivo a seis meses, 10,36 % continuo; el forward sube a 1 876,7345
+  (+4 501 millones), la call del árbol +2 058 y la put −2 115. El 1 876,7346 que este archivo traía era de otro redondeo.
+- **La amplitud del árbol ya la imprime el 11** (0,0653 de 991 a 1 000), y promediar dos n seguidos, C(100) y C(101), da
+  213,2713: **más lejos que C(100) sola**. El 12 decía que el 11 no la midió y que un árbol suelto quedaba «a la décima»;
+  se corrigió (son 0,0441 como mucho). La frontera de ejercicio de la put es la de hoy, **1 243,0910**; a tres meses del
+  vencimiento sube a 1 337,9713. Las dos son del árbol de 500 pasos y se corren con el número de pasos (de 1 251,10 con
+  100 a 1 240,99 con 1 000, medido por la auditoría): el capítulo lo dice sin cifra, porque ningún bloque la imprime.
+- **La réplica con dividendo lleva e^(−qΔt) en la delta**, o deja de coincidir con la p que sí lleva q. Y d = 1/u no es
+  lo que hace recombinar el árbol —basta con que u y d no cambien de paso a paso—: lo centra en S₀. El pie de la
+  convergencia decía que cada pico era un cambio de signo; desde n ≈ 100 el error queda del mismo lado y solo alterna de
+  tamaño. **El pie de `cap12-conv` dice lo mismo y no se tocó.**
+- **La trampa de la contrabarra volvió dos veces**: siete `\;` de las derivaciones salieron con una, y un guion de
+  corrección escrito con `\\` literal se comió una de las suyas. Desde el agente, las contrabarras se escriben con
+  `chr(92)` y el barrido de la contrabarra sola se corre después de cada lote.
+- **Merton (1973) sale en la isla de referencias con «141» y sin la página final**: Crossref solo trae la inicial. Queda
+  por completar en Zotero desde un catálogo.
+- **El 11 se pasó del presupuesto de peso** (20 KB, gastó unos 31): las derivaciones y las líneas nuevas de los bloques.
+  Queda en unos **382 de 420 KB**. **El taller 11 no está alineado**: no trae ni el par ni la tasa del 30/12/2025.
 
 ⚠️ **Lo que la mejora del capítulo 10 (2026-12-03) dejó dicho para los demás.**
 

@@ -1,0 +1,36 @@
+# Registro público de las afirmaciones citadas del capítulo 11.
+# Lo genera registrar_afirmaciones.py desde las notas del vault: no se edita a mano.
+# No lleva el extracto de la fuente, solo su sha256.
+- id: "c11-s1-a39"
+  seccion: "1. Forwards y futuros: el precio sin probabilidades"
+  ancla: "Futuro contra forward: quién responde si la contraparte no paga"
+  clave: "decreto2555-2010"
+  loc: "arts. 2.13.1.1.7, lits. a), e) y f), y 2.13.1.1.9, incs. 1 y 2, leídos el 7/12/2026"
+  tema: "norma"
+  leido:
+    fecha: "2026-12-07"
+    medio: "acceso-abierto"
+    por: "Claude (lectores en contexto limpio y sesión maestra) · verificador independiente en contexto limpio (Opus)"
+  extracto_sha256: "96aeb343a59e7ebbdd073d903faa81bfa0ebff7fd66328c80234bf58722898ac"
+- id: "c11-s1-a40"
+  seccion: "1. Forwards y futuros: el precio sin probabilidades"
+  ancla: "¿Puede el fondo vender ese forward?"
+  clave: "decreto2555-2010"
+  loc: "art. 2.6.12.1.2, subnums. 3.5, 3.5.1 y 3.5.2, lits. a), d) y e), leído el 7/12/2026"
+  tema: "norma"
+  leido:
+    fecha: "2026-12-07"
+    medio: "acceso-abierto"
+    por: "Claude (lectores en contexto limpio y sesión maestra) · verificador independiente en contexto limpio (Opus)"
+  extracto_sha256: "828dc774f22216e28571ed9e503afe1a484c46f7e4d691586c95e997d71f1e19"
+- id: "c11-s6-a27"
+  seccion: "6. Americanas y ejercicio anticipado"
+  ancla: "y vale lo mismo que la europea"
+  clave: "merton1973"
+  loc: "doc. de trabajo 574-71 del MIT, oct. 1971, ec. (9) y teorema I, p. 5, y teorema II, p. 6"
+  tema: "historia"
+  leido:
+    fecha: "2026-12-07"
+    medio: "acceso-abierto"
+    por: "Claude (lectores en contexto limpio y sesión maestra) · verificador independiente en contexto limpio (Opus)"
+  extracto_sha256: "fa56d097a1f56dab339e627ecd5fb9e7776544f76ba309e347073b428ba8365e"

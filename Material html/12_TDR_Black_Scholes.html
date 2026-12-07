@@ -4258,7 +4258,7 @@ for (n in c(6, 21, 63, 126)) {
                     />
 
                     <CodeTabs titulo="El árbol del capítulo 11 y la fórmula a la que tiende" bloques={EJ_LIMITE}
-                        nota="La función `arbol` es literalmente la del capítulo 11: la misma recursión hacia atrás, sin un cambio. Lo que se añade son cuatro líneas de fórmula cerrada y la comparación honesta entre las dos, incluida la amplitud del propio árbol — que es la cifra que el capítulo 11 no midió." />
+                        nota="La función `arbol` es literalmente la del capítulo 11: la misma recursión hacia atrás, sin un cambio. Lo que se añade son cuatro líneas de fórmula cerrada y la comparación honesta entre las dos, incluida la amplitud del propio árbol, que el capítulo 11 imprime desde su mejora y aquí se pone al lado de la fórmula." />
 
                     <ChartFrame id="cap12-conv" height="chart-h-400"
                         caption="El árbol de n pasos frente a la fórmula, con n de 20 a 400 en saltos de 2. La línea la recalcula el navegador con la misma recursión de los bloques; los rombos son las cifras que el bloque imprime, y por eso caen encima. Lo que se ve no es una curva que baja hasta la línea sino una que la cruza y la vuelve a cruzar, con dientes que se van achicando: el error del árbol cambia de signo con la paridad de n, porque de la posición del precio de ejercicio entre dos nodos depende cuánto sobra o falta en el pago. Ese es el mecanismo entero de la no monotonía que el capítulo 11 dejó anotada como rareza." />
@@ -4280,7 +4280,7 @@ for (n in c(6, 21, 63, 126)) {
                         discretización, solo lo promedia, y el resultado conserva un sesgo del mismo orden
                         que el ruido que quedó. Quien reporte {dec(LIM.limite, 4)} con cuatro decimales
                         está declarando una precisión que su método no tiene. El capítulo 11 no se
-                        equivocó al calcularlo; se quedó corto al no medir la dispersión al lado, que es
+                        equivocó al calcularlo, y desde su mejora imprime la dispersión al lado, que es
                         exactamente la disciplina que el capítulo 8 exigió para las colas y la que el
                         capítulo 4 exigió para el VaR.
                     </p>
@@ -4340,7 +4340,7 @@ p = (exp(rf * dt) - d) / (u - d)`}
                             {
                                 texto: 'Que conviene promediar varios n consecutivos, porque sus errores se cancelan.',
                                 correcta: true,
-                                justificacion: 'Es exactamente lo que hizo el capítulo 11 al promediar de 991 a 1 000, y por eso su estimación quedó a una centésima de la fórmula en vez de a la décima que da un árbol suelto de esa zona. Lo que este capítulo añade es la letra pequeña: promediar reduce el error pero no lo anula, y el promedio conserva un sesgo de +0,0116 con una amplitud residual de 0,0653. La técnica es buena; reportarla sin su amplitud, no.',
+                                justificacion: 'Es exactamente lo que hizo el capítulo 11 al promediar de 991 a 1 000, y por eso su estimación quedó a 0,0116 de la fórmula, donde un árbol suelto de esa zona puede quedar a 0,0441. Lo que este capítulo añade es la letra pequeña: promediar reduce el error pero no lo anula, y el promedio conserva un sesgo de +0,0116 con una amplitud residual de 0,0653. La técnica es buena; reportarla sin su amplitud, no.',
                             },
                             { texto: 'Que el árbol está mal implementado y hay que revisar la recursión hacia atrás.', correcta: false },
                             { texto: 'Que hay que usar siempre el n más grande que aguante la máquina.', correcta: false },
