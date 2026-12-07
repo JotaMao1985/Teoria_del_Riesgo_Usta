@@ -79,7 +79,13 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 - **Merton (1973) sale en la isla de referencias con «141» y sin la página final**: Crossref solo trae la inicial. Queda
   por completar en Zotero desde un catálogo.
 - **El 11 se pasó del presupuesto de peso** (20 KB, gastó unos 31): las derivaciones y las líneas nuevas de los bloques.
-  Queda en unos **382 de 420 KB**. **El taller 11 no está alineado**: no trae ni el par ni la tasa del 30/12/2025.
+  Queda en unos **382 de 420 KB**.
+- **El taller 11 se alineó el 2026-12-07**: pide las ventanas de σ con el par y sin él, nombra las dos derivas, trae la
+  tasa del 30/12/2025 (1.5), la réplica con dividendo, la amplitud del límite y el rango de la frontera por número de
+  pasos (1 251,1013 con 100, 1 240,9878 con 1 000), la escisión de 2022 en Banco de Bogotá y el régimen de la ficha del
+  Decreto 2555 en la nota al comité. ⚠️ **Su 3.3 decía que las tres probabilidades del cruce «quedan a menos de dos
+  puntos», y eso solo pasa con la confusión de derivas**: con 9,0576 % tomado como deriva del precio la real da 33,34 %;
+  bien puesta, 38,44 %, contra 32,55 % de frecuencia y 31,83 % neutral. El 3.3 pide ahora las dos cuentas.
 
 ⚠️ **Lo que la mejora del capítulo 10 (2026-12-03) dejó dicho para los demás.**
 

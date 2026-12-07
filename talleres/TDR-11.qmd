@@ -43,11 +43,15 @@ El capítulo comprueba que las dos rutas devuelven los mismos dígitos.
 ::: {.callout-warning}
 ## Tres formas de arruinar una valoración de derivados antes del primer precio
 
-**Usar la probabilidad del mundo.** La deriva medida de Ecopetrol es 9,0576 %
-anual y es exactamente la que **no** va en la fórmula. El precio de la acción hoy
-ya la incorpora; meterla otra vez dentro de la probabilidad es contarla dos veces,
-y sobre la call de este capítulo cuesta 1 520 millones. La probabilidad que va es
-la neutral al riesgo, que no es una creencia sino un cambio de variable.
+**Usar la probabilidad del mundo.** El panel le estima a Ecopetrol **dos**
+derivas, y conviene no confundirlas: la media anual de sus logaritmos, **9,0576 %**,
+y la deriva del precio, que es esa más σ²/2, **16,5264 %**. La segunda es la que
+iría en la probabilidad real de un árbol, y ninguna de las dos va en la fórmula:
+el precio de la acción hoy ya la incorpora, y meterla otra vez dentro de la
+probabilidad es contarla dos veces. Sobre la call de un período del capítulo
+cuesta **6 598 millones**. La probabilidad que va es la neutral al riesgo, que no
+es una creencia sino un cambio de variable. Cada vez que este taller diga
+«deriva», diga usted cuál de las dos usa.
 
 **Aplicar la paridad put-call donde no vale.** Es un teorema **europeo**: su
 demostración necesita que las dos opciones se liquiden el mismo día. Con
@@ -56,27 +60,37 @@ anticipado —6,2261 pesos por acción, 839 millones sobre la posición del fond
 
 **Elegir la ventana de σ después de ver el precio.** Con 1 916 ruedas la put vale
 171,2770 y con 250 vale 197,7071: 3 560 millones de diferencia sobre la misma
-posición. Declare la ventana **por escrito, en la parte 1**, y reporte al menos
-una alternativa al lado. Se califica que esté fijada antes.
+posición. Pero las cuatro ventanas del capítulo contienen el **par defectuoso del
+19–20 de febrero de 2025** (`datos/MANIFIESTO.md`), y sin esas dos ruedas la
+ventana de 250 no encarece la put: la **abarata** 2 624 millones. El signo de la
+comparación lo pone una cotización mala. Declare la ventana **por escrito, en la
+parte 1**, diga qué hace con el par y reporte al menos una alternativa al lado. Se
+califica que esté fijada antes.
 :::
 
 ---
 
 ## Parte 1 · Reproducir el capítulo
 
-Antes del primer cálculo, declare en tres líneas: qué convención de tasa, qué
-ventana para σ y qué tasa de dividendo va a usar, y cuál de las tres es una
-decisión suya y no una estimación. Todo lo que siga se juzga contra esa
-declaración.
+Antes del primer cálculo, declare en cuatro líneas: qué tasa y en qué
+convención, qué ventana para σ, qué hace con el par de febrero de 2025 y qué tasa
+de dividendo va a usar, y cuáles son decisiones suyas y no estimaciones. Todo lo
+que siga se juzga contra esa declaración.
 
 ```{r}
 #| label: parte1-carga
 precios <- read.csv("../datos/bvc_diario.csv")
 r <- diff(log(as.matrix(precios[, -1])))
+fechas <- as.Date(precios[-1, 1])
+eco <- r[, "ECOPETROL.CL"]
+
+# El par defectuoso del 19-20 de febrero de 2025 (datos/MANIFIESTO.md)
+par <- fechas %in% as.Date(c("2025-02-19", "2025-02-20"))
 
 S0    <- precios$ECOPETROL.CL[nrow(precios)]   # cierre del 30/12/2025
-sigma <- sd(r[, "ECOPETROL.CL"]) * sqrt(252)
-mu    <- mean(r[, "ECOPETROL.CL"]) * 252
+sigma <- sd(eco) * sqrt(252)
+mu_log    <- mean(eco) * 252           # media anual de los logaritmos
+mu_precio <- mu_log + sigma^2 / 2      # deriva del precio: la de un árbol real
 rf    <- log(1.07)        # 7,00 % E.A. (D-D) en logarítmicos
 q     <- 0.00             # DECLARADO: el panel no trae calendario de dividendos
 T     <- 0.5
@@ -103,16 +117,19 @@ arbol <- function(S, K, sigma, rf, q, T, n, tipo = "call", amer = FALSE) {
   V[1]
 }
 
-c(S0 = S0, sigma = sigma * 100, mu = mu * 100, rf = rf * 100,
+c(S0 = S0, sigma = sigma * 100, mu_log = mu_log * 100,
+  mu_precio = mu_precio * 100, rf = rf * 100,
   forward = S0 * exp((rf - q) * T),
   call = arbol(S0, K, sigma, rf, q, T, 500, "call"),
   put  = arbol(S0, K, sigma, rf, q, T, 500, "put"))
 ```
 
-**1.1** Compruebe que obtiene las cifras del capítulo: σ = **38,6492 %**, el
-forward a seis meses en **1 843,3151**, la call en **213,1513** y la put en
-**171,2770**. Reporte la prima del forward sobre el contado en pesos por acción y
-en millones sobre la posición del fondo.
+**1.1** Compruebe que obtiene las cifras del capítulo: σ = **38,6492 %**, las dos
+derivas en **9,0576 %** y **16,5264 %**, el forward a seis meses en
+**1 843,3151**, la call en **213,1513** y la put en **171,2770**. Reporte la prima
+del forward sobre el contado en pesos por acción y en millones sobre la posición
+del fondo. Y diga en una línea por qué el precio de Ecopetrol, que pasó de 895 a
+1 782 en el panel, creció al 9,0576 % continuo y no al 16,5264 %.
 
 **1.2** Verifique la paridad put-call: C − P debe dar **41,8743** y coincidir con
 S₀ − K·e^(−rT). Repítala con n = 1, 2, 3, 10, 50 y 500 pasos y reporte las seis
@@ -125,10 +142,33 @@ paga lo mismo que la call en los dos estados. Debe obtener delta = **0,549648**,
 B = **−720,4636** y un precio de **259,0098**. Diga qué significa que B sea
 negativo, en una frase que no use la palabra «apalancamiento».
 
+Repita la réplica con un dividendo continuo de **q = 5 %**. Ahora las Δ acciones
+se vuelven Δe^(qΔt) al reinvertir el dividendo, y la delta lleva el factor
+**e^(−qΔt)**: Δ = e^(−qΔt)(C_u − C_d)/(S₀u − S₀d). Debe obtener
+Δ = **0,536078** y un precio de **234,8266**, el mismo que `arbol()` con un paso y
+q = 0,05. Calcule después la cartera **sin** ese factor —Δ = 0,549648, con el mismo
+B— y diga cuánto paga en el estado de bajada frente a lo que paga la call. ¿Qué
+supuesto rompe esa delta?
+
 **1.4** Declare su ventana para σ y reporte **al menos una alternativa**: estime σ
-sobre 250, 500, 1 000 y las 1 916 ruedas, y dé el precio de la put con cada una.
-Reporte la diferencia entre la mayor y la menor en millones sobre la posición del
-fondo, y diga cuál habría elegido **antes** de ver esta tabla y por qué.
+sobre 250, 500, 1 000 y las 1 916 ruedas, y dé el precio de la put con cada una,
+**con el par de febrero de 2025 y sin él** (`eco[!par]`, ventana por ventana). Las
+cuatro ventanas lo contienen. Compruebe las cifras del capítulo: con el par, la
+ventana de 250 encarece la put **3 560** millones frente a las 1 916; sin él, la
+abarata **2 624** frente al panel sin el par (σ de 33,2533 % contra 37,2235 %), y
+sobre el panel entero el par sube la call y la put **942** millones cada una.
+Reporte la diferencia entre la mayor y la menor de cada tabla en millones sobre la
+posición, diga qué conclusión sobre «la ventana corta» sobrevive sin el par, y cuál
+habría elegido **antes** de ver estas tablas y por qué.
+
+**1.5** La tasa de D-D, 7,00 % E.A., es un promedio y no la tasa del día. El
+30/12/2025 la curva de los TES a seis meses marcaba **10,9150 %** efectivo
+(capítulo 9), que en continua es ln(1,109150) = **10,3594 %**. Revalore con ella el
+forward, la call y la put de 500 pasos, y compruebe las cifras del capítulo: el
+forward sube a **1 876,7345** (+4 501 millones sobre la posición), la call
++**2 058** millones y la put −**2 115**. Diga cuál de las dos tasas declaró en la
+parte 1, reporte la otra al lado, y explique en dos líneas por qué una tasa más
+alta encarece la call y abarata la put.
 
 ---
 
@@ -158,7 +198,10 @@ replicación será mayor o menor que 0,549648. Después calcúlela con un árbol
 período y diga si acertó.
 
 **2.3** Repita la valoración con n = 1, 2, 3, …, 200 pasos y grafique el precio
-contra n. Marque el límite estimado promediando n de 991 a 1 000. Reporte
+contra n. Marque el límite estimado promediando n de 991 a 1 000, y
+reporte a su lado la **amplitud** de esos diez árboles —el mayor menos el menor—,
+que es la aproximación que el curso pide reportar con todo precio de árbol (para
+el contrato del capítulo, 213,0764 con una amplitud de **0,0653**). Reporte
 **cuántas veces** su precio cruza ese límite entre n = 90 y n = 120, y si el
 precio con 200 pasos está más cerca o más lejos del límite que el de 100.
 
@@ -190,17 +233,29 @@ lado:
 a. **Frecuencia histórica.** Sobre ventanas solapadas de la misma longitud que su
    T, cuente qué fracción de las veces Ecopetrol subió más que su umbral. Diga
    cuántas ventanas hay y cuántas lo superaron.
-b. **Bajo la probabilidad real**, suponiendo que el precio es lognormal con la
-   deriva medida en el panel (μ = 9,0576 %) y su σ declarada.
-c. **Bajo la probabilidad neutral al riesgo**, es decir con la deriva sustituida
-   por r − q.
+b. **Bajo la probabilidad real**, suponiendo que el precio es lognormal con su σ
+   declarada: ln S_T tiene media ln S₀ + mT, donde m es la **media de los
+   logaritmos**, 9,0576 %, o, lo que es lo mismo, la deriva del precio,
+   16,5264 %, menos σ²/2. Escriba cuál de las dos metió y en qué fórmula.
+c. **Bajo la probabilidad neutral al riesgo**, es decir con la deriva del precio
+   sustituida por r − q, y la media de los logaritmos, por r − q − σ²/2.
 
-**3.3** Sobre el contrato del capítulo las tres cifras quedan a menos de dos
-puntos porcentuales unas de otras. **Eso es una coincidencia de este ejemplo, no
-un resultado.** Demuéstrelo: repita 3.2 con **Banco de Bogotá**, cuya deriva
-medida es 0,3093 % anual, y con un plazo de dos años. Reporte las tres cifras y
-diga cuál de los tres supuestos —la deriva, el plazo o la volatilidad— abre la
-brecha, con evidencia y no con intuición.
+**3.3** Sobre el contrato del capítulo, con la deriva bien puesta, la frecuencia
+histórica (32,55 %, 583 de 1 791 ventanas) y la neutral al riesgo (31,83 %) quedan
+a menos de un punto, y la real seis puntos arriba (38,44 %). Si alguien toma los
+9,0576 % como deriva del precio y les resta σ²/2, la real cae a 33,34 % y las tres
+**parecen** coincidir. Haga las dos cuentas para su contrato y diga cuál es la
+equivocada y por qué.
+
+Que la frecuencia y la neutral se parezcan **es una coincidencia de este ejemplo,
+no un resultado.** Demuéstrelo: repita 3.2 con **Banco de Bogotá** y un plazo de
+dos años. Su media de logaritmos es 0,3093 % anual y su deriva del precio
+5,8043 %; diga cuál usa. Su serie trae además la **escisión de BAC Holding
+International**, registrada el 31/03/2022 como una caída de 31,74 % en logaritmos
+que no es una pérdida (`datos/MANIFIESTO.md`): repita las tres cifras con esa
+rueda en cero —la media de los logaritmos pasa a 4,4844 %— y diga cuál de las tres
+mueve más. Reporte todo y diga cuál de los supuestos —la deriva, el plazo, la
+volatilidad o el dato— abre la brecha, con evidencia y no con intuición.
 
 **3.4** Una de las tres cifras **no sirve** para decidir si conviene la put, y las
 otras dos sirven para cosas distintas. Diga cuál es cuál, en tres líneas. Si su
@@ -216,13 +271,20 @@ ejercicio anticipado en pesos por acción y en millones sobre la posición.
 
 **4.2** Encuentre por bisección la **frontera de ejercicio**: el precio del
 subyacente por debajo del cual conviene ejercer en el acto en vez de esperar.
-Reportela en pesos y como caída porcentual desde el contado de hoy. Para el
-contrato del capítulo son **1 243,0910**, un 30,24 % abajo.
+Repórtela en pesos y como caída porcentual desde el contado de hoy, y también a
+la mitad del plazo. Para el contrato del capítulo, con 500 pasos, son
+**1 243,0910** —un 30,24 % abajo— y **1 337,9713** a tres meses del vencimiento.
+Una frontera de árbol es una aproximación y se reporta con ella: el árbol solo la
+ubica entre sus nodos, y se corre con el número de pasos (en el contrato del
+capítulo, 1 251,1013 con 100 pasos y 1 240,9878 con 1 000). Repita la suya con
+100, 500 y 1 000 pasos y reporte el rango al lado.
 
 **4.3** Haga lo mismo con la **call** americana y compruebe que la prima es
 exactamente cero. Después repita con q = 5 %, 10 %, 20 % y 30 % y reporte cuándo
 deja de serlo. Explique, en dos líneas, por qué el dividendo es lo único que
-puede hacer que convenga ejercer una call antes de tiempo.
+puede hacer que convenga ejercer una call antes de tiempo. El teorema que da la
+prima cero pide otra condición además de q = 0; diga cuál, y qué pasaría con la
+call americana si no se cumpliera.
 
 **4.4** Con sus resultados de 4.1 y 4.3, escriba la versión correcta de esta
 frase, que es falsa: *«una opción americana siempre vale más que su equivalente
@@ -291,14 +353,27 @@ válida si es verdad y si en la parte 5 se nota que lo revisó.
 
 **7.1** Arme la tabla de su contrato: precio de la call y de la put europeas,
 precio de la put americana, la prima de ejercicio anticipado, el punto de cruce
-frente al forward, y el rango que produce cambiar la ventana de σ. Seis filas, con
-las unidades declaradas.
+frente al forward, el rango que produce cambiar la ventana de σ —con el par y sin
+él— y lo que mueve la tasa del 30/12/2025. Siete filas, con las unidades
+declaradas y, en las cifras de árbol, la aproximación al lado.
 
 **7.2** Escriba una **nota de una página** para el comité de inversiones, sin
 fórmulas y sin código, que responda a «¿cubrimos la posición en Ecopetrol, y con
 qué?». Debe contener la recomendación en la primera frase, el costo en pesos y en
 porcentaje de la posición, sobre qué supuestos declarados se calculó, qué rango
 producen esos supuestos, y qué queda fuera.
+
+Y tiene que decir si el fondo **puede** hacerlo. Apóyese en la ficha del capítulo
+sobre el Decreto 2555 (art. 2.6.12.1.2, subnumeral 3.5, leído el 7/12/2026): el
+régimen de las AFP separa los derivados de **cobertura** —con los requisitos de
+documentación y de efectividad que señale la Superintendencia— de los de
+**inversión**, que pasan por una cámara y no admiten posiciones netas vendedoras.
+Vender el forward o comprar la put sobre acciones que el fondo ya tiene son
+coberturas por su propósito; **vender una call es el caso dudoso**, y el capítulo
+no leyó la definición de la Superintendencia que lo decide. Diga en qué categoría
+cae lo que recomienda, qué requisito le impone y, si la contraparte no es una
+cámara, qué riesgo carga el fondo. No afirme nada del régimen que la ficha no
+diga.
 
 **7.3** La nota tiene que incluir, con sus palabras, una frase que diga que el
 precio **no es un pronóstico** sobre Ecopetrol. Escríbala de modo que la entienda
@@ -311,17 +386,20 @@ concreta de su propio taller que la respalda.
 
 | Criterio | Peso |
 |---|---:|
-| Parte 1: tasa, ventana y dividendo declarados **antes**; las cifras del capítulo reproducidas, la paridad comprobada a seis valores de n y la réplica hecha a mano | 15 % |
-| Parte 2: contrato propio valorado, la delta anticipada antes de calcularla, y el barrido de n contado en vez de supuesto | 15 % |
-| Parte 3: las tres probabilidades calculadas y contrastadas, la brecha abierta con Banco de Bogotá y el plazo largo, y la distinción entre frecuencia y precio | 25 % |
-| Parte 4: prima americana, frontera de ejercicio por bisección, la call con y sin dividendo, y la frase falsa corregida | 15 % |
+| Parte 1: tasa, ventana, par y dividendo declarados **antes**; las cifras del capítulo reproducidas, las dos derivas distinguidas, la paridad comprobada a seis valores de n, la réplica hecha a mano con y sin dividendo, las ventanas con el par y sin él, y la tasa del 30/12/2025 al lado | 15 % |
+| Parte 2: contrato propio valorado, la delta anticipada antes de calcularla, y el barrido de n contado en vez de supuesto, con la amplitud al lado del límite | 15 % |
+| Parte 3: las tres probabilidades calculadas y contrastadas con la deriva nombrada, la brecha abierta con Banco de Bogotá, el plazo largo y la escisión, y la distinción entre frecuencia y precio | 25 % |
+| Parte 4: prima americana, frontera de ejercicio por bisección con su rango por número de pasos, la call con y sin dividendo, y la frase falsa corregida | 15 % |
 | Parte 5: auditoría con los cinco elementos, incluida la comprobación que sí detecta el defecto, corrida | 15 % |
 | Parte 6: bitácora completa y honesta | 5 % |
-| Parte 7: tabla de seis filas, nota legible y la frase sobre el pronóstico con su evidencia | 10 % |
+| Parte 7: tabla de siete filas, nota legible que dice si el régimen admite la cobertura, y la frase sobre el pronóstico con su evidencia | 10 % |
 
-Se descuenta: usar la deriva real dentro de la probabilidad; aplicar la paridad
-put-call a una opción americana; reportar un precio de árbol sin decir con cuántos
-pasos se calculó ni si es estable; elegir la ventana de σ después de haber visto
+Se descuenta: usar cualquiera de las dos derivas del panel dentro de la
+probabilidad de valoración; escribir «la
+deriva» sin decir cuál de las dos; aplicar la paridad put-call a una opción
+americana; reportar un precio o una frontera de árbol sin decir con cuántos pasos
+se calculó ni su aproximación; comparar ventanas de σ sin decir si contienen el
+par de febrero de 2025; elegir la ventana de σ después de haber visto
 el precio —lo cual, si la parte 1 está bien hecha, queda registrado en el propio
 documento—; y presentar una frecuencia histórica como si fuera una probabilidad de
 valoración.
