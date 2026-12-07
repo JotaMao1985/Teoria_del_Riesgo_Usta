@@ -73,7 +73,10 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 - **Macaulay (1938) se leyó en el NBER** (cap. II, pp. 44–48). **Redington (1952) no**: el capítulo ya no lo nombra.
 - **El 10 se pasó del presupuesto de peso** (15 KB, gastó unos 26): la isla de referencias, las fichas citadas y las
   líneas nuevas de tres bloques. Queda en unos **410 de 420 KB**.
-- **El taller 10 no se alineó** (C10-H): va en una sesión aparte, con los dos DV01 y el calendario con la Ley 2578.
+- **El taller 10 se alineó el 2026-12-07** (C10-H): nombra los dos DV01 y pide en una parte nueva, la 1.5, los tres nominales —326 781 por la
+  curva, 325 499 por la TIR y 328 071 mezclados, recalculados con sus propias funciones— y de qué choque es cobertura cada uno (contra la
+  historia apenas se distinguen: 94,48 · 94,55 · 94,40 % de la varianza); la declaración de la parte 1 trae la Ley 2578 y la versión de la
+  librería, y la parte 4 la liquidez de mercado como la otra cara de la sección 6.
 
 ⚠️ **Lo que aplicar el informe de las escisiones a los capítulos 1 a 7 (2026-12-03) dejó dicho.**
 

@@ -47,11 +47,15 @@ parte 5: el código que se audita está en R, y se audita en R tal como está.
 
 **Contar los días como los cuenta la librería.** Los TES cuentan en NL/365 —días
 reales sin el 29 de febrero— sobre las fechas del título sin ajustar, y la rueda
-de contado del SEN liquida en T+0: lo dicen las 6 199 operaciones de diciembre de
-2025. RQuantLib, si no se le dice otra cosa, pone cupón semestral, 30/360, el
-calendario del euro, pagos movidos al día hábil y T+1, y sobre una operación real
-del TES de 2034 eso son **2 266 millones** de más en 200 000 nominales. Declare
-las convenciones **por escrito, en la parte 1**, antes de calcular nada.
+de contado del SEN liquida en T+0: con esas dos cosas cuadran las 6 199
+operaciones de diciembre de 2025, y liquidando un día hábil antes, uno después o
+dos después no cuadra ninguna. RQuantLib, si no se le dice otra cosa, pone cupón
+semestral —lo dicen la ayuda de `FixedRateBond` y su código—, 30/360 en el cupón,
+Actual/Actual en la TIR, el calendario del euro, pagos movidos al día hábil y T+1,
+y sobre una operación real del TES de 2034 eso son **2 266 millones** de más en
+200 000 nominales. Un valor por omisión es de una versión: el capítulo usa
+RQuantLib 0.4.28 sobre QuantLib 1.43, y usted escribe la suya. Declare las
+convenciones **por escrito, en la parte 1**, antes de calcular nada.
 
 **Leer la curva como continua.** La curva del Banco está en efectiva anual.
 `ZeroCurve`, en Python, la lee continua si no se le dice la capitalización, y la
@@ -72,6 +76,19 @@ solo tres.
 Antes del primer cálculo, declare en cuatro líneas cómo cuenta los días, en qué
 capitalización lee la curva y reporta la TIR, en qué fecha liquida y con qué
 calendario. Todo lo que siga se juzga contra esa declaración.
+
+QuantLib no trae el calendario de Colombia. Si declara uno, ármelo con los
+festivos de la Ley 51 de 1983 y, desde 2026, con el 9 de julio que sumó la Ley
+2578 de 2026 y que se corre al lunes como los de la Ley 51: diecinueve festivos
+al año. Un calendario de antes de 2026 no es inocuo: moviendo los pagos al día
+hábil siguiente, el capítulo cuadra el 26,1 % de las operaciones del SEN con ese
+festivo y el 29,7 % sin él. Y escriba con qué versión de la librería corre:
+
+```{r}
+#| label: parte1-versiones
+cat("RQuantLib", format(packageVersion("RQuantLib")), "sobre QuantLib",
+    RQuantLib::getQuantLibVersion(), "\n")
+```
 
 ```{r}
 #| label: parte1-tramo
@@ -116,14 +133,15 @@ tramo <- rbind(medidas(2, 6.00), medidas(5, 7.75), medidas(10, 7.25))
 valor <- tramo[, "precio"] / 100 * NOMINAL
 round(tramo, 4)
 round(c(valor = sum(valor), dmod = sum(valor * tramo[, "dmod"]) / sum(valor),
-        dv01 = sum(valor * tramo[, "dmod"]) / 10000), 4)
+        dv01_tir = sum(valor * tramo[, "dmod"]) / 10000), 4)   # el DV01 por la TIR
 ```
 
 **1.1** Compruebe que obtiene las cifras del capítulo: precios **90,0388 · 82,3327
 · 68,7718**, duraciones de Macaulay **1,9404 · 4,2542 · 6,8636** y modificadas
 **1,7343 · 3,7734 · 6,0736**, convexidades **4,6027 · 18,9761 · 51,4612**, y un
-tramo de **482 287 millones** con duración modificada **3,6681** y un DV01 de
-**176,91 millones** por punto básico. Después arme la tabla de la sección 2 —el
+tramo de **482 287 millones** con duración modificada **3,6681** y un **DV01 por
+la TIR** de **176,91 millones** por punto básico: lo que pierde el tramo, según la
+duración, si sube un punto básico la TIR de cada uno de los tres bonos. Después arme la tabla de la sección 2 —el
 cambio exacto del tramo y sus dos aproximaciones con ±50, ±100, ±200 y ±300 pb en
 la TIR de los tres bonos— y busque, en puntos básicos enteros, el primer choque en
 que el error de la aproximación de primer orden pasa de 1 000 millones, hacia
@@ -135,9 +153,9 @@ pasos de 100, 10, 1, 0,1, 0,01 y 0,001 pb, y reporte el error de cada una contra
 la fórmula. ¿A partir de qué paso deja de mejorar cada medida, y por qué la
 convexidad deja de mejorar antes que la duración? Después mida el DV01 del tramo
 revalorando con +1 pb y con −1 pb, una vez en la TIR de los tres bonos y otra en
-la curva —los tres vértices a la vez—. El capítulo reporta **176,91** contra la
-TIR, que es la fórmula, y **176,21** contra la curva, que es la revaloración con
-+1 pb. Explique por qué +1 y −1 no dan lo mismo, y de dónde sale la diferencia
+la curva —los tres vértices a la vez—. El capítulo nombra cada DV01 por lo que se
+movió: el **DV01 por la TIR**, **176,91**, que es la fórmula, y el **DV01 por la
+curva**, **176,21**, que es la revaloración con +1 pb. Explique por qué +1 y −1 no dan lo mismo, y de dónde sale la diferencia
 entre la TIR y la curva.
 
 **1.3** Mueva un vértice a la vez +1 pb, con τ fijo, y reproduzca la tabla de la
@@ -155,6 +173,17 @@ contra los 275 cambios mensuales de los vértices, en la que la desviación pasa
 **14 031** al 95 % y **18 139** al 99 %, con 13,75 y 2,75 meses en la cola. Explique
 en tres líneas, con la palabra «modelo» en la explicación, por qué esos 8 millones
 no quieren decir que la cobertura con tres bonos elimine el riesgo del tramo.
+
+**1.5** Esos nominales usan el **DV01 por la curva en las dos patas**: lo que pierden
+el tramo y el bono de cobertura con +1 pb en cada vértice, sumado sobre los tres
+vértices de 1.3. Con el **DV01 por la TIR en las dos patas** —la duración
+modificada de cada bono por su valor— el bono a la par de diez años da **325 499**
+millones, y dividir el DV01 por la TIR del tramo entre el DV01 por la curva del
+bono da **328 071**. Reproduzca los tres. Después aplique dos choques, +1 pb en la
+TIR de todos los bonos y +1 pb en los tres vértices de la curva, y diga cuál de
+las tres coberturas deja el tramo cubierto en cada uno. ¿De qué choque es
+cobertura la tercera? Pase las tres por los 275 meses: ¿la historia las distingue?
+Diga qué tiene que declarar quien reporte un DV01 o un nominal de cobertura.
 
 ---
 
@@ -178,7 +207,7 @@ Es el mismo bono que valoró en el taller 9. Allí la pregunta era cuánto vale;
 es cuánto se mueve, y si hay otra forma de tener el mismo riesgo.
 
 **2.1** Calcule su precio, su TIR efectiva, sus duraciones de Macaulay y
-modificada, su convexidad y su DV01 sobre 200 000 millones nominales. Después
+modificada, su convexidad y su DV01 por la TIR sobre 200 000 millones nominales. Después
 separe la diferencia de duración modificada con el bono de diez años del tramo en
 lo que pone el plazo y lo que pone el cupón: calcule las medidas de un bono con su
 plazo y el cupón de 7,25 %.
@@ -219,7 +248,8 @@ y el 30/12/2025 se negociaron todos.
 
 El vencimiento lo trae el nemotécnico: `TFIT16181034` vence el 18/10/2034 —día, mes
 y año en los seis últimos dígitos—, y los pagos caen en sus aniversarios, sin
-ajustar. RQuantLib cuenta el plazo en NL/365 con `yearFraction(desde, hasta, 7)`.
+ajustar: el precio de un TES usa las fechas del título, caigan en domingo o en
+festivo. RQuantLib cuenta el plazo en NL/365 con `yearFraction(desde, hasta, 7)`.
 
 **3.1** El cupón no viene en el archivo: recupérelo. El sucio —el contravalor sobre
 el nominal, por cada 100— menos el limpio son los intereses causados, y sobre los
@@ -251,8 +281,11 @@ cuántas operaciones y qué rango de TIR hay detrás de cada uno.
 
 ## Parte 4 · ¿Cuánto tarda en venderse el tramo?
 
-La sección 6 del capítulo encontró que ninguna regla de liquidez —LCR, NSFR, IRL,
-CFEN— obliga al fondo. Eso no quiere decir que el tramo sea líquido. Sus tres bonos
+La sección 6 del capítulo trata la liquidez de financiación —tener el efectivo a
+tiempo— y encontró que ningún indicador estándar —LCR, NSFR, IRL, CFEN— obliga a un
+fondo de pensiones obligatorias: le quedan su régimen de inversión y su propio
+modelo. Esta parte mide la otra cara, la liquidez de mercado: vender sin mover el
+precio. Que ninguna regla obligue no quiere decir que el tramo sea líquido. Sus tres bonos
 copian los cupones de tres TES reales —`TFIT16280428`, `TFIT16180930` y
 `TFIT16181034`, los de 2028, 2030 y 2034—, y el SEN dice cuánto se negoció de cada
 uno en diciembre. El SEN no es todo el mercado de TES —también se negocian y se
@@ -265,6 +298,8 @@ mediana, el mínimo y en cuántas ruedas no se negoció. Si el fondo no quiere p
 del **20 %** de lo que se negocia cada día —un límite que usted declara, no una
 norma—, ¿cuántas ruedas tarda en vender los 200 000 millones nominales de cada uno,
 vendiendo en el orden de las ruedas de diciembre? ¿Cuál es el cuello de botella?
+El capítulo adelanta la cifra del de 2034 —en todo diciembre habría colocado
+**172 500** de sus 200 000 millones—: compruébela antes de seguir.
 
 **4.2** El costo de la prisa. La medida de Roll (1984) estima el diferencial entre
 compra y venta con los precios negociados: si cada operación cae al azar en la
@@ -277,8 +312,9 @@ cambios y su error estándar aproximado, 1/√n. ¿Se puede afirmar que el difer
 no es cero? ¿Qué hace si en algún TES la covarianza sale positiva, y qué reportaría
 en su lugar?
 
-**4.3** Un VaR mensual supone que el tramo se puede vender en un mes. Con lo que
-encontró en 4.1, ¿es así? Calcule el VaR histórico al 95 % del tramo a uno, dos y
+**4.3** Un VaR mensual supone que el tramo se puede vender en un mes, o sea, un
+horizonte de liquidez —como lo llamó el capítulo 5— de un mes. Con lo que encontró
+en 4.1, ¿es así? Calcule el VaR histórico al 95 % del tramo a uno, dos y
 tres meses con cambios de los vértices que no se solapen, en **todas** las fases
 posibles —a dos meses, empezando en el primer mes o en el segundo—, y reporte
 cuántas observaciones hay detrás de cada cifra. Compárelo con escalar los 14 031
@@ -354,7 +390,9 @@ Entregue los cuatro elementos:
    inconsistente, resultado sin incertidumbre, interpretación indebida). Justifique
    por qué es ese y no el vecino más plausible.
 3. **Cuánto cuesta**: corra el código tal como está y corregido, y ponga lado a lado
-   el DV01 y el nominal de la cobertura de las dos versiones. Después pase las dos
+   el DV01 y el nominal de la cobertura de las dos versiones, diciendo contra qué se
+   movió cada DV01, y compare el nominal corregido con la cifra del capítulo que usa
+   ese mismo experimento en las dos patas, no con la de otro. Después pase las dos
    coberturas por los 275 cambios mensuales de la sección 3 y reporte cuánta
    varianza quita cada una. Diga cuál de las dos cifras que el comité usaría —el
    riesgo del tramo y el tamaño de la cobertura— depende del defecto, y cuánto.
@@ -384,10 +422,10 @@ válida si es verdad y si en la parte 5 se nota que lo revisó.
 ## Parte 7 · La medida, la cobertura y el acta
 
 **7.1** Arme la tabla de su bono: precio, TIR efectiva, duraciones de Macaulay y
-modificada, convexidad, DV01 sobre 200 000 millones nominales, la pérdida con
-+100 pb —exacta y con las dos aproximaciones— y el nominal del bono a la par de
-diez años que lo cubre, con su sensibilidad a la curva como en la sección 3. Diez
-filas, con las unidades declaradas.
+modificada, convexidad, DV01 por la TIR y DV01 por la curva sobre 200 000 millones
+nominales, la pérdida con +100 pb —exacta y con las dos aproximaciones— y el
+nominal del bono a la par de diez años que lo cubre, con el DV01 por la curva en
+las dos patas, como en la sección 3. Once filas, con las unidades declaradas.
 
 **7.2** Escriba una **nota de una página** para el comité de inversiones, sin
 fórmulas y sin código, que responda a «¿cuánto puede perder el tramo de TES si las
@@ -407,15 +445,17 @@ debajo, para el acta, la evidencia concreta de su propia parte 3 que la respalda
 
 | Criterio | Peso |
 |---|---:|
-| Parte 1: convenciones declaradas **antes**; las cifras del capítulo reproducidas, los dos umbrales con su asimetría explicada, las diferencias finitas con el paso justificado y la cobertura leída como un resultado del modelo | 20 % |
+| Parte 1: convenciones declaradas **antes**, con el calendario y la versión; las cifras del capítulo reproducidas, los dos umbrales con su asimetría explicada, las diferencias finitas con el paso justificado, la cobertura leída como un resultado del modelo y los dos DV01 sin mezclar | 20 % |
 | Parte 2: bono propio medido, la convexidad anticipada antes de calcularla, la barra contra la bala en choques paralelos y en la historia, y el precio de la convexidad en puntos básicos | 15 % |
 | Parte 3: los cupones recuperados, los dieciséis TES contra la curva con sus operaciones y su rango, los seis τ y el pasivo del taller 9 revisado | 15 % |
 | Parte 4: las ruedas para vender con el límite declarado, el diferencial con su error o con su ausencia, el VaR a cada horizonte con sus fases y un límite propuesto | 15 % |
 | Parte 5: auditoría con los cinco elementos, incluidas las dos coberturas contra la historia | 15 % |
 | Parte 6: bitácora completa y honesta | 5 % |
-| Parte 7: tabla de diez filas, nota legible y la frase sobre la cobertura con su evidencia | 15 % |
+| Parte 7: tabla de once filas, nota legible y la frase sobre la cobertura con su evidencia | 15 % |
 
-Se descuenta: reportar un DV01 o una duración sin la convención en que se midió;
+Se descuenta: reportar un DV01 sin decir contra qué se movió —la TIR o la curva— o
+una duración sin la convención en que se midió; calcular una cobertura con el DV01
+de un experimento en una pata y el de otro en la otra;
 usar la duración de Macaulay como sensibilidad; presentar la cobertura con tres
 bonos como si eliminara el riesgo; escalar un VaR por la raíz del horizonte sin
 compararlo con las fases; reportar un estimador sin su error, o cuando no está
