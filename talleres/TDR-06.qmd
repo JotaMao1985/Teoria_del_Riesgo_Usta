@@ -94,6 +94,33 @@ kupiec <- function(N, T, p) {
 round(kupiec(sum(exc), T, 1 - ALFA), 4)
 ```
 
+**El panel trae dos ruedas más que no son de mercado, y el veredicto sobre el
+histórico depende de ellas.** El 31 de marzo de 2022 el Banco de Bogotá cae un 31,74 %
+en logaritmos y el 21 de julio de 2025 Grupo Sura cae un 21,5 %: son las escisiones de
+BAC Holding International y de Grupo Sura con Grupo Argos, que el cierre ajustado
+registra como pérdida (`datos/MANIFIESTO.md`). Las dos son excepciones del VaR
+histórico, y la de Grupo Sura cae además en la ventana regulatoria de las últimas 250
+ruedas (parte 7). El LR~uc~ de 4,5175 que debe obtener queda a poca distancia del
+crítico de 3,84 al 5 %: una sola rueda puede cruzarlo. Entregue 1.1, 1.2 y 7.1 **tres
+veces** —con el panel tal cual, con el rendimiento del Banco de Bogotá en cero y con el
+de Grupo Sura en cero— y diga qué sobrevive en cada una: el veredicto de Kupiec sobre el
+histórico, el «mismo conteo» y los «23 en común y 3 propias de cada uno» de 1.2, y la
+zona del semáforo. Es una cota: supone que lo distribuido valía toda la caída. El
+`stopifnot()` de 1.2 se escribe y se corre con el panel tal cual; las variantes se
+calculan aparte, y no tienen por qué cumplirlo.
+
+```r
+fechas <- precios$fecha[-1]
+r  <- diff(log(as.matrix(precios[, acciones])))
+rB <- r; rB[fechas == "2022-03-31", "BOGOTA.CL"]    <- 0   # escisión del Banco de Bogotá
+rS <- r; rS[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0   # escisión de Grupo Sura
+L_B <- -as.vector(rB %*% w) * 100   # y L_S; después rehaga el bloque de arriba desde L
+```
+
+Para comprobar que neutralizó bien: la σ diaria del portafolio sale **1,5757 %** con la
+del Banco de Bogotá en cero y **1,5720 %** con la de Grupo Sura (1,5764 % con el panel
+tal cual).
+
 **1.1** Reproduzca la tabla de Kupiec de los cuatro modelos del capítulo
 —histórico, normal, t de 4,23 gl y EWMA con λ = 0,94—. Debe obtener
 **26, 26, 21 y 32** excepciones y un LR~uc~ de **4,5175** para los dos primeros.
@@ -300,6 +327,14 @@ riesgo propone cambiar al modelo paramétrico t, que caería en verde y liberar�
 **párrafo de la objeción** que usted llevaría al comité, con las cifras que la
 sostienen. Debe caber en seis líneas y no puede usar la palabra
 «agrupamiento» — tiene que explicarla.
+
+**La ventana regulatoria contiene la escisión de Grupo Sura del 21 de julio de 2025.**
+Si su emisor es Grupo Sura —y para lo que 7.4 afirma del modelo t, sea cual sea su
+emisor—, entregue 7.1, 7.3 y 7.4 también con ese rendimiento en cero (`rS` del aviso de
+la parte 1) y diga si «el emisor más caro» de 7.3 y los 18 617 millones que 7.4 atribuye
+a pasar al t siguen siendo ciertos, o cambian de orden o de signo. Es una cota: supone
+que lo distribuido valía toda la caída. La del Banco de Bogotá, de 2022, queda fuera de
+las últimas 250 ruedas y no mueve ninguna cifra de esta parte.
 
 **7.5** El comité de riesgos del fondo le pidió una nota de **una página**, sin
 fórmulas y sin código, sobre **qué hace el fondo con un modelo que no pasa su

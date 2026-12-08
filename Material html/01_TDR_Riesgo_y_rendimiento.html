@@ -3727,7 +3727,7 @@ for (nombre in names(declarado)) {
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 46, l: 52 },
                     xaxis: { title: 'Fecha' },
                     yaxis: { title: 'Índice, base 100 en 2018-01-02' },
@@ -4242,7 +4242,7 @@ acumulado <- exp(sum(r)) - 1`,
                                 },
                             ],
                             layout: {
-                                separators: ',.',
+                                separators: ', ',
                                 margin: { t: 30, r: 16, b: 46, l: 56 },
                                 xaxis: { title: 'Acumulado compuesto de la ventana (%)' },
                                 yaxis: { title: 'Suma de los aritméticos (%)' },
@@ -4326,7 +4326,7 @@ acumulado <- exp(sum(r)) - 1`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 46, l: 50 },
                     xaxis: { title: 'Rendimiento diario del portafolio (%)', range: [-8, 8], zeroline: false },
                     yaxis: { title: 'Ruedas' },
@@ -4352,7 +4352,7 @@ acumulado <- exp(sum(r)) - 1`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 46, l: 52 },
                     xaxis: { title: 'Cuantil teórico de la normal estándar', range: [-4, 4] },
                     yaxis: { title: 'Cuantil observado (desviaciones)' },
@@ -4544,7 +4544,7 @@ curtosis <- mean(z^4) - 3`,
                                     hovertemplate: '%{x} · curtosis %{y:.2f}<extra></extra>',
                                 }],
                                 layout: {
-                                    separators: ',.',
+                                    separators: ', ',
                                     margin: { t: 30, r: 16, b: 46, l: 52 },
                                     xaxis: { title: 'Fecha de cálculo' },
                                     yaxis: { title: 'Curtosis de exceso', range: [-3, alto] },

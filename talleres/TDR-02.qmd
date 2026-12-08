@@ -113,6 +113,25 @@ de la caída, qué observación salió de la ventana y cuánto se movió el merc
 día. Si no encuentra ninguno, demuéstrelo: liste las cinco mayores caídas y
 explique qué las produjo.
 
+**Si su emisor es Banco de Bogotá, su efecto fantasma puede ser un segundo defecto.**
+El 31 de marzo de 2022 la serie cae un 31,74 % en logaritmos, y esa caída no es una
+pérdida: es la escisión del 75 % de BAC Holding International, ejecutada el 25 de
+marzo, que el cierre ajustado no recoge (`datos/MANIFIESTO.md`). Una rueda así sale de
+la ventana de 250 doscientas cincuenta ruedas después. Diga si la caída que reportó es
+la salida de esa rueda y, lo sea o no, repita 2.2, 2.3, 3.1 y 3.2 con el
+**rendimiento de esa rueda en cero**. Es una cota: supone que lo distribuido valía toda
+la caída. Entregue las dos versiones y diga qué conclusión de 3.1 y 3.2 sobrevive: qué
+parte del agrupamiento y de las colas pesadas explicó el modelo.
+
+```r
+x[fechas == "2022-03-31"] <- 0     # x: los rendimientos de su serie, en %, alineados con `fechas`
+```
+
+(En Python, `x.loc["2022-03-31"] = 0.0` si la serie está indexada por fecha.) Si su
+emisor es Grupo Sura, la escisión recíproca con Grupo Argos del 21 de julio de 2025
+(−21,5 %) cae dentro de la ventana de 250 ruedas que termina hoy, así que la σ de 250
+ruedas de 2.1 la lleva dentro: entréguela también con esa rueda en cero.
+
 **2.3** Compare la persistencia de su activo con la del portafolio del capítulo
 (0,9248). ¿Los choques de volatilidad de su emisor duran más o menos que los de
 la cartera que lo contiene, y por qué era esperable esa dirección?

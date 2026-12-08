@@ -59,7 +59,10 @@ el resultado.
 ochenta ventanas defendibles —las del laboratorio de la sección 6— y el peso del
 Banco de Bogotá va del 21,61 % al 76,59 % entre ellas. El techo lo pone una ventana
 que contiene la cotización defectuosa del 19 y 20 de febrero de 2025: sin esas dos
-ruedas, la misma ventana le da el 58,89 %. Fije la ventana, la periodicidad de reestimación y el umbral
+ruedas, la misma ventana le da el 58,89 %. Esa ventana contiene además la escisión de
+Grupo Sura del 21 de julio de 2025 (−21,5 %, que el cierre ajustado registra como
+pérdida: `datos/MANIFIESTO.md`), y también cuenta en las dos cifras (ver 7.4). Fije la
+ventana, la periodicidad de reestimación y el umbral
 de rebalanceo **por escrito, en la parte 1**, antes de correr nada. Se califica
 que estén fijados antes.
 :::
@@ -228,6 +231,26 @@ y **0,1809**, y el tope la sigue subiendo. Reporte las dos columnas con su venta
 explique en dos líneas cómo puede ser que una restricción mejore una medida y
 empeore la otra.
 
+**Su ventana también contiene escisiones, y «¿ata el tope?» puede depender de
+ellas.** La de Grupo Sura del 21 de julio de 2025 (−21,5 %) cae 109 ruedas antes del
+final: está en las cuatro ventanas de la lista. La del Banco de Bogotá del 31 de marzo
+de 2022 (−31,74 %) cae 896 ruedas antes y solo está en la de 1 000, pero el panel
+completo contra el que 2.1 compara la lleva siempre. Ninguna es una pérdida: son
+escisiones que el cierre ajustado no recoge (`datos/MANIFIESTO.md`). Entregue 2.1, 2.2
+y 2.3 con el panel tal cual y con las dos ruedas en cero (y, si quiere separar cuál de
+las dos pesa, cada una por separado). Es una cota: supone que lo distribuido valía toda
+la caída. Cerca del borde, el peso del Banco de Bogotá queda a pocos puntos de su tope
+y una sola rueda puede cruzarlo, y el costo del tope medido con el retorno real puede
+cambiar de signo. Diga si su respuesta sobrevive, con su ventana tal cual y sin el par.
+
+```r
+fechas <- precios$fecha[-1]
+r0 <- r
+r0[fechas == "2022-03-31", "BOGOTA.CL"]    <- 0    # escisión del Banco de Bogotá
+r0[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0    # escisión de Grupo Sura
+# mu, S y ret_real() se rehacen sobre r0, no sobre r; la ventana se corta después
+```
+
 **2.4** Trace su frontera y la del panel completo en el mismo par de ejes.
 Responda: si el comité hubiera aprobado su ventana en vez de las 1 916 ruedas,
 ¿qué le habría recomendado usted al fondo, y en cuántos puntos porcentuales
@@ -292,6 +315,19 @@ con los dos retornos de verdad la recta ofrece **12,60 %** contra **11,83 %**, o
 cuatro veces menos de lo que la convención sugiere. Diga cuál de las dos cifras le
 llevaría al comité y por qué la otra no.
 
+**Las cifras más incómodas de 3.2 y 3.3 las puede decidir una escisión.** El panel tal
+cual lleva dentro el 31 de marzo de 2022 del Banco de Bogotá (−31,74 %, escisión de BAC
+Holding International) y el 21 de julio de 2025 de Grupo Sura (−21,5 %, recíproca con
+Grupo Argos): el cierre ajustado las registra como pérdida y el retorno de cada cartera
+las arrastra (`datos/MANIFIESTO.md`). Entregue las tres cifras —la razón de la mínima
+varianza con la convención, la de Grupo Sura y los puntos que la CML gana sobre la
+declarada medidos de verdad— con el panel tal cual y con las dos ruedas en cero, y diga
+cuál de las tres lecturas —convención, real, real sin escisiones— llevaría al comité y
+por qué. Es una cota: supone que lo distribuido valía toda la caída. Rehaga también la
+mínima varianza y la tangente sobre `r0`, la de 2.3, y no las tome del capítulo. Para
+comprobar que neutralizó bien: con las dos ruedas en cero, el `w′μ` de la declarada pasa
+de 7,69 % a **9,23 %** y su volatilidad de 25,02 % a 24,94 %.
+
 **3.4** Repita 3.1 con **su** tope de la parte 2. Reporte el Sharpe alcanzable y
 compárelo con el 0,1673 sin tope y con el **0,0714** del tope del 30 %, los tres con
 la convención. Medida de verdad la caída es mucho menor: con tope del 30 % el máximo
@@ -327,11 +363,19 @@ rebalanceo entre 0 y 20 ruedas va del 54,1 % al 58,8 %; el mayor de los rebalanc
 mueve por sí solo el **31,8 %** de la cartera. Su cifra depende del calendario que
 declaró en la parte 1, así que repórtela con ese calendario a la vista.
 
+Y mire cuál es ese mayor: el del **4 de abril de 2022**, que no lo hace ni la longitud
+de la ventana ni el par. Es el primer rebalanceo cuya ventana de 250 ruedas contiene la
+escisión del Banco de Bogotá del 31 de marzo de 2022 (−31,74 % en logaritmos, que el
+cierre ajustado registra como pérdida: `datos/MANIFIESTO.md`).
+
 Y mire el segundo más grande: el **26,2 %** del 4 de marzo de 2025 es el primer
 rebalanceo cuya ventana contiene el par del 19 y 20 de febrero: Ecopetrol cae ahí del
 23,71 % al 2,89 %, y desde mayo queda en cero en los ocho rebalanceos que faltan. Sin esas dos ruedas el turnover anual baja a
 **53,6 %** y Ecopetrol no queda en cero ninguna vez. Diga qué parte de la rotación es
-de la ventana y qué parte de una cotización defectuosa.
+de la ventana, qué parte de una cotización defectuosa y qué parte de una escisión: para
+separar la tercera, repita 4.1 y 4.2 con el rendimiento del Banco de Bogotá del 31 de
+marzo de 2022 en cero (`r0[fechas == "2022-03-31", "BOGOTA.CL"] <- 0`, con `fechas` y
+`r0` como en 2.3). Es una cota: supone que lo distribuido valía toda la caída.
 
 **4.3** A un costo de transacción de **20 puntos básicos** sobre lo que se mueve,
 convierta ese turnover en millones al año sobre los 800 000 del fondo. Compárelo con
@@ -436,6 +480,13 @@ rinde 12,98 %, el denominador vale **+1,0984** y la fórmula devuelve **36,73 ·
 · 28,64 · 75,85**, con cortos pero sin monstruo. Diga qué parte del defecto es de la
 convención y qué parte de la fórmula, que sigue sin respetar `w >= 0`.
 
+Y una tercera pregunta: el signo de ese denominador depende también de lo que la mínima
+varianza rinde en este panel, y ese retorno lleva dentro las dos escisiones —la del
+Banco de Bogotá del 31 de marzo de 2022 y la de Grupo Sura del 21 de julio de 2025—.
+Rehaga la fórmula cerrada con las dos ruedas en cero y diga qué parte del «monstruo» de
+la primera fila es de la convención, qué parte de la fórmula y qué parte de las
+escisiones.
+
 **7.2** Escoja **un punto** de la frontera para recomendárselo al fondo y
 justifíquelo con tres cosas: el criterio (mínima varianza, retorno objetivo,
 máximo Sharpe con tope, u otro), las restricciones del curso que lo hacen admisible
@@ -460,7 +511,10 @@ escribirla. Al mismo riesgo de la declarada la frontera pone **24,10 · 20,44 ·
 Banco de Bogotá casi no se mueve. La que baja al Banco de Bogotá es la tangente con
 tope, que depende de μ, el supuesto más débil del capítulo; recomendar «sacar peso
 del Banco de Bogotá» sin decir de cuál de las dos sale es recomendar contra la
-frontera.
+frontera. Y ese «casi no se mueve» es del panel tal cual: rehaga la frontera al mismo
+riesgo con el rendimiento del Banco de Bogotá del 31 de marzo de 2022 en cero, y luego
+con el de Grupo Sura del 21 de julio de 2025, y diga si la dirección que va a recomendar
+sobrevive.
 
 Si la nota necesita la palabra «semidefinida» para entenderse, todavía no está
 terminada.
@@ -477,9 +531,12 @@ conviene que aparezca en ella.
 Pero no la explica entera: esa ventana contiene el par defectuoso del 19 y 20 de
 febrero de 2025, y las 125 más recientes no. Sin esas dos ruedas la misma ventana le
 da al Banco de Bogotá el **58,89 %**, que es además el máximo de las ochenta celdas
-del laboratorio sin el par. La objeción tiene que separar las dos cosas: cuánto es de
-cortar una ventana corta y cuánto de una cotización que el curso declara
-defectuosa.
+del laboratorio sin el par, **con el panel tal cual**: esa misma ventana contiene la
+escisión de Grupo Sura del 21 de julio de 2025 (−21,5 %, ver `datos/MANIFIESTO.md`), y
+con esa rueda en cero ya no es el máximo de las ochenta. La objeción tiene que separar
+tres cosas: cuánto es de cortar una ventana corta, cuánto de una cotización que el
+curso declara defectuosa y cuánto de una escisión que el cierre ajustado registra como
+pérdida. Es una cota: supone que lo distribuido valía toda la caída.
 
 Escriba el **párrafo de la objeción**, con las cifras que la sostienen. Debe caber
 en seis líneas y no puede usar la palabra «sobreajuste» — tiene que explicarla.
@@ -504,7 +561,8 @@ el signo del denominador; presentar un punto de la frontera sin la banda que
 producen otras ventanas; recomendar un rebalanceo sin su costo; convertir una brecha
 de retorno a pesos multiplicando puntos logarítmicos por el fondo, o llevar una
 cifra de `w′μ` a un acta sin su columna exacta; atribuirle a la longitud de una
-ventana lo que hace el par defectuoso de febrero de 2025 que esa ventana contiene;
+ventana lo que hace el par defectuoso de febrero de 2025 o una escisión que esa
+ventana contiene;
 llamar «ejecutable» a una cartera que solo cumple los criterios del curso; reportar
 una correlación submuestreada sin declarar la fase; y elegir la ventana después de haber visto los
 pesos —lo cual, si la parte 1 está bien hecha, queda registrado en el propio

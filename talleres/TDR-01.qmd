@@ -134,6 +134,29 @@ la cifra correcta que reportar.
 portafolio del capítulo. ¿Su activo tiene colas más o menos pesadas que la
 cartera que lo contiene, y por qué era esperable esa dirección?
 
+**Si su emisor es Banco de Bogotá o Grupo Sura, hay un segundo defecto.** El 31 de
+marzo de 2022 el Banco de Bogotá cae un 31,74 % en logaritmos, y el 21 de julio de
+2025 Grupo Sura cae un 21,5 %: ninguna de las dos es una pérdida. Son escisiones —la
+del 75 % de BAC Holding International, ejecutada el 25 de marzo, y la recíproca de
+Grupo Sura con Grupo Argos— que el cierre ajustado no recoge (`datos/MANIFIESTO.md`).
+Entregue la tabla de 2.1 y los momentos de 2.3 **dos veces**: con el panel tal cual y
+con el **rendimiento de esa rueda en cero**, y diga si su respuesta a 2.3 —colas más o
+menos pesadas que la cartera, y por qué— sobrevive. Es una cota: supone que lo
+distribuido valía toda la caída. El panel no se limpia: se declara y se mide.
+
+```r
+fechas <- precios$fecha[-1]                        # la fecha de cada fila de r
+r0 <- r
+r0[fechas == "2022-03-31", "BOGOTA.CL"]    <- 0    # escisión del Banco de Bogotá
+r0[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0    # escisión de Grupo Sura
+rp0 <- as.vector(r0 %*% w)                         # el portafolio con las dos en cero
+```
+
+Si trabaja con un solo vector `x` de rendimientos de su serie, basta con
+`x[fechas == "2022-03-31"] <- 0` (en Python, `r.loc["2022-03-31", "BOGOTA.CL"] = 0.0`).
+Para comprobar que neutralizó bien: con las dos ruedas en cero la curtosis del
+portafolio sale **26,09** en vez de 25,77, y con la de Grupo Sura sola, 26,04.
+
 ---
 
 ## Parte 3 · La normal, puesta a prueba
@@ -205,6 +228,13 @@ son las tres mayores brechas entre el rendimiento del portafolio y el del ETF
 sobre (a) la volatilidad diaria, (b) la curtosis de exceso y (c) el cuantil al
 1 %. Explique por qué los tres efectos son de magnitud tan distinta —y por qué
 uno de los tres puede moverse en la dirección que no esperaba—.
+
+La escisión de Grupo Sura del 21 de julio de 2025 es una de las veinte peores ruedas
+del portafolio del capítulo, y la cartera declarada la lleva al 25 %. Repita (c) con
+el rendimiento de esa rueda en cero —`r1 <- r; r1[fechas == "2025-07-21",
+"GRUPOSURA.CL"] <- 0`, con `fechas` como en la parte 2— y diga si «los tres efectos
+son de magnitud tan distinta» sigue siendo cierto cuando esa rueda no cuenta. Es una
+cota: supone que lo distribuido valía toda la caída.
 
 **5.3** Decida si corrige o no, y **escriba el párrafo del papel de trabajo** que
 acompañaría a esa decisión. Debe ser un párrafo que usted pueda defender ante un

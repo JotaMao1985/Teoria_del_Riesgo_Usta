@@ -155,6 +155,37 @@ haría si el resultado no le gustara.
 El capítulo muestra que el 19 y el 20 de febrero de 2025 no son ruedas de
 mercado sino una cotización defectuosa y su corrección.
 
+**Hay dos defectos más en este panel, y no son de cotización sino de ajuste.** El 31 de
+marzo de 2022 el Banco de Bogotá cae un 31,74 % en logaritmos (el 25 de marzo repartió
+a sus accionistas el 75 % de BAC Holding International) y el 21 de julio de 2025 Grupo
+Sura cae un 21,5 % (escisión recíproca con Grupo Argos): son distribuciones a los
+accionistas que el cierre ajustado registra como pérdida (`datos/MANIFIESTO.md`).
+Contra el ETF el contraste del portafolio no las ve cuando cae **un solo emisor**: con
+los pesos del capítulo ninguna entra en las cinco mayores brechas (la del Banco de
+Bogotá es la 11.ª y la de Grupo Sura la 14.ª), pero con un peso grande en el Banco de
+Bogotá —del orden de un tercio del fondo o más— la de 2022 puede entrar, y entonces el
+par deja de ser la única anomalía del top-5. Búsquelas emisor por emisor desde esas
+fechas y diga, con **sus** pesos, si alguna entra.
+
+Después repita 4.2 y 6.1 **también** con el rendimiento de esa rueda en cero. La de
+Grupo Sura es una de las veinte peores ruedas del portafolio del capítulo, y qué
+ruedas forman la cola decide si los tres efectos de 4.2 son «de magnitud tan
+distinta»: diga si lo siguen siendo cuando esa rueda no cuenta. Repita igual 3.1 —la
+ventana de 250 la contiene— y, si en 2.2 o 2.3 su diferencia con el material fue un casi
+empate, también esas dos. Es una cota: supone que lo distribuido valía toda la caída.
+Entregue las dos versiones y diga qué conclusiones sobreviven.
+
+```r
+fechas <- precios$fecha[-1]
+r0 <- r
+r0[fechas == "2022-03-31", "BOGOTA.CL"]    <- 0    # escisión del Banco de Bogotá
+r0[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0    # escisión de Grupo Sura
+rp0 <- as.vector(r0 %*% w)    # con w_propio, su portafolio; el ETF no se toca
+```
+
+Para comprobar que neutralizó bien: con las dos ruedas en cero la σ diaria del
+portafolio del capítulo es **1,5713 %** en lugar de 1,5764 %.
+
 **4.1** Reproduzca el diagnóstico: compare el rendimiento del portafolio con el
 del ETF `ICOLCAP.CL` y liste las cinco mayores brechas.
 

@@ -4384,7 +4384,7 @@ for (n in c(6, 21, 63, 126)) {
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 50, l: 70 },
                     xaxis: { title: 'pasos del árbol (n)' },
                     yaxis: { title: 'precio de la call (COP)', tickformat: '.2f' },
@@ -4553,7 +4553,7 @@ p = (exp(rf * dt) - d) / (u - d)`}
                     },
                 ],
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 40, r: 16, b: 50, l: 70 },
                     xaxis: { title: 'año del que sale la volatilidad', type: 'category' },
                     yaxis: { title: 'precio de la misma call (COP)', range: [0, 340] },
@@ -4646,7 +4646,7 @@ p = (exp(rf * dt) - d) / (u - d)`}
                                     {dec(FOR.peor, 4)} %, que son {dec(Math.abs(FOR.sigmas), 2)}{' '}
                                     desviaciones estándar: bajo una normal eso ocurre una vez cada
                                     6,22 × 10¹⁹ ruedas, un número mayor que la edad del universo en
-                                    días por muchos órdenes de magnitud.
+                                    días <Cita k="planck2020" loc="tabla 2" /> por muchos órdenes de magnitud.
                                 </p>
                                 <p style={{ margin: 0 }}>
                                     Es lo que midió el capítulo 4 con el VaR paramétrico contra el histórico. Aquí la
@@ -4792,7 +4792,7 @@ p = (exp(rf * dt) - d) / (u - d)`}
                     },
                 ],
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 50, l: 70 },
                     xaxis: { title: 'moneyness K/S₀' },
                     yaxis: { title: 'volatilidad implícita (% anual)', range: [18, 46] },
@@ -4863,7 +4863,7 @@ p = (exp(rf * dt) - d) / (u - d)`}
 
                     <h3>Dos hallazgos que hay que separar, porque tienen causas distintas</h3>
                     <p>
-                        <strong>El primero es la inclinación</strong>, y es el clásico: las opciones de
+                        <strong>El primero es la inclinación</strong>: las opciones de
                         ejercicio bajo —las que protegen contra caídas— implican más volatilidad que las
                         de ejercicio alto. La causa está medida en la sección 2: la distribución de
                         Ecopetrol tiene asimetría {dec(FOR.asim, 4)} en las ruedas y −0,6009 a seis meses,
@@ -4926,7 +4926,7 @@ p = (exp(rf * dt) - d) / (u - d)`}
                                     },
                                 ],
                                 layout: {
-                                    separators: ',.', margin: { t: 24, r: 16, b: 46, l: 66 },
+                                    separators: ', ', margin: { t: 24, r: 16, b: 46, l: 66 },
                                     xaxis: { title: 'moneyness K/S₀' },
                                     yaxis: { title: 'volatilidad implícita (%)', range: [15, 55] },
                                     legend: { orientation: 'h', y: -0.26 },
@@ -5048,7 +5048,7 @@ p = (exp(rf * dt) - d) / (u - d)`}
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 52, l: 70 },
                     xaxis: { title: 'sorteos (escala logarítmica)', type: 'log' },
                     yaxis: { title: 'precio de la call (COP)', range: [204, 224] },
@@ -5059,7 +5059,7 @@ p = (exp(rf * dt) - d) / (u - d)`}
                 <>
                     <Motivacion icon="fa-dice"
                         gancho="Si la fórmula ya da 213,0648, simular un millón de trayectorias para obtener 213,1410 parece trabajo perdido. Y lo es —para esta opción—. El punto de hacerlo aquí es que, como el Montecarlo normal del capítulo 4, se puede comprobar si el método funciona, porque existe la respuesta exacta contra la que compararlo.">
-                        Montecarlo es el método habitual cuando el pago depende del camino y no solo del
+                        Montecarlo funciona igual cuando el pago depende del camino y no solo del
                         destino, o cuando hay cinco activos en vez de uno. Aprenderlo donde hay fórmula
                         cerrada es la única manera de saber qué error se está cometiendo cuando no la
                         haya, y de aprender la disciplina que lo acompaña: <strong>una cifra simulada
@@ -5177,7 +5177,7 @@ C <- mean(pago); EE <- sd(pago)/sqrt(1e6)
                             {
                                 texto: 'Nada, porque aquí B es A con ruido añadido y sirve de banco de pruebas.',
                                 correcta: true,
-                                justificacion: 'B sortea exactamente la misma lognormal que A integra en forma cerrada, así que no puede saber nada que A no sepa: la diferencia de 0,0762 es ruido de simulación, no información. Lo que justifica escribirlo es que aquí existe la respuesta contra la que calibrar el método, y eso permite aprender su error estándar, sus antitéticas y su costo en un caso donde se puede verificar. En cuanto el pago dependa del camino —una barrera, una asiática— A deja de existir para la mayoría de esos pagos y B se queda sin red de seguridad. Es el mismo argumento con el que el capítulo 4 justificó su Montecarlo bajo normalidad.',
+                                justificacion: 'B sortea exactamente la misma lognormal que A integra en forma cerrada, así que no puede saber nada que A no sepa: la diferencia de 0,0762 es ruido de simulación, no información. Lo que justifica escribirlo es que aquí existe la respuesta contra la que calibrar el método, y eso permite aprender su error estándar, sus antitéticas y su costo en un caso donde se puede verificar. En cuanto el pago dependa del camino —una barrera, una asiática—, si nadie ha escrito una fórmula cerrada para él, A no existe y B se queda sin red de seguridad. Es el mismo argumento con el que el capítulo 4 justificó su Montecarlo bajo normalidad.',
                             },
                             { texto: 'Que B es más rápido cuando hay que valorar muchas opciones a la vez.', correcta: false },
                             { texto: 'Que B no supone una volatilidad constante y por eso capta la sonrisa.', correcta: false },
@@ -5264,7 +5264,7 @@ C <- mean(pago); EE <- sd(pago)/sqrt(1e6)
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 66, b: 50, l: 66 },
                     xaxis: { title: 'precio de Ecopetrol (COP)' },
                     yaxis: { title: 'delta', range: [0, 1] },
@@ -5406,7 +5406,7 @@ C <- mean(pago); EE <- sd(pago)/sqrt(1e6)
                                     },
                                 ],
                                 layout: {
-                                    separators: ',.', margin: { t: 24, r: 16, b: 46, l: 66 },
+                                    separators: ', ', margin: { t: 24, r: 16, b: 46, l: 66 },
                                     xaxis: { title: 'plazo (meses)' },
                                     yaxis: { title: 'vega (COP por punto porcentual)', range: [0, 16] },
                                     legend: { orientation: 'h', y: -0.28 },
@@ -5459,7 +5459,7 @@ C <- mean(pago); EE <- sd(pago)/sqrt(1e6)
                     },
                 ],
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 78, l: 70 },
                     xaxis: { title: 'ventana de 126 ruedas, por su fecha de inicio', type: 'category', tickangle: -45 },
                     yaxis: { title: 'P&L de la cobertura (COP por acción)' },
@@ -5600,7 +5600,7 @@ desembolso = compra * S[i]`}
                             { fecha: '2018-01-05', S: '1971,15', delta: '0,723644', compra: '0,080550', desembolso: '158,78' },
                         ]}
                         ocultas={['compra', 'desembolso']}
-                        pista="El primer día se parte de cero acciones, así que la compra es el delta entero. Después cada compra es la diferencia con el delta del día anterior — use el que la tabla muestra, no uno recalculado—. Fíjese en la tercera fila, que es la interesante: Ecopetrol cerró los días 3 y 4 exactamente en el mismo precio (931 pesos sin reescalar, una de las 189 ruedas quietas que midió la sección 2), y aun así hubo que VENDER acciones. La razón es que pasó un día: delta bajó por puro paso del tiempo, sin que el precio se moviera. Es el tiempo moviendo el delta —su derivada respecto al plazo, que en inglés se llama charm—, y es la parte de la cobertura que nadie recuerda hasta que la ve."
+                        pista="El primer día se parte de cero acciones, así que la compra es el delta entero. Después cada compra es la diferencia con el delta del día anterior — use el que la tabla muestra, no uno recalculado—. Fíjese en la tercera fila, que es la interesante: Ecopetrol cerró los días 3 y 4 exactamente en el mismo precio (931 pesos sin reescalar, una de las 189 ruedas quietas que midió la sección 2), y aun así hubo que VENDER acciones. La razón es que pasó un día: delta bajó por puro paso del tiempo, sin que el precio se moviera. Es el tiempo moviendo el delta —su derivada respecto al plazo, ∂Δ/∂t—, y es la parte de la cobertura que nadie recuerda hasta que la ve."
                     />
 
                     <OrdenaPasos
@@ -6073,10 +6073,11 @@ desembolso = compra * S[i]`}
     <script type="application/json" id="tr-referencias">
 {
   "v": 2,
-  "huella": "ac93b7d6e99bddcc7aa70633285f5c7584fdb5a4dce58ab4f7eaf428283f1f75",
-  "sello": "ff567a3fc512b9fc194cd576bb1ce8e8ddf11b139a0a2ccf9e78fe440db39209",
+  "huella": "0398847c4b8f7aff599d629a032c7d48e47420a4ee0f7d9763dbe376771a72d2",
+  "sello": "535d800ab0805171183bb2548cd12ad4b12b6b039cde34faa7c92e77f6286552",
   "orden": [
     "merton1973",
+    "planck2020",
     "decreto2555-2010",
     "nobel1997ciencia",
     "nobel1997prensa"
@@ -6085,8 +6086,14 @@ desembolso = compra * S[i]`}
     "merton1973": {
       "autor": "Merton",
       "anio": "1973",
-      "html": "Merton, R. C. (1973). Theory of rational option pricing. \u003cem>The Bell Journal of Economics and Management Science\u003c/em>, \u003cem>4\u003c/em>(1), 141. \u003ca href=\"https://doi.org/10.2307/3003143\">https://doi.org/10.2307/3003143\u003c/a>",
-      "plano": "Merton, R. C. (1973). Theory of rational option pricing. The Bell Journal of Economics and Management Science, 4(1), 141. https://doi.org/10.2307/3003143"
+      "html": "Merton, R. C. (1973). Theory of rational option pricing. \u003cem>The Bell Journal of Economics and Management Science\u003c/em>, \u003cem>4\u003c/em>(1), 141-183. \u003ca href=\"https://doi.org/10.2307/3003143\">https://doi.org/10.2307/3003143\u003c/a>",
+      "plano": "Merton, R. C. (1973). Theory of rational option pricing. The Bell Journal of Economics and Management Science, 4(1), 141-183. https://doi.org/10.2307/3003143"
+    },
+    "planck2020": {
+      "autor": "Planck Collaboration",
+      "anio": "2020",
+      "html": "Planck Collaboration. (2020). Planck 2018 results: VI. Cosmological parameters. \u003cem>Astronomy &amp; Astrophysics\u003c/em>, \u003cem>641\u003c/em>, A6. \u003ca href=\"https://doi.org/10.1051/0004-6361/201833910\">https://doi.org/10.1051/0004-6361/201833910\u003c/a>",
+      "plano": "Planck Collaboration. (2020). Planck 2018 results: VI. Cosmological parameters. Astronomy & Astrophysics, 641, A6. https://doi.org/10.1051/0004-6361/201833910"
     },
     "decreto2555-2010": {
       "autor": "Presidencia de la República de Colombia",

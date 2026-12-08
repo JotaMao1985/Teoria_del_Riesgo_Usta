@@ -4338,7 +4338,7 @@ cat(sprintf("la mitad de Banco de Bogota pasada a Ecopetrol: %+.1f%%\\n", (frtb(
                     },
                 ],
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 48, l: 62 },
                     xaxis: { title: 'Pérdida a un día (millones de pesos)', range: [-30000, 320000] },
                     /* Las marcas menores de un eje logarítmico salen como «5» y
@@ -4625,7 +4625,7 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                                 linea('carE', '#0E7490', 'solid', 'ES · cartera con los dos'),
                             ],
                             layout: {
-                                separators: ',.',
+                                separators: ', ',
                                 margin: { t: 34, r: 16, b: 46, l: 66 },
                                 xaxis: { title: 'Probabilidad de incumplimiento de cada bono (%)', range: [0.5, 10] },
                                 yaxis: { title: 'Millones de pesos', range: [-20000, 215000] },
@@ -4683,7 +4683,7 @@ par_p <- c((1 - p)^2, 2*p*(1 - p), p^2)
                     }];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 40, r: 16, b: 46, l: 46 },
                     xaxis: { title: 'Pérdida diaria del portafolio (%)', range: [-8, 14], zeroline: false },
                     yaxis: { title: 'Ruedas', range: [0, 300] },
@@ -5011,7 +5011,7 @@ es <- mean(perdida[perdida > v])`,
                                     hovertemplate: 'pérdida %{x:.2f} % · %{y} ruedas<extra></extra>', name: 'Ruedas',
                                 }],
                                 layout: {
-                                    separators: ',.',
+                                    separators: ', ',
                                     margin: { t: 34, r: 16, b: 46, l: 46 },
                                     xaxis: { title: 'Pérdida diaria (%)', range: [-8, 14], zeroline: false },
                                     yaxis: { title: 'Ruedas', range: [0, alto] },
@@ -5074,7 +5074,7 @@ es <- mean(perdida[perdida > v])`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 34, r: 16, b: 48, l: 52 },
                     xaxis: { title: 'Nivel de confianza α (%)', range: [90, 99.5] },
                     yaxis: { title: 'Pérdida a un día (%)', rangemode: 'tozero' },

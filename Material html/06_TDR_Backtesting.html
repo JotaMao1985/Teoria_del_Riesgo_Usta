@@ -4681,7 +4681,7 @@ cat(sprintf("en muestra: %d excepciones de %d, esperadas %.2f; Kupiec p = %.4f\\
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 46, l: 54 },
                     xaxis: { title: 'Rueda de prueba (1 = 25 de enero de 2019)', range: [0, 1680] },
                     yaxis: { title: 'Pérdida diaria del portafolio (%)', range: [-19, 19.5] },
@@ -4835,7 +4835,7 @@ pi <- N / T
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     barmode: 'group',
                     margin: { t: 30, r: 16, b: 46, l: 50 },
                     xaxis: { title: 'Ruedas entre una excepción y la siguiente' },
@@ -5001,7 +5001,7 @@ pi <- N / T
                                     { x: xe, y: ye, type: 'scatter', mode: 'markers', name: `excepciones (${b.N})`, marker: { color: '#B91C1C', size: 6, symbol: 'x', line: { width: 1.3 } }, hovertemplate: 'rueda %{x} · %{y:.2f} %<extra></extra>' },
                                 ],
                                 layout: {
-                                    separators: ',.',
+                                    separators: ', ',
                                     margin: { t: 30, r: 16, b: 46, l: 54 },
                                     xaxis: { title: 'Rueda de prueba', range: [0, b.T + 20] },
                                     yaxis: { title: 'Pérdida diaria (%)', range: [-19, 19.5] },
@@ -5020,7 +5020,7 @@ pi <- N / T
                                 + `(π₀₁ = ${dec(b.ch.p01 * 100, 2)} %, π₁₁ = ${dec(b.ch.p11 * 100, 2)} %). `
                                 + `Conjunta LR_cc = ${dec(b.cc, 4)}, p = ${dec(b.pcc, 4)} — ${v(b.pcc)}.`;
                         }}
-                        pregunta="Busque una combinación en la que Kupiec no rechace: hay 127 de las 170 que permiten los dos deslizadores. La independencia la pasan cinco de esas 170, pero solo una está en las dos listas —ventana de 175 ruedas al 99,5 %, con 14 excepciones—, y es también la única que pasa la conjunta: a las otras cuatro las rechaza Kupiec. Explique por qué haberla encontrado NO valida el modelo, y diga qué paso del procedimiento de la sección 1 existe precisamente para impedir que ese resultado se reporte."
+                        pregunta="Busque una combinación en la que Kupiec no rechace: hay 127 de las 170 que permiten los dos deslizadores. La independencia la pasan cinco de esas 170, pero solo una está en las dos listas —ventana de 175 ruedas al 99,5 %, con 14 excepciones—, y es también la única que pasa la conjunta: a las otras cuatro las rechaza Kupiec. Explique por qué haberla encontrado NO valida el modelo, y diga qué paso del procedimiento de la sección 1 existe precisamente para impedir que ese resultado se reporte. Esas cuentas son del panel tal cual: con el rendimiento de Grupo Sura del 21/07/2025 en cero —la escisión que el cierre ajustado registra como pérdida— la independencia la pasan seis y ninguna celda pasa la conjunta; con el del Banco de Bogotá del 31/03/2022 en cero, dos celdas están en las dos listas."
                         nota="Todo se calcula aquí con la misma aritmética del bloque, sobre la serie redondeada a cuatro decimales. En la posición de arranque —250 y 99 %— el laboratorio devuelve exactamente lo que el bloque declara: 26 excepciones, LR_uc = 4,5175, LR_ind = 17,6911 y LR_cc = 22,2086. Los valores p se calculan con las formas cerradas de la chi-cuadrado de uno y dos grados de libertad."
                     />
 
@@ -5108,7 +5108,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 46, l: 54 },
                     xaxis: { title: 'Rueda de prueba (1 = 25 de enero de 2019)', range: [0, 1680] },
                     yaxis: { title: 'Pérdida realizada / ES predicho', rangemode: 'tozero' },
@@ -5287,7 +5287,7 @@ pp <- (n01+n11)/(n00+n01+n10+n11)
                     }];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 46, l: 52 },
                     xaxis: { title: 'Rueda de prueba en que se calcula la ventana (1 = 25 de enero de 2019)' },
                     yaxis: { title: 'Excepciones en las 250 ruedas anteriores', range: [0, 12], dtick: 1 },

@@ -4329,7 +4329,7 @@ cat("ruedas sin variacion :", paste(sprintf("%s %.1f %%", sub("\\\\..*", "", acc
               ];
             },
             () => ({
-              separators: ',.',
+              separators: ', ',
               barmode: 'stack',
               margin: { t: 30, r: 16, b: 46, l: 54 },
               xaxis: { title: '' },
@@ -4353,7 +4353,7 @@ cat("ruedas sin variacion :", paste(sprintf("%s %.1f %%", sub("\\\\..*", "", acc
               colorbar: { title: '', thickness: 12 },
             }],
             () => ({
-              separators: ',.',
+              separators: ', ',
               margin: { t: 30, r: 16, b: 70, l: 120 },
               xaxis: { tickangle: -20 },
               yaxis: { autorange: 'reversed' },
@@ -4639,7 +4639,7 @@ ponderada   <- w * sE + w * sI`,
               },
             ],
             () => ({
-              separators: ',.',
+              separators: ', ',
               margin: { t: 30, r: 16, b: 68, l: 54 },
               xaxis: { title: 'Volatilidad anual (%)', range: [22, 45] },
               yaxis: { title: 'Retorno anual (%)', range: [-1.5, 14.5] },
@@ -4671,7 +4671,7 @@ ponderada   <- w * sE + w * sI`,
               hovertemplate: `${a} %{y:.2f} %<extra></extra>`,
             })),
             () => ({
-              separators: ',.',
+              separators: ', ',
               margin: { t: 30, r: 16, b: 68, l: 54 },
               xaxis: { title: 'Retorno objetivo (%)' },
               yaxis: { title: 'Peso (%)', range: [0, 100] },
@@ -4829,7 +4829,7 @@ ponderada   <- w * sE + w * sI`,
                       },
                     ],
                     layout: {
-                      separators: ',.',
+                      separators: ', ',
                       margin: { t: 30, r: 16, b: 68, l: 54 },
                       xaxis: { title: 'Volatilidad anual (%)', range: [16, 45] },
                       yaxis: { title: 'Retorno anual (%)', range: [-1.5, 14.5] },
@@ -4906,7 +4906,7 @@ ponderada   <- w * sE + w * sI`,
               ];
             },
             () => ({
-              separators: ',.',
+              separators: ', ',
               margin: { t: 30, r: 16, b: 68, l: 54 },
               xaxis: { title: 'Volatilidad anual (%)', range: [0, 47] },
               yaxis: { title: 'Retorno anual (%)', range: [-1.5, 15] },
@@ -5167,7 +5167,7 @@ falta      <- 23.93 - vol_mez    # la GMV de la seccion 3`,
               hovertemplate: '%{x}<br>%{y:.2f} %<extra></extra>',
             })),
             () => ({
-              separators: ',.',
+              separators: ', ',
               barmode: 'group',
               margin: { t: 30, r: 16, b: 68, l: 54 },
               xaxis: { title: '' },
@@ -5390,7 +5390,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
               hovertemplate: 'correlación media %{customdata:.3f}<extra></extra>',
             }]),
             () => ({
-              separators: ',.',
+              separators: ', ',
               barmode: 'stack',
               margin: { t: 30, r: 52, b: 46, l: 54 },
               xaxis: { title: 'Año de estimación', dtick: 1 },
@@ -5512,7 +5512,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                         return [lo - h, hi + h];
                       };
                       return {
-                        separators: ',.',
+                        separators: ', ',
                         margin: { t: 30, r: 16, b: 68, l: 54 },
                         xaxis: { title: 'Volatilidad anual (%)', range: holgura(xs, 0.06) },
                         yaxis: { title: 'Retorno anual (%)', range: holgura(ys, 0.08) },
@@ -5532,7 +5532,7 @@ solve.QP(2 * S, rep(0, 4), A, c(1, 0.124454), meq = 2)
                     + `de un emisor. La cartera declarada, medida con esta ventana, rinde `
                     + `${dec(m.d[1], 2)} % con ${dec(m.d[0], 2)} % de volatilidad.`;
                 }}
-                pregunta="Cinco barridos, y los cinco dan cifras que conviene tener a mano antes de defender una ventana. De las 80 combinaciones: en 4 la mínima varianza deja a Ecopetrol en cero —de 125 y 250 ruedas, y no la más reciente, que le da 21,25 %—, y las cuatro contienen el par defectuoso de febrero de 2025; en 16 el Banco de Bogotá pasa del 50 %; en 14 el w′μ de la cartera declarada es negativo, que es la convención y no siempre lo que el fondo perdió; y 4 quedan a menos de 3 pp de los pesos del panel completo, todas de 750 ruedas o más. El quinto barrido mide en cada ventana el riesgo que le sobra a la declarada —su volatilidad menos la de su frontera al mismo retorno—: en 46 de las 62 ventanas donde la comparación es posible la brecha es MENOR que los 0,62 pp del panel completo, y la mediana es 0,19 pp, con la cuenta interpolada del laboratorio (exacta, 45 y 0,21). En las otras 18 la declarada rinde menos que la mínima varianza de su ventana y no hay frontera contra la cual medirla. Escriba, con esas cifras, qué ventana declararía usted y qué le respondería a un miembro del comité que propusiera la que deja al Banco de Bogotá en el 76,59 % —una de las que contienen el par—."
+                pregunta="Cinco barridos con cifras para tener a mano antes de defender una ventana. De las 80 combinaciones: en 4 la mínima varianza deja a Ecopetrol en cero —de 125 y 250 ruedas, y no la más reciente, que le da 21,25 %—, y las cuatro contienen el par defectuoso de febrero de 2025; en 16 el Banco de Bogotá pasa del 50 %; en 14 el w′μ de la cartera declarada es negativo, que es la convención y no siempre lo que el fondo perdió; y 4 quedan a menos de 3 pp de los pesos del panel completo, todas de 750 ruedas o más, aunque con la escisión del Banco de Bogotá del 31/03/2022 en cero aparecen dos de 625. El quinto barrido mide en cada ventana el riesgo que le sobra a la declarada —su volatilidad menos la de su frontera al mismo retorno—: en 46 de las 62 ventanas donde se puede comparar, la brecha es MENOR que los 0,62 pp del panel completo, y la mediana es 0,19 pp, con la cuenta interpolada del laboratorio (exacta, 45 y 0,21). En las otras 18 la declarada rinde menos que la mínima varianza de su ventana. Escriba, con esas cifras, qué ventana declararía usted y qué le respondería a un miembro del comité que propusiera la que deja al Banco de Bogotá en el 76,59 % —contiene el par y la escisión de Grupo Sura del 21/07/2025: con esta en cero, 74,89 %—."
                 nota="Las 80 celdas —8 longitudes × 10 desplazamientos— están precomputadas en Python con el mismo cvxpy del bloque. Los deslizadores caen siempre sobre un nodo: en 1 000 ruedas y desplazamiento 0 devuelve la cuarta fila del bloque. La brecha del quinto barrido sí se interpola, sobre los nueve nodos de cada curva, y la deja corta, porque la frontera es convexa y la recta entre dos nodos pasa por encima de ella en 61 de las 62 ventanas. Calculada exacta en cada ventana son 45 de 62 y no 46, la mediana sube de 0,19 a 0,21 pp y desaparecen las 11 brechas negativas que deja la cuenta interpolada."
               />
 

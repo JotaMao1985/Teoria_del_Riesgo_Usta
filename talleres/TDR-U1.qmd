@@ -141,6 +141,24 @@ volatilidad. Después decida si los excluye o no **para el resto del taller**, y
 anote la decisión en la tabla de la parte 1. Las dos respuestas son defendibles;
 lo que se califica es que la decisión sea previa y esté fundamentada.
 
+**El contraste de 2.3 tiene un tercer participante.** Lo que el par le haga al VaR
+histórico depende de qué ruedas forman la cola, y una de ellas es la del 21 de julio de
+2025: Grupo Sura cae un 21,5 % por la escisión recíproca con Grupo Argos, y esa caída no
+es una pérdida sino un evento que el cierre ajustado no recoge (`datos/MANIFIESTO.md`).
+Es una de las veinte peores ruedas de la parte 3. Repita 2.3 también con el rendimiento
+de Grupo Sura de esa rueda en cero y diga si su decisión de excluir el par sobrevive.
+Es una cota: supone que lo distribuido valía toda la caída.
+
+```r
+r  <- diff(log(as.matrix(precios[, acciones])))
+fechas <- precios$fecha[-1]
+r0 <- r; r0[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0
+rp0 <- as.vector(r0 %*% w)
+```
+
+Para comprobar que neutralizó bien: con esa rueda en cero el VaR histórico al 99 % de la
+muestra completa es **4,032 %** y no 4,077 %.
+
 ---
 
 ## Parte 3 · Del VaR al Expected Shortfall
@@ -227,6 +245,16 @@ que aun así **no son los mismos días** y reporte cuántos comparten. Después
 conteste: ¿qué prueba de las que ha corrido puede distinguirlos, y por qué las
 otras no?
 
+**Y el p = 0,0336 de 4.1 está cerca del 0,05.** Las 26 excepciones del histórico incluyen
+dos ruedas que no son de mercado: la escisión del Banco de Bogotá del 31 de marzo de
+2022 (−31,74 %, escisión de BAC Holding International) y la de Grupo Sura del 21 de julio
+de 2025. Reporte 4.1 y 4.2 con el panel tal cual, que es lo que el taller pide y lo que
+da las cifras de comprobación, y repítalos con cada una de las dos ruedas en cero
+(la de Grupo Sura como en 2.3, y la del Banco de Bogotá con la misma línea sobre la
+columna `"BOGOTA.CL"` y la fecha `"2022-03-31"`). Es una cota: supone que lo
+distribuido valía toda la caída. Diga qué le pasa al veredicto de Kupiec y a la
+premisa de 4.3 —«las mismas 26 excepciones»— cuando neutraliza.
+
 **4.4** Calcule Z~1~ de Acerbi-Székely para los dos modelos —debe obtener
 **+0,2487** y **+0,6107**— y compárelos con el valor crítico de **+0,0515**, que
 el capítulo 6 obtuvo simulando 200 000 réplicas. Diga cuál de los dos mide peor la
@@ -251,6 +279,12 @@ para el normal.
 Z~1~. Explique en cinco líneas por qué el marco produce ese incentivo y qué
 tendría que medir el semáforo para no producirlo. Cite las dos cifras que
 sostienen su argumento.
+
+La ventana regulatoria —las últimas 250 ruedas— contiene la escisión de Grupo Sura del
+21 de julio de 2025, y esa rueda es una de las excepciones del histórico. Repita 5.1 y
+5.2 con su rendimiento en cero, como en 2.3, y diga cuánto de los 61 823 millones
+sobrevive y si el sentido del incentivo se conserva. Es una cota: supone que lo
+distribuido valía toda la caída.
 
 **5.3** Estime por simulación, con semilla declarada, la **potencia** de la prueba
 de Kupiec con T = 250 al 99 %: la probabilidad de rechazar cuando la tasa

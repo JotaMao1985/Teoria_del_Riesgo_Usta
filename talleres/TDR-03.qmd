@@ -103,6 +103,27 @@ serie
 error estándar de la beta, su intervalo de confianza al 95 % y el R². Dibuje la
 dispersión con la recta ajustada y con la recta β = 1 superpuesta.
 
+**Si su emisor es Banco de Bogotá o Grupo Sura, hay un segundo defecto.** El 31 de
+marzo de 2022 el Banco de Bogotá cae un 31,74 % en logaritmos (escisión de BAC Holding
+International) y el 21 de julio de 2025 Grupo Sura cae un 21,5 % (escisión recíproca
+con Grupo Argos): ninguna es una pérdida, y el cierre ajustado no las recoge
+(`datos/MANIFIESTO.md`). Una rueda así no es mercado, y el modelo de mercado se lo
+cobra al alfa, al R² y a la diferencia entre mitades. Entregue 2.1, 3.1 y 3.2 **dos
+veces**: con el panel tal cual y con el rendimiento de esa rueda en cero, y diga qué
+parte de su conclusión de 3.2 sobrevive: el signo y la magnitud del cambio de beta
+entre las dos mitades, y el veredicto sobre si es compatible con el error.
+Es una cota: supone que lo distribuido valía toda la caída.
+
+```r
+fechas <- precios$fecha[-1]
+r0 <- r
+r0[fechas == "2022-03-31", "BOGOTA.CL"]    <- 0    # escisión del Banco de Bogotá
+r0[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0    # escisión de Grupo Sura
+```
+
+Para comprobar que neutralizó bien: con las dos ruedas en cero la beta del portafolio
+contra el ICOLCAP sale **0,6794** en vez de 0,6779.
+
 **2.2** Parta la varianza de su activo en sistemática y residual, en porcentaje
 al cuadrado y en porcentaje del total. Después responda con una cifra: si el
 fondo duplicara la posición en su emisor, ¿cuánto subiría la parte del riesgo del
@@ -141,7 +162,9 @@ emisor no se negoció. Es el hallazgo de la sección 5 del capítulo.
 
 **4.1** Cuente las ruedas sin variación de precio de su serie y del ETF ICOLCAP,
 en número y en porcentaje. Reporte también la racha más larga de ruedas seguidas
-sin movimiento.
+sin movimiento. Cuéntelas con el panel tal cual, antes de neutralizar nada: poner una
+rueda en cero fabrica una rueda quieta que el mercado no produjo, y con ella cambian
+el conteo y la racha. Si repite el resto con la rueda en cero, deje 4.1 como estaba.
 
 **4.2** Reestime la beta de su activo midiendo el rendimiento cada 1, 2, 5, 10 y
 21 ruedas. Ponga las cinco en una tabla con el número de observaciones de cada

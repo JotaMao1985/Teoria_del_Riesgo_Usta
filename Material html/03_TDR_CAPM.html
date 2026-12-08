@@ -3869,7 +3869,7 @@ cat(sprintf("Sin las %d ruedas en que ningun emisor cambio de precio: beta = %.4
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     barmode: 'stack',
                     margin: { t: 34, r: 16, b: 70, l: 56 },
                     xaxis: { title: '' },
@@ -4015,7 +4015,7 @@ cat(sprintf("Sin las %d ruedas en que ningun emisor cambio de precio: beta = %.4
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 48, l: 56 },
                     xaxis: { title: 'Rendimiento del mercado, ICOLCAP (%)' },
                     yaxis: { title: 'Rendimiento de Ecopetrol (%)' },
@@ -4216,7 +4216,7 @@ beta <- sum(dy * dx) / sum(dx^2)`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 34, r: 20, b: 48, l: 58 },
                     xaxis: { title: 'Beta', range: [0, 1.15] },
                     yaxis: { title: 'Rendimiento medio anualizado, 2018–2025 (%)', range: [-2, 18] },
@@ -4552,7 +4552,7 @@ alfa    <- obs_isa - exigido`,
                                 },
                             ],
                             layout: {
-                                separators: ',.',
+                                separators: ', ',
                                 margin: { t: 30, r: 16, b: 46, l: 56 },
                                 xaxis: { title: 'Número de emisores, repartidos por partes iguales' },
                                 yaxis: { title: 'Desviación típica diaria (%)', range: [0, 4.2] },
@@ -4704,7 +4704,7 @@ sd <- sd(as.vector(r %*% w)) * 100`,
                         return {
                             traces: [serie(RE, '#B45309', 'Ecopetrol'), serie(RP, '#3D008D', 'Portafolio del fondo')],
                             layout: {
-                                separators: ',.',
+                                separators: ', ',
                                 margin: { t: 30, r: 16, b: 46, l: 52 },
                                 xaxis: { title: 'Fecha en que termina la ventana' },
                                 yaxis: { title: 'Beta estimada', range: [-0.6, 2.8] },

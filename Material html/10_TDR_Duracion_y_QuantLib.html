@@ -4548,7 +4548,7 @@ for (te in list(c("TFIT16280428", 6.00), c("TFIT16180930", 7.75), c("TFIT1618103
                     ];
                 },
                 () => ({
-                    separators: ',.', margin: { t: 50, r: 16, b: 46, l: 56 },
+                    separators: ', ', margin: { t: 50, r: 16, b: 46, l: 56 },
                     xaxis: { title: 'año del pago', dtick: 1, range: [0.4, 10.6] },
                     yaxis: { title: '% del precio', range: [0, 50] },
                     legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom' },
@@ -4714,8 +4714,8 @@ dmod <- dmac / (1 + y)`,
                     ];
                 },
                 () => ({
-                    separators: ',.', margin: { t: 50, r: 16, b: 46, l: 72 },
-                    xaxis: { title: 'cambio de la TIR de los tres bonos (pb)', zeroline: true },
+                    separators: ', ', margin: { t: 50, r: 16, b: 46, l: 72 },
+                    xaxis: { title: 'cambio de la TIR (pb)', zeroline: true },
                     yaxis: { title: 'cambio del valor del tramo (millones)', zeroline: true, tickformat: ',.0f' },
                     legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom' },
                 }), []);
@@ -4751,7 +4751,7 @@ dmod <- dmac / (1 + y)`,
                             },
                             {
                                 eq: <Eq>{'$$\\begin{gathered} C = \\frac{P\'\'(y)}{P} \\\\ \\frac{\\Delta P}{P} \\approx -D_{mod}\\,\\Delta y + \\tfrac12\\,C\\,(\\Delta y)^2 \\end{gathered}$$'}</Eq>,
-                                porque: 'Dividiendo entre el precio, como con la duración. C se mide en años al cuadrado y crece con el cuadrado del plazo de los pagos: por eso la del bono de diez años, 51,46, es once veces la del de dos, 4,60, aunque su duración es apenas tres veces y media la de aquel.',
+                                porque: 'Dividiendo entre el precio, como con la duración. C se mide en años al cuadrado y crece con el cuadrado del plazo de los pagos: por eso la del bono de diez años, 51,46, es once veces la del de dos, 4,60: su duración es tres veces y media la de aquel, y 3,5² ≈ 12.',
                             },
                         ]}
                         cierre="El término ½ C (Δy)² tiene el mismo signo suba o baje la tasa: siempre suma. Por eso, a igual duración, un bono más convexo pierde menos en las subidas y gana más en las bajadas. Si el emisor pudiera rescatar el bono a un precio fijo, el precio no subiría mucho por encima de ese precio cuando las tasas caen: la curva se aplanaría y podría doblarse hacia abajo, y ahí la duración dejaría de ser pesimista. Un TES tasa fija es un principal al final del plazo y cupones anuales, como dice la resolución de la sección 5: su curva no se dobla así."
@@ -4848,7 +4848,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                                     { x: [p.dy], y: [aqui.ex], type: 'scatter', mode: 'markers', name: 'su choque', marker: { color: COL.mal, size: 11, symbol: 'diamond' }, hovertemplate: '%{x} pb<br>%{y:,.0f} millones<extra></extra>' },
                                 ],
                                 layout: {
-                                    separators: ',.', margin: { t: 50, r: 16, b: 46, l: 72 },
+                                    separators: ', ', margin: { t: 50, r: 16, b: 46, l: 72 },
                                     xaxis: { title: 'cambio de la TIR (pb)', range: [-410, 410], zeroline: true },
                                     yaxis: { title: 'cambio de valor (millones)', tickformat: ',.0f', zeroline: true },
                                     legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom' },
@@ -4902,7 +4902,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     ];
                 },
                 () => ({
-                    separators: ',.', barmode: 'overlay', bargap: 0.05,
+                    separators: ', ', barmode: 'overlay', bargap: 0.05,
                     margin: { t: 50, r: 16, b: 46, l: 72 },
                     xaxis: { title: 'mes del cambio de la curva' },
                     yaxis: { title: 'ganancia o pérdida del mes (millones)', tickformat: ',.0f', zeroline: true },
@@ -5130,7 +5130,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     }];
                 },
                 () => ({
-                    separators: ',.', margin: { t: 16, r: 16, b: 46, l: 10 },
+                    separators: ', ', margin: { t: 16, r: 16, b: 46, l: 10 },
                     xaxis: { title: '% que cuadra', range: [0, 100], tickvals: [0, 25, 50, 75, 100] },
                     yaxis: { type: 'category', automargin: true },
                     showlegend: false,
@@ -5321,7 +5321,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     }];
                 },
                 () => ({
-                    separators: ',.', margin: { t: 16, r: 16, b: 46, l: 10 },
+                    separators: ', ', margin: { t: 16, r: 16, b: 46, l: 10 },
                     xaxis: { title: 'millones', range: [-700, 2600], tickvals: [0, 1000, 2000], tickformat: ',.0f', zeroline: true },
                     yaxis: { type: 'category', automargin: true },
                     showlegend: false,
@@ -5566,7 +5566,7 @@ cambio <- sum((-dmod * dy + conv * dy^2 / 2) * valor)`,
                     norma="Coeficiente de financiación estable neta (NSFR)"
                     emisor="Comité de Supervisión Bancaria de Basilea"
                     referencia="Basilea III: the net stable funding ratio, octubre de 2014"
-                    k="bcbs2014nsfr" loc="párrs. 9, 27–29, 36–37 y 41–42, pp. 2, 6–10"
+                    k="bcbs2014nsfr" loc="párrs. 9, 27–29, 36–37, 41–42 y 50, pp. 2, 6–10 y 21"
                     exige="Que el fondeo estable disponible de un banco —el capital y los pasivos que no se van en un año— cubra el fondeo estable que le exigen sus activos a un año: disponible sobre requerido, al menos 100 %, de forma permanente. Cada activo pide fondeo según su clase y su vencimiento residual, sobre su valor en libros: el efectivo y las reservas, nada; los títulos de nivel 1 libres de gravamen, un 5 %; un crédito a varios años, mucho más."
                     enElCapitulo="El NSFR no usa la duración: el factor que le pide a cada activo depende de su clase y de su vencimiento. El tramo, como activo de nivel 1, pediría el 5 % de su valor en libros: unos 24 114 millones si fuera el de mercado. Lo que la regla vigila es lo contrario del tramo: activos que tardan años en volver al efectivo, financiados con pasivos que se pueden ir en meses."
                     enlace="https://www.bis.org/bcbs/publ/d295.htm"

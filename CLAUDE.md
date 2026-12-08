@@ -22,7 +22,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | Auditoría del capítulo 7 | ✅ cerrada 2026-09-13 · **los 5 graves, los 10 medios y los 16 menores** · alcanzó a los capítulos 2, 8, 11 y 12 y a TR-CORE |
 | Auditoría del capítulo 9 | ✅ cerrada 2026-09-30 · cinco revisores · **la curva pasó a efectiva anual** y se cerraron los 5 graves · `AUDITORIA_CAP9.md` |
 | Segunda revisión del capítulo 9 | 🟡 2026-10-07 · los 2 altos y M1–M13 corregidos · **M14 y M15 (mercado de TES, plegar D-D) esperan la decisión del usuario** · `AUDITORIA_CAP9_REVISION.md` |
-| Auditoría del capítulo 10 | 🟡 2026-11-03 · cinco revisores · ningún error de cálculo · **los 4 altos y los 11 medios corregidos**, los menores no · `AUDITORIA_CAP10.md` |
+| Auditoría del capítulo 10 | ✅ 2026-11-03 · cinco revisores · ningún error de cálculo · **los 4 altos y los 11 medios corregidos**; los menores, casi todos por la mejora del 2026-12-03 y el resto el 2026-12-08 · `AUDITORIA_CAP10.md` |
 | Taller calificado de la U2 (T2) | ✅ 2026-10-05 · `Material html/T2_TDR_Taller_unidad_2.html`, enlazado desde el portal · plan privado en `talleres/clave/T2/PLAN_TDR-U2T.md` |
 | Taller calificado del corte III (T3) | ✅ 2026-11-07 · integrador de los capítulos 1–10 · `Material html/T3_TDR_Taller_integrador.html`, enlazado desde el portal · **sustituye al proyecto integrador** (`talleres/PLAN_TDR-PI.md`) · plan privado en `talleres/clave/T3/PLAN_TDR-T3.md` |
 | 5 · Portal y Quarto | pendiente |
@@ -45,7 +45,15 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 
 | Mejora del capítulo 12 | 🟡 2026-12-08 · fases 0–6: **6 citas en «respalda» tras dos rondas** (el comunicado y la información científica del Nobel de 1997, Merton en su documento de trabajo 574-71 de 1971 y el Decreto 2555, subnumeral 3.5 del 2.6.12.1.2, para lo que el fondo puede vender), **la cobertura descompuesta** (con la σ que cada ventana tuvo de verdad la desviación baja a 9,7326, bajo el mundo del modelo; el 3,56 es una de 27 particiones, que van de 3,56 a 5,17), el P&L leído rueda a rueda con un paso algebraico nuevo, la convergencia por paridad (los n pares cruzan la fórmula en 68 y los impares en 361), la razón de varianzas por fases (125 de 126 bajo 1, magnitud de 0,14 a 1,02) y el R3 del Montecarlo rehecho para que no se resuelva por descarte; **las 376 afirmaciones de la línea base en estado final** (357 resueltas, 19 eliminadas) tras tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_12_CONTENIDO.md` |
 
-| Escisiones en los capítulos 1 a 7 | 🟡 2026-12-03 · el informe `INFORME_ESCISIONES_CAP01-07.md` (cf6bde7) **aplicado**: los bloques del 1, 2, 3, 4, 5, 6 y 7 imprimen sus lecturas con la rueda de cada escisión en cero y la prosa dice qué parte es de la convención y qué parte de las escisiones; en el 7 se acortaron los separadores de comentario y los espacios de las mallas para caber en 420 KB (sin tocar un valor) · una auditoría de cifras con contexto limpio dejó doce hallazgos, todos corregidos (la fecha de la escisión de 2022 es el 25 de marzo y el 31 la rueda; el +0,0006 de la mínima varianza sin la de 2025 es ruido; «dos defectos del panel» pasó a tres) · **los talleres y los laboratorios no se midieron** · espera la revisión del docente |
+| Escisiones en los capítulos 1 a 7 | 🟡 2026-12-03 · el informe `INFORME_ESCISIONES_CAP01-07.md` (cf6bde7) **aplicado**: los bloques del 1, 2, 3, 4, 5, 6 y 7 imprimen sus lecturas con la rueda de cada escisión en cero y la prosa dice qué parte es de la convención y qué parte de las escisiones; en el 7 se acortaron los separadores de comentario y los espacios de las mallas para caber en 420 KB (sin tocar un valor) · una auditoría de cifras con contexto limpio dejó doce hallazgos, todos corregidos (la fecha de la escisión de 2022 es el 25 de marzo y el 31 la rueda; el +0,0006 de la mínima varianza sin la de 2025 es ruido; «dos defectos del panel» pasó a tres) · **los laboratorios del 6 y del 7 se midieron el 2026-12-08** (el del 6: con la de Grupo Sura en cero la independencia la pasan seis celdas y ninguna la conjunta; con la del Banco de Bogotá en cero, dos están en las dos listas; el del 7: con la del Banco de Bogotá en cero entran dos ventanas de 625 ruedas entre las cercanas al panel, y la celda del 76,59 % baja a 74,89 % con la de Grupo Sura en cero) y su pregunta lo dice; el 7 quedó a 26 bytes del tope · **los talleres 1 a 7 y el U1 se alinearon el mismo día**: cada uno avisa dónde una escisión puede decidir su respuesta, pide entregarla con el panel tal cual y con la rueda en cero (es una cota) y trae una cifra de control que no es respuesta (σ del portafolio 1,5713 % con las dos en cero; β 0,6794; w′μ de la declarada 9,23 %); el mayor rebalanceo del taller 7, el del 4/04/2022, es la escisión del Banco de Bogotá, y el 7.1 del taller 5 mide el ES a diez días como el capítulo (+41,6 %, no el +54,6 % escalado por √10); los ocho se renderizan · espera la revisión del docente |
+
+✅ **Pendientes cerrados el 2026-12-08, después de publicar el 12.** El registrador de afirmaciones, las páginas finales en
+Zotero y la pista de los dos puntos del 2, descritos donde estaban. Además: **los ejes de Plotly de los doce capítulos
+pintaban los miles con punto** (`separators: ',.'`, «−60.000») donde la prosa usa espacio; ahora es `', '` (81 gráficas, sin
+cambiar un byte de peso). Los talleres calificados T1 y T3 traen el mismo `',.'` y no se tocaron: se arman desde
+`_plantilla/` y la regla 3 exige el mismo archivo byte a byte. Las cifras partidas entre dos líneas en el teléfono —el espacio
+de miles no es U+00A0— siguen igual en todo el curso. De los menores de la auditoría del 10 quedaban dos: el título del eje
+de `cap10-aprox`, que se cortaba a 375 px, y un «aunque» que anunciaba una sorpresa donde 3,5² ≈ 12 la explica.
 
 ⚠️ **Lo que la mejora del capítulo 12 (2026-12-08) dejó dicho para los demás.**
 
@@ -78,10 +86,14 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
   que la fórmula sigue en uso»), colores mal nombrados en tres pies («azul» donde la línea es violeta) y una frase de la
   mejora que decía «no del destino» donde era «no solo del destino». **La auditoría de afirmaciones no sustituye a la de
   cifras ni al revés.**
-- **`registrar_afirmaciones.py` falla en el 11 y en el 12 después del cierre**: cuenta como citadas las notas de la línea
-  base que el inventario clasificó `citada` y se resolvieron sin cita, y les pide `ancla` y `leido_*`. Los `NN.yaml` de los
-  dos se generaron antes de aplicar los estados y la regla 23 pasa con ellos. Queda por decidir si esas notas cambian de
-  clase o si el registrador las salta.
+- ✅ **`registrar_afirmaciones.py` fallaba en el 10, el 11 y el 12 después del cierre** (91, 19 y 35 notas que el inventario
+  clasificó `citada` y la mejora resolvió sin cita). **Se cerró el 2026-12-08 como en los capítulos 1 a 9, sin aflojar el
+  registrador**: tres lectores con contexto limpio decidieron nota por nota, y 69 quedaron enlazadas a la cita verificada que
+  las cubre y 74 con su clase real; 2 ya no estaban. Las notas de comentarios de código (`sx`) nunca son `citada`. Lo que
+  seguía atribuyendo algo sin cita se arregló en el HTML: el recuadro «Futuro contra forward» del 11 ya no invoca «un
+  resultado conocido»; en el 12, la edad del universo lleva la cita de Planck que el 1 verificó, y salieron «y es el
+  clásico», «el método habitual», «para la mayoría de esos pagos» y el nombre *charm*; en el 10, el alcance del NSFR se apoya
+  en el párrafo 50 de d295, copiado al vault. Los doce registros se regeneran y la regla 23 pasa.
 - **El 12 gastó su presupuesto de peso** (15 KB): se recortó prosa repetida de 20 párrafos sin tocar una cifra impresa.
   Queda en unos **403 de 420 KB**.
 - **El taller 12 se alineó el 2026-12-08**: pide las σ y la razón de varianzas con el par y sin él («sin el par» como en el
@@ -122,8 +134,9 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 - **La trampa de la contrabarra volvió dos veces**: siete `\;` de las derivaciones salieron con una, y un guion de
   corrección escrito con `\\` literal se comió una de las suyas. Desde el agente, las contrabarras se escriben con
   `chr(92)` y el barrido de la contrabarra sola se corre después de cada lote.
-- **Merton (1973) sale en la isla de referencias con «141» y sin la página final**: Crossref solo trae la inicial. Queda
-  por completar en Zotero desde un catálogo.
+- ✅ **Merton (1973) salía con «141» y sin la página final**, y lo mismo Engle (1982), Christoffersen (1998) y Nelson y Siegel
+  (1987): Crossref de JSTOR solo trae la inicial. Completadas en Zotero el 2026-12-08 desde RePEc (IDEAS), que da el rango
+  con el título: **141–183 · 987–1007 · 841–862 · 473–489**. OpenAlex no sirve: le da a Merton 23–77.
 - **El 11 se pasó del presupuesto de peso** (20 KB, gastó unos 31): las derivaciones y las líneas nuevas de los bloques.
   Queda en unos **382 de 420 KB**.
 - **El taller 11 se alineó el 2026-12-07**: pide las ventanas de σ con el par y sin él, nombra las dos derivas, trae la
@@ -1120,9 +1133,10 @@ después de desplazarse muestra el chip del símbolo VACÍO.** Parece un defecto
 lo es — el DOM ya trae el `mjx-container` con su ancho—. Espere a que pinte antes de juzgar, o
 compruébelo por el DOM y no por la imagen.
 
-**Ya está en el 7, en el 12 y en el 9 —que nació con ella: 17 fórmulas, cinco derivaciones y tres
-anatomías—, en el 10 —cuatro derivaciones y tres anatomías, la del DV01 desde su mejora del 2026-12-03—, y
-queda pendiente en los otros siete** —del 1 al 6 y el 11—. El 7 lo
+**Ya está en los doce**: en el 7, en el 12 y en el 9 —que nació con ella: 17 fórmulas, cinco derivaciones y tres
+anatomías—, en el 10 —cuatro derivaciones y tres anatomías, la del DV01 desde su mejora del 2026-12-03—, y del 1 al 6
+y en el 11 desde sus mejoras de contenido (contado el 2026-12-08: de dos a seis derivaciones y de una a cinco anatomías
+por capítulo). El 7 lo
 recibió el mismo día que el 8 (seis derivaciones y dos anatomías). El **12** pasó de **cinco
 fórmulas y una derivación a 27 fórmulas**: tres de sección donde no había ninguna, el paso de p\*
 que le faltaba a la derivación de la sección 1, cuatro derivaciones nuevas —por qué N(d₂) cuenta
@@ -1734,8 +1748,8 @@ mismo defecto**:
     **5 de 15**, el 33,3 % contra el techo del 34 %, y una pregunta más así los tumba. La
     coordinación pasa, pero no por mucho: en el 1, el 8 y el 12 la única con «, y» es la correcta
     en 4 de 15 —en el 8, tres de ellas en el cuestionario—, y marcar entre las que la llevan saca
-    **6,25 · 5,67 · 6,08** de 15 donde el azar da 3,75, del orden de lo que el «:» deja hoy en el
-    2 y el 4 (6,08). Quien toque una opción de esos cinco capítulos vuelve a medir. Y en pantalla
+    **6,25 · 5,67 · 6,08** de 15 donde el azar da 3,75, del orden de lo que el «:» dejaba en el
+    2 y el 4 (6,08; el 2 bajó a 5,33 con su mejora y a **4,33** el 2026-12-08, dándoles los dos puntos a dos distractores). Quien toque una opción de esos cinco capítulos vuelve a medir. Y en pantalla
     lo que la regla mide es lo que se ve: las cuarenta opciones del cuestionario del 9 salen,
     texto y orden tras el barajado, idénticas a las que predice el fuente —comparadas por hash,
     sin transcribir—, con 10/10 y sus diez justificaciones.

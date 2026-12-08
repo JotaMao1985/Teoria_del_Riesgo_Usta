@@ -4447,7 +4447,7 @@ cat(sprintf("raiz del error cuadratico medio, en efectiva: hasta diez anios %.0f
                     ];
                 },
                 () => ({
-                    separators: ',.', barmode: 'overlay',
+                    separators: ', ', barmode: 'overlay',
                     margin: { t: 50, r: 16, b: 46, l: 56 },
                     xaxis: { title: 'año del pago', dtick: 1 },
                     yaxis: { title: 'por cada 100 de nominal', range: [0, 34] },
@@ -4710,7 +4710,7 @@ cat(sprintf("raiz del error cuadratico medio, en efectiva: hasta diez anios %.0f
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 50, r: 16, b: 46, l: 60 },
                     xaxis: { title: 'cupón anual (%)', range: [0, 20] },
                     yaxis: { title: 'TIR efectiva anual (%)', range: [12.85, 13.2] },
@@ -4878,7 +4878,7 @@ cat(sprintf("raiz del error cuadratico medio, en efectiva: hasta diez anios %.0f
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 50, r: 16, b: 46, l: 60 },
                     xaxis: { title: 'plazo m (años)', range: [0, 15] },
                     yaxis: { title: '% efectivo anual', range: [10, 14.5] },
@@ -4910,7 +4910,7 @@ cat(sprintf("raiz del error cuadratico medio, en efectiva: hasta diez anios %.0f
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 50, r: 16, b: 40, l: 60 },
                     xaxis: { title: 'mes en que rige la tasa', type: 'date', tickformat: '%Y', dtick: 'M60', tick0: '2005-01-01' },
                     yaxis: { title: '% efectivo anual' },
@@ -5039,7 +5039,7 @@ cat(sprintf("raiz del error cuadratico medio, en efectiva: hasta diez anios %.0f
                     ];
                 },
                 () => ({
-                    separators: ',.', barmode: 'group',
+                    separators: ', ', barmode: 'group',
                     margin: { t: 50, r: 16, b: 46, l: 60 },
                     xaxis: { title: { text: 'año que cubre la forward', standoff: 6 }, type: 'category', automargin: true },
                     yaxis: { title: 'cambio de la forward (pb)', zeroline: true },
@@ -5256,7 +5256,7 @@ suave <- as.vector(L %*% beta)`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 70, r: 16, b: 46, l: 60 },
                     xaxis: { title: 'plazo m (años)', range: [0, 15] },
                     yaxis: { title: '% efectivo anual', range: [9.8, 13.6] },
@@ -5405,7 +5405,7 @@ suave <- as.vector(L %*% beta)`,
                                     { x: [1, 5, 10], y: VERT, type: 'scatter', mode: 'markers', name: 'vértices', marker: { color: COL.mal, size: 11, symbol: 'diamond' }, hoverinfo: 'skip' },
                                 ],
                                 layout: {
-                                    separators: ',.', margin: { t: 50, r: 16, b: 46, l: 60 },
+                                    separators: ', ', margin: { t: 50, r: 16, b: 46, l: 60 },
                                     xaxis: { title: 'plazo m (años)', range: [0, 30] },
                                     yaxis: { title: '% efectivo anual', range: [5, 15] },
                                     legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom' },
@@ -5495,7 +5495,7 @@ suave <- as.vector(L %*% beta)`,
                     },
                 ],
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 50, r: 16, b: 40, l: 60 },
                     xaxis: { title: 'corte mensual', type: 'date', tickformat: '%Y', dtick: 'M60', tick0: '2005-01-01' },
                     yaxis: { title: '% efectivo anual' },
@@ -5645,7 +5645,7 @@ suave <- as.vector(L %*% beta)`,
                                     { x: m, y: m.map(x => spotNS(BETA, x, TAU) + d(x)), type: 'scatter', mode: 'lines', name: 'desplazada', line: { color: COL.spot, width: 3 }, hovertemplate: 'm = %{x:.1f}<br>%{y:.4f} %<extra></extra>' },
                                 ],
                                 layout: {
-                                    separators: ',.', margin: { t: 50, r: 16, b: 46, l: 60 },
+                                    separators: ', ', margin: { t: 50, r: 16, b: 46, l: 60 },
                                     xaxis: { title: 'plazo m (años)', range: [0, 10] },
                                     yaxis: { title: '% efectivo anual', range: [4, 18] },
                                     legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom' },

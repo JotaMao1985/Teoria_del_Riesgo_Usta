@@ -3810,7 +3810,7 @@ cat(sprintf("Ruedas hasta cerrar la mitad de la distancia: %.1f\\n", log(0.5) / 
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 46, l: 50 },
                     xaxis: { title: 'Fecha' },
                     yaxis: { title: '|rendimiento diario| (%)', rangemode: 'tozero' },
@@ -3828,7 +3828,7 @@ cat(sprintf("Ruedas hasta cerrar la mitad de la distancia: %.1f\\n", log(0.5) / 
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 46, l: 50 },
                     xaxis: { title: 'Rezago (ruedas)', dtick: 2 },
                     yaxis: { title: 'Autocorrelación', range: [-0.1, 0.32] },
@@ -4149,7 +4149,7 @@ for (x in r) {
                                 },
                             ],
                             layout: {
-                                separators: ',.',
+                                separators: ', ',
                                 margin: { t: 30, r: 16, b: 46, l: 50 },
                                 xaxis: { title: 'Fecha' },
                                 yaxis: { title: 'σ diaria estimada (%)', rangemode: 'tozero' },
@@ -4517,7 +4517,7 @@ lp <- om / (1 - al - be)           # varianza de largo plazo`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 34, r: 16, b: 46, l: 50 },
                     xaxis: { title: 'Fecha' },
                     yaxis: { title: 'σ diaria estimada (%)', rangemode: 'tozero' },
@@ -4691,7 +4691,7 @@ sigma <- as.numeric(sigma(aj))`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 34, r: 16, b: 46, l: 52 },
                     xaxis: { title: 'Ruedas desde el final de la muestra', zeroline: true },
                     yaxis: { title: 'σ diaria (%)' },
@@ -4807,7 +4807,7 @@ sigma <- as.numeric(sigma(aj))`,
                                     },
                                 ],
                                 layout: {
-                                    separators: ',.',
+                                    separators: ', ',
                                     margin: { t: 32, r: 16, b: 46, l: 52 },
                                     xaxis: { title: 'Horizonte h (ruedas)' },
                                     yaxis: { title: 'σ pronosticada (%)', range: [1.25, 1.55] },
@@ -4976,7 +4976,7 @@ sigma <- as.numeric(sigma(aj))`,
                     {
                         pregunta: 'La prueba ARCH-LM con q = 5 da 278,0 contra un crítico de 15,09. ¿Qué establece eso, exactamente?', justificacion: 'Rechazar con 278,0 contra 15,09 no deja duda de que hay algo, y ninguna pista de qué. El capítulo lo resuelve en el orden inverso al que la prueba sugiere: GARCH(1,1) con tres parámetros, y el diagnóstico de la sección 6 como juez.',
                         opciones: [
-                            { texto: 'Que el modelo correcto es un ARCH(5), porque ese es el orden con el que se rechazó la nula.', correcta: false },
+                            { texto: 'Que el modelo correcto es un ARCH(5): ese es el orden con el que se rechazó la nula.', correcta: false },
                             { texto: 'Que los rendimientos no son normales, ya que el estadístico se construye sobre cuartos momentos.', correcta: false },
                             { texto: 'Que la hipótesis de varianza constante se rechaza, y eso es todo: no dice qué modelo usar.', correcta: true },
                             { texto: 'Que la varianza de la serie no es estacionaria y hay que usar un IGARCH.', correcta: false },
@@ -5003,7 +5003,7 @@ sigma <- as.numeric(sigma(aj))`,
                     {
                         pregunta: 'El Ljung-Box sobre r² vale 567,5 y sobre z² vale 11,1, con un crítico de 23,2 al 1 %. ¿Qué se concluye?', justificacion: 'Conviene no confundir dos cosas que este capítulo separa a propósito: que el optimizador converja no dice si el modelo sirve, y que el modelo sirva no dice que los dos paquetes den los mismos coeficientes. El Ljung-Box sobre z² contesta lo segundo y nada más.',
                         opciones: [
-                            { texto: 'Que el modelo está sobreajustado, porque un estadístico tan bajo indica que absorbió también el ruido.', correcta: false },
+                            { texto: 'Que el modelo está sobreajustado: un estadístico tan bajo indica que absorbió también el ruido.', correcta: false },
                             { texto: 'Que hay que aumentar el orden del GARCH hasta que el estadístico sobre z² baje de 5.', correcta: false },
                             { texto: 'Que los residuos estandarizados son normales, ya que el Ljung-Box sobre z² no rechaza la normalidad.', correcta: false },
                             { texto: 'Que el GARCH capturó el agrupamiento: lo que había en los datos crudos desapareció de las z.', correcta: true },

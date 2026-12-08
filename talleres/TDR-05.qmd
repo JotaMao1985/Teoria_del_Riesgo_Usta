@@ -118,6 +118,25 @@ también cuántas ruedas entran en cada media de cola.
 cola relativamente más pesada y si eso coincide con cuál es el más volátil —son
 dos preguntas distintas y la respuesta no tiene por qué ser la misma—.
 
+**La cola relativa de 2.2 la puede decidir una rueda.** El 31 de marzo de 2022 el Banco
+de Bogotá cae un 31,74 % en logaritmos (escisión de BAC Holding International) y el 21
+de julio de 2025 Grupo Sura cae un 21,5 % (escisión recíproca con Grupo Argos): el
+cierre ajustado las registra como pérdida (`datos/MANIFIESTO.md`), y cada una es de las
+peores ruedas de su emisor. Como 2.2 compara los cuatro, entregue la comparación **tres
+veces** —con el panel tal cual, con la rueda del Banco de Bogotá en cero y con la de
+Grupo Sura en cero— y diga, en cada una, si la cola relativamente más pesada coincide
+con la del emisor más volátil. Es una cota: supone que lo distribuido valía toda la caída.
+
+```r
+fechas <- precios$fecha[-1]
+r  <- diff(log(as.matrix(precios[, acciones])))
+rB <- r; rB[fechas == "2022-03-31", "BOGOTA.CL"]    <- 0   # escisión del Banco de Bogotá
+rS <- r; rS[fechas == "2025-07-21", "GRUPOSURA.CL"] <- 0   # escisión de Grupo Sura
+```
+
+Para comprobar que neutralizó bien: con las dos ruedas en cero a la vez, el ES
+histórico del portafolio al 97,5 % sale **4,671 %** en vez de 4,727 %.
+
 **2.3** Calcule el ES del portafolio y la suma de los ES individuales ponderados
 por el peso de cada posición. Reporte el beneficio de diversificación en pesos y
 compárelo con el que da el VaR. Explique en dos líneas por qué el del ES es
@@ -167,6 +186,16 @@ Grafique el error estándar del ES contra el tamaño de la ventana.
 **tres** observaciones. Calcule cuánto se movería ese ES si se excluyera la peor
 de las tres, y compare ese desplazamiento con el error estándar que estimó en
 4.2. Diga cuál de los dos números llevaría a un comité y por qué.
+
+Antes de llamarlas «tres observaciones», diga **cuáles** son esas tres ruedas y si
+alguna es una de las anomalías declaradas del panel: el par del 19 y 20 de febrero de
+2025, o la escisión de Grupo Sura del 21 de julio de 2025 (−21,5 %; recíproca con Grupo
+Argos, y el cierre ajustado la registra como pérdida: `datos/MANIFIESTO.md`), que cae
+dentro de las últimas 250 ruedas. Repita 4.3 con el rendimiento de esa última en cero
+—`r[precios$fecha[-1] == "2025-07-21", "GRUPOSURA.CL"] <- 0`, con `r` como en 2.2— y
+diga qué parte de su conclusión sobrevive: qué ruedas forman ahora la cola, cuánto se
+mueve el ES al sacar la peor y cuál de los dos números llevaría a un comité.
+Es una cota: supone que lo distribuido valía toda la caída.
 
 **4.4** Con las cifras anteriores, responda: ¿cuántas ruedas de historia harían
 falta para estimar el ES al 99 % con el mismo error estándar que hoy tiene el ES
@@ -223,13 +252,18 @@ IA en absoluto, escríbalo aquí y firme esa afirmación.
 
 **7.1** Reproduzca el cálculo del FRTB de la sección 5 con la asignación de
 horizontes del capítulo (Ecopetrol 10, ISA 20, Grupo Sura 40, Banco de Bogotá
-60) y compruebe que obtiene **23,1126 %** agregado contra **14,9495 %** con
-horizonte plano. Reporte los cinco ES parciales.
+60) y compruebe que obtiene **24,4823 %** agregado contra **17,2877 %** con
+horizonte plano, es decir un recargo del **41,6 %**. Reporte los cinco ES parciales.
+Cada uno es un ES **a diez días medido** sobre rendimientos de diez ruedas solapados
+—1 907 ventanas que no son 1 907 observaciones independientes—, y no el ES de un día
+escalado por √10: la norma pide lo primero (MAR33.4) y el bloque del capítulo imprime
+las dos versiones. Repita el cálculo escalando por √10 y diga qué le hace al recargo.
 
-**7.2** Repita el cálculo con **su** emisor movido un tramo hacia arriba y otro
-hacia abajo en la tabla de horizontes. Reporte el efecto en pesos de cada
-cambio y diga cuál de los cuatro emisores tiene el efecto más grande por peso
-invertido, con la cifra que lo demuestra.
+**7.2** Repita el cálculo de 7.1 —el ES medido a diez días— con **su** emisor movido
+un tramo hacia arriba y otro hacia abajo en la tabla de horizontes. Reporte el efecto
+en pesos de cada cambio y diga cuál de los cuatro emisores tiene el efecto más grande
+por peso invertido, con la cifra que lo demuestra. Con el ES medido, el primero y el
+segundo de ese ranking quedan muy cerca: declare el margen y diga si es un empate.
 
 **7.3** El comité de inversiones le pidió una nota de **una página**, sin
 fórmulas y sin código, sobre **si el fondo debe adoptar el Expected Shortfall al

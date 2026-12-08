@@ -4291,7 +4291,7 @@ cat(sprintf("y a tres meses del vencimiento: %.4f\\n", f3))
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 50, l: 70 },
                     xaxis: { title: 'tasa de dividendo q (% anual)', zeroline: false },
                     yaxis: { title: 'precio forward a seis meses (COP)' },
@@ -4390,7 +4390,7 @@ cat(sprintf("y a tres meses del vencimiento: %.4f\\n", f3))
                                     { x: [p.q], y: [F], type: 'scatter', mode: 'markers', name: 'aquí', marker: { color: COL.opt, size: 14, symbol: 'diamond' }, hovertemplate: 'F = %{y:.4f}<extra></extra>' },
                                 ],
                                 layout: {
-                                    separators: ',.', margin: { t: 24, r: 16, b: 46, l: 70 },
+                                    separators: ', ', margin: { t: 24, r: 16, b: 46, l: 70 },
                                     xaxis: { title: 'tasa de dividendo q (% anual)' },
                                     yaxis: { title: 'precio forward (COP)', range: [1300, 2100] },
                                     legend: { orientation: 'h', y: -0.24 },
@@ -4431,13 +4431,11 @@ cat(sprintf("y a tres meses del vencimiento: %.4f\\n", f3))
 
                     <Box type="info" label="Futuro contra forward: lo que la norma no dice">
                         <p style={{ margin: 0 }}>
-                            Hay una segunda diferencia que sí mueve el precio y que este capítulo no
-                            modela ni demuestra —es un resultado conocido de la teoría de precios a plazo—:
-                            la liquidación diaria del futuro genera flujos de caja intermedios
-                            que se reinvierten a una tasa que hoy no se conoce. Cuando esa tasa está
-                            correlacionada con el precio del activo, el futuro y el forward dejan de
-                            valer lo mismo. Con tasas deterministas —el supuesto de este capítulo—
-                            coinciden exactamente.
+                            Hay una segunda diferencia que este capítulo no modela: la liquidación
+                            diaria del futuro genera flujos de caja intermedios que se reinvierten a
+                            una tasa que hoy no se conoce. Con tasas deterministas —el supuesto de este
+                            capítulo— el futuro y el forward valen lo mismo; con tasas aleatorias, nada
+                            de lo que aquí se muestra garantiza esa igualdad.
                         </p>
                     </Box>
 
@@ -4490,7 +4488,7 @@ cat(sprintf("y a tres meses del vencimiento: %.4f\\n", f3))
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 50, l: 74 },
                     xaxis: { title: 'precio de Ecopetrol el 30 de junio (COP)' },
                     yaxis: { title: 'lo que queda por acción en T (COP)' },
@@ -4656,7 +4654,7 @@ cat(sprintf("y a tres meses del vencimiento: %.4f\\n", f3))
                     },
                 ],
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 40, r: 130, b: 40, l: 110 },
                     xaxis: { title: '', range: [-0.28, 0.95], showticklabels: false, zeroline: false, showgrid: false },
                     yaxis: { title: 'precio de Ecopetrol (COP)', range: [1150, 2600] },
@@ -4815,7 +4813,7 @@ precio <- delta * S0 + B`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 50, l: 70 },
                     xaxis: { title: 'deriva del precio que se le suponga a Ecopetrol (% anual)' },
                     yaxis: { title: 'precio de la call (COP)' },
@@ -4959,7 +4957,7 @@ precio <- delta * S0 + B`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 50, l: 78 },
                     xaxis: { title: 'número de pasos del árbol', type: 'log', dtick: 1 },
                     yaxis: { title: 'lo que se aparta del límite (COP)', type: 'log', dtick: 1 },
@@ -5079,7 +5077,7 @@ V <- exp(-rf * dt) * (p * V_arriba + (1 - p) * V_abajo)`,
                                     { x: [pr.n], y: [aqui], type: 'scatter', mode: 'markers', name: 'aquí', marker: { color: COL.fwd, size: 14, symbol: 'diamond' }, hovertemplate: 'n = %{x}<br>%{y:.4f}<extra></extra>' },
                                 ],
                                 layout: {
-                                    separators: ',.', margin: { t: 24, r: 16, b: 46, l: 70 },
+                                    separators: ', ', margin: { t: 24, r: 16, b: 46, l: 70 },
                                     xaxis: { title: 'número de pasos', type: 'log', dtick: 1 },
                                     yaxis: { title: 'precio de la call (COP)' },
                                     legend: { orientation: 'h', y: -0.24 },
@@ -5153,7 +5151,7 @@ V <- exp(-rf * dt) * (p * V_arriba + (1 - p) * V_abajo)`,
                     ];
                 },
                 () => ({
-                    separators: ',.',
+                    separators: ', ',
                     margin: { t: 30, r: 16, b: 50, l: 70 },
                     xaxis: { title: 'precio de Ecopetrol hoy (COP)' },
                     yaxis: { title: 'lo que vale la put (COP)' },
@@ -5783,8 +5781,8 @@ V <- exp(-rf * dt) * (p * V_arriba + (1 - p) * V_abajo)`,
     <script type="application/json" id="tr-referencias">
 {
   "v": 2,
-  "huella": "6c0ff50c69b507866f5c1f916b6e12c2ab0a8badea636c290b71ff1e13c8b48c",
-  "sello": "05850146eb8f5b209ed9cca96c57efb18c90fb78c873b9465c26133503c58e15",
+  "huella": "59a8f60fadc529a6d20a7cfee20da3c2d0ebf02f714b545828a7df3d80c2e7d0",
+  "sello": "0e1fee6f76dc8132443e5dad0967e409326327d0ffdb7defb6c77d6f16da1421",
   "orden": [
     "merton1973",
     "decreto2555-2010"
@@ -5793,8 +5791,8 @@ V <- exp(-rf * dt) * (p * V_arriba + (1 - p) * V_abajo)`,
     "merton1973": {
       "autor": "Merton",
       "anio": "1973",
-      "html": "Merton, R. C. (1973). Theory of rational option pricing. \u003cem>The Bell Journal of Economics and Management Science\u003c/em>, \u003cem>4\u003c/em>(1), 141. \u003ca href=\"https://doi.org/10.2307/3003143\">https://doi.org/10.2307/3003143\u003c/a>",
-      "plano": "Merton, R. C. (1973). Theory of rational option pricing. The Bell Journal of Economics and Management Science, 4(1), 141. https://doi.org/10.2307/3003143"
+      "html": "Merton, R. C. (1973). Theory of rational option pricing. \u003cem>The Bell Journal of Economics and Management Science\u003c/em>, \u003cem>4\u003c/em>(1), 141-183. \u003ca href=\"https://doi.org/10.2307/3003143\">https://doi.org/10.2307/3003143\u003c/a>",
+      "plano": "Merton, R. C. (1973). Theory of rational option pricing. The Bell Journal of Economics and Management Science, 4(1), 141-183. https://doi.org/10.2307/3003143"
     },
     "decreto2555-2010": {
       "autor": "Presidencia de la República de Colombia",
