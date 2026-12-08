@@ -1,0 +1,400 @@
+---
+title: "Taller 13 · Una PD que se pueda defender: datos, prevalencia y la partición"
+subtitle: "Teoría del Riesgo · Unidad 3 · RA8"
+author: "NOMBRE Y DOCUMENTO — reemplace esta línea"
+date: today
+---
+
+```{r}
+#| label: preparacion
+#| include: false
+options(digits = 7)
+ruta <- "../datos/german_credit.csv"
+stopifnot(file.exists(ruta))
+```
+
+## Antes de empezar {.unnumbered}
+
+::: {.callout-important}
+## Nivel de uso de IA: **3 · AI Collaboration**, con bitácora obligatoria
+
+Puede usar un modelo de lenguaje para explorar, para depurar y para redactar,
+**siempre que registre cada intercambio** en la bitácora de la parte 6. Un taller
+sin bitácora se califica sobre cero, y no por sospecha: la bitácora *es* uno de
+los productos evaluados.
+
+Lo que la IA no puede hacer por usted es la **parte 5**, que consiste
+precisamente en auditarla. Ese es el único apartado en nivel 1.
+:::
+
+::: {.callout-note}
+## Qué entrega
+
+Un archivo `TDR-13-Apellido.html` renderizado desde este `.qmd`, con todos los
+bloques ejecutados y sin errores. El código que no corra no se califica: no hay
+crédito parcial por intención.
+
+**Si prefiere Python**, cambie el encabezado a `jupyter: python3` y traduzca el
+andamio: `pandas`, `statsmodels`, `scikit-learn` y `xgboost` bastan para todo el
+taller. Para XGBoost use los mismos parámetros que el capítulo —árboles exactos,
+sin submuestreo y con un hilo—, que es lo que hace que las dos pestañas den el
+mismo modelo.
+:::
+
+::: {.callout-warning}
+## Tres formas de arruinar un modelo de crédito antes de ajustarlo
+
+1. **Leer el archivo con las etiquetas de UCI.** En ocho columnas están
+   confundidas (Grömping, 2019, pp. 3 y 7). Todo el taller usa la tabla corregida
+   del capítulo, el diccionario `NIVELES`, y la parte 1 le pide medir qué se
+   rompe y qué no cuando se usa la otra.
+2. **Reportar una PD sin decir en qué prevalencia está.** El archivo tiene 30 %
+   de malos por diseño y la población de la que salió, alrededor del 5 %. Toda PD
+   de este taller dice en cuál de las dos está, y toda cifra en marcos también.
+3. **Declarar un ganador con una sola partición.** Con mil créditos, la diferencia
+   de AUC entre dos modelos cambia de signo según qué créditos caigan en prueba: en
+   el capítulo, XGBoost gana en 3 de 10 particiones, y la del capítulo es una de
+   esas tres. La parte 4 existe para eso.
+:::
+
+## Parte 1 · Reproducir el capítulo
+
+Antes de extenderlo hay que llegar a sus cifras. Corra el andamio y compruebe que
+sus salidas coinciden **dígito a dígito** con las del capítulo: el solicitante de
+la sección 4 con PD **0,4362** en la muestra y **0,0868** en la población, y el
+AUC de prueba de la logística, **0,7624**.
+
+```{r}
+#| label: parte1-carga
+d <- read.csv(ruta, stringsAsFactors = FALSE)
+d$malo <- as.integer(d$class == "bad")
+# Tabla de codigos corregida (capitulo 13, seccion 2). La PRIMERA categoria es la base.
+NIVELES <- list(
+  cuenta    = list(uci = c("no checking", ">=200", "0<=X<200", "<0"),
+                   nuevo = c(">= 200 DM", "0 a 200 DM", "< 0 DM", "sin cuenta")),
+  historial = list(uci = c("critical/other existing credit", "existing paid", "delayed previously",
+                           "no credits/all paid", "all paid"),
+                   nuevo = c("pagados aqui", "ninguno o al dia", "vigentes al dia", "retrasos", "critica")),
+  ahorro    = list(uci = c("no known savings", ">=1000", "500<=X<1000", "100<=X<500", "<100"),
+                   nuevo = c(">= 1000 DM", "500 a 1000 DM", "100 a 500 DM", "< 100 DM", "sin ahorros")))
+ORIGEN <- c(cuenta = "checking_status", historial = "credit_history", ahorro = "savings_status")
+for (v in names(NIVELES)) {
+  N <- NIVELES[[v]]
+  d[[v]] <- factor(N$nuevo[match(d[[ORIGEN[v]]], N$uci)], levels = N$nuevo)
+}
+d$meses <- d$duration; d$monto <- d$credit_amount / 1000; d$edad <- d$age
+
+# Particion determinista y estratificada: en cada clase, las posiciones 2, 5 y 8 de
+# cada diez van a prueba. `o` corre las posiciones: o = 0 es la del capitulo.
+d$pos <- ave(d$malo, d$malo, FUN = seq_along) - 1
+particion <- function(o) ((d$pos - o) %% 10) %in% c(2, 5, 8)
+
+auc_de <- function(y, p) {    # AUC por rangos (Mann-Whitney)
+  r <- rank(p); n1 <- sum(y); n0 <- length(y) - n1
+  (sum(r[y == 1]) - n1 * (n1 + 1) / 2) / (n1 * n0)
+}
+AJUSTE <- function(p) log((p / (1 - p)) / (0.30 / 0.70))   # de la muestra a la prevalencia p
+```
+
+```{r}
+#| label: parte1-logit
+prueba <- particion(0)
+tr <- d[!prueba, ]; te <- d[prueba, ]
+m <- glm(malo ~ meses + monto + edad + cuenta + historial + ahorro, data = tr, family = binomial)
+
+s <- data.frame(cuenta = "< 0 DM", historial = "vigentes al dia", ahorro = "sin ahorros",
+                meses = 24, monto = 4.0, edad = 30)
+for (v in names(NIVELES)) s[[v]] <- factor(s[[v]], levels = NIVELES[[v]]$nuevo)
+lg <- unname(predict(m, s))
+cat(sprintf("solicitante: PD muestra %.4f | PD poblacion (5 %%) %.4f\n",
+            plogis(lg), plogis(lg + AJUSTE(0.05))))
+cat(sprintf("AUC de prueba de la logistica: %.4f\n", auc_de(te$malo, predict(m, te))))
+```
+
+::: {.callout-tip}
+## 1.1 · Qué rompe la tabla de códigos de UCI, y qué no
+
+Ajuste la misma logística con las columnas originales del archivo
+(`checking_status`, `credit_history`, `savings_status`) como factores, sin
+recodificar. Entregue:
+
+1. el AUC de prueba y la mayor diferencia, en valor absoluto, entre las
+   predicciones de los dos modelos;
+2. la tasa de malos de cada etiqueta de `credit_history` sobre los mil créditos, y
+   cuál etiqueta resulta la más segura y cuál la más riesgosa leídas con UCI;
+3. qué categoría toma R como base en cada versión, y el coeficiente de
+   «critical/other existing credit» en la de UCI con su lectura literal.
+
+Después conteste en tres frases: **si el AUC es el que es, ¿por qué el error de la
+tabla es más peligroso y no menos?** Piense en quién lee los coeficientes y qué
+decide con ellos.
+:::
+
+::: {.callout-tip}
+## 1.2 · La prevalencia es una decisión: póngale rango
+
+Calcule la PD del solicitante con prevalencias de 3 %, 5 % y 8 %, y el ajuste del
+intercepto de cada una (con 5 % es −2,0971). Después calcule la media de la PD
+llevada al 5 % sobre los 700 créditos de entrenamiento: **no vale 5 %**. Diga por
+qué no tiene que valerlo, y compruébelo reponderando la muestra a la población
+—cada malo pesa 0,05/0,30 y cada bueno 0,95/0,70—.
+
+El ajuste del intercepto supone algo sobre cómo se armó la muestra. Diga qué, en
+una frase, y si el archivo le permite comprobarlo.
+:::
+
+## Parte 2 · Su propia partición
+
+::: {.callout-important}
+## Su partición y su solicitante salen de su documento
+
+Ejecute el bloque con **su número de documento**. Todo lo que sigue se hace sobre
+esa partición y ese crédito. Dos personas con documentos distintos entregan cifras
+distintas, y eso es a propósito.
+:::
+
+```{r}
+#| label: parte2-asignacion
+#| eval: false
+DOCUMENTO <- 1234567890        # <-- SU documento, sin puntos
+
+mi_o <- DOCUMENTO %% 9 + 1     # de 1 a 9: nunca la del capitulo, que es o = 0
+mi_prueba <- particion(mi_o)
+mi_tr <- d[!mi_prueba, ]; mi_te <- d[mi_prueba, ]
+mi_solicitante <- mi_te[(DOCUMENTO %/% 10) %% nrow(mi_te) + 1, ]
+cat(sprintf("Su particion: o = %d   ·   su solicitante: fila %s del archivo, %s\n",
+            mi_o, rownames(mi_solicitante), mi_solicitante$class))
+```
+
+::: {.callout-tip}
+## 2.1 · La logística sobre su partición
+
+Ajuste la logística del capítulo sobre **su** entrenamiento y entregue la tabla de
+coeficientes con sus errores estándar, el AUC de prueba y la PD del solicitante del
+capítulo en las dos prevalencias. Compare con la partición del capítulo: en ella el
+coeficiente de «< 0 DM» vale 1,2512.
+
+Conteste: **¿cuál de sus coeficientes cambiaría de lectura de negocio si su
+partición hubiera sido otra?** Para contestarlo tiene que correr las diez y dar el
+rango de ese coeficiente, no solo el suyo.
+:::
+
+::: {.callout-tip}
+## 2.2 · La tarjeta sobre su partición
+
+Rehaga el WoE y la tarjeta del capítulo sobre **su** entrenamiento, con los mismos
+cortes —`meses` 12, 24 y 36; `monto` 1,5, 4 y 8; `edad` 25, 35 y 50, declarados
+antes de mirar— y la misma escala: 600 puntos en odds de 50 a 1, 20 puntos para
+doblarlos, y el intercepto llevado a la población. En la del capítulo el IV ordena
+cuenta · historial · meses · ahorro · monto · edad, el solicitante saca 559 puntos
+y el AUC de prueba es 0,7613 con el WoE y 0,7616 con los puntos redondeados.
+
+Entregue el orden del IV en su partición, el tramo con menos créditos y cuántos
+tiene, los puntos del solicitante del capítulo y los dos AUC. **¿Qué parte de la
+tarjeta depende de la partición y qué parte es del archivo?**
+:::
+
+::: {.callout-tip}
+## 2.3 · Su solicitante, ante el comité
+
+Para **su** solicitante, entregue su PD en las dos prevalencias, sus puntos tramo
+por tramo y la variable que más puntos le quita frente a un tramo neutro (WoE
+cero). Después tome la decisión con la matriz de costos de UCI —rechazar a un bueno
+cuesta 1, aprobar a un malo cuesta 5— y el corte que minimiza el costo en **su**
+prueba, en la prevalencia de la población. El capítulo encontró 480 puntos sobre la
+suya.
+
+Diga si su solicitante resultó bueno o malo en el archivo y si su decisión acertó,
+y por qué un acierto o un error sobre un solo crédito no dice nada de la tarjeta.
+:::
+
+## Parte 3 · Dos fugas, y cuál se ve
+
+El capítulo mide que ajustar el escalador con los mil créditos no cambia el AUC de
+una logística sin penalización (0,7598 contra 0,7598), y que calcular las tasas por
+categoría con los mil sí lo sube: de +0,0013 a +0,0138 en diez particiones.
+
+::: {.callout-tip}
+## 3.1 · Por qué el escalador no se ve, y si la penalización lo cambia
+
+Sobre su partición, ajuste la logística con las tres numéricas escaladas dos
+veces: con la media y la desviación del entrenamiento, y con las de los mil.
+Entregue los coeficientes de las dos y la mayor diferencia entre sus predicciones,
+y explique en dos frases por qué la segunda cifra es la que es.
+
+Después repítalo con una logística **penalizada** —en Python,
+`LogisticRegression(C=...)`, cuyo valor por omisión ya penaliza; en R, sumando una
+penalización L2 a la log-verosimilitud y optimizando con `optim`— para tres valores
+de C de al menos dos órdenes de magnitud. **No dé por hecho el signo ni el tamaño
+del efecto**: mídalo en las diez particiones y diga si la fuga del escalador
+aparece, en qué dirección y si importa frente a la de las tasas.
+:::
+
+::: {.callout-tip}
+## 3.2 · La fuga del WoE
+
+Calcule el WoE con los mil créditos en vez de con el entrenamiento, ajuste la
+tarjeta igual y mida el AUC de prueba en las diez particiones. En la del capítulo
+pasa de 0,7613 a 0,7857.
+
+Entregue la ganancia en las diez y compárela con la de las tasas por categoría del
+capítulo. Conteste: **¿por qué esta fuga pesa más que aquella?** Piense en cuántas
+variables pasan por el WoE y en cuántos créditos tiene el tramo más pequeño.
+:::
+
+## Parte 4 · Logística contra XGBoost, sin hacer trampa
+
+El capítulo compara una sola configuración de XGBoost —profundidad 2, tasa 0,1,
+200 árboles, sin ajustar— y encuentra que gana en la partición del capítulo, 0,7713
+contra 0,7624, que es una de las 3 de 10 en que gana.
+
+```{r}
+#| label: parte4-andamio
+#| eval: false
+library(xgboost)
+disenio <- function(df) model.matrix(~ meses + monto + edad + cuenta + historial + ahorro, data = df)[, -1]
+PAR <- list(objective = "binary:logistic", max_depth = 2, eta = 0.1, subsample = 1, colsample_bytree = 1,
+            tree_method = "exact", lambda = 1, min_child_weight = 1, nthread = 1, base_score = 0.5)
+REJILLA <- expand.grid(max_depth = 1:4, eta = c(0.05, 0.1, 0.3), nrounds = c(50, 100, 200, 400))
+# ESCRIBA AQUI. Para la validacion interna, dentro del entrenamiento vuelva a numerar
+# por clase desde cero, como `d$pos`, y separe las posiciones 1, 4 y 7 de cada diez.
+# Si dos configuraciones empatan, quedese con la primera en el orden de REJILLA.
+```
+
+::: {.callout-tip}
+## 4.1 · Las diez particiones, y lo que no son
+
+Entregue el AUC de prueba de la logística y del XGBoost del capítulo en las diez
+particiones, la diferencia de cada una, su media y su rango. Después cuente en
+cuántas particiones está cada crédito en prueba, y conteste: **¿son diez pruebas
+independientes?** Qué se puede afirmar con ellas y qué no.
+:::
+
+::: {.callout-tip}
+## 4.2 · Ajustar sí, pero no contra la prueba
+
+Recorra la rejilla del andamio (48 configuraciones) de dos maneras en cada
+partición:
+
+1. **Honesta**: elija la configuración por el AUC de una validación interna,
+   separada del entrenamiento como dice el andamio; reajuste con todo el
+   entrenamiento y mida en prueba.
+2. **Tramposa**: elija la configuración por el AUC de prueba y reporte ese AUC.
+
+Como control, en R y en la partición del capítulo la honesta elige profundidad 1, tasa 0,3
+y 100 árboles, y da 0,7788; la tramposa elige 1, 0,3 y 50, y da 0,7795. Entregue
+las dos columnas en las diez, cuántas veces gana XGBoost a la logística con cada
+una y la diferencia media. Conteste: **¿cuál de las dos columnas habría publicado
+un artículo que dice que XGBoost gana, y por qué la diferencia entre ellas es una
+fuga aunque ningún dato de prueba entre al entrenamiento?**
+:::
+
+::: {.callout-tip}
+## 4.3 · El monto y el plazo
+
+En la partición del capítulo la importancia por ganancia pone el monto primero
+(0,2471), y en la logística el monto no tiene efecto lineal porque se mueve con el
+plazo (correlación 0,6176). Sobre su partición, entrene el XGBoost del capítulo tres
+veces: con las seis variables, sin el plazo y con una séptima, la cuota
+`monto / meses`. Entregue la importancia y el AUC de prueba de cada uno.
+
+Conteste: **¿qué le dice la importancia de una variable sobre su efecto, y qué no?**
+Su respuesta tiene que usar lo que le pasó al monto cuando quitó el plazo.
+:::
+
+::: {.callout-tip}
+## 4.4 · La recomendación
+
+Escriba la recomendación al comité de crédito en no más de 250 palabras: ¿tarjeta
+logística o XGBoost? Tiene que traer la diferencia de AUC con su rango entre
+particiones y dicha con el ajuste honesto, la prevalencia en que están las PD, el
+corte que propone con su costo, y una razón que no sea el AUC. Si su respuesta
+depende de algo que el taller no midió, dígalo.
+:::
+
+## Parte 5 · Audite a la IA {#sec-auditoria}
+
+::: {.callout-important}
+## Este apartado es de nivel 1 · No AI para la auditoría
+
+Puede ejecutar el código de abajo, medirlo y compararlo. Lo que no puede es
+pedirle a un modelo que lo audite: pedirle a una IA que audite a otra es
+circular, y es justo la competencia que este apartado evalúa.
+:::
+
+El siguiente bloque lo produjo un modelo de lenguaje al que se le pidió «llevar las
+PD del modelo a la prevalencia de la población, 5 %, y comprobar que quedó bien».
+Corre sobre el modelo `m` de la parte 1, y su comprobación sale bien.
+
+```{r}
+#| label: parte5-ia
+#| eval: false
+# --- generado por un modelo de lenguaje ---
+pd_muestra <- predict(m, te, type = "response")
+pd_pob     <- pd_muestra * 0.05 / mean(tr$malo)        # reescalar a la prevalencia real
+
+# comprobacion: en entrenamiento la PD media debe quedar en la prevalencia objetivo
+cat(sprintf("PD media en entrenamiento: %.4f (objetivo 0.05)\n",
+            mean(predict(m, tr, type = "response") * 0.05 / mean(tr$malo))))
+cat(sprintf("AUC de prueba: %.4f\n", auc_de(te$malo, pd_pob)))
+cat(sprintf("perdida esperada de la prueba: %.0f DM\n", sum(pd_pob * 0.45 * te$credit_amount)))
+```
+
+::: {.callout-tip}
+## 5.1 · Señale el defecto, clasifíquelo y mídalo
+
+Hay **un** defecto y no está en el modelo, ni en el AUC, ni en la LGD. Entregue
+tres cosas:
+
+1. **La línea**, y en una frase qué hace mal.
+2. **La clasificación**, con el vocabulario del curso: supuesto no verificado ·
+   confusión de medida · fuga de información · convención equivocada · estimador
+   inconsistente · resultado sin incertidumbre · interpretación indebida.
+3. **La medición**: corrija el defecto y entregue, con las dos versiones, la PD del
+   solicitante del capítulo, la pérdida esperada de la prueba y su cociente, y el
+   rango de las PD de prueba. **Dé el signo del error y diga si es el mismo para
+   todos los créditos.**
+
+**Pista sobre lo que NO lo delata**: el AUC no cambia, y no puede cambiar. Y la
+comprobación que imprime el bloque, ¿la pasaría su versión corregida? ¿Debería?
+
+**Y la pregunta que separa el 15 del 8**: un comité que rechace a todo crédito con
+PD por encima del 5 % toma exactamente las mismas decisiones con las dos versiones.
+Diga por qué, y encuentre un corte en que no.
+:::
+
+## Parte 6 · Bitácora de uso de IA {#sec-bitacora}
+
+::: {.callout-important}
+## Sin esta tabla, el taller se califica sobre cero
+
+Una fila por intercambio. Si no usó IA, escriba una sola fila que lo diga: eso
+también es una bitácora válida y no penaliza.
+:::
+
+| # | Qué le pidió | Qué devolvió | Qué corrigió usted | Parte |
+|---|---|---|---|---|
+| 1 |  |  |  |  |
+| 2 |  |  |  |  |
+
+## Rúbrica {.unnumbered}
+
+| Parte | Qué se evalúa | Puntos |
+|---|---|---|
+| 1 | Cifras del capítulo reproducidas · qué rompe la tabla de UCI y qué no, con la base de cada versión · la PD en tres prevalencias y la media reponderada | 15 |
+| 2 | Logística y tarjeta sobre la partición propia · el rango del coeficiente en las diez · el solicitante con su corte de menor costo | 20 |
+| 3 | El escalador explicado y medido con penalización · la fuga del WoE en las diez particiones, comparada con la de las tasas | 15 |
+| 4 | Las diez particiones y por qué no son independientes · ajuste honesto contra ajuste contra la prueba · monto, plazo y cuota · recomendación con cifra, rango, prevalencia, corte y costo | 30 |
+| 5 | Línea, clasificación y medición del defecto, con su signo | 15 |
+| 6 | Bitácora completa | requisito |
+| | **Total** | **95** |
+
+::: {.callout-note}
+## Los cinco puntos que faltan
+
+Se otorgan a quien encuentre y documente **una afirmación de este taller o del
+capítulo 13 que sus propios datos no sostengan**. Tiene que traer el código que lo
+demuestra, y la afirmación tiene que estar escrita, no supuesta. Un sitio donde
+buscar: casi todo lo que el capítulo concluye sale de una partición de 700 y 300
+créditos, y la parte 4 le da herramientas para medir hasta dónde alcanza.
+:::

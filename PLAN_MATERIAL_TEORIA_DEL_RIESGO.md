@@ -2863,7 +2863,8 @@ tiempo con una persona** (el modelo da 7 h 20 – 8 h 05) y el recorrido en tres
 `index.html`, con su registro de afirmaciones (`_fuentes/afirmaciones/13.yaml`) y una referencia nueva
 en Zotero y en `_fuentes/referencias.json`: **Grömping (2019)**, el informe que corrige la tabla de
 códigos del German Credit. Pasa las reglas con `--con-salidas`: siete bloques en dos lenguajes, quince
-ejercicios (R1 ×2 · R2 ×3 · R3 ×2 · R4 · R5 · R6 · R7 ×2 · R8 · R9 ×2). Sin taller todavía.
+ejercicios (R1 ×2 · R2 ×3 · R3 ×2 · R4 · R5 · R6 · R7 ×2 · R8 · R9 ×2). El taller `talleres/TDR-13.qmd`, el
+mismo día (abajo).
 
 **Lo que el plan suponía y no era.**
 
@@ -2901,9 +2902,22 @@ ahora) y «ningún modelo más flexible la supera» (se probó una configuració
 `TablaTraza` no se recuperaba desde lo mostrado (0,2690 contra 0,2689): se cambió la fila. Todas se
 corrigieron; tres citas nuevas (pp. 3, 5 y 8) pasaron por el verificador independiente.
 
-**Pendiente:** el número de informe de Grömping (04/2019) entró a Zotero en el campo `extra` y no en
-`reportNumber`, así que la referencia APA sale sin él; se corrige en la interfaz de Zotero y se vuelve a
-exportar. El taller `TDR-13.qmd`.
+**Cerrado el mismo día.** El número de informe de Grömping (04/2019), que había entrado a Zotero en `extra`,
+pasó a `reportNumber` (escrito con la consola de JavaScript de Zotero: el campo tecleado desde el agente no
+se guardaba); se reexportó y la referencia sale ya con él.
+
+**El taller `talleres/TDR-13.qmd`**, de práctica, en seis partes y 95 puntos más cinco: (1) reproducir el
+capítulo, qué rompe la tabla de UCI y qué no, y la prevalencia en tres valores con la media reponderada;
+(2) la logística, la tarjeta y un solicitante sobre una partición asignada por documento (`DOCUMENTO %% 9 +
+1`, nunca la del capítulo), con el corte de menor costo; (3) la fuga del escalador —también con penalización,
+sin presumir su signo— y la del WoE en las diez particiones; (4) las diez particiones y por qué no son
+independientes, XGBoost ajustado sobre una rejilla de 48 configuraciones con validación interna contra el
+ajuste que elige por la prueba, el monto sin el plazo y con la cuota, y la recomendación al comité;
+(5) una IA que lleva la PD a la población multiplicando por 0,05/0,30, cuya comprobación —la PD media de
+entrenamiento en 5 %— la pasa el código defectuoso y no el correcto; (6) bitácora. Todas sus cifras de
+control se midieron antes de escribirlas, y todos sus bloques —también los `eval: false`— corren en R.
+Renderizado con Quarto 1.10.18 desde una copia en una ruta sin tilde: en el sitio, la nueva versión ignora
+`_quarto.yml` (ver CLAUDE.md).
 
 ### Revisión 2 del plan · 2026-08-07
 - P1–P5 resueltas. El curso pasa de 14 a 15 capítulos por la partición de ES y backtesting.
