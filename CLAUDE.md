@@ -43,7 +43,47 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 
 | Mejora del capítulo 11 | 🟡 2026-12-07 · fases 0–6: **3 citas en «respalda» tras dos rondas** (Merton en su documento de trabajo 574-71 del MIT de 1971, y el Decreto 2555 vigente leído el 7/12/2026 en dos sitios: la cámara de riesgo central, 2.13.1.1.7 y 2.13.1.1.9, y el régimen de derivados de las AFP, 2.6.12.1.2, subnumeral 3.5 —el Decreto 1013 de 2026 no toca esos pasajes—), **el par de febrero de 2025 decide la ventana** (sin él la de 250 ruedas sale 2 624 millones más barata y no 3 560 más cara), la deriva del precio separada de la media de los logaritmos (el error del R3 son 6 598 millones, no 1 520), la frontera y el cruce impresos, cuatro derivaciones y dos anatomías, los dos R3 reescritos para que no se resuelvan leyendo un nombre; **las 226 afirmaciones de la línea base en estado final** (223 resueltas, 3 eliminadas) y tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_11_CONTENIDO.md` |
 
+| Mejora del capítulo 12 | 🟡 2026-12-08 · fases 0–6: **6 citas en «respalda» tras dos rondas** (el comunicado y la información científica del Nobel de 1997, Merton en su documento de trabajo 574-71 de 1971 y el Decreto 2555, subnumeral 3.5 del 2.6.12.1.2, para lo que el fondo puede vender), **la cobertura descompuesta** (con la σ que cada ventana tuvo de verdad la desviación baja a 9,7326, bajo el mundo del modelo; el 3,56 es una de 27 particiones, que van de 3,56 a 5,17), el P&L leído rueda a rueda con un paso algebraico nuevo, la convergencia por paridad (los n pares cruzan la fórmula en 68 y los impares en 361), la razón de varianzas por fases (125 de 126 bajo 1, magnitud de 0,14 a 1,02) y el R3 del Montecarlo rehecho para que no se resuelva por descarte; **las 376 afirmaciones de la línea base en estado final** (357 resueltas, 19 eliminadas) tras tres auditorías de cierre · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_12_CONTENIDO.md` |
+
 | Escisiones en los capítulos 1 a 7 | 🟡 2026-12-03 · el informe `INFORME_ESCISIONES_CAP01-07.md` (cf6bde7) **aplicado**: los bloques del 1, 2, 3, 4, 5, 6 y 7 imprimen sus lecturas con la rueda de cada escisión en cero y la prosa dice qué parte es de la convención y qué parte de las escisiones; en el 7 se acortaron los separadores de comentario y los espacios de las mallas para caber en 420 KB (sin tocar un valor) · una auditoría de cifras con contexto limpio dejó doce hallazgos, todos corregidos (la fecha de la escisión de 2022 es el 25 de marzo y el 31 la rueda; el +0,0006 de la mínima varianza sin la de 2025 es ruido; «dos defectos del panel» pasó a tres) · **los talleres y los laboratorios no se midieron** · espera la revisión del docente |
+
+⚠️ **Lo que la mejora del capítulo 12 (2026-12-08) dejó dicho para los demás.**
+
+- **La razón 3,56 de la cobertura es la partición más favorable de 27.** Las quince ventanas empiezan en la primera
+  rueda; corriendo el inicio caben 27 particiones del panel, con desviaciones de 53,5594 a 77,8204, o de **3,56 a 5,17**
+  veces la del modelo. El capítulo dice ahora «al menos 3,56». Y **casi toda la brecha es no saber σ**: cubriendo cada
+  ventana con la σ que tuvo de verdad, la desviación baja a **9,7326**, por debajo de los 15,0451 del mundo del modelo,
+  y el signo del P&L es el de σ del panel menos σ de la ventana en las quince. Rebalancear más no lo arregla porque ni el
+  error de σ ni un salto se reparten entre más rebalanceos.
+- **El P&L se lee rueda a rueda**: ½ΓS²[σ²δt − (δS/S)²] reproduce el del bloque con correlación 0,998, y en la ventana
+  de febrero de 2020 una sola rueda, el 9 de marzo, se lleva 47,6707 de los 69,5328 COP perdidos. La derivación tiene
+  ahora el paso algebraico que faltaba (δΠ = −δC + ΔδS + r(C − ΔS)δt), así que **la expresión es el paso 5, no el 4**.
+- **La convergencia del árbol se lee por paridad**: los n pares cruzan la fórmula en 68 y los impares en 361 (y otra vez
+  en 1 253); de 68 a 359 los dos quedan por encima. `cap12-conv` dibuja dos trazas, y su pie ya no habla de cambios de
+  signo.
+- **La raíz del tiempo tiene dirección clara y magnitud sin fijar**: a seis meses la VR queda bajo 1 en 125 de las 126
+  fases disjuntas, pero esas fases van de 0,14 a 1,02. En el extremo corto la dirección la deciden dos ruedas: a 21 la VR
+  es 0,9258 y con la rueda del 19 de febrero de 2025 igual a la del 18, 1,0002. Las fases comparten datos y no son 126
+  pruebas.
+- **«Sin el par» son dos cosas en el curso.** El 11 quita las dos ruedas (la σ de 250 ruedas, 33,2533 %); el 12 pone la
+  rueda del 19 igual a la del 18 (33,1201 %). Cada capítulo dice cuál usa.
+- **Un R3 que añade una línea mueve `lineaCorrecta` en un solo lenguaje.** Al añadir la línea del error estándar al
+  Montecarlo de la IA, Python pasó a la 13 y R se quedó apuntando a `precio <- mean(pago)`: la zona ciega 3 otra vez.
+  Solo la cazó responderlo en pantalla en las dos pestañas.
+- **Un laboratorio se comparaba consigo mismo**: con K = 1 800, el valor por omisión, la lectura de la vega decía que
+  la curva «va por debajo» de la de referencia, que era ella misma. Y llamaba «del dinero» a K = 1 800 con S₀ = 1 782.
+- **Los auditores de afirmaciones encontraron 35 frases por corregir en un capítulo ya auditado en cifras**: distractores
+  defendibles (el diferencial de compraventa sí baja la VR; B también admite una σ por año), atribuciones sin pasaje
+  (Boyle, Hammersley y Morton: salieron), causales sobre la práctica sin fuente («el error más común», «la razón por la
+  que la fórmula sigue en uso»), colores mal nombrados en tres pies («azul» donde la línea es violeta) y una frase de la
+  mejora que decía «no del destino» donde era «no solo del destino». **La auditoría de afirmaciones no sustituye a la de
+  cifras ni al revés.**
+- **`registrar_afirmaciones.py` falla en el 11 y en el 12 después del cierre**: cuenta como citadas las notas de la línea
+  base que el inventario clasificó `citada` y se resolvieron sin cita, y les pide `ancla` y `leido_*`. Los `NN.yaml` de los
+  dos se generaron antes de aplicar los estados y la regla 23 pasa con ellos. Queda por decidir si esas notas cambian de
+  clase o si el registrador las salta.
+- **El 12 gastó su presupuesto de peso** (15 KB): se recortó prosa repetida de 20 párrafos sin tocar una cifra impresa.
+  Queda en unos **403 de 420 KB**.
 
 ⚠️ **Lo que la mejora del capítulo 11 (2026-12-07) dejó dicho para los demás.**
 
@@ -72,7 +112,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 - **La réplica con dividendo lleva e^(−qΔt) en la delta**, o deja de coincidir con la p que sí lleva q. Y d = 1/u no es
   lo que hace recombinar el árbol —basta con que u y d no cambien de paso a paso—: lo centra en S₀. El pie de la
   convergencia decía que cada pico era un cambio de signo; desde n ≈ 100 el error queda del mismo lado y solo alterna de
-  tamaño. **El pie de `cap12-conv` dice lo mismo y no se tocó.**
+  tamaño. **El pie de `cap12-conv` decía lo mismo y se corrigió en la mejora del 12.**
 - **La trampa de la contrabarra volvió dos veces**: siete `\;` de las derivaciones salieron con una, y un guion de
   corrección escrito con `\\` literal se comió una de las suyas. Desde el agente, las contrabarras se escriben con
   `chr(92)` y el barrido de la contrabarra sola se corre después de cada lote.
@@ -1180,15 +1220,15 @@ invirtió**: invertir con la fórmula los 239,5814 que el capítulo 11 sacó de 
 pasos devuelve 44,0626 % donde la σ era 44,0444 %, y esos 0,0181 pp son los 0,0888 COP del
 árbol disfrazados. **Las antitéticas reducen el error estándar un factor de 1,2644, no de
 diez**, porque el pago de una call no es lineal en z. Y **la cobertura real se desvía 3,56 veces
-más que la del mundo del modelo** —53,5594 contra 15,0451, 7 213 millones—, con **ninguna** de
+más que la del mundo del modelo** —en la partición que empieza en la primera rueda; las 27 dan de 3,56 a 5,17— —53,5594 contra 15,0451, 7 213 millones—, con **ninguna** de
 las quince ventanas dentro de ±1 desviación del modelo, donde bajo normalidad deberían caber
 unas diez. Rebalancear más no lo arregla: de 63 a 126 mejora 3,7240 COP y cuesta 195 millones
 más.
 
 ⚠️ **La sexta convención declarada del curso sale de aquí: un método aproximado reporta su
 aproximación al lado de su resultado.** El árbol su amplitud, el Montecarlo su error estándar,
-la diferencia finita su paso. Y el capítulo 12 es el **segundo que simula de verdad** —el otro
-es el 4—: sus bloques de Montecarlo y de cobertura declaran cifras distintas en Python y en R
+la diferencia finita su paso. Y el capítulo 12 es el **tercero que simula de verdad** —los otros
+son el 4 y el 5—: sus bloques de Montecarlo y de cobertura declaran cifras distintas en Python y en R
 a propósito, y lo que se exige que coincida son las conclusiones, no los dígitos.
 
 El **capítulo 7** abre la unidad 2 y trae **la primera aplicación de la tasa libre de riesgo
@@ -1382,7 +1422,7 @@ Medidos el 2026-09-13 sobre las 15 preguntas de cada capítulo: **c1 a:3 · b:5 
 **c2 a:4 · b:5 · c:3 · d:3**, **c3 a:3 · b:5 · c:4 · d:3**, **c4 a:1 · b:6 · c:3 · d:5**,
 **c5 a:3 · b:3 · c:2 · d:7**, **c6 a:4 · b:4 · c:4 · d:3**, **c7 a:5 · b:3 · c:3 · d:4**,
 **c8 a:4 · b:3 · c:3 · d:5**, **c9 a:4 · b:4 · c:4 · d:3**, **c10 a:6 · b:3 · c:2 · d:4**,
-**c11 a:4 · b:4 · c:4 · d:3** y **c12 a:3 · b:4 · c:4 · d:4**.
+**c11 a:4 · b:4 · c:4 · d:3** y **c12 a:3 · b:5 · c:4 · d:3** (desde la mejora del 2026-12-08).
 Los doce pasan. El del 5 es el margen más estrecho —7 de 15 es el 46,7 % contra un techo del
 50 %— y el 4 deja la (a) con una sola aparición. Reescribir las opciones no mueve ninguna
 letra, pero **tocar un enunciado sí**: quien reformule uno tiene que volver a mirar el
