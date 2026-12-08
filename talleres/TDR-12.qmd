@@ -308,6 +308,25 @@ repite el precio del 18, pierde 2,4665. Diga si su peor ventana contiene el par
 y, la contenga o no, entregue la desviación y la razón dos veces: con el panel tal
 cual y con la rueda del 19 igual a la del 18. El panel no se limpia: se declara y
 se mide.
+
+**Si su emisor es Banco de Bogotá, hay un segundo defecto.** El 31 de marzo de 2022
+la serie cae un 31,74 % en logaritmos y esa caída no es una pérdida: es la escisión
+de BAC Holding International, ejecutada el 25 de marzo, que el cierre ajustado no
+recoge (`datos/MANIFIESTO.md`). Diga si su peor ventana contiene esa rueda y, la
+contenga o no, entregue la desviación y la razón también con el **rendimiento de
+esa rueda en cero**. Es una cota: supone que lo distribuido valía toda la caída. No
+sirve copiar el precio del día anterior, como con el par, porque la caída no se
+recupera y pasaría al 1 de abril; hay que reescalar todos los precios anteriores:
+
+```r
+P <- as.numeric(precios$BOGOTA.CL)
+i <- which(precios$fecha == "2022-03-31")
+P[1:(i - 1)] <- P[1:(i - 1)] * P[i] / P[i - 1]
+```
+
+Si su σ declarada es la del panel completo, también cambia —de 33,1512 % a
+31,0857 %— y la variante se calcula con la nueva; las ventanas de 250 y 500 ruedas
+no contienen esa fecha.
 :::
 
 ::: {.callout-tip}
