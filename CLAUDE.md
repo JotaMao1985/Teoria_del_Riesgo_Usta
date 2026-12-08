@@ -18,7 +18,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | 1 · Piloto: capítulo 4 (VaR) — tarea 6 | ✅ completada 2026-08-08 · punto de control B **aprobado** |
 | 2 · Unidad 1 (T7–T11, 11-bis) | ✅ completada 2026-08-10 · los **seis capítulos** pasan las doce reglas · punto de control C **aprobado** |
 | 3 · Unidad 2 (T12–T15) | ✅ las cuatro tareas terminadas · **T12 y T13, capítulos 7 y 8, el 2026-08-24** · **T14, capítulo 9, el 2026-09-29** · **T15, capítulo 10 y su taller, el 2026-10-01** · el punto de control D **espera la revisión del usuario** |
-| 4 · Unidad 3 (T16–T20) | 🟡 empezada · **T16 y T17, capítulos 11 y 12, terminadas el 2026-09-05** |
+| 4 · Unidad 3 (T16–T20) | 🟡 empezada · **T16 y T17, capítulos 11 y 12, terminadas el 2026-09-05** · **T18, capítulo 13, el 2026-12-08** (sin taller todavía) |
 | Auditoría del capítulo 7 | ✅ cerrada 2026-09-13 · **los 5 graves, los 10 medios y los 16 menores** · alcanzó a los capítulos 2, 8, 11 y 12 y a TR-CORE |
 | Auditoría del capítulo 9 | ✅ cerrada 2026-09-30 · cinco revisores · **la curva pasó a efectiva anual** y se cerraron los 5 graves · `AUDITORIA_CAP9.md` |
 | Segunda revisión del capítulo 9 | 🟡 2026-10-07 · los 2 altos y M1–M13 corregidos · **M14 y M15 (mercado de TES, plegar D-D) esperan la decisión del usuario** · `AUDITORIA_CAP9_REVISION.md` |
@@ -54,6 +54,28 @@ cambiar un byte de peso). Los talleres calificados T1 y T3 traen el mismo `',.'`
 `_plantilla/` y la regla 3 exige el mismo archivo byte a byte. Las cifras partidas entre dos líneas en el teléfono —el espacio
 de miles no es U+00A0— siguen igual en todo el curso. De los menores de la auditoría del 10 quedaban dos: el título del eje
 de `cap10-aprox`, que se cortaba a 375 px, y un «aunque» que anunciaba una sorpresa donde 3,5² ≈ 12 la explica.
+
+⚠️ **Lo que el capítulo 13 (2026-12-08, tarea 18) dejó dicho para los demás.**
+
+- **La tabla de códigos del German Credit de UCI está equivocada** en ocho columnas (Grömping, 2019, pp. 3 y
+  7, en Zotero como `gromping2019`). El CSV trae las etiquetas de UCI; el capítulo las recodifica con la tabla
+  corregida en un diccionario `NIVELES` que va idéntico en los ocho bloques: en el ahorro, «no known savings»
+  es **≥ 1 000 DM** y «<100» es **sin ahorros**. **El capítulo 14 usa esa misma tabla o declara por qué no.**
+  Los números del archivo coinciden con la fuente alemana salvo diez registros con erratas en el monto o la
+  edad (p. 8), y **el monto no son marcos**: es una transformación monótona desconocida (p. 4).
+- **La prevalencia del 5 % es una decisión declarada**: el archivo tiene 30 % de malos por diseño. Toda PD
+  del 14 dice en cuál de las dos está.
+- **La partición es determinista y estratificada** —posiciones 2, 5 y 8 de cada diez, por clase— y da lo
+  mismo en Python y en R. **Una sola partición no decide nada con mil créditos**: XGBoost gana en la del
+  capítulo y en 3 de 10. La configuración probada es una (profundidad 2, tasa 0,1, 200 árboles, sin ajustar),
+  y el capítulo ya no dice que «ningún modelo más flexible» gane.
+- **La fuga del escalador es inerte en una logística sin penalización** (0,7598 = 0,7598): el R3 de la
+  sección 3 usa la de las tasas por categoría, que sí se ve. Desviación declarada del plan.
+- **La importancia de XGBoost no explica nada sola**: el monto es la variable con más ganancia y en la
+  logística no tiene efecto lineal porque se mueve con el plazo (correlación 0,6176; sin el plazo, 0,1167 con
+  EE 0,0352). Dónde cortan los árboles no se midió. Es lo que el 14 tiene que explicar con SHAP.
+- ⚠️ **Zotero**: el número de informe de Grömping entró en `extra` (la tanda lo mandó como `VL`, ya corregida
+  a `SN`); la referencia sale sin «Report 04/2019» hasta corregir el ítem `2G529ZDR` en la interfaz.
 
 ⚠️ **Lo que la mejora del capítulo 12 (2026-12-08) dejó dicho para los demás.**
 
@@ -562,8 +584,9 @@ negación ni los absolutos— señale a la correcta, y la
 control D: «QuantLib se ejecuta de verdad en la regla 9»). **`RQuantLib` 0.4.28 está instalado** en
 el `Rscript` del sistema, sobre QuantLib 1.43, la misma versión que `quantlib-python`, y declarado
 en `entorno/instalar.R`. Con eso la unidad 2 está completa y **el punto de control D espera la
-revisión del usuario**. Lo siguiente que no depende de nada es la **tarea 18, el capítulo 13
-(riesgo de crédito con ML: PD y scorecards)**, con `datos/german_credit.csv`.
+revisión del usuario**. La tarea 18, el capítulo 13, quedó
+terminada el 2026-12-08 (abajo); lo siguiente es la **tarea 19, el capítulo 14 (validación e
+interpretabilidad del modelo de crédito)**, que hereda su partición, su tarjeta y su XGBoost.
 
 El **capítulo 9** abre la renta fija y **añade al fondo su tramo de TES**, que es una decisión
 declarada del curso y que el capítulo 10 hereda: tres bonos de estudio con la estructura de un

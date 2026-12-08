@@ -1231,6 +1231,40 @@
     "URL": "https://CRAN.R-project.org/package=rugarch"
   },
   {
+    "id": "gromping2019",
+    "type": "report",
+    "author": [
+      {
+        "family": "Grömping",
+        "given": "Ulrike"
+      }
+    ],
+    "title": "South German Credit Data: Correcting a widely used data set",
+    "collection-title": "Reports in Mathematics, Physics and Chemistry",
+    "publisher": "Beuth Hochschule für Technik Berlin, Fachbereich II",
+    "publisher-place": "Berlin",
+    "issued": {
+      "date-parts": [
+        [
+          "2019",
+          11,
+          29
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://www1.beuth-hochschule.de/FB_II/reports/Report-2019-004.pdf",
+    "language": "en"
+  },
+  {
     "id": "grupoaval2022escision",
     "type": "webpage",
     "author": [

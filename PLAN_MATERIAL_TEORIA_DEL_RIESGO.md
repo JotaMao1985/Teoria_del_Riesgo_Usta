@@ -1186,7 +1186,7 @@ como pendiente separado.
 |---|---|---|---|
 | ✅ 16 | C11 Derivados y binomial · **terminada 2026-08-25** | M-L | 1 |
 | ✅ 17 | C12 Black-Scholes y Montecarlo · **terminada 2026-09-05** | L | 2 |
-| 18 | C13 Crédito con ML (a · b) | L | 2 |
+| ✅ 18 | C13 Crédito con ML (a · b) · **terminada 2026-12-08** | L | 2 |
 | 19 | C14 Validación e interpretabilidad | M-L | 1 |
 | 20 | C15 EVT, cópulas y riesgo operativo | M-L | 1 |
 
@@ -2856,6 +2856,54 @@ cálculo, unos 80 cambios); el recorrido en pantalla de los ocho bloques, con A1
 bloque 1 y el laboratorio de la curva contra la clave, y 375 px sin desborde; una calibración adversaria
 en tres pases con calificador independiente; una revisión T3-16 con cronómetro. **Sin verificar: el
 tiempo con una persona** (el modelo da 7 h 20 – 8 h 05) y el recorrido en tres motores del T2.
+
+### Fase 4 — Tarea 18: capítulo 13 · 2026-12-08
+
+**Entregado:** `Material html/13_TDR_Credito_ML.html` (347 KB según el verificador), enlazado desde
+`index.html`, con su registro de afirmaciones (`_fuentes/afirmaciones/13.yaml`) y una referencia nueva
+en Zotero y en `_fuentes/referencias.json`: **Grömping (2019)**, el informe que corrige la tabla de
+códigos del German Credit. Pasa las reglas con `--con-salidas`: siete bloques en dos lenguajes, quince
+ejercicios (R1 ×2 · R2 ×3 · R3 ×2 · R4 · R5 · R6 · R7 ×2 · R8 · R9 ×2). Sin taller todavía.
+
+**Lo que el plan suponía y no era.**
+
+- **La tabla de códigos de UCI está equivocada**, y el plan hablaba de «la trampa» sin decir cuál. Grömping
+  (2019, pp. 3 y 7) rastreó el archivo hasta la literatura alemana: en ocho columnas los niveles están
+  confundidos. Con las etiquetas de UCI, la cuenta «crítica» es el cliente más seguro (17,06 % de malos) y
+  «sin créditos, todos pagados» el peor (62,50 %). El capítulo usa la tabla corregida en todos sus bloques
+  (`NIVELES`, idéntica en los ocho), y la sección 2 la contrasta con la tabla 1 de la fuente al centésimo.
+  Y el monto **no son marcos**: es una transformación monótona desconocida del monto real (p. 4).
+- **La fuga del escalador no se ve en una logística sin penalización.** El R3 que el plan pedía —«la IA
+  ajusta el escalador antes de partir»— no cambia el AUC (0,7598 contra 0,7598), porque la logística
+  absorbe cualquier transformación afín. El bloque de la sección 3 lo imprime y lo explica; **el R3 usa la
+  fuga que sí se ve**, las tasas por categoría calculadas con los mil créditos (0,7598 → 0,7737; en diez
+  particiones, de +0,0013 a +0,0138). Es una desviación declarada de la especificación.
+- **La prevalencia es una decisión, no un dato**: el archivo tiene 30 % de malos por diseño y la población
+  de la que salió, alrededor del 5 % (p. 4). Con 30 % la pérdida esperada es 441 620 DM; con 5 %, 73 603.
+  La corrección de la PD es un solo ajuste del intercepto, −2,0971.
+
+**Cifras de referencia.** Pérdida esperada con la PD media 441 620 DM, crédito a crédito con los que no
+pagaron 531 647 (la diferencia, 90 027, es LGD · n · cov(PD, EAD)). Logística sobre 700 créditos: el
+solicitante de la sección 4 tiene PD 0,4362 en la muestra y **0,0868** en la población. IV de 0,5739
+(cuenta) a 0,1456 (edad). Tarjeta con 600 puntos en odds de 50 a 1 y 20 por cada duplicación: factor
+28,8539, offset 487,1229; el solicitante saca **559**; AUC de prueba 0,7613 con el WoE y 0,7616 con los
+puntos redondeados. Con la matriz de costos de UCI (5 a 1) el corte de menor costo es 580–600 en la
+muestra y 480 en la población. **XGBoost** (profundidad 2, tasa 0,1, 200 árboles, sin ajustar) gana en la
+partición del capítulo, 0,7713 contra 0,7624, y en **3 de 10** particiones; la diferencia va de −0,0268 a
++0,0182.
+
+**Las auditorías de cierre (2026-12-08)**, con contexto limpio, una de cifras y otra de afirmaciones:
+ninguna cifra errónea en unas 300, y 3 afirmaciones altas, 23 medias y 28 menores. Las altas: «los
+números del archivo están bien» (Grömping, p. 8, cuenta diez registros con erratas en el monto o la edad),
+la explicación del monto en XGBoost por «un árbol que corta en 8 000» (no medida: el monto se mueve con el
+plazo, correlación 0,6176, y sin el plazo su coeficiente es 0,1167 con EE 0,0352, que el bloque imprime
+ahora) y «ningún modelo más flexible la supera» (se probó una configuración). Una casilla de la
+`TablaTraza` no se recuperaba desde lo mostrado (0,2690 contra 0,2689): se cambió la fila. Todas se
+corrigieron; tres citas nuevas (pp. 3, 5 y 8) pasaron por el verificador independiente.
+
+**Pendiente:** el número de informe de Grömping (04/2019) entró a Zotero en el campo `extra` y no en
+`reportNumber`, así que la referencia APA sale sin él; se corrige en la interfaz de Zotero y se vuelve a
+exportar. El taller `TDR-13.qmd`.
 
 ### Revisión 2 del plan · 2026-08-07
 - P1–P5 resueltas. El curso pasa de 14 a 15 capítulos por la partición de ES y backtesting.
