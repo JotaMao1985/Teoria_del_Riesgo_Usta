@@ -84,6 +84,12 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
   clase o si el registrador las salta.
 - **El 12 gastó su presupuesto de peso** (15 KB): se recortó prosa repetida de 20 párrafos sin tocar una cifra impresa.
   Queda en unos **403 de 420 KB**.
+- **El taller 12 se alineó el 2026-12-08**: pide las σ y la razón de varianzas con el par y sin él («sin el par» como en el
+  12), la razón por fases, la cobertura por particiones, con la σ de cada ventana y rueda a rueda (paso 5), N(d₁) y N(d₂)
+  con su medida, el árbol por paridad con su amplitud, el supuesto de que el fondo puede vender la call y, para quien
+  tenga Banco de Bogotá, la escisión de 2022 en la cobertura; toda cifra
+  aproximada va con su aproximación. Se reescribieron además las instrucciones de las griegas (1.1) y del remuestreo (3.1),
+  que no se sostenían al medirlas. Sus resultados no se anotan aquí.
 
 ⚠️ **Lo que la mejora del capítulo 11 (2026-12-07) dejó dicho para los demás.**
 

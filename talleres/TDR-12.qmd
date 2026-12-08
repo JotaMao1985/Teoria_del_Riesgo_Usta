@@ -43,12 +43,16 @@ librería de valoración.
 ::: {.callout-warning}
 ## Tres formas de arruinar una valoración antes del primer precio
 
-1. **Reportar un número simulado sin su error estándar.** Es el R3 de la sección 4
-   del capítulo y es la falta más barata de evitar de todo el curso: una línea más.
-   Aquí se penaliza en todas las partes, no solo donde se pide explícitamente.
+1. **Reportar un número aproximado sin su aproximación.** Un Montecarlo va con su
+   error estándar, un árbol con la amplitud de sus vecinos, una diferencia finita
+   con su paso y un remuestreo diciendo cuánto cambia con la semilla. Y un error
+   estándar mal calculado no cumple: el R3 de la sección 4 del capítulo divide la
+   desviación entre *n* y no entre √*n*, y declara un intervalo cien veces más
+   estrecho. Aquí se penaliza en todas las partes, no solo donde se pide.
 2. **Escalar la volatilidad diaria por la raíz del tiempo sin comprobar que se
-   puede.** El capítulo mide una razón de varianzas de 0,4170 a seis meses, y la
-   parte 3 de este taller existe para averiguar cuánto de eso es señal.
+   puede.** El capítulo mide en Ecopetrol una razón de varianzas de 0,4170 a seis
+   meses: la dirección resiste las fases y la magnitud no está fijada. La parte 3
+   de este taller existe para averiguar cuánto de eso es señal.
 3. **Mezclar las dos convenciones de la tasa.** El curso tiene dos y este taller
    usa la logarítmica, `log(1.07)` = 6,7659 %, que es la del capítulo 7, del 11
    y del 12. Si en algún bloque le aparece 6,7668 %, es la otra.
@@ -58,7 +62,8 @@ librería de valoración.
 
 Antes de extenderlo hay que llegar a sus cifras. Complete el andamio y compruebe
 que sus salidas coinciden **dígito a dígito** con las del capítulo: call 213,0648,
-put 171,1905, paridad 41,8743, delta 0,588487 y vega 4,902761.
+put 171,1905, paridad 41,8743, delta 0,588487, vega 4,902761 y un árbol de 500
+pasos en 213,1513.
 
 ```{r}
 #| label: parte1-carga
@@ -92,16 +97,34 @@ cat(sprintf("call %.4f   put %.4f   C - P %.4f   (paridad: %.4f)\n",
             C, P, C - P, S0 - K * exp(-rf * T)))
 ```
 
+```{r}
+#| label: parte1-arbol
+# El árbol del capítulo 11, reducido a la call europea. Se usa en 1.3.
+arbol <- function(n, S = S0, K_ = K, s = sigma, r_ = rf, T_ = T) {
+  dt <- T_ / n
+  u  <- exp(s * sqrt(dt)); d <- 1 / u
+  p  <- (exp(r_ * dt) - d) / (u - d)
+  V  <- pmax(S * u^(0:n) * d^(n - 0:n) - K_, 0)
+  for (i in n:1) V <- exp(-r_ * dt) * (p * V[2:(i + 1)] + (1 - p) * V[1:i])
+  V
+}
+cat(sprintf("arbol de 500 pasos: %.4f\n", arbol(500)))
+```
+
 ::: {.callout-tip}
 ## 1.1 · Las griegas, y una comprobación que no es decorativa
 
 Escriba las cinco griegas analíticas —delta, gamma, vega, theta y rho, con las
 unidades del capítulo: vega y rho por punto porcentual, theta por día— y al lado
-las mismas por diferencias finitas centradas. Cuatro tienen que coincidir hasta
-la precisión de la máquina.
+las mismas por diferencias finitas, declarando el paso *h* de cada una: centradas
+en el precio, en σ y en la tasa, y en el tiempo como la hace el capítulo, **un solo
+paso de un día de calendario hacia adelante**. Cuatro tienen que coincidir a menos
+de una diezmilésima en error relativo —no hasta la precisión de la máquina: una
+diferencia finita es una aproximación—.
 
 **La quinta no, y su respuesta tiene que decir cuál y por qué**, en dos frases.
-Si las cinco le coinciden, revise el paso temporal antes de celebrar.
+Después hágala también centrada, con un día a cada lado, y diga qué cambia y qué
+le enseña eso sobre reportar el paso.
 :::
 
 ```{r}
@@ -117,6 +140,31 @@ analiticas <- c(delta = ...,
                 rho   = ...)
 # y las mismas por diferencias finitas, con una función de una sola variable
 ```
+
+::: {.callout-tip}
+## 1.2 · Dos números que se parecen a una probabilidad
+
+En el contrato del capítulo, N(d₁) = 0,588487 y N(d₂) = 0,480206, separados por
+10,83 puntos. Diga cuál de los dos es la probabilidad neutral al riesgo —la que
+descuenta en pesos— de que la call se ejerza, y qué es el otro en la cobertura.
+El otro **también** es una probabilidad de ejercicio, pero bajo otra medida: diga
+cuál es, qué deriva tiene ln S_T en ella y compruébelo con una línea de código.
+:::
+
+::: {.callout-tip}
+## 1.3 · Del árbol a la fórmula, y la aproximación al lado
+
+Calcule `arbol(n)` para n de 20 a 400 y grafique su diferencia con la fórmula, con
+una línea para los n pares y otra para los impares. Compruebe lo que dice el
+capítulo: los pares cruzan la fórmula en **68**, los impares en **361**, y de 68 a
+359 los dos quedan por encima. Después promedie n de 991 a 1 000 y reporte el
+promedio **con su amplitud**: **213,0764**, entre 213,0436 y 213,1089, una amplitud
+de **0,0653** que contiene a la fórmula.
+
+Conteste: **¿promediar C(100) y C(101) deja el precio más cerca o más lejos de la
+fórmula que C(100) sola?** Explíquelo con su gráfica y diga qué pondría usted al
+lado de un precio de árbol.
+:::
 
 ## Parte 2 · Su propio contrato
 
@@ -150,6 +198,13 @@ una tabla con tres ventanas —250, 500 y el panel completo— y las tres primas
 resultantes, en pesos por acción y sobre una posición nocional de 240 000
 millones.
 
+Las tres ventanas contienen el **par defectuoso del 19–20 de febrero de 2025**
+(`datos/MANIFIESTO.md`), así que la tabla va dos veces: con el panel tal cual y
+**sin el par**. En el capítulo 12 y en este taller «sin el par» quiere decir poner
+la rueda del 19 igual a la del 18; el capítulo 11 quita las dos ruedas, que es otra
+cuenta, y quien compare con él lo dice. Como control, en Ecopetrol la σ de las
+últimas 250 ruedas pasa de **44,0444 %** a **33,1201 %**.
+
 Y conteste en tres frases: **¿cuál declara usted, y por qué esa y no la que da
 la prima más cómoda?**
 :::
@@ -157,9 +212,11 @@ la prima más cómoda?**
 ## Parte 3 · La pregunta que el capítulo dejó abierta
 
 El capítulo mide una razón de varianzas de **0,4170** a seis meses sobre
-Ecopetrol y dice, con todas sus letras, que la dirección del hallazgo está clara
-y su magnitud no: detrás hay **quince ventanas disjuntas**. Esta parte cierra esa
-frase con un número.
+Ecopetrol y dice que la dirección del hallazgo está clara y su magnitud no: detrás
+hay **quince ventanas disjuntas**. Al partir el panel de las 126 maneras posibles
+(las *fases*), la VR de las ventanas disjuntas queda bajo 1 en **125**, pero va de
+**0,14 a 1,02**. Las fases comparten datos: no son 126 pruebas. Esta parte le pone
+un intervalo a esa frase, y comprueba cuánto se puede confiar en el intervalo.
 
 ```{r}
 #| label: parte3-vr
@@ -173,13 +230,21 @@ cat(sprintf("VR(126) sobre Ecopetrol = %.4f\n", VR(r, 126)))
 ## 3.1 · Un intervalo para el VR, por remuestreo por bloques
 
 Un remuestreo ingenuo —sortear ruedas sueltas con reemplazo— **destruye
-exactamente lo que se quiere medir**, porque rompe la dependencia temporal y
-devuelve un VR de 1 por construcción. Hay que remuestrear **bloques**.
+exactamente lo que se quiere medir**, porque rompe la dependencia temporal: lo que
+produce es la distribución del VR en un mundo sin dependencia. No espere que valga
+exactamente 1, porque el estimador tiene sesgo en muestra finita y a horizontes
+largos se nota. Para acercarse a la dependencia hay que remuestrear **bloques**.
 
-Implemente un *block bootstrap* con bloques de 126 ruedas, 2 000 réplicas, y
-entregue: el intervalo de percentiles 2,5 y 97,5 del VR, y si el 1 queda dentro
-o fuera. Reporte también, obligatoriamente, **cuántas ventanas disjuntas** hay
-detrás.
+Implemente un *block bootstrap* con bloques de 126 ruedas y 2 000 réplicas, y
+entregue:
+
+1. el intervalo de percentiles 2,5 y 97,5 del VR, y si el 1 queda dentro o fuera;
+2. la **mediana** de las réplicas al lado del VR observado, y por qué no coinciden
+   (piense en lo que pasa donde se pegan dos bloques);
+3. lo mismo con **al menos diez semillas** y con bloques de 252 ruedas: el rango
+   de cada extremo del intervalo y si el veredicto sobre el 1 es siempre el mismo;
+4. dónde cae el VR observado dentro de la distribución del remuestreo ingenuo;
+5. obligatoriamente, **cuántas ventanas disjuntas** hay detrás.
 
 Después conteste la pregunta que importa: **¿puede afirmar ante un comité que la
 raíz del tiempo falla en este mercado, o solo que los datos no la contradicen?**
@@ -191,17 +256,21 @@ Su respuesta tiene que distinguir esas dos cosas.
 #| eval: false
 # ESCRIBA AQUÍ. Pista sobre el andamio: no sortee ruedas, sortee POSICIONES DE
 # INICIO de bloques y péguelos. Y compruebe que su bootstrap ingenuo, el que
-# rompe la dependencia, efectivamente devuelve VR cerca de 1: esa comprobación
-# vale tanto como el intervalo, porque demuestra que su método mide algo.
+# rompe la dependencia, devuelve una distribución alrededor de 1 (algo por
+# debajo): esa comprobación vale tanto como el intervalo, porque muestra qué
+# daría su método si no hubiera nada que medir.
 ```
 
 ::: {.callout-tip}
 ## 3.2 · El mismo barrido, sobre su emisor y a cuatro horizontes
 
-Repita el VR para H = 21, 63, 126 y 252 sobre **su** emisor, con su intervalo, y
-ponga al lado el número de ventanas disjuntas de cada uno. El capítulo encontró
-que en Ecopetrol el VR baja de 0,9258 a 21 ruedas hasta 0,3046 a 252, mientras
-las ventanas disjuntas caen de 91 a 7.
+Repita el VR para H = 21, 63, 126 y 252 sobre **su** emisor, con su intervalo
+—declare la longitud del bloque y no la tome menor que H—, y ponga al lado el
+número de ventanas disjuntas, el rango de las fases, cuántas quedan bajo 1 y el VR
+sin el par. El capítulo encontró que en Ecopetrol el VR baja de 0,9258 a 21 ruedas
+hasta 0,3046 a 252, mientras las ventanas disjuntas caen de 91 a 7. Sin el par son
+1,0002 y 0,3286: a 21 ruedas la dirección la deciden dos ruedas. Bajo 1 quedan 15
+de las 21 fases a 21 ruedas y 248 de las 252 a 252.
 
 Conteste: **¿en qué horizonte presentaría usted la evidencia, y por qué el que da
 el VR más llamativo no es el que la sostiene mejor?**
@@ -211,7 +280,11 @@ el VR más llamativo no es el que la sostiene mejor?**
 
 El capítulo cubre la call de Ecopetrol sobre las quince ventanas disjuntas del
 panel y encuentra una desviación de 53,5594 COP por acción contra los 15,0451
-que promete el mundo del modelo: un factor de 3,56.
+que promete el mundo del modelo: un factor de 3,56. (Las dos cifras del modelo
+simulan y son las de la pestaña de Python; en R la razón cierra en 3,53.) Ese factor es **el más
+favorable** de los que da el panel: las quince ventanas empiezan en la primera
+rueda, y corriendo el inicio caben 27 particiones, con desviaciones de 53,5594 a
+77,8204, o de 3,56 a 5,17 veces la del modelo.
 
 ::: {.callout-tip}
 ## 4.1 · La misma cobertura, sobre su emisor
@@ -221,8 +294,8 @@ ventanas disjuntas de **su** emisor. Entregue: media, desviación, peor ventana,
 la razón contra la desviación simulada bajo el propio modelo.
 
 **Ojo con la simulación**: si simula, la semilla va fija y el resultado va con su
-error. Y diga cuántas ventanas disjuntas tuvo, que en un panel de 1 916 ruedas
-son siempre quince.
+aproximación —repita con cinco semillas más y dé el rango—. Y diga cuántas
+ventanas disjuntas tuvo, que en un panel de 1 916 ruedas son siempre quince.
 
 **Ojo con el par de febrero de 2025.** Las ruedas del 19 y el 20 de febrero son la
 cotización defectuosa que declara el manifiesto del panel, y la tienen los cuatro
@@ -235,15 +308,65 @@ repite el precio del 18, pierde 2,4665. Diga si su peor ventana contiene el par
 y, la contenga o no, entregue la desviación y la razón dos veces: con el panel tal
 cual y con la rueda del 19 igual a la del 18. El panel no se limpia: se declara y
 se mide.
+
+**Si su emisor es Banco de Bogotá, hay un segundo defecto.** El 31 de marzo de 2022
+la serie cae un 31,74 % en logaritmos y esa caída no es una pérdida: es la escisión
+de BAC Holding International, ejecutada el 25 de marzo, que el cierre ajustado no
+recoge (`datos/MANIFIESTO.md`). Diga si su peor ventana contiene esa rueda y, la
+contenga o no, entregue la desviación y la razón también con el **rendimiento de
+esa rueda en cero**. Es una cota: supone que lo distribuido valía toda la caída. No
+sirve copiar el precio del día anterior, como con el par, porque la caída no se
+recupera y pasaría al 1 de abril; hay que reescalar todos los precios anteriores:
+
+```r
+P <- as.numeric(precios$BOGOTA.CL)
+i <- which(precios$fecha == "2022-03-31")
+P[1:(i - 1)] <- P[1:(i - 1)] * P[i] / P[i - 1]
+```
+
+Si su σ declarada es la del panel completo, también cambia —de 33,1512 % a
+31,0857 %— y la variante se calcula con la nueva; las ventanas de 250 y 500 ruedas
+no contienen esa fecha.
 :::
 
 ::: {.callout-tip}
-## 4.2 · Cuánto capital reservaría, y contra qué objeción
+## 4.2 · De dónde sale la brecha
+
+Sobre su contrato, tres mediciones. Las cifras del capítulo sirven para comprobar
+su código sobre Ecopetrol con K = 1 800 y la σ del panel; **no dé por hecho que lo
+que concluyen vale para el suyo**.
+
+1. **La partición.** Corra el inicio de las ventanas rueda a rueda y reporte
+   cuántas particiones de quince caben, el rango de la desviación y de la razón, y
+   en qué puesto queda la que empieza en la primera rueda.
+2. **La σ.** Cotice **y** cubra cada ventana con la σ que esa ventana tuvo de
+   verdad, que nadie conoce al vender. En el capítulo la desviación baja a 9,7326,
+   por debajo de los 15,0451 del modelo, y el signo del P&L es el de la σ del panel
+   menos la de la ventana en las quince. Reporte las dos cosas en su caso y diga
+   qué parte de la brecha queda. Después cobre la prima con su σ declarada y use
+   la de la ventana solo para el delta: ¿qué cambia, y qué dice eso sobre lo que
+   significa «conocer σ»?
+3. **Rueda a rueda.** La derivación del capítulo (paso 5) dice que en cada rueda el
+   vendedor cubierto gana ½·Γ·S²·[σ²·δt − (δS/S)²]. Lleve cada término al
+   vencimiento con la tasa, súmelos en cada ventana y reporte la correlación de esa
+   suma con el P&L de las quince (en el capítulo, 0,998). En su peor ventana, diga
+   qué dos ruedas restan más y cuánto del total se llevan. Como control, en la
+   ventana que empieza en febrero de 2020 la sola rueda del 9 de marzo se lleva
+   47,6707 de los 69,5328 COP perdidos.
+:::
+
+::: {.callout-tip}
+## 4.3 · Cuánto capital reservaría, y contra qué objeción
 
 Escriba la recomendación al comité en no más de 250 palabras, con una cifra, su
 unidad, su traducción a pesos y el conteo de datos que la sostiene. Tiene que
 incluir el costo de transacción, y tiene que decir explícitamente **por qué no
-sirve** dimensionar la reserva con la desviación que el modelo se atribuye.
+sirve** dimensionar la reserva con la desviación que el modelo se atribuye. La cifra
+va con su rango entre particiones. Y declare como supuesto que el fondo puede
+vender la call, porque no está dicho: el capítulo lo recoge del régimen de
+inversión de las AFP (Decreto 2555, art. 2.6.12.1.2, subnumeral 3.5), que separa
+los derivados de cobertura de los de inversión y no admite en estos posiciones
+netas vendedoras.
 :::
 
 ## Parte 5 · Audite a la IA {#sec-auditoria}
@@ -321,10 +444,10 @@ también es una bitácora válida y no penaliza.
 
 | Parte | Qué se evalúa | Puntos |
 |---|---|---|
-| 1 | Cifras del capítulo reproducidas dígito a dígito · la griega que no coincide, identificada y explicada | 15 |
-| 2 | Contrato propio valorado · tres ventanas con su tabla · ventana declarada con argumento | 15 |
-| 3 | Block bootstrap correcto · el ingenuo usado como control · intervalo reportado · la distinción entre «falla» y «no se puede descartar» | 25 |
-| 4 | Cobertura sobre el emisor propio · razón contra el modelo · recomendación con cifra, conteo y costo de transacción | 25 |
+| 1 | Cifras del capítulo reproducidas dígito a dígito · la griega que no coincide, explicada, con el paso de cada diferencia · N(d₁) y N(d₂) con su medida · el árbol por paridad y con su amplitud | 15 |
+| 2 | Contrato propio valorado · tres ventanas, con el par y sin él · ventana declarada con argumento | 15 |
+| 3 | Block bootstrap correcto · el ingenuo usado como control · intervalo con mediana, semillas y longitud de bloque · fases · la distinción entre «falla» y «no se puede descartar» | 25 |
+| 4 | Cobertura sobre el emisor propio · razón contra el modelo y su rango entre particiones · la σ por ventana y la lectura rueda a rueda · recomendación con cifra, conteo, costo de transacción y supuesto declarado | 25 |
 | 5 | Línea, clasificación y medición del defecto | 15 |
 | 6 | Bitácora completa | requisito |
 | | **Total** | **95** |
@@ -334,8 +457,7 @@ también es una bitácora válida y no penaliza.
 
 Se otorgan a quien encuentre y documente **una afirmación de este taller o del
 capítulo 12 que sus propios datos no sostengan**. Tiene que traer el código que lo
-demuestra, y la afirmación tiene que estar escrita, no supuesta. El capítulo deja
-al menos una puerta abierta a propósito: sus hallazgos sobre la raíz del tiempo
-se apoyan en quince ventanas disjuntas, y la parte 3 le da la herramienta para
-medir si eso alcanza.
+demuestra, y la afirmación tiene que estar escrita, no supuesta. Un sitio donde
+buscar: los hallazgos sobre la raíz del tiempo se apoyan en quince ventanas
+disjuntas, y la parte 3 le da herramientas para medir hasta dónde alcanzan.
 :::
