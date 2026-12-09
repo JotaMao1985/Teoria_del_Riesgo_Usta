@@ -1,0 +1,436 @@
+---
+title: "Taller 14 · Validar sin engañarse: errores, cortes, estabilidad y explicaciones"
+subtitle: "Teoría del Riesgo · Unidad 3 · RA8"
+author: "NOMBRE Y DOCUMENTO — reemplace esta línea"
+date: today
+---
+
+```{r}
+#| label: preparacion
+#| include: false
+options(digits = 7)
+ruta <- "../datos/german_credit.csv"
+stopifnot(file.exists(ruta))
+```
+
+## Antes de empezar {.unnumbered}
+
+::: {.callout-important}
+## Nivel de uso de IA: **3 · AI Collaboration**, con bitácora obligatoria
+
+Puede usar un modelo de lenguaje para explorar, para depurar y para redactar,
+**siempre que registre cada intercambio** en la bitácora de la parte 7. Un taller
+sin bitácora se califica sobre cero, y no por sospecha: la bitácora *es* uno de
+los productos evaluados.
+
+Lo que la IA no puede hacer por usted es la **parte 6**, que consiste
+precisamente en auditarla. Ese es el único apartado en nivel 1.
+:::
+
+::: {.callout-note}
+## Qué entrega
+
+Un archivo `TDR-14-Apellido.html` renderizado desde este `.qmd`, con todos los
+bloques ejecutados y sin errores. El código que no corra no se califica: no hay
+crédito parcial por intención.
+
+**Si prefiere Python**, cambie el encabezado a `jupyter: python3` y traduzca el
+andamio: `pandas`, `numpy`, `scipy`, `statsmodels` y `xgboost` bastan para todo el
+taller. Para XGBoost use los mismos parámetros que el capítulo —árboles exactos,
+sin submuestreo y con un hilo—, y para las contribuciones SHAP,
+`predict(..., pred_contribs=True)`. Las simulaciones no darán los mismos dígitos
+que en R con la misma semilla, y no tienen por qué: se califica la conclusión.
+:::
+
+::: {.callout-warning}
+## Tres formas de validar un modelo de crédito y engañarse
+
+1. **Elegir sobre la prueba lo que después se mide en la prueba.** Un corte, una
+   recalibración o una configuración elegidos mirando los 300 créditos de prueba
+   hacen que el modelo parezca mejor de lo que es, aunque ningún crédito de prueba
+   entre al entrenamiento. La parte 3 lo mide.
+2. **Leer una cifra sin su error.** Un AUC, un HL o un PSI de 300 créditos traen
+   ruido, y el capítulo le pone a cada uno su error o su distribución sin cambio.
+   Una diferencia que no se separa de ese ruido no decide nada.
+3. **Confundir la medida con la pregunta.** El PSI mide el reparto de la
+   puntuación, no el riesgo; SHAP reparte una predicción, no dice qué pasaría si el
+   deudor cambiara. La parte 6 trae un caso.
+:::
+
+## Parte 1 · Reproducir el capítulo
+
+Antes de extenderlo hay que llegar a sus cifras. Corra el andamio y compruebe que
+sus salidas coinciden **dígito a dígito** con las del capítulo: AUC de prueba
+**0,7624** la logística y **0,7713** XGBoost, error estándar de la diferencia
+**0,0171**, KS **0,4333** y Hosmer-Lemeshow **4,39** con valor p **0,9282** contra
+una ji cuadrado de 10 grados.
+
+```{r}
+#| label: parte1-carga
+suppressMessages(library(xgboost))
+d <- read.csv(ruta, stringsAsFactors = FALSE)
+d$malo <- as.integer(d$class == "bad")
+# Tabla de codigos corregida (capitulo 13, seccion 2). La PRIMERA categoria es la base.
+NIVELES <- list(
+  cuenta    = list(uci = c("no checking", ">=200", "0<=X<200", "<0"),
+                   nuevo = c(">= 200 DM", "0 a 200 DM", "< 0 DM", "sin cuenta")),
+  historial = list(uci = c("critical/other existing credit", "existing paid", "delayed previously",
+                           "no credits/all paid", "all paid"),
+                   nuevo = c("pagados aqui", "ninguno o al dia", "vigentes al dia", "retrasos", "critica")),
+  ahorro    = list(uci = c("no known savings", ">=1000", "500<=X<1000", "100<=X<500", "<100"),
+                   nuevo = c(">= 1000 DM", "500 a 1000 DM", "100 a 500 DM", "< 100 DM", "sin ahorros")))
+ORIGEN <- c(cuenta = "checking_status", historial = "credit_history", ahorro = "savings_status")
+for (v in names(NIVELES)) {
+  N <- NIVELES[[v]]
+  d[[v]] <- factor(N$nuevo[match(d[[ORIGEN[v]]], N$uci)], levels = N$nuevo)
+}
+d$meses <- d$duration; d$monto <- d$credit_amount / 1000; d$edad <- d$age
+
+# Particion del capitulo 13: en cada clase, las posiciones 2, 5 y 8 de cada diez van a prueba.
+# `o` corre las posiciones: o = 0 es la del capitulo.
+d$pos <- ave(d$malo, d$malo, FUN = seq_along) - 1
+particion <- function(o) ((d$pos - o) %% 10) %in% c(2, 5, 8)
+
+FORMULA <- malo ~ meses + monto + edad + cuenta + historial + ahorro
+disenio <- function(df) model.matrix(~ meses + monto + edad + cuenta + historial + ahorro, data = df)[, -1, drop = FALSE]
+PAR <- list(objective = "binary:logistic", max_depth = 2, eta = 0.1, subsample = 1, colsample_bytree = 1,
+            tree_method = "exact", lambda = 1, min_child_weight = 1, nthread = 1, base_score = 0.5)
+logit <- function(p) log(p / (1 - p)); expit <- function(z) 1 / (1 + exp(-z))
+AJUSTE <- log((0.05 / 0.95) / (0.30 / 0.70))   # de la muestra (30 % de malos) a la poblacion (5 %)
+
+auc <- function(y, p) {     # Mann-Whitney
+  r <- rank(p); n1 <- sum(y); n0 <- length(y) - n1
+  (sum(r[y == 1]) - n1 * (n1 + 1) / 2) / (n1 * n0)
+}
+componentes <- function(y, p) {   # DeLong: para cada malo y para cada bueno
+  g <- outer(p[y == 1], p[y == 0], ">") + 0.5 * outer(p[y == 1], p[y == 0], "==")
+  list(v = rowMeans(g), w = colMeans(g))
+}
+dif_auc <- function(y, pa, pb) {  # diferencia de AUC, su error estandar y z
+  ca <- componentes(y, pa); cb <- componentes(y, pb); n1 <- sum(y); n0 <- length(y) - n1
+  S <- cov(cbind(ca$v, cb$v)) / n1 + cov(cbind(ca$w, cb$w)) / n0
+  dif <- auc(y, pa) - auc(y, pb); ee <- sqrt(S[1, 1] + S[2, 2] - 2 * S[1, 2])
+  c(dif = dif, ee = ee, z = dif / ee)
+}
+ks <- function(y, p) max(sapply(sort(unique(p)), function(t) abs(mean(p[y == 1] <= t) - mean(p[y == 0] <= t))))
+hosmer <- function(y, p, gl = 10) {   # deciles por rango; gl = grados de la ji cuadrado
+  k <- factor(((rank(p, ties.method = "first") - 1) * 10) %/% length(p), levels = 0:9)
+  o <- tapply(y, k, sum); e <- tapply(p, k, sum); n <- tapply(p, k, length)
+  H <- sum((o - e)^2 / (e * (1 - e / n)))
+  c(H = H, p = pchisq(H, gl, lower.tail = FALSE))
+}
+modelos <- function(tr) list(lg = glm(FORMULA, data = tr, family = binomial),
+  bo = xgb.train(params = PAR, data = xgb.DMatrix(disenio(tr), label = tr$malo), nrounds = 200, verbose = 0))
+pd_de <- function(M, df) list(lg = unname(predict(M$lg, df, type = "response")),
+                              bo = predict(M$bo, xgb.DMatrix(disenio(df))))
+```
+
+```{r}
+#| label: parte1-cifras
+prueba <- particion(0); tr <- d[!prueba, ]; te <- d[prueba, ]; y <- te$malo
+M <- modelos(tr); P <- pd_de(M, te)
+cat(sprintf("AUC logistica %.4f | XGBoost %.4f\n", auc(y, P$lg), auc(y, P$bo)))
+r <- dif_auc(y, P$bo, P$lg)
+cat(sprintf("XGBoost - logistica %+.4f | EE %.4f | z %.2f\n", r["dif"], r["ee"], r["z"]))
+cat(sprintf("KS logistica %.4f | HL %.2f (p %.4f)\n", ks(y, P$lg), hosmer(y, P$lg)["H"], hosmer(y, P$lg)["p"]))
+```
+
+::: {.callout-tip}
+## 1.1 · Cuántos grados tiene el Hosmer-Lemeshow
+
+El capítulo compara el HL de la prueba con una ji cuadrado de **10** grados y no
+de 8, y dice por qué. No lo tome por dicho: mídalo.
+
+1. **En la prueba.** Deje fijas las 300 PD de la logística, simule 5 000 veces un
+   desenlace `rbinom(300, 1, p)` —un mundo en que el modelo está calibrado por
+   construcción— y calcule H en cada una. Entregue la media de H y la fracción de
+   simulaciones que superan el percentil 95 de una ji cuadrado de 8 y de 10 grados.
+2. **En el entrenamiento.** Haga lo mismo con las 700 PD de entrenamiento, pero
+   ahora **reajuste la logística** con cada desenlace simulado y calcule H con las
+   PD reajustadas, sobre los mismos 700. Entregue lo mismo.
+
+Conteste en tres frases: **qué cambia entre las dos situaciones, y qué grados le
+corresponden a cada una.** Diga además qué conclusión del capítulo habría cambiado
+con 8 grados.
+:::
+
+::: {.callout-tip}
+## 1.2 · Lo que el error estándar de DeLong no ve
+
+El 0,0171 sale de las componentes de DeLong con los dos modelos ya entrenados.
+Estímelo otra vez de dos maneras, con 1 000 réplicas cada una:
+
+1. remuestreando con reemplazo los 300 créditos de prueba, por clase, con los
+   modelos fijos;
+2. remuestreando con reemplazo los 700 de entrenamiento, por clase, **reentrenando
+   los dos modelos** en cada réplica y midiendo en la misma prueba.
+
+Entregue el error estándar de la diferencia de AUC con cada una, al lado del de
+DeLong. **¿Qué fuente de variación captura cada número?** Diga cuál le pondría al
+lado de la diferencia en un informe al comité y por qué.
+:::
+
+## Parte 2 · Su propia partición
+
+::: {.callout-important}
+## Su partición sale de su documento
+
+Ejecute el bloque con **su número de documento**. Todo lo que sigue se hace sobre
+esa partición, salvo donde se pidan las diez.
+:::
+
+```{r}
+#| label: parte2-asignacion
+#| eval: false
+DOCUMENTO <- 1234567890        # <-- SU documento, sin puntos
+
+mi_o <- DOCUMENTO %% 9 + 1     # de 1 a 9: nunca la del capitulo, que es o = 0
+mi_prueba <- particion(mi_o)
+mi_tr <- d[!mi_prueba, ]; mi_te <- d[mi_prueba, ]
+cat(sprintf("Su particion: o = %d\n", mi_o))
+```
+
+::: {.callout-tip}
+## 2.1 · La validación del capítulo, sobre su partición
+
+Rehaga sobre **su** partición la sección 1 y la 2: AUC, KS y HL de la logística y
+de XGBoost, la diferencia de AUC con su error estándar y su z, y la curva de
+calibración por deciles de los dos. Diga qué cifra cambió de lectura respecto de la
+partición del capítulo y cuál no.
+:::
+
+::: {.callout-tip}
+## 2.2 · Las diez particiones contra el error estándar
+
+Calcule la diferencia de AUC entre XGBoost y la logística en las diez particiones,
+con el error estándar de DeLong de cada una. Entregue la tabla, la desviación
+estándar de las diez diferencias y la media de los diez errores estándar.
+
+Conteste: **¿el error estándar de una sola partición anticipa cuánto se mueve la
+diferencia de una partición a otra?** Antes de contestar, diga por qué las diez
+diferencias no son diez observaciones independientes y qué implica eso para la
+comparación que acaba de hacer.
+:::
+
+## Parte 3 · Lo que se elige mirando la prueba
+
+El laboratorio de la sección 3 busca el corte de menor costo **sobre la misma
+prueba** en que lo mide, y su propia nota advierte que eso lo hace parecer mejor de
+lo que es. En la partición del capítulo, la logística llevada a la población
+encuentra así un corte de 0,16 con un costo de 23,66 por cada 100 solicitantes,
+contra 25,00 de aprobar a todos.
+
+```{r}
+#| label: parte3-andamio
+#| eval: false
+costo <- function(y, p, corte) {   # costo por cada 100 solicitantes en la poblacion del 5 %
+  rech <- expit(logit(p) + AJUSTE) > corte
+  100 * (5 * 0.05 * mean(!rech[y == 1]) + 0.95 * mean(rech[y == 0]))
+}
+CORTES <- seq(0.01, 0.99, by = 0.01)
+# Validacion interna: dentro del entrenamiento vuelva a numerar por clase desde cero,
+# como d$pos, y separe las posiciones 1, 4 y 7 de cada diez.
+# Si dos cortes empatan en costo, quedese con el menor.
+# ESCRIBA AQUI.
+```
+
+::: {.callout-tip}
+## 3.1 · El corte, elegido de dos maneras
+
+En las diez particiones elija el corte de la logística de dos maneras:
+
+1. **Honesta**: ajuste la logística sin la validación interna, elija el corte de
+   menor costo **en la validación**, reajuste con todo el entrenamiento y mida el
+   costo en prueba con ese corte.
+2. **Tramposa**: elija el corte de menor costo **en la prueba** y reporte ese costo.
+
+Entregue la tabla de los dos cortes y los dos costos en las diez, y cuántas veces
+cada manera le gana a aprobar a todos. Conteste: **¿cuánto del ahorro que muestra el
+laboratorio es del modelo y cuánto de haber elegido sobre la prueba?** Y qué haría
+un banco que solo tiene una prueba.
+:::
+
+::: {.callout-tip}
+## 3.2 · La recalibración, también
+
+El capítulo recalibra el XGBoost profundo (profundidad 4, tasa 0,3, 500 árboles)
+con 200 créditos que le quita al entrenamiento —las posiciones 0 y 7 de cada diez,
+por clase— y su HL baja de 2 014,22 a 18,36. Haga la misma recalibración de Platt
+ajustada **sobre los 300 de prueba** y mida el HL y el Brier sobre esa misma prueba.
+
+Entregue las dos versiones en la partición del capítulo y en la suya. Conteste: **¿qué
+comprobaría usted antes de creerle a un HL bajo después de recalibrar?**
+:::
+
+## Parte 4 · La estabilidad, con su ruido
+
+::: {.callout-tip}
+## 4.1 · El PSI entre entrenamiento y prueba, en las diez
+
+Con los tramos de los deciles de entrenamiento de la logística, como en el
+capítulo, calcule el PSI de entrenamiento contra prueba en las diez particiones. En
+la del capítulo vale 0,0511, y el percentil 95 de la aproximación sin cambio es
+0,0806.
+
+Entregue los diez y cuántos pasan de 0,0806. Conteste: **¿cuántos esperaba usted que
+pasaran, si entre entrenamiento y prueba no cambia nada?** Y si el número que
+encontró le parece mucho o poco, diga qué parte de eso es del muestreo y qué parte
+de que las diez particiones comparten créditos.
+:::
+
+::: {.callout-tip}
+## 4.2 · La aproximación contra la permutación
+
+Tome los mil créditos, sortee 2 000 veces cuáles 300 son la «población nueva» y
+cuáles 700 la referencia, reajuste la logística en los 700 y calcule el PSI. Es la
+distribución del PSI cuando nada cambió.
+
+Entregue su media y su percentil 95 al lado de los que da la ji cuadrado de la
+derivación, 9 · (1/700 + 1/300) y el percentil 95 por (1/700 + 1/300). Diga si la
+aproximación es buena con estos tamaños y qué la haría fallar.
+:::
+
+::: {.callout-tip}
+## 4.3 · El umbral fijo y la prevalencia
+
+Con la referencia de 700 créditos, calcule desde qué tamaño de la muestra nueva el
+percentil 95 sin cambio queda **por debajo** de 0,1, y si hay algún tamaño en que
+quede por encima de 0,25.
+
+Después reponga el entrenamiento a prevalencias de 1 %, 5 %, 10 % y 50 % de malos
+—como el capítulo lo hace al 5 %— y entregue el PSI contra la muestra en cada una.
+Conteste: **¿qué cambio de población no ve el PSI de la puntuación, y qué cifra le
+pondría al lado para verlo?**
+:::
+
+## Parte 5 · Explicar y decidir
+
+::: {.callout-tip}
+## 5.1 · SHAP sobre su partición, y su estabilidad
+
+Calcule la media de |SHAP| por variable del XGBoost del capítulo sobre **su**
+prueba, sumando las indicadoras de cada variable categórica como el capítulo. En la
+del capítulo el orden es cuenta 0,5013, plazo 0,4752 y monto 0,3255.
+
+Después entregue, en las diez particiones, el puesto del monto y el del plazo.
+Conteste: **¿qué parte del orden es del modelo y qué parte de la partición?** Y diga
+si el puesto del monto se mueve con el del plazo.
+:::
+
+::: {.callout-tip}
+## 5.2 · Quitar la edad, con su ruido
+
+El capítulo mide que sin la edad la logística aprueba a 19 de los 80 jóvenes malos
+en vez de 17, y a 56 de los 110 jóvenes buenos en vez de 54, con PD fuera de
+pliegue y la regla de aprobar hasta 5 % de PD de población. Y dice que una sola
+partición no distingue esos movimientos del ruido. Mídalo:
+
+1. remuestree con reemplazo los mil créditos 500 veces, por clase, **rehaga las PD
+   fuera de pliegue con y sin la edad en cada réplica** y aplique la regla;
+2. entregue la distribución del cambio en la fracción de jóvenes malos aprobados y
+   en la de jóvenes buenos aprobados, con su media y su intervalo del 90 %.
+
+Conteste: **¿qué parte de la conclusión de la sección 7 sobrevive a esta medida, y
+qué parte no?** Diga además qué otra elección del capítulo —la regla del 5 %, la
+definición de joven— podría cambiarla, y pruebe una.
+:::
+
+::: {.callout-tip}
+## 5.3 · La nota al comité
+
+Escriba la nota de validación al comité de crédito en no más de 300 palabras. Tiene
+que traer la discriminación con su error, la calibración con la prevalencia en que
+está, el corte con su costo **elegido de manera honesta**, el PSI que dispararía una
+revisión y por qué ese y no 0,1, qué se le diría por escrito a un solicitante
+rechazado y con qué modelo, y qué decidió sobre la edad. Si algo de eso depende de
+lo que el taller no midió, dígalo.
+:::
+
+## Parte 6 · Audite a la IA {#sec-auditoria}
+
+::: {.callout-important}
+## Este apartado es de nivel 1 · No AI para la auditoría
+
+Puede ejecutar el código de abajo, medirlo y compararlo. Lo que no puede es
+pedirle a un modelo que lo audite: pedirle a una IA que audite a otra es
+circular, y es justo la competencia que este apartado evalúa.
+:::
+
+El siguiente bloque lo produjo un modelo de lenguaje al que se le pidió «ordenar las
+variables del XGBoost por su importancia con SHAP, para el informe de validación».
+Corre sobre el modelo de la parte 1, y su comprobación sale bien.
+
+```{r}
+#| label: parte6-ia
+#| eval: false
+# --- generado por un modelo de lenguaje ---
+X <- disenio(te)
+phi <- predict(M$bo, xgb.DMatrix(X), predcontrib = TRUE)   # contribuciones SHAP y valor base
+grupo <- sub("^(cuenta|historial|ahorro).*", "\\1", colnames(X))
+S <- sapply(unique(grupo), function(v) rowSums(phi[, which(grupo == v), drop = FALSE]))
+importancia <- sort(colMeans(S), decreasing = TRUE)        # contribucion media de cada variable
+cat("ranking:", paste(names(importancia), sprintf("%.4f", importancia)), "\n")
+
+# comprobacion: las contribuciones y el valor base reproducen el logit de cada credito
+margen <- predict(M$bo, xgb.DMatrix(X), outputmargin = TRUE)
+cat(sprintf("error maximo de la descomposicion: %.1e\n", max(abs(rowSums(phi) - margen))))
+```
+
+::: {.callout-tip}
+## 6.1 · Señale el defecto, clasifíquelo y mídalo
+
+Hay **un** defecto, y no está en cómo se calculan las contribuciones ni en cómo se
+agrupan las indicadoras. Entregue tres cosas:
+
+1. **La línea**, y en una frase qué hace mal.
+2. **La clasificación**, con el vocabulario del curso: supuesto no verificado ·
+   confusión de medida · fuga de información · convención equivocada · estimador
+   inconsistente · resultado sin incertidumbre · interpretación indebida.
+3. **La medición**: corrija el defecto y entregue los dos rankings al lado, qué
+   variables cambian de puesto y cuánto suman las seis cifras de la versión de la
+   IA. **Diga con qué otra cifra del modelo coincide esa suma, y por qué.**
+
+**Pista sobre lo que NO lo delata**: la comprobación que imprime el bloque pasa, y
+la pasaría igual la versión corregida.
+
+**Y la pregunta que separa el 15 del 8**: hay una pregunta del comité para la que la
+cifra de la IA sí es la correcta. Formúlela, y diga sobre qué créditos habría que
+calcularla para que respondiera algo útil.
+:::
+
+## Parte 7 · Bitácora de uso de IA {#sec-bitacora}
+
+::: {.callout-important}
+## Sin esta tabla, el taller se califica sobre cero
+
+Una fila por intercambio. Si no usó IA, escriba una sola fila que lo diga: eso
+también es una bitácora válida y no penaliza.
+:::
+
+| # | Qué le pidió | Qué devolvió | Qué corrigió usted | Parte |
+|---|---|---|---|---|
+| 1 |  |  |  |  |
+| 2 |  |  |  |  |
+
+## Rúbrica {.unnumbered}
+
+| Parte | Qué se evalúa | Puntos |
+|---|---|---|
+| 1 | Cifras del capítulo reproducidas · los grados del HL medidos en prueba y en entrenamiento · el error estándar de la diferencia por tres vías, con lo que capta cada una | 15 |
+| 2 | La validación sobre la partición propia · las diez diferencias contra su error estándar, con el problema de la dependencia | 15 |
+| 3 | Corte honesto contra corte sobre la prueba en las diez · la recalibración ajustada sobre la prueba y lo que se comprueba antes de creerle | 20 |
+| 4 | El PSI en las diez contra lo esperado · la permutación contra la aproximación · el umbral fijo según el tamaño y lo que el PSI no ve de la prevalencia | 15 |
+| 5 | SHAP y su estabilidad · el cambio por quitar la edad con su intervalo y una elección alternativa · la nota al comité | 15 |
+| 6 | Línea, clasificación y medición del defecto, con la cifra que coincide | 15 |
+| 7 | Bitácora completa | requisito |
+| | **Total** | **95** |
+
+::: {.callout-note}
+## Los cinco puntos que faltan
+
+Se otorgan a quien encuentre y documente **una afirmación de este taller o del
+capítulo 14 que sus propios datos no sostengan**. Tiene que traer el código que lo
+demuestra, y la afirmación tiene que estar escrita, no supuesta. Un sitio donde
+buscar: casi todo lo que el capítulo concluye sale de una partición de 700 y 300
+créditos, y las partes 2 a 5 le dan herramientas para medir hasta dónde alcanza.
+:::

@@ -1187,7 +1187,7 @@ como pendiente separado.
 | ✅ 16 | C11 Derivados y binomial · **terminada 2026-08-25** | M-L | 1 |
 | ✅ 17 | C12 Black-Scholes y Montecarlo · **terminada 2026-09-05** | L | 2 |
 | ✅ 18 | C13 Crédito con ML (a · b) · **terminada 2026-12-08** | L | 2 |
-| 19 | C14 Validación e interpretabilidad | M-L | 1 |
+| ✅ 19 | C14 Validación e interpretabilidad · **terminada 2026-12-08** | M-L | 1 |
 | 20 | C15 EVT, cópulas y riesgo operativo | M-L | 1 |
 
 → **Punto de control E** (definido en la sección 7)
@@ -2918,6 +2918,68 @@ entrenamiento en 5 %— la pasa el código defectuoso y no el correcto; (6) bit�
 control se midieron antes de escribirlas, y todos sus bloques —también los `eval: false`— corren en R.
 Renderizado con Quarto 1.10.18 desde una copia en una ruta sin tilde: en el sitio, la nueva versión ignora
 `_quarto.yml` (ver CLAUDE.md).
+
+### Fase 4 — Tarea 19: capítulo 14 · 2026-12-08
+
+**Entregado:** `Material html/14_TDR_Validacion_credito.html` (412 KB según el verificador), enlazado desde
+`index.html`, con 26 afirmaciones citadas y verificadas y diez referencias nuevas en Zotero y en
+`_fuentes/referencias.json` (du Pisanie y coautores 2023, Potgieter y coautores 2025, Lundberg y Lee 2017,
+Lundberg y coautores 2018 y 2020, la Ley 1266 de 2008, la Constitución, la Ley 1581 de 2012 y los reglamentos
+UE 2024/1689 y 2026/1744); la Circular Básica Financiera ya estaba. Pasa las reglas con `--con-salidas`: siete
+bloques en dos lenguajes, trece ejercicios (R1 · R2 ×3 · R3 ×2 · R4 · R5 · R6 · R7 ×2 · R8 · R9), las ocho
+secciones del plan. El taller `talleres/TDR-14.qmd`, el mismo día.
+
+**Lo que el plan pedía y se hizo distinto.**
+
+- **Los dos R3 no son los del plan.** La IA no celebra un AUC de 0,93 con una variable posterior al
+  incumplimiento —el archivo no trae ninguna—, sino uno medido sobre los mil créditos, con el entrenamiento
+  dentro: XGBoost le saca 0,0774 a la logística, y en prueba 0,0089 con z = 0,52. Y la IA no declara estable
+  un PSI de 0,31: calcula los tramos con los deciles de cada muestra, y el PSI vale 0,0000 con cualquier
+  población. Las dos son del tipo que el plan pedía (fuga de información y estimador inconsistente), con
+  datos que el archivo sí tiene.
+- **El PSI no va por periodo sino por grupo.** El German Credit no tiene fechas. La gráfica compara el
+  entrenamiento con siete subpoblaciones y con la población del 5 %, al lado del percentil 95 sin cambio.
+
+**Lo que no se sabía al empezar.**
+
+- **El HL de una prueba externa tiene g grados, no g − 2.** El capítulo lo escribió primero con 8, que es lo
+  que corresponde cuando las PD se estiman sobre los mismos créditos en que se mide. Sobre una prueba, con
+  las PD fijadas antes de mirarla, cada decil aporta un término de un grado. Lo destapó la simulación hecha
+  para diseñar el taller, que pide medirlo (sus cifras no se anotan aquí). Los valores p pasaron a 0,9282 ·
+  0,6954 · 0,4482, y el del profundo recalibrado de 0,0187 a 0,0492.
+- **El PSI no ve la prevalencia**: pasar de 30 % a 5 % de malos divide la pérdida esperada por seis y da un
+  PSI de 0,0803, por debajo de 0,1. Y su ruido depende del tamaño: con 700 y 300 créditos el percentil 95
+  sin cambio es 0,0806.
+- **La aumentación difusa con las PD del modelo de los aceptados devuelve ese mismo modelo**, hasta 1e-8, y
+  hereda su sesgo cuando la política miró algo que el modelo no ve (0,4259 contra 0,5000 con el empleo).
+- **Quitar la edad mueve pocos créditos**: 17 → 19 de los 80 jóvenes malos aprobados y 54 → 56 de los 110
+  buenos. La brecha de aprobación se cierra 3,7 puntos. El capítulo dice que una partición no lo distingue
+  del ruido, y el taller lo mide.
+- **Las administradoras de fondos de pensiones no están obligadas a las instrucciones de riesgo de crédito
+  de la Circular Básica Financiera** (1.1.2.8 a.), ni al modelo de referencia (1.1.3.4).
+
+**Las auditorías de cierre (2026-12-08)**, con contexto limpio. El verificador de citas dejó las 26 en
+«respalda», 19 a la primera y 7 en la segunda ronda. Las siete se corrigieron así: una definición legal que
+el capítulo ensanchaba, un «aplazó» que la fuente no probaba, una lista de obligados más larga que el
+extracto, el «por escrito» de la Ley 1266 puesto en la entidad y no en el solicitante, y tres extractos
+completados. La auditoría de cifras revisó unas 570 apariciones y no encontró ninguna mal transcrita: una
+frase al revés y trece matices, todos corregidos.
+
+**El taller `talleres/TDR-14.qmd`**, de práctica, en siete partes y 95 puntos más cinco:
+
+1. reproducir el capítulo, los grados del HL medidos en prueba y en entrenamiento, y el error estándar de
+   la diferencia de AUC por DeLong, por remuestreo de la prueba y reentrenando;
+2. la validación sobre una partición asignada por documento, y las diez diferencias contra su error
+   estándar;
+3. el corte y la recalibración elegidos sobre la prueba contra elegidos con validación interna;
+4. el PSI en las diez particiones, una permutación contra la aproximación ji cuadrado, el umbral fijo según
+   el tamaño y la prevalencia;
+5. SHAP y su estabilidad, el cambio por quitar la edad con su intervalo, y la nota al comité;
+6. una IA que ordena las variables por la media de SHAP con signo, y cuya comprobación pasa;
+7. bitácora.
+
+Sus cifras de control son del capítulo, y lo que pide se midió antes de escribirlo. Se renderizó con
+Quarto 1.10.18 desde una copia en una ruta sin tilde.
 
 ### Revisión 2 del plan · 2026-08-07
 - P1–P5 resueltas. El curso pasa de 14 a 15 capítulos por la partición de ES y backtesting.

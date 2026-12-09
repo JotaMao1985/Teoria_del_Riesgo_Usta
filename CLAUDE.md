@@ -18,7 +18,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | 1 · Piloto: capítulo 4 (VaR) — tarea 6 | ✅ completada 2026-08-08 · punto de control B **aprobado** |
 | 2 · Unidad 1 (T7–T11, 11-bis) | ✅ completada 2026-08-10 · los **seis capítulos** pasan las doce reglas · punto de control C **aprobado** |
 | 3 · Unidad 2 (T12–T15) | ✅ las cuatro tareas terminadas · **T12 y T13, capítulos 7 y 8, el 2026-08-24** · **T14, capítulo 9, el 2026-09-29** · **T15, capítulo 10 y su taller, el 2026-10-01** · el punto de control D **espera la revisión del usuario** |
-| 4 · Unidad 3 (T16–T20) | 🟡 empezada · **T16 y T17, capítulos 11 y 12, terminadas el 2026-09-05** · **T18, capítulo 13, el 2026-12-08**, con su taller `TDR-13.qmd` el mismo día |
+| 4 · Unidad 3 (T16–T20) | 🟡 empezada · **T16 y T17, capítulos 11 y 12, terminadas el 2026-09-05** · **T18, capítulo 13, el 2026-12-08**, con su taller `TDR-13.qmd` el mismo día · **T19, capítulo 14, el 2026-12-08**, con su taller `TDR-14.qmd` |
 | Auditoría del capítulo 7 | ✅ cerrada 2026-09-13 · **los 5 graves, los 10 medios y los 16 menores** · alcanzó a los capítulos 2, 8, 11 y 12 y a TR-CORE |
 | Auditoría del capítulo 9 | ✅ cerrada 2026-09-30 · cinco revisores · **la curva pasó a efectiva anual** y se cerraron los 5 graves · `AUDITORIA_CAP9.md` |
 | Segunda revisión del capítulo 9 | 🟡 2026-10-07 · los 2 altos y M1–M13 corregidos · **M14 y M15 (mercado de TES, plegar D-D) esperan la decisión del usuario** · `AUDITORIA_CAP9_REVISION.md` |
@@ -54,6 +54,40 @@ cambiar un byte de peso). Los talleres calificados T1 y T3 traen el mismo `',.'`
 `_plantilla/` y la regla 3 exige el mismo archivo byte a byte. Las cifras partidas entre dos líneas en el teléfono —el espacio
 de miles no es U+00A0— siguen igual en todo el curso. De los menores de la auditoría del 10 quedaban dos: el título del eje
 de `cap10-aprox`, que se cortaba a 375 px, y un «aunque» que anunciaba una sorpresa donde 3,5² ≈ 12 la explica.
+
+⚠️ **Lo que el capítulo 14 (2026-12-08, tarea 19) dejó dicho para los demás.**
+
+- **El Hosmer-Lemeshow sobre una prueba externa se compara con una ji cuadrado de g grados, no de g − 2.**
+  Los g − 2 son de cuando las PD se estiman sobre los mismos créditos en que se mide; con las PD fijadas
+  antes de mirar la prueba, cada decil aporta un término de un grado. El capítulo lo escribió primero con 8 y
+  lo destapó la simulación hecha para el taller: la logística pasa de p 0,82 a **0,9282** y el XGBoost
+  profundo recalibrado de 0,0187 a **0,0492**. **Todo HL del curso dice sobre qué muestra se calculó.**
+- **La fuga de los R3 no es la del plan.** El archivo no trae ninguna variable posterior al incumplimiento: la
+  IA mide el AUC sobre los mil créditos, entrenamiento incluido (XGBoost le saca 0,0774 a la logística; en
+  prueba, 0,0089 con z = 0,52). Y el PSI de 0,31 del plan pasó a un PSI calculado con los deciles de cada
+  muestra, que vale 0,0000 con cualquier población.
+- **El PSI no ve la prevalencia y su ruido depende del tamaño.** Pasar del 30 % al 5 % de malos divide la
+  pérdida esperada por seis y da un PSI de 0,0803, bajo 0,1; con 700 y 300 créditos el percentil 95 sin cambio
+  ya es 0,0806. Los umbrales de 0,1 y 0,25 se citan con du Pisanie y coautores (2023), que los atribuyen a
+  Lewis, y la distribución ji cuadrado con Potgieter y coautores (2025).
+- **Una sola partición no decide la comparación de modelos ni el efecto de quitar la edad.** XGBoost gana por
+  0,0089 con error estándar 0,0171; sin la edad la logística aprueba a 19 de los 80 jóvenes malos en vez de 17
+  y la brecha de aprobación se cierra 3,7 puntos. Son dos créditos, y el capítulo lo dice así.
+- **La aumentación difusa con las PD del modelo de los aceptados devuelve ese mismo modelo** (hasta 1e-8): no
+  corrige nada que el modelo no vea.
+- **Las administradoras de fondos de pensiones no están obligadas a las instrucciones de riesgo de crédito de
+  la Circular Básica Financiera** (1.1.2.8 a.), y el 1.1.3.4 las exceptúa del modelo de riesgo de crédito;
+  contrastada el 2026-12-08. La validación del capítulo es la que se le pediría a un banco, y el capítulo lo
+  dice: es lo mismo que el 6 con el capital.
+- **La Ley 1266 pone el «por escrito» en la entidad**: el solicitante rechazado puede pedirle que le indique
+  por escrito las razones objetivas (art. 10, parágrafo 1, modificado por la Ley 2157 de 2021). El
+  verificador tumbó la primera redacción, que lo ponía en el solicitante.
+- **El 14 quedó en unos 412 de 420 KB.** Las 26 afirmaciones citadas pasaron a «respalda», 19 a la primera
+  ronda y 7 en la segunda.
+- **El taller 14 pide medir lo que el capítulo deja abierto**: los grados del HL, el error estándar de la
+  diferencia de AUC por tres vías, el corte y la recalibración elegidos sobre la prueba contra elegidos con
+  validación interna, el PSI en las diez particiones y con permutación, SHAP en las diez y el efecto de quitar
+  la edad con su intervalo. Sus resultados no se anotan aquí.
 
 ⚠️ **Lo que el capítulo 13 (2026-12-08, tarea 18) dejó dicho para los demás.**
 
@@ -590,9 +624,9 @@ negación ni los absolutos— señale a la correcta, y la
 control D: «QuantLib se ejecuta de verdad en la regla 9»). **`RQuantLib` 0.4.28 está instalado** en
 el `Rscript` del sistema, sobre QuantLib 1.43, la misma versión que `quantlib-python`, y declarado
 en `entorno/instalar.R`. Con eso la unidad 2 está completa y **el punto de control D espera la
-revisión del usuario**. La tarea 18, el capítulo 13, quedó
-terminada el 2026-12-08 (abajo); lo siguiente es la **tarea 19, el capítulo 14 (validación e
-interpretabilidad del modelo de crédito)**, que hereda su partición, su tarjeta y su XGBoost.
+revisión del usuario**. Las tareas 18 y 19, los capítulos 13 y 14,
+quedaron terminadas el 2026-12-08 (abajo); lo siguiente es la **tarea 20, el capítulo 15 (EVT, cópulas y
+riesgo operativo)**, y después el instrumento calificado de la unidad 3.
 
 El **capítulo 9** abre la renta fija y **añade al fondo su tramo de TES**, que es una decisión
 declarada del curso y que el capítulo 10 hereda: tres bonos de estudio con la estructura de un
