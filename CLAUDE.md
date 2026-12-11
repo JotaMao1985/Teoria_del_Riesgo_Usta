@@ -18,7 +18,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | 1 · Piloto: capítulo 4 (VaR) — tarea 6 | ✅ completada 2026-08-08 · punto de control B **aprobado** |
 | 2 · Unidad 1 (T7–T11, 11-bis) | ✅ completada 2026-08-10 · los **seis capítulos** pasan las doce reglas · punto de control C **aprobado** |
 | 3 · Unidad 2 (T12–T15) | ✅ las cuatro tareas terminadas · **T12 y T13, capítulos 7 y 8, el 2026-08-24** · **T14, capítulo 9, el 2026-09-29** · **T15, capítulo 10 y su taller, el 2026-10-01** · el punto de control D **espera la revisión del usuario** |
-| 4 · Unidad 3 (T16–T20) | 🟡 empezada · **T16 y T17, capítulos 11 y 12, terminadas el 2026-09-05** · **T18, capítulo 13, el 2026-12-08**, con su taller `TDR-13.qmd` el mismo día · **T19, capítulo 14, el 2026-12-08**, con su taller `TDR-14.qmd` |
+| 4 · Unidad 3 (T16–T20) | ✅ las cinco tareas terminadas · **T16 y T17, capítulos 11 y 12, el 2026-09-05** · **T18, capítulo 13, el 2026-12-08**, con su taller `TDR-13.qmd` · **T19, capítulo 14, el 2026-12-08**, con `TDR-14.qmd` · **T20, capítulo 15, el 2026-12-11**, con `TDR-15.qmd` · falta el instrumento calificado de la unidad 3 y el punto de control E |
 | Auditoría del capítulo 7 | ✅ cerrada 2026-09-13 · **los 5 graves, los 10 medios y los 16 menores** · alcanzó a los capítulos 2, 8, 11 y 12 y a TR-CORE |
 | Auditoría del capítulo 9 | ✅ cerrada 2026-09-30 · cinco revisores · **la curva pasó a efectiva anual** y se cerraron los 5 graves · `AUDITORIA_CAP9.md` |
 | Segunda revisión del capítulo 9 | 🟡 2026-10-07 · los 2 altos y M1–M13 corregidos · **M14 y M15 (mercado de TES, plegar D-D) esperan la decisión del usuario** · `AUDITORIA_CAP9_REVISION.md` |
@@ -54,6 +54,40 @@ cambiar un byte de peso). Los talleres calificados T1 y T3 traen el mismo `',.'`
 `_plantilla/` y la regla 3 exige el mismo archivo byte a byte. Las cifras partidas entre dos líneas en el teléfono —el espacio
 de miles no es U+00A0— siguen igual en todo el curso. De los menores de la auditoría del 10 quedaban dos: el título del eje
 de `cap10-aprox`, que se cortaba a 375 px, y un «aunque» que anunciaba una sorpresa donde 3,5² ≈ 12 la explica.
+
+⚠️ **Lo que el capítulo 15 (2026-12-11, tarea 20) dejó dicho para los demás.**
+
+- **Al panel le faltan 39 días hábiles que no son festivos de la Ley 51**, y el manifiesto no lo declara.
+  Uno es el **13 de marzo de 2020**: el 17,76 % del 16 de marzo, la peor rueda del curso y la que citan casi
+  todos los capítulos, cubre dos sesiones. Los demás caen sobre todo en 2018–2019 y 2023–2024. No se sabe si
+  la bolsa cerró esos días o si Yahoo no los trae, y lo que mueven en los capítulos 1 a 14 no se ha medido:
+  es el quinto defecto del panel, y va aparte.
+- **La EVT no es inmune a los defectos del panel.** ξ del portafolio es 0,3690 (EE 0,1273) sobre 96 excesos;
+  sin el par baja a 0,3216 y el ES al 99,9 % de 16,01 a 13,66 %, y con las escisiones en cero sube a 16,55.
+  El nivel de retorno a diez años de la GEV pasa de 10,05 a 8,68 %. **Toda cifra al 99,9 % dice su umbral y
+  con qué panel salió.**
+- **μ de la GEV no es la peor rueda de un mes típico**: es el punto donde la GEV vale e⁻¹ (1,93 %); la
+  mediana de los máximos mensuales es 2,26 %. Y **una diagonal y = x dibujada con dos puntos sobre un eje
+  logarítmico no es una diagonal**: Plotly une los puntos en pantalla, y la gráfica de concentración decía lo
+  contrario de su pie. Se traza con los mismos x de la curva.
+- **El S&P 500 tiene otro calendario**: 2 009 rendimientos contra 1 916, y 1 867 fechas comunes. Su ξ no se
+  midió en el capítulo (con el mismo método sale cerca de 0,20), así que «la misma forma» no se puede decir.
+- **La cola conjunta la rechaza la normal y no fija los grados de la t**: cinco ruedas conjuntas al 99 % en
+  Ecopetrol y Grupo Sura contra 0,6 de la normal con la ρ de la τ y 2,8 de la t de 4 grados; 19 contra 3,4
+  en las seis parejas. Los 4 grados se declararon.
+- **El fondo no mide su riesgo operativo con su registro**: el valor de la exposición de una AFP es el 16 %
+  de sus comisiones de administración, rebajable hasta el 12 % con la autoevaluación del anexo 14 (Decreto
+  2555, 2.6.1.1.7; CBF 1.1.3.128–1.1.3.131), y la circular le pide el registro de eventos a todas las
+  vigiladas (1.1.3.134–1.1.3.135). **Es «exposición», no «capital»**: la auditoría de afirmaciones lo tumbó
+  en la portada, el R6, el R7 y el cuestionario. El SARO ya no existe con ese nombre, y el anexo 14 no se leyó.
+- **`pyextremes` pide una serie con fechas**: sirve para el portafolio y no para los siniestros daneses, que
+  van con `scipy`. Su argumento `r` decide qué excesos cercanos se agrupan; el capítulo usa `r = '0h'`.
+- **Las dos auditorías de cierre volvieron a encontrar cosas distintas**: la de cifras, cinco errores de
+  conteo y una gráfica; la de afirmaciones, diez graves, entre ellos un R3 cuya explicación se contradecía y
+  un distractor defendible. Ninguna habría cazado lo de la otra.
+- **El 15 pesa 362 de 420 KB.** El taller 15 pide el intervalo del VaR por tres vías, un umbral declarado
+  sobre un emisor asignado, un backtest rodante de la EVT, la cópula de una pareja con los grados por perfil
+  y la aproximación de una sola pérdida contra la distribución agregada. Sus resultados no se anotan aquí.
 
 ⚠️ **Lo que el capítulo 14 (2026-12-08, tarea 19) dejó dicho para los demás.**
 
@@ -625,8 +659,8 @@ control D: «QuantLib se ejecuta de verdad en la regla 9»). **`RQuantLib` 0.4.2
 el `Rscript` del sistema, sobre QuantLib 1.43, la misma versión que `quantlib-python`, y declarado
 en `entorno/instalar.R`. Con eso la unidad 2 está completa y **el punto de control D espera la
 revisión del usuario**. Las tareas 18 y 19, los capítulos 13 y 14,
-quedaron terminadas el 2026-12-08 (abajo); lo siguiente es la **tarea 20, el capítulo 15 (EVT, cópulas y
-riesgo operativo)**, y después el instrumento calificado de la unidad 3.
+quedaron terminadas el 2026-12-08 y la 20, el capítulo 15, el 2026-12-11 (abajo); lo siguiente es el
+instrumento calificado de la unidad 3.
 
 El **capítulo 9** abre la renta fija y **añade al fondo su tramo de TES**, que es una decisión
 declarada del curso y que el capítulo 10 hereda: tres bonos de estudio con la estructura de un

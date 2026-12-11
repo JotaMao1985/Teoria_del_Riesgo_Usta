@@ -683,6 +683,66 @@
     "language": "en"
   },
   {
+    "id": "bcbs2024ope10",
+    "type": "report",
+    "author": [
+      {
+        "literal": "Basel Committee on Banking Supervision"
+      }
+    ],
+    "title": "OPE10: Definitions and application",
+    "issued": {
+      "date-parts": [
+        [
+          "2024",
+          7,
+          5
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://www.bis.org/basel_framework/chapter/OPE/10.htm",
+    "language": "en"
+  },
+  {
+    "id": "bcbs2024ope25",
+    "type": "report",
+    "author": [
+      {
+        "literal": "Basel Committee on Banking Supervision"
+      }
+    ],
+    "title": "OPE25: Standardised approach",
+    "issued": {
+      "date-parts": [
+        [
+          "2024",
+          7,
+          5
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://www.bis.org/basel_framework/chapter/OPE/25.htm",
+    "language": "en"
+  },
+  {
     "id": "berkelaar-lpsolve",
     "type": "software",
     "author": [
@@ -1140,6 +1200,45 @@
     "genre": "Computer software",
     "DOI": "10.32614/CRAN.package.RQuantLib",
     "URL": "https://CRAN.R-project.org/package=RQuantLib"
+  },
+  {
+    "id": "embrechts2002",
+    "type": "chapter",
+    "author": [
+      {
+        "family": "Embrechts",
+        "given": "Paul"
+      },
+      {
+        "family": "McNeil",
+        "given": "Alexander J."
+      },
+      {
+        "family": "Straumann",
+        "given": "Daniel"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Dempster",
+        "given": "M. A. H."
+      }
+    ],
+    "title": "Correlation and dependence in risk management: Properties and pitfalls",
+    "container-title": "Risk management: Value at risk and beyond",
+    "publisher": "Cambridge University Press",
+    "publisher-place": "Cambridge",
+    "issued": {
+      "date-parts": [
+        [
+          "2002"
+        ]
+      ]
+    },
+    "page": "176-223",
+    "DOI": "10.1017/CBO9780511615337.008",
+    "ISBN": "978-0-521-78180-0",
+    "language": "en"
   },
   {
     "id": "engle1982",
@@ -1846,6 +1945,61 @@
     "language": "es"
   },
   {
+    "id": "lindskog2003",
+    "type": "chapter",
+    "author": [
+      {
+        "family": "Lindskog",
+        "given": "Filip"
+      },
+      {
+        "family": "McNeil",
+        "given": "Alexander"
+      },
+      {
+        "family": "Schmock",
+        "given": "Uwe"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Bol",
+        "given": "Georg"
+      },
+      {
+        "family": "Nakhaeizadeh",
+        "given": "Gholamreza"
+      },
+      {
+        "family": "Rachev",
+        "given": "Svetlozar T."
+      },
+      {
+        "family": "Ridder",
+        "given": "Thomas"
+      },
+      {
+        "family": "Vollmer",
+        "given": "Karl-Heinz"
+      }
+    ],
+    "title": "Kendall's tau for elliptical distributions",
+    "container-title": "Credit risk: Measurement, evaluation and management",
+    "publisher": "Physica-Verlag",
+    "publisher-place": "Heidelberg",
+    "issued": {
+      "date-parts": [
+        [
+          "2003"
+        ]
+      ]
+    },
+    "page": "149-156",
+    "DOI": "10.1007/978-3-642-59365-9_8",
+    "ISBN": "978-3-7908-0054-8",
+    "language": "en"
+  },
+  {
     "id": "lundberg2017",
     "type": "paper-conference",
     "author": [
@@ -2068,6 +2222,31 @@
     "page": "77-91",
     "DOI": "10.1111/j.1540-6261.1952.tb01525.x",
     "URL": "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x",
+    "language": "en"
+  },
+  {
+    "id": "mcneil1997",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "McNeil",
+        "given": "Alexander J."
+      }
+    ],
+    "title": "Estimating the tails of loss severity distributions using extreme value theory",
+    "container-title": "ASTIN Bulletin",
+    "issued": {
+      "date-parts": [
+        [
+          "1997",
+          5
+        ]
+      ]
+    },
+    "volume": "27",
+    "issue": "1",
+    "page": "117-137",
+    "DOI": "10.2143/AST.27.1.563210",
     "language": "en"
   },
   {
@@ -2582,6 +2761,32 @@
     "DOI": "10.53761/q3azde36",
     "URL": "https://doi.org/10.53761/q3azde36",
     "language": "en"
+  },
+  {
+    "id": "pfaff2018evir",
+    "type": "software",
+    "author": [
+      {
+        "family": "Pfaff",
+        "given": "Bernhard"
+      },
+      {
+        "family": "McNeil",
+        "given": "Alexander"
+      }
+    ],
+    "title": "evir: Extreme values in R",
+    "publisher": "CRAN",
+    "issued": {
+      "date-parts": [
+        [
+          "2018"
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "DOI": "10.32614/CRAN.package.evir",
+    "URL": "https://CRAN.R-project.org/package=evir"
   },
   {
     "id": "planck2020",

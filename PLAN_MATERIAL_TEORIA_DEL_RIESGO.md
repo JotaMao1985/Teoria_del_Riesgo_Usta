@@ -1188,7 +1188,7 @@ como pendiente separado.
 | ✅ 17 | C12 Black-Scholes y Montecarlo · **terminada 2026-09-05** | L | 2 |
 | ✅ 18 | C13 Crédito con ML (a · b) · **terminada 2026-12-08** | L | 2 |
 | ✅ 19 | C14 Validación e interpretabilidad · **terminada 2026-12-08** | M-L | 1 |
-| 20 | C15 EVT, cópulas y riesgo operativo | M-L | 1 |
+| ✅ 20 | C15 EVT, cópulas y riesgo operativo · **terminada 2026-12-11** | M-L | 1 |
 
 → **Punto de control E** (definido en la sección 7)
 
@@ -2976,6 +2976,78 @@ frase al revés y trece matices, todos corregidos.
    el tamaño y la prevalencia;
 5. SHAP y su estabilidad, el cambio por quitar la edad con su intervalo, y la nota al comité;
 6. una IA que ordena las variables por la media de SHAP con signo, y cuya comprobación pasa;
+7. bitácora.
+
+Sus cifras de control son del capítulo, y lo que pide se midió antes de escribirlo. Se renderizó con
+Quarto 1.10.18 desde una copia en una ruta sin tilde.
+
+### Fase 4 — Tarea 20: capítulo 15 · 2026-12-11
+
+**Entregado:** `Material html/15_TDR_Valores_extremos.html` (362 KB según el verificador), enlazado desde
+`index.html`, con 34 afirmaciones citadas y verificadas y seis referencias nuevas en Zotero y en
+`_fuentes/referencias.json` (McNeil 1997, Embrechts, McNeil y Straumann 2002 en su versión de trabajo de 1999,
+Lindskog, McNeil y Schmock 2003 en la de 2001, la ayuda de `evir`, y OPE10 y OPE25 del marco de Basilea); la
+Circular Básica Financiera y el Decreto 2555 ya estaban. Pasa las reglas con `--con-salidas`: siete bloques en
+dos lenguajes (`pyextremes` en uno, `scipy` en los demás; `extRemes` en R), trece ejercicios (R1 · R2 ×3 · R3
+×2 · R4 · R5 · R6 · R7 ×2 · R8 · R9), las siete secciones del plan. El taller `talleres/TDR-15.qmd`, el mismo
+día, y el portal enlaza además los talleres 13, 14 y 15, que no estaban en su lista.
+
+**Lo que el plan pedía y se hizo distinto.**
+
+- **La sección 7 no es «Riesgo operativo y SARO».** El SARO ya no existe con ese nombre en la Circular
+  Básica Financiera vigente (contrastada el 11/12/2026): el riesgo operacional está en 1.1.2.114 a 1.1.2.130
+  y su medición estándar en 1.1.3.125 a 1.1.3.135. La sección se llama «Riesgo operativo en la norma», y el
+  R6 no es una `FichaNorma` sino un `Emparejamiento` de preguntas del comité con lo que las contesta; las
+  tres fichas (el Decreto 2555, la circular y OPE25) van en la prosa.
+- **Las cópulas no van plegadas**: son una sección como las otras, porque el R3 de la IA que usa Pearson
+  vive ahí.
+- **`pyextremes` solo en un bloque.** En los demás el ajuste es `scipy.stats.genpareto`/`genextreme`, con el
+  signo de ξ declarado, porque `pyextremes` pide una serie con fechas y los siniestros daneses no las traen.
+
+**Lo que no se sabía al empezar.**
+
+- **La forma de la cola del portafolio es ξ = 0,3690 con error estándar 0,1273** (96 excesos sobre el
+  cuantil 95): el segundo momento existe y el tercero no está asegurado. El VaR al 99,9 % por EVT es 10,02 %,
+  donde la muestra dice 12,80 % y la normal 4,84 %; el de la muestra lo deciden dos ruedas, la segunda y la
+  tercera peor, y la segunda es la mitad del par de febrero de 2025.
+- **La EVT no es inmune a los defectos del panel**: sin el par, ξ baja a 0,3216 y el ES al 99,9 % de 16,01 a
+  13,66 %; con las escisiones en cero sube a 16,55. El nivel de retorno a diez años de la GEV pasa de 10,05 a
+  8,68 % sin el par. Es el 4, el 6, el 7 y el 8 otra vez, ahora en la forma de la cola.
+- **El umbral decide la cifra**: en los siniestros daneses el del 99,9 % vale 121 con el umbral en 5 y 93 con
+  el umbral en 7. Y maximizar el p-valor de Kolmogorov-Smirnov, que es lo que hace la IA del R3, lleva el
+  umbral al de menos excesos y mayor error estándar de ξ.
+- **La cola conjunta no la ve la correlación**: Ecopetrol y Grupo Sura caen juntos en su peor 1 % cinco
+  veces, donde una normal con la ρ de la τ espera 0,6 y una t de 4 grados 2,8; en las seis parejas, 19
+  contra 3,4. La muestra rechaza la normal y no distingue una t de 4 grados de otra de 3 o de 6.
+- **El fondo no mide su riesgo operativo con su registro de eventos.** El valor de la exposición de una AFP
+  es el 16 % de sus comisiones de administración, rebajable hasta el 12 % con la autoevaluación del anexo 14
+  (Decreto 2555, 2.6.1.1.7; CBF 1.1.3.128–1.1.3.131); el registro de eventos sí se lo pide la circular a
+  todas las vigiladas (1.1.3.134–1.1.3.135). La EVT le sirve a la administradora para gestionar, no para esa cifra.
+- **Al panel le faltan 39 días hábiles que no son festivos de la Ley 51**, entre ellos el **13 de marzo de
+  2020**: el 17,76 % del 16 de marzo, la peor rueda del curso, cubre dos sesiones. El manifiesto no lo
+  declara. No se sabe si la bolsa cerró esos días o si Yahoo no los trae; el capítulo dice en el gancho que el
+  archivo salta del 12 al 16, y medir qué mueve en los capítulos 1 a 14 queda pendiente.
+
+**Las auditorías de cierre (2026-12-11)**, con contexto limpio. El verificador de citas dejó las 34 en
+«respalda»: 22 a la primera, 12 en la segunda ronda —localizadores corregidos, la descripción de los datos
+daneses atada a McNeil y a la ayuda de `evir`, la condición de la circular para medir con el registro y el
+ILM de OPE25 con su excepción— y las cinco frases citadas que las auditorías hicieron reescribir volvieron a una tercera ronda: cuatro en «respalda» y la ficha de la autoevaluación en una cuarta, con el localizador ampliado a 1.1.3.131 y 1.1.3.134–1.1.3.135.
+La auditoría de cifras revisó unas 390 apariciones y dejó 5 errores (un conteo de excesos, dos de ruedas, el
+pie de una gráfica y una diagonal mal trazada sobre un eje logarítmico) y 10 matices, todos corregidos. La de
+afirmaciones dejó 10 graves y 14 medios: una explicación de R3 que se contradecía, una conclusión que llamaba
+«contradicción» a un dato contaminado, la forma de la cola del S&P 500 afirmada sin medir, μ de la GEV leída
+como la peor rueda típica, «capital» donde la norma dice «exposición», un distractor defendible y nueve frases
+sobre la práctica sin fuente. Todas se corrigieron.
+
+**El taller `talleres/TDR-15.qmd`**, de práctica, en siete partes y 95 puntos más cinco:
+
+1. reproducir el capítulo, el intervalo del VaR por el método delta, la verosimilitud perfil y el remuestreo,
+   y el agrupamiento de excesos en racimos;
+2. la cola de un emisor asignado por documento, con el umbral declarado antes de mirar;
+3. un backtest rodante de la EVT, declarado antes de correrlo;
+4. la cópula de una pareja asignada, los grados por verosimilitud perfil y la λ empírica;
+5. la distribución de pérdidas agregadas contra la aproximación de una sola pérdida, y la nota a la junta;
+6. una IA que ajusta la GEV con un bloque equivocado y cuya comprobación pasa;
 7. bitácora.
 
 Sus cifras de control son del capítulo, y lo que pide se midió antes de escribirlo. Se renderizó con

@@ -1,0 +1,385 @@
+---
+title: "Taller 15 · Las colas con su incertidumbre: umbrales, cópulas y pérdidas operativas"
+subtitle: "Teoría del Riesgo · Unidad 3 · RA9"
+author: "NOMBRE Y DOCUMENTO — reemplace esta línea"
+date: today
+---
+
+```{r}
+#| label: preparacion
+#| include: false
+options(digits = 7)
+for (ruta in c("../datos/bvc_diario.csv", "../datos/perdidas_operativas.csv"))
+  stopifnot(file.exists(ruta))
+```
+
+## Antes de empezar {.unnumbered}
+
+::: {.callout-important}
+## Nivel de uso de IA: **3 · AI Collaboration**, con bitácora obligatoria
+
+Puede usar un modelo de lenguaje para explorar, para depurar y para redactar,
+**siempre que registre cada intercambio** en la bitácora de la parte 7. Un taller
+sin bitácora se califica sobre cero, y no por sospecha: la bitácora *es* uno de
+los productos evaluados.
+
+Lo que la IA no puede hacer por usted es la **parte 6**, que consiste
+precisamente en auditarla. Ese es el único apartado en nivel 1.
+:::
+
+::: {.callout-note}
+## Qué entrega
+
+Un archivo `TDR-15-Apellido.html` renderizado desde este `.qmd`, con todos los
+bloques ejecutados y sin errores. El código que no corra no se califica: no hay
+crédito parcial por intención.
+
+**Si prefiere Python**, cambie el encabezado a `jupyter: python3` y traduzca el
+andamio: `pandas`, `numpy` y `scipy` bastan para todo el taller (`scipy.stats.genpareto`
+y `genextreme` ajustan las dos distribuciones; ojo, `genextreme` usa el signo de ξ
+cambiado). Los optimizadores no dan los mismos dígitos que `extRemes`, y las
+simulaciones tampoco con la misma semilla: se califica la conclusión, y toda cifra
+simulada va con su error de simulación.
+:::
+
+::: {.callout-warning}
+## Tres formas de estimar una cola y engañarse
+
+1. **Reportar la cifra sin la decisión que la produjo.** El VaR al 99,9 % por EVT
+   depende del umbral, y el capítulo lo muestra moviéndose entre umbrales razonables.
+   Una cifra sin su umbral y sin su rango no se puede defender. Las partes 1 y 2 lo
+   miden.
+2. **Leer el error estándar de ξ como si fuera el del VaR.** El capítulo da el error
+   de la forma; el del cuantil extremo es otro, y no es simétrico. La parte 1 lo mide.
+3. **Confundir la unidad del modelo con la de la pregunta.** Un nivel de retorno se
+   cuenta en bloques, un VaR diario en ruedas y una pérdida operativa en años. Cambiar
+   de una a otra es una cuenta que hay que escribir. Las partes 5 y 6 traen casos.
+:::
+
+## Parte 1 · Reproducir el capítulo
+
+Antes de extenderlo hay que llegar a sus cifras. Corra el andamio y compruebe que
+sus salidas coinciden **dígito a dígito** con las del capítulo: sobre el portafolio,
+umbral **2,192 %**, **96** excesos, ξ **0,3690** con error estándar **0,1273** y VaR
+al 99,9 % de **10,02 %**; la GEV de los máximos mensuales, ξ **0,2513** y nivel de
+retorno a diez años **10,05 %**; sobre los siniestros, **109** excesos sobre 10,
+ξ **0,4970**, β **6,9755** y VaR al 99,9 % de **94,3**.
+
+```{r}
+#| label: parte1-carga
+suppressMessages(library(extRemes))
+precios  <- read.csv("../datos/bvc_diario.csv")
+acciones <- c("ECOPETROL.CL", "BOGOTA.CL", "GRUPOSURA.CL", "ISA.CL")
+w <- c(0.30, 0.20, 0.25, 0.25)
+r <- diff(log(as.matrix(precios[, acciones])))
+fechas <- as.Date(precios$fecha[-1])
+rownames(r) <- precios$fecha[-1]
+L <- -as.vector(r %*% w) * 100                  # perdida diaria del portafolio, en %, convencion del curso
+d <- read.csv("../datos/perdidas_operativas.csv")$perdida
+
+ee_xi <- function(y, xi, b, h = 1e-4) {         # error estandar de xi, informacion observada
+  f <- function(a, c) length(y) * log(c) + (1 + 1/a) * sum(log1p(a * y / c))
+  H <- matrix(0, 2, 2)
+  H[1, 1] <- (f(xi+h, b) - 2*f(xi, b) + f(xi-h, b)) / h^2
+  H[1, 2] <- (f(xi+h, b+h) - f(xi+h, b-h) - f(xi-h, b+h) + f(xi-h, b-h)) / (4*h^2)
+  H[2, 2] <- (f(xi, b+h) - 2*f(xi, b) + f(xi, b-h)) / h^2
+  H[2, 1] <- H[1, 2]
+  sqrt(solve(H)[1, 1])
+}
+pot <- function(x, u) {                         # GPD sobre los excesos de x sobre u; VaR y ES por POT
+  p <- fevd(x, threshold = u, type = "GP")$results$par
+  xi <- unname(p["shape"]); b <- unname(p["scale"]); Nu <- sum(x > u); n <- length(x)
+  var <- function(a) u + b / xi * ((n / Nu * (1 - a))^(-xi) - 1)
+  list(u = u, Nu = Nu, xi = xi, b = b, ee = ee_xi(x[x > u] - u, xi, b),
+       var = var, es = function(a) (var(a) + b - xi * u) / (1 - xi))
+}
+gev <- function(M) {
+  f <- fevd(as.vector(M), type = "GEV"); p <- f$results$par
+  c(xi = unname(p["shape"]), mu = unname(p["location"]), sigma = unname(p["scale"]),
+    ee = sqrt(parcov.fevd(f)[3, 3]))
+}
+nivel <- function(g, k)                         # maximo de bloque que se supera, en promedio, una vez cada k bloques
+  g[["mu"]] + g[["sigma"]] / g[["xi"]] * ((-log(1 - 1/k))^(-g[["xi"]]) - 1)
+```
+
+```{r}
+#| label: parte1-cifras
+f <- pot(L, unname(quantile(L, 0.95)))
+cat(sprintf("portafolio: umbral %.3f  excesos %d  xi %.4f (EE %.4f)  VaR 99,9 %.2f\n",
+            f$u, f$Nu, f$xi, f$ee, f$var(0.999)))
+g <- gev(tapply(L, format(fechas, "%Y-%m"), max))
+cat(sprintf("GEV mensual: xi %.4f  nivel a 10 anios %.2f\n", g[["xi"]], nivel(g, 120)))
+s <- pot(d, 10)
+cat(sprintf("siniestros: excesos %d  xi %.4f  beta %.4f  VaR 99,9 %.1f\n", s$Nu, s$xi, s$b, s$var(0.999)))
+```
+
+::: {.callout-tip}
+## 1.1 · El error del VaR, no solo el de ξ
+
+El capítulo pone al lado de ξ su error estándar. El comité no pregunta por ξ:
+pregunta por el VaR al 99,9 %. Construya para el **VaR al 99,9 % del portafolio**
+un intervalo al 95 % de tres maneras:
+
+1. **Método delta**: el gradiente del VaR respecto de (ξ, β) por diferencias
+   finitas, con la matriz de covarianza que sale de invertir el hessiano de `ee_xi`.
+2. **Verosimilitud perfilada**: escriba β en función del VaR y de ξ, maximice la
+   verosimilitud en ξ para cada VaR de una malla y quédese con los VaR cuya
+   log-verosimilitud no baja más de 1,92 del máximo.
+3. **Bootstrap paramétrico**: 1 000 muestras de excesos simuladas de la GPD
+   ajustada, cada una con su número de excesos, reajustadas.
+
+Entregue los tres intervalos con el paso de su malla y el error de simulación.
+Conteste: **¿cuál es asimétrico, hacia qué lado, y por qué?** Diga cuál pondría en
+el informe y qué le dice el intervalo sobre el 10,02 %.
+:::
+
+::: {.callout-tip}
+## 1.2 · Los excesos que llegan juntos
+
+El capítulo cuenta cada exceso por separado. Agrúpelos en racimos: dos excesos
+pertenecen al mismo racimo si los separan menos de **r** ruedas sin exceso. Con
+r = 1, 3 y 5, entregue el número de racimos, la fracción racimos/excesos —una
+estimación del índice extremal— y el ξ ajustado solo a los máximos de cada racimo,
+con su error estándar.
+
+Conteste en tres frases: **¿qué supuesto del ajuste de la sección 3 rompen los
+racimos, qué le pasa a ξ cuando se deja un exceso por racimo, y cuál de las dos
+lecturas —el VaR de una rueda o «una vez cada diez años»— depende del índice
+extremal?**
+:::
+
+## Parte 2 · Su emisor y su pareja
+
+::: {.callout-important}
+## Su emisor y su pareja salen de su documento
+
+Ejecute el bloque con **su número de documento**. La parte 2 y la parte 3 se hacen
+sobre su emisor; la parte 4, sobre su pareja, que nunca es la del capítulo.
+:::
+
+```{r}
+#| label: parte2-asignacion
+#| eval: false
+DOCUMENTO <- 1234567890        # <-- SU documento, sin puntos
+
+mi_emisor <- acciones[DOCUMENTO %% 4 + 1]
+parejas <- combn(4, 2)[, -2]                    # la columna 2 es Ecopetrol-Grupo Sura, la del capitulo
+mi_pareja <- acciones[parejas[, (DOCUMENTO %/% 4) %% 5 + 1]]
+Le <- -r[, mi_emisor] * 100                     # perdida diaria de su emisor, en %
+cat("Su emisor:", mi_emisor, "  su pareja:", paste(mi_pareja, collapse = " y "), "\n")
+```
+
+::: {.callout-warning}
+## Tres ruedas que pueden decidir su respuesta
+
+El panel trae el par defectuoso del 19 y el 20 de febrero de 2025 en los cuatro
+emisores, y dos escisiones que el cierre ajustado registra como pérdida: la del
+**Banco de Bogotá** el 31/03/2022 y la de **Grupo Sura** el 21/07/2025. En la cola de
+un solo emisor una rueda así puede ser el máximo de la muestra. Entregue cada cifra
+de las partes 2 y 4 **con el panel tal cual** y, aparte, **sin el par** y —si su
+emisor o su pareja tiene una escisión— **con esa rueda en cero**, que es una cota:
+supone que lo distribuido valía toda la caída.
+:::
+
+::: {.callout-tip}
+## 2.1 · El umbral de su emisor, declarado antes del VaR
+
+Sobre `Le` haga la sección 4 del capítulo: la función de exceso medio y la tabla de
+ξ con su error estándar para umbrales en los cuantiles 0,90 a 0,98 de a 0,01.
+**Declare por escrito su umbral, con la razón, antes de calcular ningún VaR.**
+Después entregue el VaR y el ES al 99 % y al 99,9 % con ese umbral, el rango que
+toman entre los nueve umbrales, y los mismos números por la muestra (el cuantil de
+tipo 7 y el promedio de lo que lo excede) con cuántas ruedas hay detrás.
+
+Conteste: **¿su emisor tiene la cola más pesada o más liviana que el portafolio, y
+lo distingue el error estándar?** Diga qué rueda decide el VaR de la muestra al
+99,9 % y si es una de las tres del aviso.
+:::
+
+::: {.callout-tip}
+## 2.2 · De los máximos mensuales a la rueda
+
+Ajuste la GEV a los máximos mensuales de su emisor y entregue ξ con su error y el
+nivel de retorno a diez años. Si los días fueran independientes y el mes tuviera m
+ruedas, P(M ≤ x) = F(x)^m: con eso, pase el nivel de retorno a un cuantil diario y
+compárelo con el VaR por POT a ese mismo nivel.
+
+Entregue los dos números y el nivel diario al que corresponden. **¿Qué tendría que
+pasar con los racimos de 1.2 para que coincidieran, y en qué sentido se separan?**
+:::
+
+## Parte 3 · El VaR por EVT, contrastado
+
+El capítulo compara el VaR por EVT con el de la muestra **dentro de la muestra**. El
+capítulo 6 enseña que así casi todo pasa. Haga la prueba fuera de ella.
+
+::: {.callout-important}
+## Declare la prueba antes de correrla
+
+Escriba en un bloque de texto, **antes del código**, la ventana, la frecuencia de
+reestimación, el umbral y el nivel, y qué resultado le haría preferir un método
+sobre el otro. Lo que se escriba después de ver el resultado no cuenta.
+:::
+
+::: {.callout-tip}
+## 3.1 · El backtest de los dos VaR al 99 %
+
+Sobre una ventana rodante de **1 000 ruedas**, reestimando cada 21, calcule para la
+rueda siguiente el VaR al 99 % por POT (umbral en el cuantil 0,95 de la ventana) y
+el VaR histórico de tipo 7 de la misma ventana. Hágalo para el portafolio y para su
+emisor. Entregue, para cada uno, las excepciones observadas contra las esperadas,
+el LR de Kupiec con su valor p, y el número de ventanas en que los dos VaR difieren
+en más de un 10 %.
+
+Conteste: **¿la prueba distingue los dos métodos al 99 %?** Diga cuántas
+excepciones de diferencia harían falta para que lo hiciera, y por qué no se puede
+hacer esta misma prueba al 99,9 % con este panel.
+:::
+
+## Parte 4 · Cópulas: su pareja
+
+::: {.callout-tip}
+## 4.1 · La pareja contra la normal y la t
+
+Haga sobre **su pareja** el bloque de la sección 6: el Pearson, la ρ que sale de la
+τ de Kendall, y las ruedas en que las dos pérdidas pasan a la vez su cuantil 0,95 y
+su cuantil 0,99, contra lo que esperan la cópula normal y la t de 4 grados con esa ρ.
+
+Después estime los grados de libertad: con la ρ fija en la de la τ, calcule la
+log-verosimilitud de la cópula t sobre las pseudo-observaciones para ν de 2 a 30 y
+quédese con el máximo. La densidad de la cópula es la de la t bivariada evaluada en
+los cuantiles t de las pseudo-observaciones, dividida por el producto de las dos
+densidades t marginales (`mvtnorm::dmvt` con `log = TRUE`). Entregue ν̂, su intervalo
+por perfil (caída de 1,92) y la dependencia de cola λ que implica.
+:::
+
+::: {.callout-tip}
+## 4.2 · Lo que los datos dejan ver de λ
+
+Para q de 0,90 a 0,995 calcule la frecuencia condicional P(U₂ > q | U₁ > q) de su
+pareja, con el número de ruedas que la sostienen, y dibújela al lado de la curva que
+daría la cópula t con su ν̂ y la normal con la misma ρ.
+
+Conteste: **¿a partir de qué q la frecuencia la deciden menos de diez ruedas, y qué
+puede afirmar entonces de λ, que es el límite cuando q tiende a 1?** Diga qué cambia
+sin el par de febrero.
+:::
+
+## Parte 5 · Pérdidas operativas en años
+
+El capítulo calcula el siniestro que se supera una vez cada cien años. Lo que le
+pesa a una administradora no es un siniestro sino la **suma de un año**.
+
+::: {.callout-tip}
+## 5.1 · La pérdida agregada anual
+
+Simule 100 000 años: el número de siniestros de cada año sale de una Poisson con
+la media del archivo (2 167 en 11 años), y cada siniestro de una severidad que es la
+**muestra** por debajo de 10 y la **GPD del capítulo** por encima, con la
+probabilidad de pasar de 10 que tiene el archivo. Entregue la media anual, los
+cuantiles 0,99 y 0,999 de la pérdida anual, cada uno con su error de simulación
+(por ejemplo, partiendo la simulación en 20 lotes).
+
+Compárelos con el cuantil de **un solo** siniestro al nivel 1 − (1 − α)/λ, con λ el
+número medio de siniestros por año, solo y sumándole la media anual. **¿Cuál de las
+dos aproximaciones queda más cerca de la simulación, en cuál de los dos niveles, y
+qué le pasaría a esa cercanía si ξ fuera 0,1?** Repita el cuantil 0,999 con ξ una desviación estándar por
+encima y por debajo de 0,4970, y con la GPD del umbral 7 y del 20.
+:::
+
+::: {.callout-tip}
+## 5.2 · La nota a la junta
+
+En diez líneas, para la junta de la administradora: cuánto puede perder en un año
+por siniestros como estos, con qué rango y qué decisión lo mueve más (el umbral, ξ,
+la frecuencia). Diga qué de eso pide la norma que cita el capítulo a una AFP y qué
+no, sin añadir nada que la ficha no diga.
+:::
+
+## Parte 6 · Audite a la IA {#sec-auditoria}
+
+::: {.callout-important}
+## Este apartado es de nivel 1 · No AI para la auditoría
+
+Puede ejecutar el código de abajo, medirlo y compararlo. Lo que no puede es
+pedirle a un modelo que lo audite: pedirle a una IA que audite a otra es
+circular, y es justo la competencia que este apartado evalúa.
+:::
+
+El siguiente bloque lo produjo un modelo de lenguaje al que se le pidió «la pérdida
+diaria del portafolio que se supera una vez cada diez años, por máximos de
+bloques». Corre sobre el panel del capítulo, y su comprobación sale bien.
+
+```{r}
+#| label: parte6-ia
+#| eval: false
+# --- generado por un modelo de lenguaje ---
+M <- tapply(L, format(fechas, "%Y-%m"), max)         # la peor rueda de cada mes
+f <- fevd(as.vector(M), type = "GEV")
+p <- f$results$par
+xi <- unname(p["shape"]); mu <- unname(p["location"]); s <- unname(p["scale"])
+k <- 10                                              # diez anios
+nivel10 <- mu + s / xi * ((-log(1 - 1/k))^(-xi) - 1)
+cat(sprintf("perdida que se supera una vez cada diez anios: %.2f %%\n", nivel10))
+
+# comprobacion: la forma coincide con la del capitulo 15
+cat(sprintf("xi %.4f (capitulo: 0.2513)\n", xi))
+```
+
+::: {.callout-tip}
+## 6.1 · Señale el defecto, clasifíquelo y mídalo
+
+Hay **un** defecto, y no está en el ajuste. Entregue tres cosas:
+
+1. **La línea**, y en una frase qué hace mal.
+2. **La clasificación**, con el vocabulario del curso: supuesto no verificado ·
+   confusión de medida · fuga de información · convención equivocada · estimador
+   inconsistente · resultado sin incertidumbre · interpretación indebida.
+3. **La medición**: corrija el defecto y entregue las dos cifras al lado, y cuántos
+   de los 96 meses superan cada una contra cuántos deberían superarla.
+
+**Pista sobre lo que NO lo delata**: la comprobación que imprime el bloque pasa, y
+la pasaría igual la versión corregida.
+
+**Y una segunda pregunta**: la cifra corregida, ¿sería la misma si los bloques
+fueran trimestres? Calcúlela con los máximos trimestrales y explique la diferencia
+con lo que mide el ξ de cada ajuste.
+:::
+
+## Parte 7 · Bitácora de uso de IA {#sec-bitacora}
+
+::: {.callout-important}
+## Sin esta tabla, el taller se califica sobre cero
+
+Una fila por intercambio. Si no usó IA, escriba una sola fila que lo diga: eso
+también es una bitácora válida y no penaliza.
+:::
+
+| # | Qué le pidió | Qué devolvió | Qué corrigió usted | Parte |
+|---|---|---|---|---|
+| 1 |  |  |  |  |
+| 2 |  |  |  |  |
+
+## Rúbrica {.unnumbered}
+
+| Parte | Qué se evalúa | Puntos |
+|---|---|---|
+| 1 | Cifras del capítulo reproducidas · el intervalo del VaR por tres vías, con su asimetría explicada · los racimos y lo que cambian | 15 |
+| 2 | El umbral declarado antes del VaR, con su rango · el VaR y el ES de su emisor con y sin las ruedas del aviso · de la GEV a la rueda, con el supuesto que lo separa | 20 |
+| 3 | La prueba declarada antes de correrla · el backtest de los dos VaR con Kupiec, para el portafolio y el emisor · lo que la prueba puede y no puede distinguir | 15 |
+| 4 | La pareja contra la normal y la t · ν estimado con su perfil · la frecuencia condicional con las ruedas que la sostienen | 15 |
+| 5 | La pérdida anual simulada con su error · la comparación con un solo siniestro y su sensibilidad a ξ y al umbral · la nota a la junta | 15 |
+| 6 | Línea, clasificación y medición del defecto, con los bloques trimestrales | 15 |
+| 7 | Bitácora completa | requisito |
+| | **Total** | **95** |
+
+::: {.callout-note}
+## Los cinco puntos que faltan
+
+Se otorgan a quien encuentre y documente **una afirmación de este taller o del
+capítulo 15 que sus propios datos no sostengan**. Tiene que traer el código que lo
+demuestra, y la afirmación tiene que estar escrita, no supuesta. Un sitio donde
+buscar: casi todo lo que el capítulo concluye de la cola sale de unas decenas de
+excesos o de dos o tres ruedas, y las partes 1 a 4 le dan herramientas para medir
+hasta dónde alcanza.
+:::
