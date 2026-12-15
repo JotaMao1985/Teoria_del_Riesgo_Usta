@@ -26,7 +26,7 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | Taller calificado de la U2 (T2) | ✅ 2026-10-05 · `Material html/T2_TDR_Taller_unidad_2.html`, enlazado desde el portal · plan privado en `talleres/clave/T2/PLAN_TDR-U2T.md` |
 | Taller calificado del corte III (T3) | ✅ 2026-11-07 · integrador de los capítulos 1–10 · `Material html/T3_TDR_Taller_integrador.html`, enlazado desde el portal · **sustituye al proyecto integrador** (`talleres/PLAN_TDR-PI.md`) · plan privado en `talleres/clave/T3/PLAN_TDR-T3.md` |
 | Taller calificado de la U3 (T4) | ✅ 2026-12-14 · capítulos 11–15 · `Material html/T4_TDR_Taller_unidad_3.html`, enlazado desde el portal · clave, rúbrica y verificador privados en `talleres/clave/T4/` · **no se aplicó**: el curso 2026-II cerró antes, y el guion de calificación (T4-11) no se escribió |
-| 5 · Portal y Quarto | pendiente |
+| 5 · Portal y Quarto | 🟡 **T21, el portal definitivo, el 2026-12-15**: `index.html` deja de ser provisional y cada capítulo enlaza en su pie a sus vecinos y al portal · T22 (los talleres) hecha en lo que el curso necesitó: los quince `.qmd`, el T2, el T3 y el T4 |
 | Gestión documental (F0–F4) | ✅ 2026-11-11 · vault, 69 referencias en Zotero, circuito de citas (reglas 18–24, tope 420 KB), línea base del capítulo 1 · PC1–PC4 aprobados |
 | Mejora del capítulo 1 | 🟡 2026-11-12 · fases 0–8 hechas: **40 afirmaciones citadas y verificadas** por un lector independiente, rebalanceo diario y cinco convenciones declaradas, derivación de la brecha por Jensen, normas en la CBF, R6 con las definiciones vigentes; ninguna afirmación de la línea base queda por revisar · **espera el PC5** · `PLAN_TAREA_CAPITULO_01_CONTENIDO.md` |
 | Mejora del capítulo 3 | 🟡 2026-11-13 · fases 0–8: **15 citas verificadas** (comunicado del Nobel de 1990, información científica del Nobel de 2013, tasa de política del Banco de la República, reglamento del ICOLCAP, Decreto 2555), `ee8bfc3` traído, el error estándar de Newey-West, el rezago del ETF medido, la diversificación exacta, la anatomía de la regresión y la derivación del suelo; ninguna afirmación de la línea base queda por revisar · **espera la revisión del docente** · `PLAN_TAREA_CAPITULO_03_CONTENIDO.md` |
@@ -1115,11 +1115,13 @@ El repositorio **está en GitHub y es público** desde el 2026-08-11:
 lo que se commitea aquí acaba siendo visible, incluidos el plan, este archivo y los
 talleres con sus rúbricas — es una decisión tomada, no un descuido.
 
-⚠️ **`index.html` es un portal PROVISIONAL y no es un capítulo.** No lleva TR-CORE, no lo
-estampa `migrar.py` y el verificador no lo mira: es HTML plano con la paleta de los
-capítulos, para que la raíz del sitio no devuelva 404 mientras no exista el portal de
-verdad. **La tarea 21 lo sustituye en la fase 5.** Un capítulo nuevo hay que añadirlo a
-mano a su rejilla —los cuatro pendientes ya están, en gris y sin enlace—.
+⚠️ **`index.html` es el portal del curso y no es un capítulo** (definitivo desde el 2026-12-15, tarea 21). No
+lleva TR-CORE, no lo estampa `migrar.py` y el verificador no lo mira: es HTML plano con la paleta de los capítulos.
+Las horas, los RA y el nivel AIAS de cada tarjeta se cotejaron ese día contra el `CONFIG` de su capítulo, y **si
+cambian allí se cambian aquí a mano**. **Cada capítulo enlaza en su pie a sus dos vecinos y al portal** («← Cap. 06 ·
+Índice del curso · Cap. 08 →»), escrito a mano en la parte del capítulo que no es TR-CORE: un capítulo nuevo lleva
+su tarjeta en el portal y sus enlaces en el pie de los vecinos. Para no pasar del tope en el 7, el mismo cambio acortó
+en los quince el comentario del `<head>` que repetían; el 7 quedó en 430 051 bytes, a 29 del tope.
 
 ✅ **El sitio está publicado**: <https://jotamao1985.github.io/Teoria_del_Riesgo_Usta/>.
 Pages quedó activado el 2026-08-11 con origen «GitHub Actions», y desde entonces cada push

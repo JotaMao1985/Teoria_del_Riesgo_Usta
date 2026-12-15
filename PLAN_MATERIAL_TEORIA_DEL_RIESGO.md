@@ -1200,6 +1200,8 @@ como pendiente separado.
 Portal `index.html` con las tres unidades, los quince capítulos, sus horas, sus RA y su nivel
 AIAS. Enlaces entre capítulos consecutivos. · **Alcance: S**
 
+✅ **Terminada el 2026-12-15** (registro abajo, «Fase 5 — Tarea 21»).
+
 ⚠️ **Existe ya un `index.html` provisional** (2026-08-11), escrito al publicar el
 repositorio para que la raíz del sitio no devolviera 404. Trae las tres unidades y los
 quince capítulos —los seis escritos con enlace, los nueve pendientes en gris—, con sus horas
@@ -3052,6 +3054,19 @@ sobre la práctica sin fuente. Todas se corrigieron.
 
 Sus cifras de control son del capítulo, y lo que pide se midió antes de escribirlo. Se renderizó con
 Quarto 1.10.18 desde una copia en una ruta sin tilde.
+
+### Fase 5 — Tarea 21: el portal definitivo · 2026-12-15
+
+`index.html` deja de ser provisional. Las quince tarjetas se cotejaron contra el `CONFIG` de su capítulo —horas, RA y
+nivel AIAS, las quince iguales— y las tres unidades dicen sus capítulos y su taller calificado; el aviso de estado
+pasó a una guía de uso, y salieron las clases de las tarjetas pendientes, que ya no se usan. **Los enlaces entre
+capítulos consecutivos van en el pie de cada capítulo**, en la parte que no es TR-CORE: «← Cap. anterior · Índice del
+curso · Cap. siguiente →», sin anterior en el 1 y sin siguiente en el 15, y la plantilla (`tr-demo.jsx`) trae el
+patrón. Se descartó ponerlos en TR-CORE con una tabla de archivos: le sumaba cerca de 1 KB a cada capítulo, el 7
+estaba a 26 bytes del tope y el cambio habría obligado a rearmar los cuatro talleres. Para que el 7 no pasara, el
+mismo cambio acortó en los quince el comentario del `<head>` que repetían (de seis líneas a dos): el 7 quedó en 430 051
+bytes. Comprobado: los quince pasan `verificar.py`, los 28 enlaces a capítulos vecinos responden, el pie cabe a 375 px
+sin desborde y la consola está limpia; el enlace al portal se comprueba en producción.
 
 ### Revisión 2 del plan · 2026-08-07
 - P1–P5 resueltas. El curso pasa de 14 a 15 capítulos por la partición de ES y backtesting.

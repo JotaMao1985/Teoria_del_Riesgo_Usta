@@ -800,12 +800,8 @@ var <- mu + 1.6449 * sd`,
                 return () => window.removeEventListener('tr:ir-a', alIr);
             }, []);
 
-            // El `<head>` NO lo estampa `migrar.py`, así que un capítulo nacido
-            // de copiar `tr-base.html` arrastra su título y su descripción sin
-            // que nada avise: la pestaña del navegador dice «Plantilla base» y
-            // eso es lo que ve quien tiene quince capítulos abiertos, y lo que
-            // indexa GitHub Pages. Se derivan de `CONFIG`, que sí es lo primero
-            // que cambia todo capítulo, para que ninguno pueda olvidarlo.
+            // El `<head>` no lo estampa `migrar.py`: título y descripción salen de `CONFIG`,
+            // que todo capítulo cambia, para que ninguno herede los de la plantilla.
             useEffect(() => {
                 document.title = `Cap. ${CONFIG.numero} · ${CONFIG.titulo} — Teoría del Riesgo`;
                 const meta = document.querySelector('meta[name="description"]');
@@ -939,6 +935,8 @@ var <- mu + 1.6449 * sd`,
                                         <p className="text-[10px] mt-2 text-white/50">
                                             Material de aprendizaje autónomo. Casos contextualizados al mercado financiero colombiano.
                                         </p>
+                                        {/* Los vecinos van escritos a mano en cada capítulo (tarea 21): el 01 sin anterior, el 15 sin siguiente. */}
+                                        <p className="text-sm mt-3 text-white"><a className="underline" href="00_TDR_Anterior.html">← Cap. 00</a> · <a className="underline" href="../index.html">Índice del curso</a> · <a className="underline" href="02_TDR_Siguiente.html">Cap. 02 →</a></p>
                                     </div>
                                 </footer>
                             </div>

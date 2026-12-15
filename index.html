@@ -14,16 +14,16 @@
         rel="stylesheet">
 
     <!--
-      PORTAL PROVISIONAL.
+      PORTAL DEL CURSO (tarea 21 del plan, 2026-12-15).
 
       Este archivo NO es un capítulo: no lleva TR-CORE, no lo estampa migrar.py
       y el verificador no lo mira. Es HTML plano a propósito, para que la raíz
       del sitio no dependa de React ni de ninguna CDN de cálculo.
 
-      La tarea 21 del plan lo sustituye por el portal definitivo en la fase 5.
-      Mientras tanto, su único trabajo es que los doce capítulos escritos se
-      alcancen desde algún sitio y que los tres que faltan se vean como lo que
-      son: pendientes, no rotos.
+      Las horas, los RA y el nivel AIAS de cada tarjeta son los del CONFIG de su
+      capítulo: si cambian allí, se cambian aquí a mano. Cada capítulo enlaza en
+      su pie a sus dos vecinos y a este portal; un capítulo nuevo lleva su tarjeta
+      aquí y sus enlaces en el pie de los vecinos.
     -->
     <style>
         :root {
@@ -168,12 +168,6 @@
             outline: none;
         }
 
-        .cap.pendiente {
-            background: #F1F5F9;
-            box-shadow: none;
-            border: 1px dashed #CBD5E1;
-            color: var(--tenue);
-        }
 
         .cap-top {
             display: flex;
@@ -195,10 +189,6 @@
             font-size: .85rem;
         }
 
-        .pendiente .numero {
-            background: #CBD5E1;
-            color: #fff;
-        }
 
         .cap h3 {
             margin: 0;
@@ -208,9 +198,6 @@
             line-height: 1.3;
         }
 
-        .pendiente h3 {
-            color: #94A3B8;
-        }
 
         .cap p {
             margin: 0;
@@ -246,10 +233,6 @@
             color: var(--teal);
         }
 
-        .pendiente .et {
-            background: #E2E8F0;
-            color: #94A3B8;
-        }
 
         /* El instrumento calificado de la unidad 1. No es un capítulo y no va en
            la rejilla: se abre para RESPONDER, no para estudiar, y por eso lleva
@@ -393,16 +376,19 @@
 
     <main class="contenido">
         <div class="aviso">
-            <strong>Estado: las tres unidades completas, cada una con su taller calificado, y el taller
-            integrador del corte III publicado.</strong> Los seis capítulos de riesgo de mercado, los cuatro de
-            portafolio y renta fija y los cinco de derivados, crédito y eventos extremos están escritos y
-            verificados: los quince. Este portal es provisional y lo sustituye el definitivo cuando el material esté
-            completo. El plan capítulo a capítulo está en
+            <strong>Cómo se usa.</strong> Cada capítulo se abre en el navegador y se recorre por
+            secciones; recuerda dónde se quedó y, al final de cada sección, enlaza al capítulo
+            anterior, al siguiente y a esta página. Los bloques de código traen Python y R en
+            pestañas, y sus salidas son las que produce el código sobre los datos congelados del
+            curso. Los capítulos son de <strong>nivel AIAS 1</strong> —se estudian sin IA—; los
+            talleres son de nivel 3, con bitácora, salvo los bloques que digan otra cosa. Los
+            talleres calificados se abren con su número de documento, que decide los datos que le
+            tocan. Las decisiones del material y su registro están en
             <a href="PLAN_MATERIAL_TEORIA_DEL_RIESGO.md">el documento de planeación</a>.
         </div>
 
         <h2 class="unidad">Unidad 1 · Riesgo de mercado</h2>
-        <p class="unidad-meta">24 h acompañadas · 12 autónomas · RA1 a RA3 · <strong>completa</strong></p>
+        <p class="unidad-meta">24 h acompañadas · 12 autónomas · RA1 a RA3 · seis capítulos y su taller calificado</p>
         <div class="rejilla">
 
             <a class="cap" href="Material%20html/01_TDR_Riesgo_y_rendimiento.html">
@@ -500,7 +486,7 @@
         </section>
 
         <h2 class="unidad">Unidad 2 · Portafolio y renta fija</h2>
-        <p class="unidad-meta">16 h acompañadas · 8 autónomas · RA4 a RA6 · los cuatro capítulos disponibles</p>
+        <p class="unidad-meta">16 h acompañadas · 8 autónomas · RA4 a RA6 · cuatro capítulos y su taller calificado</p>
         <div class="rejilla">
 
             <a class="cap" href="Material%20html/07_TDR_Portafolio.html">
@@ -608,7 +594,7 @@
         </section>
 
         <h2 class="unidad">Unidad 3 · Derivados, crédito y eventos extremos</h2>
-        <p class="unidad-meta">24 h acompañadas · 12 autónomas · RA7 a RA9 · los cinco capítulos y su taller calificado</p>
+        <p class="unidad-meta">24 h acompañadas · 12 autónomas · RA7 a RA9 · cinco capítulos y su taller calificado</p>
         <div class="rejilla">
 
             <a class="cap" href="Material%20html/11_TDR_Derivados.html">
