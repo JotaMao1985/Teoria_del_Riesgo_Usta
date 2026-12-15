@@ -18,13 +18,14 @@ Las convenciones de autoría están en [`Material html/README.md`](Material%20ht
 | 1 · Piloto: capítulo 4 (VaR) — tarea 6 | ✅ completada 2026-08-08 · punto de control B **aprobado** |
 | 2 · Unidad 1 (T7–T11, 11-bis) | ✅ completada 2026-08-10 · los **seis capítulos** pasan las doce reglas · punto de control C **aprobado** |
 | 3 · Unidad 2 (T12–T15) | ✅ las cuatro tareas terminadas · **T12 y T13, capítulos 7 y 8, el 2026-08-24** · **T14, capítulo 9, el 2026-09-29** · **T15, capítulo 10 y su taller, el 2026-10-01** · el punto de control D **espera la revisión del usuario** |
-| 4 · Unidad 3 (T16–T20) | ✅ las cinco tareas terminadas · **T16 y T17, capítulos 11 y 12, el 2026-09-05** · **T18, capítulo 13, el 2026-12-08**, con su taller `TDR-13.qmd` · **T19, capítulo 14, el 2026-12-08**, con `TDR-14.qmd` · **T20, capítulo 15, el 2026-12-11**, con `TDR-15.qmd` · falta el instrumento calificado de la unidad 3 y el punto de control E |
+| 4 · Unidad 3 (T16–T20) | ✅ las cinco tareas terminadas · **T16 y T17, capítulos 11 y 12, el 2026-09-05** · **T18, capítulo 13, el 2026-12-08**, con su taller `TDR-13.qmd` · **T19, capítulo 14, el 2026-12-08**, con `TDR-14.qmd` · **T20, capítulo 15, el 2026-12-11**, con `TDR-15.qmd` · el instrumento calificado de la unidad 3, el T4, publicado el 2026-12-14 · falta el punto de control E |
 | Auditoría del capítulo 7 | ✅ cerrada 2026-09-13 · **los 5 graves, los 10 medios y los 16 menores** · alcanzó a los capítulos 2, 8, 11 y 12 y a TR-CORE |
 | Auditoría del capítulo 9 | ✅ cerrada 2026-09-30 · cinco revisores · **la curva pasó a efectiva anual** y se cerraron los 5 graves · `AUDITORIA_CAP9.md` |
 | Segunda revisión del capítulo 9 | 🟡 2026-10-07 · los 2 altos y M1–M13 corregidos · **M14 y M15 (mercado de TES, plegar D-D) esperan la decisión del usuario** · `AUDITORIA_CAP9_REVISION.md` |
 | Auditoría del capítulo 10 | ✅ 2026-11-03 · cinco revisores · ningún error de cálculo · **los 4 altos y los 11 medios corregidos**; los menores, casi todos por la mejora del 2026-12-03 y el resto el 2026-12-08 · `AUDITORIA_CAP10.md` |
 | Taller calificado de la U2 (T2) | ✅ 2026-10-05 · `Material html/T2_TDR_Taller_unidad_2.html`, enlazado desde el portal · plan privado en `talleres/clave/T2/PLAN_TDR-U2T.md` |
 | Taller calificado del corte III (T3) | ✅ 2026-11-07 · integrador de los capítulos 1–10 · `Material html/T3_TDR_Taller_integrador.html`, enlazado desde el portal · **sustituye al proyecto integrador** (`talleres/PLAN_TDR-PI.md`) · plan privado en `talleres/clave/T3/PLAN_TDR-T3.md` |
+| Taller calificado de la U3 (T4) | ✅ 2026-12-14 · capítulos 11–15 · `Material html/T4_TDR_Taller_unidad_3.html`, enlazado desde el portal · clave, rúbrica y verificador privados en `talleres/clave/T4/` · **no se aplicó**: el curso 2026-II cerró antes, y el guion de calificación (T4-11) no se escribió |
 | 5 · Portal y Quarto | pendiente |
 | Gestión documental (F0–F4) | ✅ 2026-11-11 · vault, 69 referencias en Zotero, circuito de citas (reglas 18–24, tope 420 KB), línea base del capítulo 1 · PC1–PC4 aprobados |
 | Mejora del capítulo 1 | 🟡 2026-11-12 · fases 0–8 hechas: **40 afirmaciones citadas y verificadas** por un lector independiente, rebalanceo diario y cinco convenciones declaradas, derivación de la brecha por Jensen, normas en la CBF, R6 con las definiciones vigentes; ninguna afirmación de la línea base queda por revisar · **espera el PC5** · `PLAN_TAREA_CAPITULO_01_CONTENIDO.md` |
@@ -1005,6 +1006,28 @@ archivo es público y la calibración del T2 mostró que un modelo lo lee.
 - **Desde un worktree, el armador y los verificadores necesitan `talleres/clave`**: un enlace
   simbólico a la carpeta del checkout principal, excluido en `.git/info/exclude` (la regla del
   `.gitignore` solo casa directorios), y guiones con `Path(__file__).absolute()`, no `resolve()`.
+
+El instrumento calificado de la **unidad 3** es **`Material html/T4_TDR_Taller_unidad_3.html`**
+(2026-12-14), enlazado desde `index.html` bajo la unidad 3: «Cubrir, prestar, aguantar», capítulos 11 a 15, ocho
+bloques y veintitrés respuestas, **6 horas** (decisión del usuario el 2026-12-14), con IA declarada en los bloques
+1 a 5 y 7 y sustentación oral con el tope del T2. Tres ejes por documento: **el fondo del T2, heredado con su sal**,
+el emisor y una de nueve particiones del archivo de crédito. A diferencia del T2 y el T3, **se resuelve programando
+sobre los datos públicos del curso**, así que casi ninguna cifra viaja en `D`. Se arma con `armar_taller.py --taller
+T4` desde `_plantilla/tr-taller4-contenido.jsx` y se verifica con `talleres/clave/T4/verificar_taller_t4.py`
+(quince reglas y `--autoprueba`; se corre con una ruta que pase por el worktree, porque desde dentro del enlace
+simbólico `getcwd()` da la ruta física del checkout principal). **No se aplicó a estudiantes**: el curso 2026-II
+cerró antes, y el guion de calificación no existe. Todo lo demás es privado, en `talleres/clave/T4/`.
+
+⚠️ **Lo que el T4 dejó de método** (sus resultados son respuestas y no van aquí):
+
+- **Un informe auditado con afirmaciones correctas y defectuosas se mide por sus marcas de forma en todas las
+  combinaciones**, como las opciones de un cuestionario: el verificador renderiza las nueve afirmaciones en las 216
+  combinaciones y falla si una marca separa las correctas de los defectos por más de 0,35 o la llevan solo
+  correctas en más de un tercio.
+- **Un barrido de fugas de cuatro decimales encuentra coincidencias que no son el taller**: dos cifras de este
+  archivo coinciden con cifras de respuesta. Se dejan en una lista blanca con su porqué, no se reescriben.
+- **Cuando la revisión cambia lo que una pregunta pide, el congelador tiene que calcular la cifra nueva** antes de
+  escribir la clave, y se comprueba campo por campo que las cifras de antes no se movieron.
 
 ⚠️ **`talleres/TDR-U1.qmd` dejó de ser el calificado el 2026-08-19** y bajó a **práctica
 previa**; no se toca. Los **doce** talleres de capítulo son práctica —`TDR-07.qmd` y

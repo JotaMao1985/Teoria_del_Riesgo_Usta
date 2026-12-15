@@ -3,6 +3,8 @@
 
     python3 armar_taller.py                # el T1, como siempre
     python3 armar_taller.py --taller T2    # el T2
+    python3 armar_taller.py --taller T3    # el T3, integrador del corte III
+    python3 armar_taller.py --taller T4    # el T4, unidad 3
 
 Fuentes de los dos:
 
@@ -639,11 +641,165 @@ def main_t3() -> int:
     return 0
 
 
+# ============================================================================
+# T4 · el taller de la unidad 3 (capítulos 11–15)
+# ============================================================================
+
+CIFRAS_T4 = RAIZ / "talleres" / "clave" / "T4" / "cifras_t4.json"
+SEMILLA_T4 = RAIZ / "talleres" / "clave" / "T4" / "semilla_t4.mjs"
+CONTENIDO_T4 = AQUI / "tr-taller4-contenido.jsx"
+DESTINO_T4 = MATERIAL / "T4_TDR_Taller_unidad_3.html"
+PROHIBIDOS_T4 = RAIZ / "talleres" / "clave" / "T4" / "prohibidos_t4.json"
+PANEL = RAIZ / "datos" / "bvc_diario.csv"
+
+# Los parches del T4 son los del T2 con otro instrumento y los ejes del T4: el fondo
+# heredado, el emisor y la partición del German Credit. Se arman desde `PARCHES_T2`
+# como los del T3, para que un cambio de TALLER-CORE rompa los tres a la vez.
+_T4_NUEVO = {
+    "   TALLER-CORE · componentes del instrumento calificado de la unidad 1\n":
+        "   TALLER-CORE · componentes del instrumento calificado de la unidad 1\n"
+        "   ⚠️ ESTA COPIA ES LA DEL TALLER DE LA UNIDAD 3: `armar_taller.py --taller T4`\n"
+        "   la arma desde la del T1 con el núcleo de su propia semilla y las\n"
+        "   sustituciones de `PARCHES_T4`. No se edita aquí.\n",
+    "const PREFIJO = 'tdr_u1t_';": "const PREFIJO = 'tdr_t4_';",
+    "instrumento: 'TDR-U1T',": "instrumento: 'TDR-T4',",
+    ">Emisor bajo examen</p>": ">Su emisor</p>",
+    "style={{ margin: 0 }}>{ejes.emisorRotulo}</p>":
+        "style={{ margin: 0 }}>{ejes.emisorRotulo}</p>\n"
+        "                    </div>\n"
+        "                    <div>\n"
+        "                        <p className=\"text-[0.65rem] uppercase tracking-wider font-bold text-gray-500\" style={{ margin: 0 }}>Su partición</p>\n"
+        "                        <p className=\"font-bold text-secondary\" style={{ margin: 0, fontFamily: \"'Fira Code', monospace\" }}>o = {ejes.particion}</p>",
+    "salen <strong>la ventana de estimación</strong> y{' '}\n"
+    "                <strong>el emisor</strong> con los que":
+        "salen <strong>su fondo</strong> —el del taller de la unidad 2—,{' '}\n"
+        "                <strong>su emisor</strong> y <strong>su partición</strong> con los que",
+    "le corresponde la ventana de <strong>{previsto.ventana} ruedas</strong>{' '}\n"
+    "                    y el emisor <strong>{previsto.emisorRotulo}</strong>":
+        "le corresponde el fondo <strong>{previsto.fondo}</strong>, el emisor{' '}\n"
+        "                    <strong>{previsto.emisorRotulo}</strong> y la partición <strong>o = {previsto.particion}</strong>",
+    "el\n                laboratorio del bloque 3 <strong>sigue calculando sus cifras</strong>":
+        "las\n                cifras del enunciado <strong>se siguen calculando</strong>",
+    "Pero el bloque 1 se responde mirando gráficas,{' '}\n"
+    "                <strong>no lo conteste a ciegas</strong>":
+        "Las gráficas de los bloques 1 y 5 solo ilustran: sus cifras salen{' '}\n"
+        "                <strong>de su propio código</strong>",
+    "            ventana: datos.ejes.ventana,\n            emisor: datos.ejes.emisor,":
+        "            fondo: datos.ejes.fondo,\n            emisor: datos.ejes.emisor,\n            particion: datos.ejes.particion,",
+    "`TDR-U1T_${datos.ejes.canonico}": "`TDR-T4_${datos.ejes.canonico}",
+}
+# El T4 no tiene barridos: la frase que los anuncia en la entrega sale entera. Se quita
+# sobre el texto del T1 y no con el parche del T2, que solo cambiaba su final.
+PARCHES_T4 = [(v, _T4_NUEVO.get(v, n), k) for v, n, k in PARCHES_T2
+              if v != "las dos últimas de cada uno son las que puntúan."] + [
+    ("vale cero. <strong>Un barrido con casillas vacías cuenta como\n"
+     "                        incompleto</strong>: las dos últimas de cada uno son las que puntúan.",
+     "vale cero.", 1)]
+
+# El T4 se resuelve programando sobre los datos públicos del curso: casi nada del
+# congelador viaja. `D` lleva los cierres del panel (para dos gráficas que ilustran y
+# para que el enunciado diga el contado), el andamio de la put con una σ que no es
+# la de nadie y las cifras del informe del bloque 6, todas juntas y con nombres
+# neutros. La segunda red, `prohibidos_t4.json`, es privada: lista toda clave del
+# congelador que no es estructural.
+EMISORES_T4 = [("ECOPETROL.CL", "ECO", "Ecopetrol"), ("BOGOTA.CL", "BOG", "Banco de Bogotá"),
+               ("GRUPOSURA.CL", "SUR", "Grupo Sura"), ("ISA.CL", "ISA", "ISA")]
+SIGMA_ANDAMIO = 0.30
+
+
+def _ncdf(x: float) -> float:
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def andamio_t4(S0: float) -> list:
+    """La put del dinero con σ = 30 %, una σ que no es la de ningún emisor ni variante,
+    paso a paso y con cada paso redondeado: el estudiante rehace la casilla desde lo que
+    ve (zona ciega 4)."""
+    r4 = lambda x: round(x + 0.0, 4)
+    r, T, s = 0.0677, 0.5, SIGMA_ANDAMIO
+    sT = r4(s * math.sqrt(T)); d1 = r4((r + s * s / 2) * T / sT); d2 = r4(d1 - sT)
+    n1, n2 = r4(_ncdf(-d1)), r4(_ncdf(-d2)); desc = r4(math.exp(-r * T))
+    precio = round(S0 * (desc * n2 - n1), 2)
+    return [["sT", sT], ["d1", d1], ["d2", d2], ["Nm1", n1], ["Nm2", n2], ["desc", desc], ["precio", precio]]
+
+
+def podar_t4(c: dict) -> dict:
+    import csv
+    filas = list(csv.DictReader(PANEL.open(encoding="utf-8")))
+    d = {
+        "meta": {"fecha_valoracion": "2025-12-30", "fondo_mm": 800000, "T": 0.5, "sigma_andamio": SIGMA_ANDAMIO,
+                 "par": ["2025-02-19", "2025-02-20"], "escisiones": {"BOG": "2022-03-31", "SUR": "2025-07-21"}},
+        "mercado": {"fechas": [f["fecha"] for f in filas], "cortos": [e[1] for e in EMISORES_T4],
+                    "cierres": [[float(f[e[0]]) for f in filas] for e in EMISORES_T4]},
+        "emisor": {}, "informe": {"emisor": {}, "particion": {}, "fondo": {}, "comun": {"a7": 0.0, "a9": [16, 12]}},
+    }
+    for tic, corto, rot in EMISORES_T4:
+        em = c["emisor"][tic]
+        d["emisor"][tic] = {"corto": corto, "rotulo": rot, "S0": em["S0"], "andamio": andamio_t4(em["S0"])}
+        d["informe"]["emisor"][tic] = {"a1": round(em["put_deriva"], 2), "a4": round(em["bs"]["nd1"], 2)}
+    for o in range(1, 10):
+        d["informe"]["particion"][str(o)] = {"a5": round(c["particion"][str(o)]["dif"], 4)}
+    for f, v in c["fondo"].items():
+        d["informe"]["fondo"][f] = {"a8": "encima" if v["cola"]["xi"] > 0.5 else "debajo"}
+
+    crudo = json.dumps(d, ensure_ascii=False)
+    if not PROHIBIDOS_T4.exists():
+        raise SystemExit(f"✗ falta {PROHIBIDOS_T4}: sin la segunda red no se arma")
+    for k in sorted(set(json.loads(PROHIBIDOS_T4.read_text(encoding="utf-8"))["campos"])):
+        if f'"{k}":' in crudo:
+            raise SystemExit(f"✗ FUGA: «{k}» iba a quedar dentro del HTML")
+    return d
+
+
+def main_t4() -> int:
+    for ruta in (CIFRAS_T4, SEMILLA_T4, CONTENIDO_T4, PANEL):
+        if not ruta.exists():
+            raise SystemExit(f"✗ falta {ruta}")
+    cifras = json.loads(CIFRAS_T4.read_text(encoding="utf-8"))
+    datos = podar_t4(cifras)
+
+    head = (AQUI / "tr-head.html").read_text(encoding="utf-8")
+    for viejo, nuevo in (
+            ("<title>Teoría del Riesgo — Plantilla base</title>",
+             "<title>Taller de la unidad 3 · Cubrir, prestar, aguantar — Teoría del Riesgo</title>"),
+            ("Plantilla base y catálogo de componentes del material de Teoría del Riesgo. "
+             "Universidad Santo Tomás.",
+             "Instrumento calificado de la unidad 3: cubrir una posición con derivados, validar un modelo de "
+             "crédito y medir la cola del fondo. Universidad Santo Tomás.")):
+        if head.count(viejo) != 1:
+            raise SystemExit(f"✗ la cabecera cambió: no casa «{viejo[:40]}…»")
+        head = head.replace(viejo, nuevo)
+
+    cap = CAPITULO_FUENTE.read_text(encoding="utf-8")
+    i = cap.index("/* === TR-CORE INICIO")
+    f = cap.index("/* === TR-CORE FIN ===") + len("/* === TR-CORE FIN === */")
+    tr_core = cap[i:f]
+
+    taller = parchear_core((AQUI / "tr-taller.jsx").read_text(encoding="utf-8"), SEMILLA_T4, PARCHES_T4,
+                           "PARCHES_T4")
+    contenido = CONTENIDO_T4.read_text(encoding="utf-8")
+
+    bloque_datos = (
+        "\n        /* === DATOS INICIO — los genera armar_taller.py desde el "
+        "congelador. No se editan a mano === */\n"
+        "        const D = " + json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + ";\n"
+        "        /* === DATOS FIN === */\n"
+    )
+
+    DESTINO_T4.write_text(
+        head + "\n" + tr_core + "\n" + bloque_datos + "\n" + taller + "\n" + contenido,
+        encoding="utf-8")
+    print(f"✓ {DESTINO_T4.name} · {DESTINO_T4.stat().st_size // 1024} KB")
+    print(f"  {len(datos['emisor'])} emisores · {len(datos['mercado']['fechas'])} ruedas · "
+          f"{len(PARCHES_T4)} parches a TALLER-CORE · D pesa {len(json.dumps(datos, separators=(',', ':'))) // 1024} KB")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Arma un taller calificado.")
-    ap.add_argument("--taller", choices=("T1", "T2", "T3"), default="T1")
+    ap.add_argument("--taller", choices=("T1", "T2", "T3", "T4"), default="T1")
     a = ap.parse_args()
-    return {"T1": main_t1, "T2": main_t2, "T3": main_t3}[a.taller]()
+    return {"T1": main_t1, "T2": main_t2, "T3": main_t3, "T4": main_t4}[a.taller]()
 
 
 if __name__ == "__main__":
