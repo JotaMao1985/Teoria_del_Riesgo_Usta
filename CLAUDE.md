@@ -1122,6 +1122,10 @@ cambian allí se cambian aquí a mano**. **Cada capítulo enlaza en su pie a sus
 Índice del curso · Cap. 08 →»), escrito a mano en la parte del capítulo que no es TR-CORE: un capítulo nuevo lleva
 su tarjeta en el portal y sus enlaces en el pie de los vecinos. Para no pasar del tope en el 7, el mismo cambio acortó
 en los quince el comentario del `<head>` que repetían; el 7 quedó en 430 051 bytes, a 29 del tope.
+⚠️ **Desde el 2026-12-16 el 7 está 11 bytes POR ENCIMA del tope, por decisión del docente**: llevaba todavía el `<title>`
+de la plantilla, y ponerle el suyo sin recortar contenido lo dejó en 430 091 bytes. **`verificar.py` lo marca en rojo por
+la regla 12 y solo por ella**: cualquier otro fallo del 7 sí es nuevo. El tope sigue en 420 KB y no es un permiso para
+crecer: lo que se escriba en el 7 tiene que ahorrar al menos lo que añada.
 
 ✅ **El sitio está publicado**: <https://jotamao1985.github.io/Teoria_del_Riesgo_Usta/>.
 Pages quedó activado el 2026-08-11 con origen «GitHub Actions», y desde entonces cada push

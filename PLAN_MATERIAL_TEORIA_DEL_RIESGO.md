@@ -3068,6 +3068,10 @@ mismo cambio acortó en los quince el comentario del `<head>` que repetían (de 
 bytes. Comprobado: los quince pasan `verificar.py`, los 28 enlaces a capítulos vecinos responden, el pie cabe a 375 px
 sin desborde y la consola está limpia; el enlace al portal se comprueba en producción.
 
+**Nota del 2026-12-16.** Los capítulos 7, 8, 11 y 12 conservaban el `<title>` de la plantilla y ya llevan el suyo. Con él,
+el 7 pasa a 430 091 bytes, **11 sobre el tope de 420 KB**: el docente prefirió el título completo a recortar contenido.
+Es una excepción del 7 y no un tope nuevo; `verificar.py` lo marca en rojo por la regla 12.
+
 ### Revisión 2 del plan · 2026-08-07
 - P1–P5 resueltas. El curso pasa de 14 a 15 capítulos por la partición de ES y backtesting.
 - Se añaden las decisiones **D8** (niveles AIAS por tipo de ejercicio) y **D9** (terminología).
