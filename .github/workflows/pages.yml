@@ -47,5 +47,11 @@ jobs:
           # `.git` y `.github` quedan fuera pase lo que pase: la acción los
           # excluye sin condición, así que esto no expone el repositorio.
           include-hidden-files: true
+      # `deploy-pages` busca el artefacto medio segundo después de subirlo, y a
+      # veces la API de GitHub todavía no lo lista: «No artifacts named
+      # "github-pages" were found». Falló así cuatro veces el 2026-12-16, con la
+      # subida terminada bien en las cuatro. La espera le da tiempo a aparecer.
+      - name: Esperar a que la API liste el artefacto
+        run: sleep 20
       - id: despliegue
         uses: actions/deploy-pages@v5
