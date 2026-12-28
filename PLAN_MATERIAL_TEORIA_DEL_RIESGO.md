@@ -183,6 +183,10 @@ capítulo 7 pasó de 388 a 408 KB sin que su contenido cambiara. Subir el tope c
 partir un capítulo por una librería. Por encima de 420 KB la regla sigue siendo la misma: el
 capítulo se parte.
 
+**Revisada el 2026-12-28 (decisión del docente): el tope pasa de 420 a 426 KB.** La corrección
+de accesibilidad suma unos 5,3 KB a cada capítulo y dejaba el 6 en 424 KB y el 7 en 425. Con
+426 KB caben los dos, y al 7 le quedan 702 bytes. Por encima, el capítulo se parte.
+
 ### D7 · Hilo conductor único
 
 LP usa «un crédito de libre inversión de un banco colombiano». Aquí: **el portafolio de un

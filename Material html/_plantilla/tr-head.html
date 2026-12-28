@@ -437,6 +437,13 @@
             width: 100%;
             background: rgba(125, 211, 252, 0.07);
         }
+        /* Accesibilidad: foco visible y movimiento reducido. */
+        .tr-range:focus-visible { outline: 2px solid #3D008D; outline-offset: 6px; }
+        input:focus-visible, [id^="ref-"]:focus-visible { outline: 2px solid #ED1E79; outline-offset: 2px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        }
     </style>
 </head>
 

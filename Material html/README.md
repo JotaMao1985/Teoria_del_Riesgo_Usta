@@ -46,6 +46,12 @@ El bloque delimitado por `/* === TR-CORE INICIO === */` … `/* === TR-CORE FIN 
 y volver a estampar el bloque en los capítulos ya escritos con `migrar.py`. Estampar a mano
 es justo lo que la comprobación 1 existe para detectar.
 
+⚠️ **`migrar.py` estampa también `App`, y hoy eso borra lo que cada capítulo escribió a mano
+allí**: los enlaces del pie a sus vecinos vuelven a `00_TDR_Anterior.html` y
+`02_TDR_Siguiente.html`, y el 07 recupera una sangría que no le cabe. El verificador no lo ve.
+Mientras no se arregle, reemplace en cada capítulo el bloque TR-CORE, copie a mano el cambio de
+`App` y revise el `git diff`. El `<head>` no lo estampa nadie.
+
 ```bash
 python3 "Material html/_plantilla/ensamblar.py"     # fuentes   → tr-base.html
 python3 "Material html/_plantilla/migrar.py"        # plantilla → capítulos
@@ -68,7 +74,7 @@ una opción que no existe):
 | 9 | **Salidas ejecutadas** — lo declarado tras `#>` es lo que el código produce. Se pide con `--con-salidas` |
 | 10 | **Contraste** — ningún color por debajo de 3,0:1 sobre el fondo se usa como texto sin confirmar. Sale como **aviso** |
 | 11 | **Enunciados** — ningún ejercicio pide construir un programa o un modelo desde cero |
-| 12 | **Peso** — ningún capítulo pasa de 420 KB (400 hasta el 2026-11-11; ver D6 del plan). Por encima, el capítulo se parte |
+| 12 | **Peso** — ningún capítulo pasa de 426 KB (400 hasta el 2026-11-11 y 420 hasta el 2026-12-28; ver D6 del plan). Por encima, el capítulo se parte |
 | 13 | **Longitud de las opciones** — la correcta no es la más larga en ninguna pregunta ni la más corta en más de un tercio, y mide entre 0,75 y 1,30 veces la media de sus distractores |
 | 14 | **Posición de la correcta** — la letra en que sale tras el barajado está repartida: ninguna pasa de la mitad y ninguna falta. Se arregla moviendo la correcta de índice en el fuente |
 | 15 | **Opciones completas** — toda opción declara `correcta`; una sin ella no la ven las reglas 13, 14 y 16 |
@@ -109,6 +115,22 @@ python3 -m http.server 8777 --directory "Material html"
 ---
 
 ## Convenciones de autoría
+
+### Accesibilidad
+
+TR-CORE y la cabecera ya traen el foco visible, el movimiento reducido, las flechas en
+pestañas y selector de lenguaje, Escape en `Termino`, `scope` en las tablas, `aria-current`
+en el menú y el foco que no se pierde al comprobar. Al escribir un capítulo o un componente:
+
+- Un `outline: none` solo se admite con otro indicador de foco al lado.
+- Un botón que desaparece o se deshabilita al pulsarlo deja el foco en otro control.
+- Un aviso de resultado es un `role="status"` que ya está en la página antes de recibir el texto.
+- Un botón de elegir propio del capítulo dice su estado con `aria-pressed`, no solo con color.
+- Un `<th>` escrito a mano lleva `scope`, y una animación por JavaScript consulta
+  `sinMovimiento()`.
+- La cabecera se copia a mano: un capítulo nuevo nace de `tr-base.html` y ya la trae.
+
+Se prueba con el teclado en el navegador: el verificador no comprueba nada de esto.
 
 ### Toda sección abre con una motivación
 
@@ -278,7 +300,8 @@ python3 "Material html/_plantilla/verificar.py"
   se puede armar. En «Para profundizar» sí cabe.
 - **El peso**: los componentes suman unos 17 KB a TR-CORE en cada capítulo. El capítulo 7
   pasó de 388 a 408 KB, y por eso el docente subió el tope de la regla 12 de 400 a 420 KB
-  el 2026-11-11 (D6 del plan). Partir el capítulo sigue siendo la regla por encima del tope.
+  el 2026-11-11 (D6 del plan). El 2026-12-28 pasó a 426 KB por los ~5 KB de la accesibilidad.
+  Partir el capítulo sigue siendo la regla por encima del tope.
 - **Las pruebas negativas se vuelven a correr** con
   `python3 "Material html/_plantilla/pruebas_fuentes/negativas.py"`: arma una copia del
   capítulo 1 que cita las obras ficticias y comprueba que cada regla de la 18 a la 24 falla

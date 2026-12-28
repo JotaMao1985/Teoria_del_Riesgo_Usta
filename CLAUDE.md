@@ -1126,6 +1126,9 @@ en los quince el comentario del `<head>` que repetían; el 7 quedó en 430 051 b
 de la plantilla, y ponerle el suyo sin recortar contenido lo dejó en 430 091 bytes. **`verificar.py` lo marca en rojo por
 la regla 12 y solo por ella**: cualquier otro fallo del 7 sí es nuevo. El tope sigue en 420 KB y no es un permiso para
 crecer: lo que se escriba en el 7 tiene que ahorrar al menos lo que añada.
+✅ **Desde el 2026-12-28 el tope es 426 KB, por decisión del docente**: la corrección de accesibilidad sumó unos 5,3 KB a
+cada capítulo. El 7 quedó en 435 522 bytes, **a 702 del tope**, y vuelve a pasar el verificador; el 6, a 2 351. Los
+«de 420 KB» de las notas anteriores son del tope de entonces.
 
 ✅ **El sitio está publicado**: <https://jotamao1985.github.io/Teoria_del_Riesgo_Usta/>.
 Pages quedó activado el 2026-08-11 con origen «GitHub Actions», y desde entonces cada push
@@ -2174,6 +2177,9 @@ python3 "Material html/_plantilla/ensamblar.py"                    # fuentes →
 python3 "Material html/_plantilla/migrar.py"                       # plantilla → capítulos
 python3 "Material html/_plantilla/verificar.py" --con-salidas      # las diecisiete reglas
 ```
+
+⚠️ **`migrar.py` borra hoy los enlaces del pie de cada capítulo** (estampa `App` entero) y
+resangra el 07. Ver «Flujo de trabajo» en `Material html/README.md` antes de correrlo.
 
 ⚠️ **La regla 9 ejecuta los bloques de Python con el mismo intérprete que corre el
 verificador** (`sys.executable`). Si lo lanza desde el Python del sistema, todo capítulo que

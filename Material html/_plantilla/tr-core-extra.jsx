@@ -202,6 +202,21 @@
         ============================================================ */
         const CODETABS_KEY = 'tdr_lenguaje_preferido';
 
+        const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* Flechas, Inicio y Fin en las pestañas y en el selector de lenguaje. */
+        const moverConFlechas = (e) => {
+            const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+            if ((!d && e.key !== 'Home' && e.key !== 'End') || e.altKey || e.ctrlKey || e.metaKey) return;
+            if (e.currentTarget.getAttribute('role') === 'tablist' && /Up|Down/.test(e.key)) return;
+            const b = [...e.currentTarget.querySelectorAll('[role=tab],[role=radio]')];
+            const i = b.indexOf(document.activeElement);
+            if (i < 0) return;
+            e.preventDefault();
+            const s = b[d ? (i + d + b.length) % b.length : e.key === 'Home' ? 0 : b.length - 1];
+            s.focus(); s.click();
+        };
+
         const CodeTabs = ({ bloques, titulo, defecto = LANG_DEFECTO, nota, plegable }) => {
             const disponibles = LANG_ORDEN.filter(l => bloques && bloques[l]);
             const elegirInicial = () => {
@@ -211,6 +226,7 @@
                 return disponibles[0];
             };
             const [lang, setLang] = useState(elegirInicial);
+            const uid = React.useId();
             const ref = useRef(null);
 
             // Solo el estado propio. Escribir la preferencia NO avisa a las
@@ -230,12 +246,13 @@
                             <i className="fas fa-code text-secondary"></i>{titulo}
                         </div>
                     )}
-                    <div className="flex flex-wrap gap-1 items-end" role="tablist" aria-label="Lenguaje del ejemplo">
+                    <div className="flex flex-wrap gap-1 items-end" role="tablist" aria-label="Lenguaje del ejemplo" onKeyDown={moverConFlechas}>
                         {disponibles.map(l => {
                             const m = LANG_META[l];
                             const esActivo = activo === l;
                             return (
                                 <button key={l} role="tab" aria-selected={esActivo} onClick={() => cambiar(l)}
+                                    id={`${uid}-${l}`} aria-controls={`${uid}-p`} tabIndex={esActivo ? 0 : -1}
                                     className={`tr-tab ${esActivo ? 'activa' : ''}`}>
                                     <i className={m.icon}></i>
                                     <span className="hidden sm:inline">{m.label}</span>
@@ -247,7 +264,7 @@
                             <i className="fas fa-bookmark mr-1"></i>solo este bloque · se recuerda su preferencia
                         </span>
                     </div>
-                    <div key={activo} className="animate-fade-in">
+                    <div key={activo} id={`${uid}-p`} role="tabpanel" aria-labelledby={`${uid}-${activo}`} className="animate-fade-in">
                         <CodeBlock code={bloques[activo]} lang={activo} conPestanas plegable={plegable} />
                     </div>
                     {nota && <p className="text-xs text-gray-500 italic -mt-2 mb-4 px-1">{nota}</p>}
@@ -304,11 +321,11 @@
             if (!disponibles || disponibles.length < 2) return null;
             const cambiar = (l) => onCambiar && onCambiar(l);
             return (
-                <div className="flex flex-wrap gap-1 mb-2" role="tablist" aria-label="Lenguaje del ejercicio">
+                <div className="flex flex-wrap gap-1 mb-2" role="radiogroup" aria-label="Lenguaje del ejercicio" onKeyDown={moverConFlechas}>
                     {disponibles.map(l => {
                         const m = LANG_META[l], act = activo === l;
                         return (
-                            <button key={l} role="tab" aria-selected={act} onClick={() => cambiar(l)}
+                            <button key={l} role="radio" aria-checked={act} tabIndex={act ? 0 : -1} onClick={() => cambiar(l)}
                                 className={`px-2.5 py-1 text-[0.72rem] font-semibold rounded-full transition-colors flex items-center gap-1.5 border ${act ? 'text-white tr-gradient border-transparent shadow-sm' : 'text-gray-500 border-gray-200 hover:text-primary hover:border-primary/40'}`}>
                                 <i className={`${m.icon} text-[0.7rem]`}></i>{m.corto}
                             </button>
@@ -508,7 +525,7 @@
                             <thead>
                                 <tr>
                                     {columnas.map(c => (
-                                        <th key={c.clave} className="bg-primary/10 text-primary text-left px-3 py-2 border border-gray-200 font-semibold whitespace-nowrap">
+                                        <th key={c.clave} scope="col" className="bg-primary/10 text-primary text-left px-3 py-2 border border-gray-200 font-semibold whitespace-nowrap">
                                             {c.titulo}
                                         </th>
                                     ))}
@@ -534,7 +551,7 @@
                                                 <td key={c.clave} className="px-1.5 py-1 border border-gray-200">
                                                     <div className="flex items-center gap-1">
                                                         <input type="text" value={valores[k] || ''} onChange={e => escribir(k, e.target.value)}
-                                                            disabled={comprobado} aria-label={`${c.titulo}, paso ${i + 1}`}
+                                                            disabled={comprobado} aria-label={`${c.titulo}, paso ${i + 1}`} aria-invalid={comprobado && !ok}
                                                             className={`w-full min-w-[70px] px-2 py-1 rounded border text-[0.82rem] font-mono outline-none focus:border-secondary ${cls}`} />
                                                         {comprobado && <i className={`fas ${ok ? 'fa-check text-green-600' : 'fa-xmark text-red-500'} text-xs`}></i>}
                                                     </div>
@@ -556,20 +573,19 @@
                                 className="text-sm font-bold px-4 py-1.5 rounded-full text-white tr-gradient hover:opacity-90">
                                 <i className="fas fa-check-double mr-1"></i>Comprobar traza
                             </button>
-                            : <>
+                            :
                                 <button onClick={() => { setComprobado(false); setValores({}); setRevelado(false); }}
                                     className="text-sm font-bold px-4 py-1.5 rounded-full border border-primary text-primary hover:bg-primary/5">
                                     <i className="fas fa-rotate-right mr-1"></i>Reintentar
-                                </button>
-                                <span className="text-sm font-bold" style={{ color }}>
-                                    {aciertos} / {total} celdas correctas ({pct} %)
-                                </span>
-                            </>}
+                                </button>}
                         {pista && !revelado && (
                             <button onClick={() => setRevelado(true)} className="text-xs font-semibold text-gray-500 hover:text-primary underline">
                                 <i className="fas fa-lightbulb mr-1"></i>Ver pista
                             </button>
                         )}
+                        <span role="status" className="text-sm font-bold empty:-ml-3" style={{ color }}>
+                            {comprobado && `${aciertos} / ${total} celdas correctas (${pct} %)`}
+                        </span>
                     </div>
                     {revelado && pista && (
                         <div className="mt-3 animate-fade-in"><Box type="tip" label="Pista">{pista}</Box></div>
@@ -652,11 +668,12 @@
                             } else if (sel) cls = 'bg-amber-500/20 ring-1 ring-amber-400';
                             return (
                                 <button key={i} onClick={() => !comprobado && setLinea(n)} disabled={comprobado}
-                                    aria-label={`Línea ${n}`} aria-pressed={sel}
+                                    aria-pressed={sel}
                                     className={`w-full text-left flex items-start gap-3 px-3 py-1 font-mono text-[0.82rem] transition-colors ${cls}`}>
                                     <span className="text-gray-600 select-none w-6 text-right flex-shrink-0">{n}</span>
                                     <span className="text-gray-100 whitespace-pre overflow-x-auto"
                                         dangerouslySetInnerHTML={{ __html: resaltar(l, langActivo) }} />
+                                    {comprobado && n === correctaAct && <span className="sr-only">(aquí está el error)</span>}
                                     {comprobado && n === correctaAct && <i className="fas fa-arrow-left text-green-400 ml-auto flex-shrink-0 mt-0.5"></i>}
                                 </button>
                             );
@@ -674,12 +691,13 @@
                                 else cls = 'border-gray-200 bg-white opacity-70';
                             } else if (sel) cls = 'border-secondary bg-amber-50';
                             return (
-                                <button key={i} onClick={() => !comprobado && setTipo(i)} disabled={comprobado}
+                                <button key={i} onClick={() => !comprobado && setTipo(i)} disabled={comprobado} aria-pressed={sel}
                                     className={`w-full text-left px-3 py-2 rounded-lg border text-[0.9rem] flex items-center gap-2.5 transition-all ${cls}`}>
                                     <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${sel ? 'tr-gradient text-white' : 'bg-gray-100 text-gray-500'}`}>
                                         {String.fromCharCode(97 + i)}
                                     </span>
                                     <span className="flex-1 text-gray-700">{t}</span>
+                                    {comprobado && i === tipoCorrecto && <span className="sr-only">(correcta)</span>}
                                     {comprobado && i === tipoCorrecto && <i className="fas fa-check text-green-600 text-xs"></i>}
                                 </button>
                             );
@@ -692,7 +710,7 @@
                                 className="text-sm font-bold px-4 py-1.5 rounded-full text-white tr-gradient disabled:opacity-40">
                                 <i className="fas fa-magnifying-glass mr-1"></i>Comprobar diagnóstico ({hechos}/2)
                             </button>
-                            : <button onClick={() => { setComprobado(false); setLinea(null); setTipo(null); }}
+                            : <button onClick={(e) => { alInicio(e); setComprobado(false); setLinea(null); setTipo(null); }}
                                 className="text-sm font-bold px-4 py-1.5 rounded-full border border-primary text-primary hover:bg-primary/5">
                                 <i className="fas fa-rotate-right mr-1"></i>Reintentar
                             </button>}
@@ -701,15 +719,15 @@
                                 <i className="fas fa-circle-info mr-1"></i>{queFalta}
                             </span>
                         )}
-                        {comprobado && (
-                            <span className={`text-sm font-bold ${lineaOk && tipoOk ? 'text-green-600' : 'text-red-500'}`}>
+                        <span role="status" className={`text-sm font-bold ${lineaOk && tipoOk ? 'text-green-600' : 'text-red-500'}`}>
+                            {comprobado && <>
                                 <i className={`fas ${lineaOk && tipoOk ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`}></i>
                                 {lineaOk && tipoOk ? '¡Diagnóstico correcto!'
                                     : lineaOk ? 'Ubicó bien la línea, pero el tipo de error no es ese.'
                                         : tipoOk ? 'Clasificó bien el tipo, pero el error está en otra línea.'
                                             : 'Ni la línea ni el tipo son correctos.'}
-                            </span>
-                        )}
+                            </>}
+                        </span>
                     </div>
 
                     {comprobado && (
@@ -783,15 +801,26 @@
             useEffect(() => { setSecuencia([]); setComprobado(false); }, [langActivo]);
             const disponibles = orden.filter(i => !secuencia.includes(i));
 
-            const agregar = (i) => { if (!comprobado) setSecuencia(s => [...s, i]); };
-            const quitar = (pos) => { if (!comprobado) setSecuencia(s => s.filter((_, k) => k !== pos)); };
+            // El botón pulsado desaparece: el foco pasa al que ocupa su sitio,
+            // en el mismo repintado, para no perder la tecla siguiente.
+            const pendiente = useRef(null);
+            React.useLayoutEffect(() => { if (pendiente.current) { pendiente.current(); pendiente.current = null; } }, [secuencia]);
+            const enfocar = (sel, k) => {
+                const caja = document.activeElement.closest('[data-orden]');
+                if (caja) pendiente.current = () => {
+                    const b = caja.querySelectorAll(sel);
+                    (b[Math.min(k, b.length - 1)] || caja.querySelector('[data-fin]:not(:disabled), [data-disp]')).focus();
+                };
+            };
+            const agregar = (i) => { if (!comprobado) { enfocar('[data-disp]', disponibles.indexOf(i)); setSecuencia(s => [...s, i]); } };
+            const quitar = (pos) => { if (!comprobado) { enfocar('[data-sec]', pos); setSecuencia(s => s.filter((_, k) => k !== pos)); } };
             const completo = secuencia.length === pasosAct.length;
             const posOk = (pos) => secuencia[pos] === pos;
             const aciertos = secuencia.filter((_, pos) => posOk(pos)).length;
             const todoOk = completo && aciertos === pasosAct.length;
 
             return (
-                <div className="my-6 rounded-2xl border-2 border-primary/20 bg-white p-5 shadow-sm">
+                <div data-orden className="my-6 rounded-2xl border-2 border-primary/20 bg-white p-5 shadow-sm">
                     <div className="flex items-center gap-2 mb-2">
                         <span className="tr-gradient text-white p-2 rounded-lg"><i className="fas fa-list-ol"></i></span>
                         <h4 className="text-base font-bold text-primary" style={{ margin: 0 }}>{titulo}</h4>
@@ -807,7 +836,7 @@
                             </div>
                             <div className="space-y-1.5 min-h-[60px] rounded-xl border-2 border-dashed border-gray-200 p-2">
                                 {disponibles.map(i => (
-                                    <button key={i} onClick={() => agregar(i)} disabled={comprobado}
+                                    <button key={i} data-disp onClick={() => agregar(i)} disabled={comprobado}
                                         className="w-full text-left px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 hover:border-secondary hover:bg-amber-50 text-[0.88rem] text-gray-700 font-mono transition-all flex items-center gap-2">
                                         <i className="fas fa-plus text-secondary text-xs flex-shrink-0"></i>
                                         <span className="flex-1">{pasosAct[i]}</span>
@@ -826,10 +855,11 @@
                                     let cls = 'border-gray-200 bg-white';
                                     if (comprobado) cls = posOk(pos) ? 'border-green-500 bg-green-50' : 'border-red-400 bg-red-50';
                                     return (
-                                        <button key={pos} onClick={() => quitar(pos)} disabled={comprobado}
+                                        <button key={pos} data-sec onClick={() => quitar(pos)} disabled={comprobado}
                                             className={`w-full text-left px-3 py-2 rounded-lg border text-[0.88rem] text-gray-700 font-mono transition-all flex items-center gap-2 ${cls}`}>
                                             <span className="flex-shrink-0 w-5 h-5 rounded-full tr-gradient text-white flex items-center justify-center text-[0.7rem] font-bold">{pos + 1}</span>
                                             <span className="flex-1">{pasosAct[i]}</span>
+                                            {comprobado && <span className="sr-only">{posOk(pos) ? '(bien puesto)' : '(mal puesto)'}</span>}
                                             {comprobado
                                                 ? <i className={`fas ${posOk(pos) ? 'fa-check text-green-600' : 'fa-xmark text-red-500'} text-xs flex-shrink-0`}></i>
                                                 : <i className="fas fa-xmark text-gray-300 text-xs flex-shrink-0"></i>}
@@ -843,20 +873,22 @@
 
                     <div className="mt-3 flex items-center gap-3 flex-wrap">
                         {!comprobado
-                            ? <button onClick={() => completo && setComprobado(true)} disabled={!completo}
+                            ? <button data-fin onClick={() => completo && setComprobado(true)} disabled={!completo}
                                 className="text-sm font-bold px-4 py-1.5 rounded-full text-white tr-gradient disabled:opacity-40">
                                 <i className="fas fa-flag-checkered mr-1"></i>Comprobar orden
                             </button>
                             : <>
-                                <button onClick={() => { setComprobado(false); setSecuencia([]); }}
+                                <button onClick={(e) => { alInicio(e); setComprobado(false); setSecuencia([]); }}
                                     className="text-sm font-bold px-4 py-1.5 rounded-full border border-primary text-primary hover:bg-primary/5">
                                     <i className="fas fa-rotate-right mr-1"></i>Reintentar
                                 </button>
-                                <span className={`text-sm font-bold ${todoOk ? 'text-green-600' : 'text-red-500'}`}>
-                                    <i className={`fas ${todoOk ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`}></i>
-                                    {todoOk ? '¡Secuencia correcta!' : `${aciertos} de ${pasosAct.length} pasos en la posición correcta`}
-                                </span>
                             </>}
+                        <span role="status" className={`text-sm font-bold empty:-ml-3 ${todoOk ? 'text-green-600' : 'text-red-500'}`}>
+                            {comprobado && <>
+                                <i className={`fas ${todoOk ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`}></i>
+                                {todoOk ? '¡Secuencia correcta!' : `${aciertos} de ${pasosAct.length} pasos en la posición correcta`}
+                            </>}
+                        </span>
                     </div>
                     {comprobado && !todoOk && (
                         <div className="mt-3 animate-fade-in">
@@ -947,6 +979,7 @@
                                                 {emparejado ? pares[i] + 1 : i + 1}
                                             </span>
                                             <span className="flex-1">{t}</span>
+                                            {comprobado && emparejado && <span className="sr-only">{parOk(i) ? '(correcto)' : '(incorrecto)'}</span>}
                                             {comprobado && emparejado && <i className={`fas ${parOk(i) ? 'fa-check text-green-600' : 'fa-xmark text-red-500'} text-xs mt-1`}></i>}
                                         </button>
                                     );
@@ -988,15 +1021,17 @@
                                 <i className="fas fa-check-double mr-1"></i>Comprobar ({Object.keys(pares).length}/{izqAct.length})
                             </button>
                             : <>
-                                <button onClick={() => { setComprobado(false); setPares({}); setSelIzq(null); }}
+                                <button onClick={(e) => { alInicio(e); setComprobado(false); setPares({}); setSelIzq(null); }}
                                     className="text-sm font-bold px-4 py-1.5 rounded-full border border-primary text-primary hover:bg-primary/5">
                                     <i className="fas fa-rotate-right mr-1"></i>Reintentar
                                 </button>
-                                <span className={`text-sm font-bold ${todoOk ? 'text-green-600' : 'text-red-500'}`}>
-                                    <i className={`fas ${todoOk ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`}></i>
-                                    {aciertos} de {izqAct.length} correctos
-                                </span>
                             </>}
+                        <span role="status" className={`text-sm font-bold empty:-ml-3 ${todoOk ? 'text-green-600' : 'text-red-500'}`}>
+                            {comprobado && <>
+                                <i className={`fas ${todoOk ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`}></i>
+                                {aciertos} de {izqAct.length} correctos
+                            </>}
+                        </span>
                     </div>
                     {comprobado && !todoOk && (
                         <div className="mt-3 animate-fade-in">
@@ -1311,7 +1346,7 @@
                             <thead>
                                 <tr style={{ background: '#001A4D' }}>
                                     {columnas.map((c, i) => (
-                                        <th key={i} className="text-white text-left px-3 py-2 text-[0.78rem] font-semibold whitespace-nowrap">{c}</th>
+                                        <th key={i} scope="col" className="text-white text-left px-3 py-2 text-[0.78rem] font-semibold whitespace-nowrap">{c}</th>
                                     ))}
                                 </tr>
                             </thead>
@@ -1423,7 +1458,7 @@
                         ))}
                     </div>
 
-                    <ChartFrame id={id} height={altura} />
+                    <ChartFrame id={id} height={altura} nombre={titulo} />
 
                     {lectura && (
                         <div className="rounded-xl px-3 py-2 border-l-4" style={{ borderColor: '#7C3AED', background: '#F5F3FF' }}>
@@ -1551,7 +1586,7 @@
             if (destacar) {
                 try { el.focus({ preventScroll: true }); } catch (e) { }
                 try {
-                    el.animate([{ backgroundColor: 'rgba(61,0,141,0.20)' }, { backgroundColor: 'rgba(61,0,141,0)' }],
+                    if (!sinMovimiento()) el.animate([{ backgroundColor: 'rgba(61,0,141,0.20)' }, { backgroundColor: 'rgba(61,0,141,0)' }],
                         { duration: 1600, easing: 'ease-out' });
                 } catch (e) { }
             }

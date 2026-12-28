@@ -437,6 +437,17 @@
             return out;
         };
 
+        /* Al reintentar, «Comprobar» vuelve deshabilitado y el foco caía al
+           `body`: se lleva al primer control del ejercicio. */
+        const alInicio = (e) => {
+            const c = e.currentTarget.parentElement.parentElement;
+            setTimeout(() => {
+                const a = document.activeElement;
+                const b = c.querySelector('button:not(:disabled):not([tabindex="-1"])');
+                if (b && (!c.contains(a) || a.disabled)) b.focus();
+            }, 0);
+        };
+
         const MCQ = ({ pregunta, opciones, multiple = false, barajar = true }) => {
             const [sel, setSel] = useState([]);
             const [checked, setChecked] = useState(false);
@@ -476,12 +487,13 @@
                                 else cls = 'border-gray-200 opacity-70';
                             } else if (isSel) cls = 'border-secondary bg-amber-50';
                             return (
-                                <button key={i} onClick={() => toggle(i)} disabled={checked}
+                                <button key={i} onClick={() => toggle(i)} disabled={checked} aria-pressed={isSel}
                                     className={`w-full text-left px-4 py-2.5 rounded-lg border text-[0.92rem] flex items-center gap-3 transition-all ${cls}`}>
                                     <span className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${isSel ? 'tr-gradient text-white' : 'bg-gray-100 text-gray-500'}`}>
                                         {String.fromCharCode(97 + i)}
                                     </span>
                                     <span className="flex-1 text-gray-700">{o.texto}</span>
+                                    {checked && (o.correcta || isSel) && <span className="sr-only">{o.correcta ? '(correcta)' : '(incorrecta)'}</span>}
                                     {checked && o.correcta && <i className="fas fa-check text-green-600"></i>}
                                     {checked && isSel && !o.correcta && <i className="fas fa-xmark text-red-500"></i>}
                                 </button>
@@ -492,14 +504,14 @@
                         {!checked
                             ? <button onClick={() => sel.length && setChecked(true)} disabled={!sel.length}
                                 className="text-sm font-bold px-4 py-1.5 rounded-full text-white tr-gradient disabled:opacity-40">Comprobar</button>
-                            : <button onClick={() => { setChecked(false); setSel([]); }}
+                            : <button onClick={(e) => { alInicio(e); setChecked(false); setSel([]); }}
                                 className="text-sm font-bold px-4 py-1.5 rounded-full border border-primary text-primary hover:bg-primary/5">Reintentar</button>}
-                        {checked && (
-                            <span className={`text-sm font-bold ${acierto ? 'text-green-600' : 'text-red-500'}`}>
+                        <span role="status" className={`text-sm font-bold ${acierto ? 'text-green-600' : 'text-red-500'}`}>
+                            {checked && <>
                                 <i className={`fas ${acierto ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`}></i>
                                 {acierto ? '¡Correcto!' : 'Revisa la explicación'}
-                            </span>
-                        )}
+                            </>}
+                        </span>
                     </div>
                     {/* La explicación solo aparece si hay algo que explicar.
                         Sin esta guarda —y `justificacion` es opcional— el
@@ -552,6 +564,9 @@
             const mensaje = pct >= 80 ? '¡Excelente dominio del tema!' : pct >= 50 ? 'Bien, repasa los puntos fallados.' : 'Conviene releer la lección antes de continuar.';
             const ref = useRef(null);
             useTypeset(ref, [enviado]);
+            // El botón «Calificar» desaparece: el foco pasa al puntaje.
+            const res = useRef(null);
+            useEffect(() => { if (enviado && res.current) res.current.focus(); }, [enviado]);
 
             return (
                 <div ref={ref} className="my-8 rounded-2xl border border-primary/20 bg-white p-6 shadow-md">
@@ -576,12 +591,13 @@
                                         else cls = 'border-gray-200 opacity-70';
                                     } else if (sel) cls = 'border-secondary bg-amber-50';
                                     return (
-                                        <button key={oi} onClick={() => toggle(qi, oi, q.multiple)} disabled={enviado}
+                                        <button key={oi} onClick={() => toggle(qi, oi, q.multiple)} disabled={enviado} aria-pressed={sel}
                                             className={`w-full text-left px-3 py-2 rounded-lg border text-[0.9rem] flex items-center gap-2.5 transition-all ${cls}`}>
                                             <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${sel ? 'tr-gradient text-white' : 'bg-gray-100 text-gray-500'}`}>
                                                 {String.fromCharCode(97 + oi)}
                                             </span>
                                             <span className="flex-1 text-gray-700">{o.texto}</span>
+                                            {enviado && (o.correcta || sel) && <span className="sr-only">{o.correcta ? '(correcta)' : '(incorrecta)'}</span>}
                                             {enviado && o.correcta && <i className="fas fa-check text-green-600 text-xs"></i>}
                                             {enviado && sel && !o.correcta && <i className="fas fa-xmark text-red-500 text-xs"></i>}
                                         </button>
@@ -601,7 +617,7 @@
                         </button>
                         : (
                             <div className="animate-fade-in">
-                                <div className="flex items-center gap-4 p-4 rounded-xl" style={{ background: '#FAFAFA' }}>
+                                <div ref={res} tabIndex={-1} role="group" aria-label={`Puntaje: ${score} de ${total}. ${mensaje}`} className="flex items-center gap-4 p-4 rounded-xl" style={{ background: '#FAFAFA' }}>
                                     <div className="relative w-20 h-20 flex-shrink-0">
                                         <svg viewBox="0 0 36 36" className="w-20 h-20">
                                             <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#eee" strokeWidth="3" />
@@ -614,7 +630,7 @@
                                         <div className="text-sm" style={{ color }}>{mensaje}</div>
                                     </div>
                                 </div>
-                                <button onClick={() => { setEnviado(false); setResp({}); }}
+                                <button onClick={() => { setEnviado(false); setResp({}); setTimeout(() => ref.current.querySelector('button').focus(), 0); }}
                                     className="mt-3 text-sm font-bold px-4 py-1.5 rounded-full border border-primary text-primary hover:bg-primary/5">
                                     <i className="fas fa-rotate-right mr-1"></i>Reintentar
                                 </button>
@@ -646,8 +662,9 @@
            `fuente` (desde el 2026-11-11) dice de dónde salen los datos:
            "clave", { k, loc }, { propia: true }, { ilustrativo: true } o un
            <Fuente> ya armado. La regla 22 avisa de la gráfica que no la trae. */
-        const ChartFrame = ({ id, height = 'chart-h-360', caption, fuente }) => {
+        const ChartFrame = ({ id, height = 'chart-h-360', caption, fuente, nombre = 'Gráfica' }) => {
             const caja = useRef(null);
+            const idPie = React.useId();
             useEffect(() => {
                 const el = caja.current;
                 if (!el || typeof ResizeObserver === 'undefined') return;
@@ -669,9 +686,9 @@
             return (
                 <>
                     <div className="bg-white border border-gray-200 rounded-xl p-2 shadow-sm my-3">
-                        <div ref={caja} id={id} className={height} style={{ width: '100%' }}></div>
+                        <div ref={caja} id={id} role="img" aria-label={caption ? undefined : nombre} aria-labelledby={caption ? idPie : undefined} className={height} style={{ width: '100%' }}></div>
                     </div>
-                    {caption && <p className="text-xs text-gray-500 italic text-center mb-4"
+                    {caption && <p id={idPie} className="text-xs text-gray-500 italic text-center mb-4"
                         {...(fuente ? { style: { marginBottom: '0.2rem' } } : {})}>{caption}</p>}
                     {fuente && (React.isValidElement(fuente) ? fuente
                         : typeof fuente === 'string' ? <Fuente k={fuente} /> : <Fuente {...fuente} />)}
@@ -685,6 +702,7 @@
             const btnRef = useRef(null);
             const popRef = useRef(null);
             const closeTimer = useRef(null);
+            const idDef = React.useId();
 
             const cancelClose = () => { if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; } };
             const scheduleClose = () => { cancelClose(); closeTimer.current = setTimeout(() => setOpen(false), 150); };
@@ -719,22 +737,27 @@
                 window.addEventListener('scroll', reflow, true);
                 window.addEventListener('resize', reflow);
                 document.addEventListener('mousedown', onDoc);
+                const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+                document.addEventListener('keydown', onKey);
                 return () => {
                     window.removeEventListener('scroll', reflow, true);
                     window.removeEventListener('resize', reflow);
                     document.removeEventListener('mousedown', onDoc);
+                    document.removeEventListener('keydown', onKey);
                 };
             }, [open]);
 
             return (
                 <span className="inline-block">
                     <button ref={btnRef} type="button" onClick={openNow} onMouseEnter={openNow} onMouseLeave={scheduleClose}
+                        onFocus={(e) => { if (e.target.matches(':focus-visible')) openNow(); }} onBlur={scheduleClose}
+                        aria-describedby={open && pos ? idDef : undefined}
                         className="text-primary font-semibold cursor-help bg-primary/5 hover:bg-primary/10 rounded px-1 transition-colors"
                         style={{ borderBottom: '1px dotted #3D008D' }} title="Ver definición rápida">
                         {children}<i className="fas fa-circle-info text-[0.6em] align-super ml-0.5 text-secondary"></i>
                     </button>
                     {open && pos && ReactDOM.createPortal(
-                        <span ref={popRef} role="tooltip"
+                        <span ref={popRef} role="tooltip" id={idDef}
                             onMouseEnter={cancelClose} onMouseLeave={scheduleClose}
                             className="block rounded-lg bg-white shadow-2xl border border-primary/30 p-3 text-[0.8rem] font-normal text-gray-700 leading-snug animate-fade-in text-left"
                             style={{ position: 'fixed', left: pos.left, top: pos.top == null ? 'auto' : pos.top, bottom: pos.bottom == null ? 'auto' : pos.bottom, width: pos.width, zIndex: 200 }}>

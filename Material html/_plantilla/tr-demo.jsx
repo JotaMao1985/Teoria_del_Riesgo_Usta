@@ -783,7 +783,7 @@ var <- mu + 1.6449 * sd`,
                     return () => clearTimeout(t);
                 }
                 const cont = document.getElementById('contenido-scroll');
-                if (cont) cont.scrollTo({ top: 0, behavior: 'smooth' });
+                if (cont) cont.scrollTo({ top: 0, behavior: sinMovimiento() ? 'auto' : 'smooth' });
             }, [safeIndex]);
 
             useEffect(() => {
@@ -819,7 +819,7 @@ var <- mu + 1.6449 * sd`,
                 <div className="flex h-screen overflow-hidden relative">
                     <button onClick={() => setSidebarOpen(p => !p)}
                         className="fixed top-4 left-4 z-50 p-2.5 rounded-full shadow-lg text-white transition-all hover:scale-110 tr-gradient"
-                        title={sidebarOpen ? 'Ocultar menú' : 'Mostrar menú'} aria-label={sidebarOpen ? 'Ocultar menú' : 'Mostrar menú'}>
+                        title={sidebarOpen ? 'Ocultar menú' : 'Mostrar menú'} aria-expanded={sidebarOpen} aria-label={sidebarOpen ? 'Ocultar menú' : 'Mostrar menú'}>
                         <i className={`fas ${sidebarOpen ? 'fa-times' : 'fa-bars'} text-sm`}></i>
                     </button>
 
@@ -828,7 +828,7 @@ var <- mu + 1.6449 * sd`,
                     <aside className="flex-shrink-0 overflow-y-auto z-40 flex flex-col tr-header"
                         style={{
                             width: sidebarOpen ? '18rem' : '0', minWidth: sidebarOpen ? '18rem' : '0',
-                            opacity: sidebarOpen ? 1 : 0, transition: 'width 0.3s ease, min-width 0.3s ease, opacity 0.25s ease',
+                            opacity: sidebarOpen ? 1 : 0, visibility: sidebarOpen ? 'visible' : 'hidden', transition: 'width 0.3s ease, min-width 0.3s ease, opacity 0.25s ease, visibility 0.3s',
                             overflow: sidebarOpen ? 'visible auto' : 'hidden'
                         }}>
                         <div className="p-6 pt-16 border-b border-white/10">
@@ -844,7 +844,7 @@ var <- mu + 1.6449 * sd`,
 
                         <nav className="p-4 space-y-2 flex-1">
                             {curriculum.map((lesson, idx) => (
-                                <button key={lesson.id} onClick={() => irA(idx)}
+                                <button key={lesson.id} onClick={() => irA(idx)} aria-current={safeIndex === idx ? 'page' : undefined}
                                     className={`w-full flex items-start gap-3 px-3 py-3 text-sm rounded-lg transition-all text-left ${safeIndex === idx ? 'text-white shadow-lg tr-gradient' : 'text-white/60 hover:text-white hover:bg-white/10'}`}>
                                     <span className="flex-shrink-0 mt-0.5" style={{ width: 18, height: 18 }}>{renderIcon(lesson.icon, 18)}</span>
                                     <span className="font-medium leading-tight break-words">{lesson.title}</span>
