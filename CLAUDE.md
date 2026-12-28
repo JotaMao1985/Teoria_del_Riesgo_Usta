@@ -2178,9 +2178,6 @@ python3 "Material html/_plantilla/migrar.py"                       # plantilla �
 python3 "Material html/_plantilla/verificar.py" --con-salidas      # las diecisiete reglas
 ```
 
-⚠️ **`migrar.py` borra hoy los enlaces del pie de cada capítulo** (estampa `App` entero) y
-resangra el 07. Ver «Flujo de trabajo» en `Material html/README.md` antes de correrlo.
-
 ⚠️ **La regla 9 ejecuta los bloques de Python con el mismo intérprete que corre el
 verificador** (`sys.executable`). Si lo lanza desde el Python del sistema, todo capítulo que
 importe `arch`, `QuantLib`, `cvxpy`, `xgboost` o `pyextremes` fallará con un

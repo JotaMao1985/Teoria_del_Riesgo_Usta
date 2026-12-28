@@ -9,9 +9,18 @@ heredados —el guion equivalente de Lógica de Programación sí lo tiene, porq
 allí el capítulo 1 se escribió antes que la plantilla—: aquí un archivo sin
 centinelas es un error que conviene ver, no un caso que adivinar.
 
-Se estampa además el `App`, no solo la librería. No es un extra: todo lo que
-varía de un capítulo a otro vive en `CONFIG` y en `curriculum`; el `App` en sí
-es plantilla, y un defecto corregido ahí debe llegar a los quince capítulos.
+Se estampa además el `App`, no solo la librería. No es un extra: casi todo lo
+que varía de un capítulo a otro vive en `CONFIG` y en `curriculum`, y un defecto
+corregido en el `App` debe llegar a los quince capítulos.
+
+Dentro del `App` hay dos cosas que son del capítulo y se conservan:
+
+  · el pie, la línea `<p>…Índice del curso…</p>` con los enlaces a sus vecinos,
+    escrita a mano (con el comentario que tenga justo encima, si lo tiene). Por
+    eso un cambio de la plantilla en esa línea NO llega a los capítulos;
+  · la sangría. El `App` de la plantilla se resangra con el paso del capítulo
+    —los espacios de su primer nivel—: el 07 usa 2 donde la plantilla usa 4,
+    para caber en el tope de peso.
 
 Lo que NO se toca: todo lo que hay entre `TR-CORE FIN` y `const App`. Ahí vive
 el contenido del capítulo.
@@ -40,6 +49,7 @@ MARCA_FIN = "/* === TR-CORE FIN === */"
 
 ANCLA_APP_INICIO = "const App = () => {"
 ANCLA_APP_FIN = "root.render(<App />);"
+ANCLA_PIE = "Índice del curso"
 
 PATRON_CAPITULO = "[0-9][0-9]_TDR_*.html"
 
@@ -67,6 +77,51 @@ def tramo_app(lineas):
     i = indice_de(lineas, ANCLA_APP_INICIO)
     j = indice_de(lineas, ANCLA_APP_FIN, i)
     return i, j
+
+
+def sangria(linea):
+    return len(linea) - len(linea.lstrip(" "))
+
+
+def margen_y_paso(app):
+    """Sangría de `const App` y espacios que añade su primer nivel."""
+    margen = sangria(app[0])
+    paso = next((sangria(l) for l in app[1:] if l.strip()), margen) - margen
+    if paso <= 0:
+        raise Fallo("no se pudo medir la sangría del `App`")
+    return margen, paso
+
+
+def tramo_pie(app):
+    """Índices, dentro del `App`, de las líneas del pie que son del capítulo."""
+    halladas = [i for i, l in enumerate(app)
+                if ANCLA_PIE in l
+                and l.strip().startswith("<p") and l.strip().endswith("</p>")]
+    if len(halladas) != 1:
+        raise Fallo(f"se esperaba una línea «<p>…{ANCLA_PIE}…</p>» en el `App` "
+                    f"y hay {len(halladas)}")
+    i = j = halladas[0]
+    while app[i - 1].strip().startswith("{/*") and app[i - 1].strip().endswith("*/}"):
+        i -= 1
+    return i, j
+
+
+def componer_app(plantilla, capitulo):
+    """El `App` de la plantilla con el pie y la sangría del capítulo."""
+    margen_p, paso_p = margen_y_paso(plantilla)
+    margen_c, paso_c = margen_y_paso(capitulo)
+
+    def resangrar(linea):
+        if not linea.strip():
+            return linea
+        n = margen_c + (sangria(linea) - margen_p) * paso_c // paso_p
+        return " " * n + linea.lstrip(" ")
+
+    pi, pj = tramo_pie(plantilla)
+    ci, cj = tramo_pie(capitulo)
+    return ([resangrar(l) for l in plantilla[:pi]]
+            + capitulo[ci:cj + 1]
+            + [resangrar(l) for l in plantilla[pj + 1:]])
 
 
 def sha_core(texto):
@@ -123,6 +178,7 @@ def estampar(ruta, core, app, dry_run, con_copia):
     app_i, app_j = tramo_app(lineas)
     if app_i <= lib_j:
         raise Fallo("el `App` aparece antes del final de la librería; anclas cruzadas")
+    app = componer_app(app, lineas[app_i:app_j + 1])
 
     nuevas = lineas[:lib_i] + core + lineas[lib_j + 1:app_i] + app + lineas[app_j + 1:]
     nuevo = "\n".join(nuevas) + ("\n" if texto.endswith("\n") else "")

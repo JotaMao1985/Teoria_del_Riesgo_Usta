@@ -46,11 +46,10 @@ El bloque delimitado por `/* === TR-CORE INICIO === */` … `/* === TR-CORE FIN 
 y volver a estampar el bloque en los capítulos ya escritos con `migrar.py`. Estampar a mano
 es justo lo que la comprobación 1 existe para detectar.
 
-⚠️ **`migrar.py` estampa también `App`, y hoy eso borra lo que cada capítulo escribió a mano
-allí**: los enlaces del pie a sus vecinos vuelven a `00_TDR_Anterior.html` y
-`02_TDR_Siguiente.html`, y el 07 recupera una sangría que no le cabe. El verificador no lo ve.
-Mientras no se arregle, reemplace en cada capítulo el bloque TR-CORE, copie a mano el cambio de
-`App` y revise el `git diff`. El `<head>` no lo estampa nadie.
+`migrar.py` estampa TR-CORE y `App`, y conserva de cada capítulo lo que es suyo: la línea del
+pie con los enlaces a sus vecinos y la sangría (el 07 usa la mitad). Por eso un cambio de la
+plantilla en esa línea se hace a mano en los quince. Si un capítulo no tiene la línea, falla y
+no lo toca. El `<head>` no lo estampa nadie.
 
 ```bash
 python3 "Material html/_plantilla/ensamblar.py"     # fuentes   → tr-base.html
